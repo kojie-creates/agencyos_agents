@@ -1,0 +1,1585 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "event Intake API",
+    "description": "REST API for the event intake workflow. Wraps eventIntakeInstrument.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/event/sessions": {
+      "get": {
+        "summary": "List intake sessions scoped to caller's organisation",
+        "description": "Return intake sessions scoped to caller's organisation.\n\nAuth via X-API-Key header. Superadmin (is_system org) sees all\nsessions; regular users see only sessions for their org.",
+        "operationId": "list_sessions_api_event_sessions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSessionsResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Open a new intake session",
+        "description": "Create a new event intake session.",
+        "operationId": "open_session_api_event_sessions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/OpenSessionRequest" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/OpenSessionResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/event/sessions/{session_id}": {
+      "get": {
+        "summary": "Retrieve a session",
+        "description": "Retrieve an existing intake session by session_id.",
+        "operationId": "get_session_api_event_sessions__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Session Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/GetSessionResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a session",
+        "operationId": "delete_session_api_event_sessions__session_id__delete",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Session Id" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Successful Response" },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/event/sessions/{session_id}/form-context": {
+      "get": {
+        "summary": "Get form rendering context",
+        "description": "Build the form context (tabs, required fields) for the UI layer.",
+        "operationId": "get_form_context_api_event_sessions__session_id__form_context_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Session Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/FormContextResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/event/sessions/{session_id}/validate-partial": {
+      "post": {
+        "summary": "Validate field values without submitting",
+        "description": "Validate field values against the session's schema.\n\nAlways returns 200 — never raises for field validation errors.\nAll constraint violations are returned in the response body.",
+        "operationId": "validate_partial_api_event_sessions__session_id__validate_partial_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Session Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidatePartialRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidatePartialResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/event/sessions/{session_id}/submit": {
+      "post": {
+        "summary": "Submit the intake session",
+        "description": "Finalise and submit the intake session.\n\nReturns:\n  200: Submission accepted (ready_for_review=True)\n  409: Composite-key collision against a previously SUBMITTED or\n       FAILED assessment for the same (session_reference,\n       assessment_type, date_of_intake) triplet.\n  422: Field validation failed, OR malformed composite-key\n       identity on the new-session submit path.\n\nWQ-UNI-3038: when the path `session_id` does not match a\npreviously-opened session, the runtime derives a composite key\nfrom `field_values.session` and uses it to create / resume / or\nreject the submit, instead of returning 404. See architect\ndesign doc, \"Disposition: Option B-prime\".",
+        "operationId": "submit_api_event_sessions__session_id__submit_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Session Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SubmitRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SubmitResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/event/dsi": {
+      "post": {
+        "summary": "Derive DSI from PSSI signal vector (POST_event_ADVISORY)",
+        "description": "Derive DSI scalar from a PSSI signal vector.\n\nCalled by the browser capture layer (PSICaptureSession) after a form\nsubmission. Runs the pure derive_dsi() function and returns the\nDSISignalForAssess schema to the Assess gateway.\n\nPSSI is orthogonal to event — this endpoint has no dependency on event\nintake logic. It uses only the PSSI pure functions.\n\nLawful basis: Art. 6(1)(f) Legitimate Interest. LIA documentation\nmust exist before this endpoint goes live (pre-condition, WQ-UNI-405).",
+        "operationId": "derive_dsi_api_event_dsi_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DSISignalVectorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DSISignalForAssessResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prism/reports": {
+      "post": {
+        "summary": "Generate a PrismReport for a submitted event intake.",
+        "operationId": "generate_report_api_prism_reports_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/GenerateReportRequest" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prism/reports/{report_id}": {
+      "get": {
+        "summary": "Fetch a previously generated PrismReport by ID.",
+        "operationId": "get_report_api_prism_reports__report_id__get",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Report Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prism/reports/{report_id}/export": {
+      "post": {
+        "summary": "Export a PrismReport as PDF/UA (tagged PDF per ISO 14289-1).",
+        "description": "Generate a PDF/UA-1 tagged document from a persisted PrismReport.",
+        "operationId": "export_report_pdf_api_prism_reports__report_id__export_post",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Report Id" }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Export format. Currently only 'pdf_ua' is supported.",
+              "default": "pdf_ua",
+              "title": "Format"
+            },
+            "description": "Export format. Currently only 'pdf_ua' is supported."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prism/reports/{report_id}/sign-off": {
+      "put": {
+        "summary": "Submit an auditor sign-off for a PRISM report.",
+        "description": "Persist an auditor sign-off. Returns the stored sign-off.",
+        "operationId": "put_sign_off_api_prism_reports__report_id__sign_off_put",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Report Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SignOffRequestBody" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Get the auditor sign-off for a PRISM report.",
+        "description": "Return the sign-off if present, 404 otherwise.",
+        "operationId": "get_sign_off_api_prism_reports__report_id__sign_off_get",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Report Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prism/reports/by-session/{session_id}": {
+      "get": {
+        "summary": "Fetch the latest PRISM report for an event session.",
+        "description": "Find the latest PRISM report linked to the given event session_id.",
+        "operationId": "get_report_by_session_api_prism_reports_by_session__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Session Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prism/reports/{report_id}/gaps/{gap_id}": {
+      "patch": {
+        "summary": "Mark a gap as resolved or unresolved.",
+        "description": "Update the resolved status of a single gap.",
+        "operationId": "update_gap_status_api_prism_reports__report_id__gaps__gap_id__patch",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Report Id" }
+          },
+          {
+            "name": "gap_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Gap Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateGapRequestBody" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prism/reports/{report_id}/history": {
+      "get": {
+        "summary": "Get score history for a PRISM report.",
+        "description": "Return the score history for a report.",
+        "operationId": "get_report_history_api_prism_reports__report_id__history_get",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Report Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prism/cross-mapping": {
+      "get": {
+        "summary": "Return all cross-framework control mappings.",
+        "description": "Return cross-framework control references.\n\nWhen framework AND control_id are provided, returns cross-references\nfor that specific control. Otherwise returns all cross-mappings.",
+        "operationId": "get_cross_mapping_api_prism_cross_mapping_get",
+        "parameters": [
+          {
+            "name": "framework",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "description": "Optional source framework to filter by.",
+              "title": "Framework"
+            },
+            "description": "Optional source framework to filter by."
+          },
+          {
+            "name": "control_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "description": "Optional source control_id to filter by.",
+              "title": "Control Id"
+            },
+            "description": "Optional source control_id to filter by."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prism/reports/export-by-subject": {
+      "post": {
+        "summary": "Export all PRISM reports for a data subject as a downloadable archive.",
+        "description": "Export all PRISM reports referencing the given data subject.\n\nScans the local file store for reports where generated_by_org_id\nmaps to the requesting data subject and packages them into a\ndownloadable ZIP archive with a manifest.\n\nPer GDPR Art 15 (right of access), this endpoint should be called\nBEFORE erasure to offer the data subject an export of their data.",
+        "operationId": "export_reports_by_subject_api_prism_reports_export_by_subject_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportBySubjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/authority/rules": {
+      "post": {
+        "summary": "Inject a signed rule authority declaration.",
+        "description": "Accept a signed JSON payload, verify the signature, register the rule.\n\nReturns:\n  201: Rule successfully injected.\n  401: Bad or missing signature.\n  409: Authority conflict detected — rule conflicts with an existing\n       authority on the same rule scope.",
+        "operationId": "inject_rule_api_v1_authority_rules_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/InjectRuleRequest" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/InjectRuleResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/contestations": {
+      "post": {
+        "summary": "File a new contestation against a governance decision.",
+        "description": "Accept a subject explanation request + evidence.\n\nSteps:\n  1. Render subject-level explanation via SubjectRenderer\n  2. Create ContestationWorkflow instance\n  3. Assign arbiter via ArbiterPool\n  4. Return 201 with contestation_id + subject explanation\n  5. Fire contestation_filed Witness event (handled by workflow)\n\nReturns:\n  201: Contestation filed successfully.\n  422: Invalid request (missing required fields).",
+        "operationId": "file_contestation_api_v1_contestations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileContestationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileContestationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/contestations/{contestation_id}": {
+      "get": {
+        "summary": "Get the current status of a contestation.",
+        "description": "Return the current status and metadata for a contestation.\n\nReturns:\n  200: Contestation found.\n  404: Contestation not found.",
+        "operationId": "get_contestation_api_v1_contestations__contestation_id__get",
+        "parameters": [
+          {
+            "name": "contestation_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Contestation Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContestationStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/frameworks": {
+      "get": {
+        "summary": "List regulatory frameworks",
+        "description": "Return all frameworks, optionally filtered by jurisdiction.",
+        "operationId": "list_frameworks_api_v1_frameworks_get",
+        "parameters": [
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Jurisdiction"
+            }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "default",
+              "title": "X-Org-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a regulatory framework",
+        "description": "Create a new regulatory framework.\n\nReturns 201 on success, 409 if framework_id already exists.",
+        "operationId": "create_framework_api_v1_frameworks_post",
+        "parameters": [
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "default",
+              "title": "X-Org-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFrameworkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/frameworks/{framework_id}": {
+      "get": {
+        "summary": "Get a single regulatory framework",
+        "description": "Return a framework by ID. 404 if not found.",
+        "operationId": "get_framework_api_v1_frameworks__framework_id__get",
+        "parameters": [
+          {
+            "name": "framework_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Framework Id" }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "default",
+              "title": "X-Org-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update a regulatory framework",
+        "description": "Update fields on an existing framework. 404 if not found.",
+        "operationId": "update_framework_api_v1_frameworks__framework_id__put",
+        "parameters": [
+          {
+            "name": "framework_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Framework Id" }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "default",
+              "title": "X-Org-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateFrameworkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/frameworks/{framework_id}/articles": {
+      "get": {
+        "summary": "List articles for a framework",
+        "description": "Return all articles for the given framework. 404 if framework not found.",
+        "operationId": "list_articles_api_v1_frameworks__framework_id__articles_get",
+        "parameters": [
+          {
+            "name": "framework_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Framework Id" }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "default",
+              "title": "X-Org-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/frameworks/{framework_id}/articles/{article_ref}": {
+      "put": {
+        "summary": "Update an article (creates a new version)",
+        "description": "Update an article's fields. Creates a new version snapshot.\n\nReturns 404 if framework or article not found.",
+        "operationId": "update_article_api_v1_frameworks__framework_id__articles__article_ref__put",
+        "parameters": [
+          {
+            "name": "framework_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Framework Id" }
+          },
+          {
+            "name": "article_ref",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Article Ref" }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "default",
+              "title": "X-Org-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateArticleRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/frameworks/{framework_id}/articles/{article_ref}/versions": {
+      "get": {
+        "summary": "Get version history for an article",
+        "description": "Return all version snapshots for an article. 404 if not found.",
+        "operationId": "get_article_versions_api_v1_frameworks__framework_id__articles__article_ref__versions_get",
+        "parameters": [
+          {
+            "name": "framework_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Framework Id" }
+          },
+          {
+            "name": "article_ref",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "title": "Article Ref" }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "default",
+              "title": "X-Org-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ContestationStatusResponse": {
+        "properties": {
+          "contestation_id": { "type": "string", "title": "Contestation Id" },
+          "decision_id": { "type": "string", "title": "Decision Id" },
+          "filed_by": { "type": "string", "title": "Filed By" },
+          "status": { "type": "string", "title": "Status" },
+          "arbiter_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Arbiter Id"
+          },
+          "filed_at": { "type": "string", "title": "Filed At" },
+          "deadline": { "type": "string", "title": "Deadline" },
+          "resolved_at": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Resolved At"
+          },
+          "resolution_reason": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Resolution Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "contestation_id",
+          "decision_id",
+          "filed_by",
+          "status",
+          "arbiter_id",
+          "filed_at",
+          "deadline",
+          "resolved_at",
+          "resolution_reason"
+        ],
+        "title": "ContestationStatusResponse",
+        "description": "GET /api/v1/contestations/{id} — response body."
+      },
+      "CreateFrameworkRequest": {
+        "properties": {
+          "framework_id": { "type": "string", "title": "Framework Id" },
+          "name": { "type": "string", "title": "Name" },
+          "jurisdiction": { "type": "string", "title": "Jurisdiction" },
+          "version": { "type": "string", "title": "Version", "default": "1.0" },
+          "description": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Description"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "default": "regulation"
+          }
+        },
+        "type": "object",
+        "required": ["framework_id", "name", "jurisdiction"],
+        "title": "CreateFrameworkRequest",
+        "description": "POST /api/v1/frameworks -- request body."
+      },
+      "DSISignalForAssessResponse": {
+        "properties": {
+          "score": { "type": "number", "title": "Score" },
+          "factors": {
+            "items": { "type": "string" },
+            "type": "array",
+            "title": "Factors"
+          },
+          "latency_ms": { "type": "integer", "title": "Latency Ms" }
+        },
+        "type": "object",
+        "required": ["score", "factors", "latency_ms"],
+        "title": "DSISignalForAssessResponse",
+        "description": "POST /api/event/dsi — response body.\n\nReturns the DSISignalForAssess schema (shared coupling point between\nPSSI and the Assess gateway).\n\nFields:\n    score:     DSI scalar from derive_dsi() — 0.0 to 1.0.\n    factors:   List of signal names that contributed to the score.\n    latency_ms: Raw hesitation latency in ms (for audit, not scoring)."
+      },
+      "DSISignalVectorRequest": {
+        "properties": {
+          "signal_vector": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Signal Vector"
+          },
+          "trace_id": { "type": "string", "title": "Trace Id" }
+        },
+        "type": "object",
+        "required": ["signal_vector", "trace_id"],
+        "title": "DSISignalVectorRequest",
+        "description": "POST /api/event/dsi — request body.\n\nAccepts the raw signal vector from the browser capture layer and\nderives a DSI score + factors via the PSSI derive_dsi() pure function.\n\nLawful basis: Art. 6(1)(f) Legitimate Interest — LIA documentation\nrequired before activation (pre-condition per WQ-UNI-405 handoff).\n\nNo raw signals are stored centrally — only the derived DSI score + factors\nare forwarded to the Assess gateway."
+      },
+      "ExportBySubjectRequest": {
+        "properties": {
+          "data_subject_id": {
+            "type": "string",
+            "title": "Data Subject Id",
+            "description": "Data subject identifier requesting the export."
+          },
+          "format": {
+            "type": "string",
+            "title": "Format",
+            "description": "Export format: 'json' (single JSON array) or 'zip' (ZIP archive).",
+            "default": "zip"
+          },
+          "org_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Org Id",
+            "description": "Optional resolved org_id. If omitted, resolved from data_subject_id."
+          }
+        },
+        "type": "object",
+        "required": ["data_subject_id"],
+        "title": "ExportBySubjectRequest",
+        "description": "``POST /api/prism/reports/export-by-subject`` -- request body."
+      },
+      "FileContestationRequest": {
+        "properties": {
+          "trace_id": {
+            "type": "string",
+            "title": "Trace Id",
+            "description": "Trace ID for the contested decision."
+          },
+          "decision_id": {
+            "type": "string",
+            "title": "Decision Id",
+            "description": "The governance decision being contested."
+          },
+          "filed_by": {
+            "type": "string",
+            "title": "Filed By",
+            "description": "Subject identifier filing the contestation."
+          },
+          "evidence": {
+            "type": "string",
+            "title": "Evidence",
+            "description": "Evidence supporting the contestation."
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "Plain-language summary for the subject explanation.",
+            "default": ""
+          },
+          "key_factors": {
+            "items": { "type": "string" },
+            "type": "array",
+            "title": "Key Factors",
+            "description": "Factors that influenced the decision (plain language)."
+          }
+        },
+        "type": "object",
+        "required": ["trace_id", "decision_id", "filed_by", "evidence"],
+        "title": "FileContestationRequest",
+        "description": "POST /api/v1/contestations — request body."
+      },
+      "FileContestationResponse": {
+        "properties": {
+          "contestation_id": { "type": "string", "title": "Contestation Id" },
+          "decision_id": { "type": "string", "title": "Decision Id" },
+          "status": { "type": "string", "title": "Status" },
+          "subject_explanation": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Subject Explanation"
+          },
+          "arbiter_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Arbiter Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "contestation_id",
+          "decision_id",
+          "status",
+          "subject_explanation",
+          "arbiter_id"
+        ],
+        "title": "FileContestationResponse",
+        "description": "POST /api/v1/contestations — success response body."
+      },
+      "FormContextFieldValidationResult": {
+        "properties": {
+          "schema_id": { "type": "string", "title": "Schema Id" },
+          "valid": { "type": "boolean", "title": "Valid" },
+          "violations": {
+            "items": { "additionalProperties": true, "type": "object" },
+            "type": "array",
+            "title": "Violations"
+          },
+          "validated_at": { "type": "string", "title": "Validated At" }
+        },
+        "type": "object",
+        "required": ["schema_id", "valid", "violations", "validated_at"],
+        "title": "FormContextFieldValidationResult",
+        "description": "Nested validation_result within form-context response."
+      },
+      "FormContextResponse": {
+        "properties": {
+          "form_context": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Form Context"
+          },
+          "validation_result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FormContextFieldValidationResult"
+              },
+              { "type": "null" }
+            ]
+          }
+        },
+        "type": "object",
+        "required": ["form_context"],
+        "title": "FormContextResponse",
+        "description": "GET /api/event/sessions/{session_id}/form-context — response body."
+      },
+      "GenerateReportRequest": {
+        "properties": {
+          "submission_id": {
+            "type": "string",
+            "title": "Submission Id",
+            "description": "event submission identifier."
+          },
+          "prism_mode": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Prism Mode",
+            "description": "Optional explicit PrismMode value (c_suite | auditor | regulatory). Default: role-derived from the auth principal (fallback c_suite)."
+          }
+        },
+        "type": "object",
+        "required": ["submission_id"],
+        "title": "GenerateReportRequest",
+        "description": "``POST /api/prism/reports`` -- request body."
+      },
+      "GetSessionResponse": {
+        "properties": {
+          "session": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Session"
+          }
+        },
+        "type": "object",
+        "required": ["session"],
+        "title": "GetSessionResponse",
+        "description": "GET /api/event/sessions/{session_id} — response body."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": { "$ref": "#/components/schemas/ValidationError" },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InjectRuleRequest": {
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id",
+            "description": "Rule identifier."
+          },
+          "authority_id": {
+            "type": "string",
+            "title": "Authority Id",
+            "description": "Authority identifier."
+          },
+          "authority_document": {
+            "type": "string",
+            "title": "Authority Document",
+            "description": "URL or document reference for the authority."
+          },
+          "jurisdiction": {
+            "type": "string",
+            "title": "Jurisdiction",
+            "description": "Jurisdiction code (e.g. EU, US-CA)."
+          },
+          "signature": {
+            "type": "string",
+            "title": "Signature",
+            "description": "Signed payload for verification."
+          },
+          "module_name": {
+            "type": "string",
+            "title": "Module Name",
+            "description": "Compliance module name to register against.",
+            "default": "external"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rule_id",
+          "authority_id",
+          "authority_document",
+          "jurisdiction",
+          "signature"
+        ],
+        "title": "InjectRuleRequest",
+        "description": "POST /api/v1/authority/rules — request body."
+      },
+      "InjectRuleResponse": {
+        "properties": {
+          "rule_id": { "type": "string", "title": "Rule Id" },
+          "authority_id": { "type": "string", "title": "Authority Id" },
+          "module_name": { "type": "string", "title": "Module Name" },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "injected"
+          }
+        },
+        "type": "object",
+        "required": ["rule_id", "authority_id", "module_name"],
+        "title": "InjectRuleResponse",
+        "description": "POST /api/v1/authority/rules — success response body."
+      },
+      "ListSessionsResponse": {
+        "properties": {
+          "sessions": {
+            "items": { "additionalProperties": true, "type": "object" },
+            "type": "array",
+            "title": "Sessions"
+          }
+        },
+        "type": "object",
+        "required": ["sessions"],
+        "title": "ListSessionsResponse",
+        "description": "GET /api/event/sessions — response body."
+      },
+      "OpenSessionRequest": {
+        "properties": {
+          "session_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Session Id",
+            "description": "Optional client-provided UUID for idempotency."
+          },
+          "domains": {
+            "anyOf": [
+              { "items": { "type": "string" }, "type": "array" },
+              { "type": "null" }
+            ],
+            "title": "Domains",
+            "description": "Optional list of eventDomain values to include. Defaults to all 10 domains."
+          }
+        },
+        "type": "object",
+        "title": "OpenSessionRequest",
+        "description": "POST /api/event/sessions — request body."
+      },
+      "OpenSessionResponse": {
+        "properties": {
+          "session": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Session"
+          }
+        },
+        "type": "object",
+        "required": ["session"],
+        "title": "OpenSessionResponse",
+        "description": "POST /api/event/sessions — response body."
+      },
+      "PrismReportModel": {
+        "properties": {
+          "package_id": { "type": "string", "title": "Package Id" },
+          "system_id": { "type": "string", "title": "System Id" },
+          "overall_score": { "type": "number", "title": "Overall Score" },
+          "deployable": { "type": "boolean", "title": "Deployable" },
+          "generated_at": { "type": "string", "title": "Generated At" },
+          "gap_count": { "type": "integer", "title": "Gap Count" },
+          "remediation_count": {
+            "type": "integer",
+            "title": "Remediation Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "package_id",
+          "system_id",
+          "overall_score",
+          "deployable",
+          "generated_at",
+          "gap_count",
+          "remediation_count"
+        ],
+        "title": "PrismReportModel",
+        "description": "PRISM evaluation summary included in submit response."
+      },
+      "SignOffRequestBody": {
+        "properties": {
+          "auditor_name": {
+            "type": "string",
+            "title": "Auditor Name",
+            "description": "Name of the signing auditor."
+          },
+          "auditor_org": {
+            "type": "string",
+            "title": "Auditor Org",
+            "description": "Organisation the auditor represents."
+          },
+          "signature_blob": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Signature Blob",
+            "description": "Optional Base64-encoded signature image or text."
+          }
+        },
+        "type": "object",
+        "required": ["auditor_name", "auditor_org"],
+        "title": "SignOffRequestBody",
+        "description": "``PUT /api/prism/reports/{report_id}/sign-off`` -- request body."
+      },
+      "SubmitRequest": {
+        "properties": {
+          "field_values": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Field Values"
+          }
+        },
+        "type": "object",
+        "required": ["field_values"],
+        "title": "SubmitRequest",
+        "description": "POST /api/event/sessions/{session_id}/submit — request body."
+      },
+      "SubmitResponse": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id",
+            "description": "Persisted session_id (the runtime-resolved id, which may differ from the path id when the WQ-UNI-3038 composite-key path mints a new session). WQ-UNI-3137: required top-level field — durable row at this id in event_sessions when persistence is wired."
+          },
+          "submission_result": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Submission Result"
+          },
+          "prism_report": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/PrismReportModel" },
+              { "type": "null" }
+            ],
+            "description": "PRISM decision package generated from the submission, if available."
+          }
+        },
+        "type": "object",
+        "required": ["session_id", "submission_result"],
+        "title": "SubmitResponse",
+        "description": "POST /api/event/sessions/{session_id}/submit — response body."
+      },
+      "UpdateArticleRequest": {
+        "properties": {
+          "title": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Title"
+          },
+          "body": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Body"
+          },
+          "severity": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Severity"
+          },
+          "change_summary": {
+            "type": "string",
+            "title": "Change Summary",
+            "default": "Updated"
+          }
+        },
+        "type": "object",
+        "title": "UpdateArticleRequest",
+        "description": "PUT /api/v1/frameworks/{framework_id}/articles/{article_ref} -- request body."
+      },
+      "UpdateFrameworkRequest": {
+        "properties": {
+          "name": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Name"
+          },
+          "jurisdiction": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Jurisdiction"
+          },
+          "version": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Version"
+          },
+          "description": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Description"
+          },
+          "category": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Category"
+          }
+        },
+        "type": "object",
+        "title": "UpdateFrameworkRequest",
+        "description": "PUT /api/v1/frameworks/{framework_id} -- request body."
+      },
+      "UpdateGapRequestBody": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "New status: 'resolved' or 'unresolved'."
+          },
+          "note": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Note",
+            "description": "Optional practitioner note about the fix."
+          }
+        },
+        "type": "object",
+        "required": ["status"],
+        "title": "UpdateGapRequestBody",
+        "description": "``PATCH /api/prism/reports/{report_id}/gaps/{gap_id}`` -- request body."
+      },
+      "ValidatePartialRequest": {
+        "properties": {
+          "field_values": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Field Values"
+          }
+        },
+        "type": "object",
+        "required": ["field_values"],
+        "title": "ValidatePartialRequest",
+        "description": "POST /api/event/sessions/{session_id}/validate-partial — request body."
+      },
+      "ValidatePartialResponse": {
+        "properties": {
+          "validation_result": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Validation Result"
+          }
+        },
+        "type": "object",
+        "required": ["validation_result"],
+        "title": "ValidatePartialResponse",
+        "description": "POST /api/event/sessions/{session_id}/validate-partial — response body."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": { "anyOf": [{ "type": "string" }, { "type": "integer" }] },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": { "type": "string", "title": "Message" },
+          "type": { "type": "string", "title": "Error Type" },
+          "input": { "title": "Input" },
+          "ctx": { "type": "object", "title": "Context" }
+        },
+        "type": "object",
+        "required": ["loc", "msg", "type"],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

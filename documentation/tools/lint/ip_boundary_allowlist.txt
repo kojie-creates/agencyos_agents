@@ -1,0 +1,13 @@
+# WQ-UNI-3111 Step 0 — IP boundary lint allowlist
+#
+# Each line is a posix-style path relative to repo root. Files listed here
+# are exempt from the runtime.event / runtime.prism import warning. The
+# intent is to ratchet this list to empty as migrations land under
+# WQ-UNI-3126 (architect-revised pattern).
+#
+# Lines starting with # are comments. Blank lines are ignored.
+
+runtime/compliance/gdpr/art5/domain_completion.py
+runtime/compliance/gdpr/art5/submission_validator.py
+runtime/compliance/invariant/bandwidth_admission.py
+runtime/state/witness_bandwidth.py

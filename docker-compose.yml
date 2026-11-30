@@ -1,0 +1,128 @@
+name: agencyos_agents
+
+# Secrets live in .env (gitignored). See .env.example.
+# Apps default to the local broker. Set RABBITMQ_HOST in .env to use a remote one.
+# AMQP is published on all interfaces so other nodes can connect. Mgmt UI is localhost only.
+
+# Client-side broker settings. No broker admin creds here.
+x-rabbit-client: &rabbit-client
+  RABBITMQ_HOST: ${RABBITMQ_HOST:-rabbitmq}
+  RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+  RABBITMQ_USER: ${RABBITMQ_USER:?set in .env}
+  RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?set in .env}
+  RABBITMQ_VHOST: ${RABBITMQ_VHOST:-ISIG_AgentGateway_v3}
+
+# Client-side database settings.
+x-pg-client: &pg-client
+  POSTGRES_HOST: supabase
+  POSTGRES_DB: ${POSTGRES_DB:-Orin}
+  POSTGRES_USER: ${POSTGRES_USER:-admin}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+
+# required:false -> broker may live on the other machine. Still waits for health when local.
+x-wait-rabbit: &wait-rabbit
+  rabbitmq:
+    condition: service_healthy
+    required: false
+
+services:
+  rabbitmq:
+    profiles: [ byteslayer ]
+    image: ${RABBITMQ_IMAGE:-rabbitmq:3-management}
+    container_name: bunny_rabbit
+    hostname: agencyos-rabbit
+    restart: unless-stopped
+    ports:
+      - "${RABBITMQ_HOST_PORT:-5674}:5672"
+      - "127.0.0.1:${RABBITMQ_MGMT_HOST_PORT:-15674}:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?set in .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?set in .env}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VHOST:-ISIG_AgentGateway_v3}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
+    volumes:
+      - rabbit_data:/var/lib/rabbitmq
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - innerlight_net
+
+  supabase:
+    profiles: [ byteslayer ]
+    image: ${POSTGRES_IMAGE:-postgres:14-alpine}
+    container_name: agencyos_agents_supabase
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-Orin}
+      POSTGRES_USER: ${POSTGRES_USER:-isig_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
+    volumes:
+      - supabase_db:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - innerlight_net
+
+  rabbitmq_gateway_service:
+    profiles: [ byteslayer ]
+    build: .
+    container_name: bunny_network
+    hostname: rabbit-network
+    restart: unless-stopped
+    depends_on: *wait-rabbit
+    environment:
+      <<: *rabbit-client
+      NODE_A_IP: ${NODE_A_IP:-192.168.68.106}
+      NODE_B_IP: ${NODE_B_IP:-192.168.68.105}
+      NODE_C_IP: ${NODE_C_IP:-192.168.68.108}
+    networks:
+      - innerlight_net
+
+  # Compliance Validation Service (RCE enforcement layer)
+  compliance_validator:
+    profiles: [ byteslayer, bitslayer ]
+    build: .
+    container_name: rce_compliance_validator
+    hostname: compliance-validator
+    restart: unless-stopped
+    depends_on:
+      <<: *wait-rabbit
+      supabase:
+        condition: service_healthy
+    environment:
+      <<: [ *rabbit-client, *pg-client ]
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
+    networks:
+      - innerlight_net
+
+  # Evidence Store Service (Handles all external proofs/artifacts)
+  evidence_store:
+    profiles: [ byteslayer ]
+    build: .
+    container_name: agent_evidence_store
+    hostname: evidence-store
+    restart: unless-stopped
+    depends_on:
+      supabase:
+        condition: service_healthy
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
+      <<: *pg-client
+    networks:
+      - innerlight_net
+
+volumes:
+  rabbit_data:
+  supabase_db:
+
+networks:
+  innerlight_net:
+    driver: bridge
