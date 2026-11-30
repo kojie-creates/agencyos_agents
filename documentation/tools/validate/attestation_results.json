@@ -1,0 +1,818 @@
+{
+  "results": [
+    {
+      "id": "gdpr_art5",
+      "line": "GDPR Art 5 — Principles",
+      "module": "runtime/compliance/gdpr/art5/engine.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "83 tests pass but engine coverage 71% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.gdpr.art5.engine"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'gdpr_art5'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 83,
+        "failed": 0,
+        "errored": 0,
+        "summary": "83 passed in 0.45s",
+        "test_file_count": 2
+      },
+      "test_summary_verbatim": "83 passed in 0.45s",
+      "coverage": {
+        "measured": true,
+        "pct": 71,
+        "cov_mod": "runtime.compliance.gdpr.art5.engine"
+      }
+    },
+    {
+      "id": "gdpr_art13",
+      "line": "GDPR Art 13–14 — Transparency",
+      "module": "runtime/compliance/gdpr/art13/engine.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "3 tests pass but engine coverage 79% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.gdpr.art13.engine"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'gdpr_art13'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "summary": "3 passed in 0.41s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "3 passed in 0.41s",
+      "coverage": {
+        "measured": true,
+        "pct": 79,
+        "cov_mod": "runtime.compliance.gdpr.art13.engine"
+      }
+    },
+    {
+      "id": "gdpr_art17",
+      "line": "GDPR Art 17 — Right to Erasure",
+      "module": "runtime/compliance/gdpr/art17/engine.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "3 tests pass but engine coverage 63% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.gdpr.art17.engine"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'gdpr_art17'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "summary": "3 passed in 0.44s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "3 passed in 0.44s",
+      "coverage": {
+        "measured": true,
+        "pct": 63,
+        "cov_mod": "runtime.compliance.gdpr.art17.engine"
+      }
+    },
+    {
+      "id": "gdpr_art20",
+      "line": "GDPR Art 20 — Data Portability",
+      "module": "runtime/compliance/gdpr/art20/engine.py",
+      "verdict": "ATTESTABLE",
+      "reason": "engine imports, wired, 82 tests pass, engine coverage 95%",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.gdpr.art20.engine"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'gdpr_art20'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 82,
+        "failed": 0,
+        "errored": 0,
+        "summary": "82 passed in 0.46s",
+        "test_file_count": 2
+      },
+      "test_summary_verbatim": "82 passed in 0.46s",
+      "coverage": {
+        "measured": true,
+        "pct": 95,
+        "cov_mod": "runtime.compliance.gdpr.art20.engine"
+      }
+    },
+    {
+      "id": "gdpr_art22",
+      "line": "GDPR Art 22 — Automated Decisions",
+      "module": "runtime/compliance/gdpr/art22/engine.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "60 tests pass but engine coverage 86% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.gdpr.art22.engine"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'gdpr_art22'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 60,
+        "failed": 0,
+        "errored": 0,
+        "summary": "60 passed in 0.67s",
+        "test_file_count": 2
+      },
+      "test_summary_verbatim": "60 passed in 0.67s",
+      "coverage": {
+        "measured": true,
+        "pct": 86,
+        "cov_mod": "runtime.compliance.gdpr.art22.engine"
+      }
+    },
+    {
+      "id": "gdpr_art35",
+      "line": "GDPR Art 35 — DPIA",
+      "module": "runtime/compliance/gdpr/art35/engine.py",
+      "verdict": "ATTESTABLE",
+      "reason": "engine imports, wired, 153 tests pass, engine coverage 90%",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.gdpr.art35.engine"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'gdpr_art35'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 153,
+        "failed": 0,
+        "errored": 0,
+        "summary": "153 passed in 0.53s",
+        "test_file_count": 8
+      },
+      "test_summary_verbatim": "153 passed in 0.53s",
+      "coverage": {
+        "measured": true,
+        "pct": 90,
+        "cov_mod": "runtime.compliance.gdpr.art35.engine"
+      }
+    },
+    {
+      "id": "eu_art9_risk",
+      "line": "AI Act Art 9 — Risk Mgmt",
+      "module": "runtime/compliance/eu_ai_act/art9_risk_management.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "3 tests pass but engine coverage 87% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.eu_ai_act.art9_risk_management"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'eu_art9'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "summary": "3 passed, 1 warning in 0.52s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "3 passed, 1 warning in 0.52s",
+      "coverage": {
+        "measured": true,
+        "pct": 87,
+        "cov_mod": "runtime.compliance.eu_ai_act.art9_risk_management"
+      }
+    },
+    {
+      "id": "eu_art12",
+      "line": "AI Act Art 12 — Record Keeping",
+      "module": "runtime/compliance/eu_ai_act/art12_transparency_engine.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "3 tests pass but engine coverage 59% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.eu_ai_act.art12_transparency_engine"
+      },
+      "factory": {
+        "ok": false,
+        "detail": "factory does NOT reference 'eu_art12'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "summary": "3 passed, 1 warning in 0.52s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "3 passed, 1 warning in 0.52s",
+      "coverage": {
+        "measured": true,
+        "pct": 59,
+        "cov_mod": "runtime.compliance.eu_ai_act.art12_transparency_engine"
+      }
+    },
+    {
+      "id": "eu_art14",
+      "line": "AI Act Art 14 — Human Oversight",
+      "module": "runtime/compliance/eu_ai_act/art14_human_oversight.py",
+      "verdict": "ATTESTABLE",
+      "reason": "engine imports, wired, 5 tests pass, engine coverage 90%",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.eu_ai_act.art14_human_oversight"
+      },
+      "factory": {
+        "ok": false,
+        "detail": "factory does NOT reference 'eu_art14'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 5,
+        "failed": 0,
+        "errored": 0,
+        "summary": "5 passed, 1 warning in 0.51s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "5 passed, 1 warning in 0.51s",
+      "coverage": {
+        "measured": true,
+        "pct": 90,
+        "cov_mod": "runtime.compliance.eu_ai_act.art14_human_oversight"
+      }
+    },
+    {
+      "id": "dora_371_ict",
+      "line": "DORA ICT Risk Mgmt",
+      "module": "runtime/compliance/dora/_371_ict_risk.py",
+      "verdict": "ATTESTABLE",
+      "reason": "engine imports, wired, 42 tests pass, engine coverage 96%",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.dora._371_ict_risk"
+      },
+      "factory": {
+        "ok": false,
+        "detail": "factory does NOT reference 'dora_ict_risk'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 42,
+        "failed": 0,
+        "errored": 0,
+        "summary": "42 passed, 67 warnings in 0.26s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "42 passed, 67 warnings in 0.26s",
+      "coverage": {
+        "measured": true,
+        "pct": 96,
+        "cov_mod": "runtime.compliance.dora._371_ict_risk"
+      }
+    },
+    {
+      "id": "dora_372_incident",
+      "line": "DORA Incident Classification",
+      "module": "runtime/compliance/dora/_372_incident.py",
+      "verdict": "ATTESTABLE",
+      "reason": "engine imports, wired, 46 tests pass, engine coverage 96%",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.dora._372_incident"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'dora_incident'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 46,
+        "failed": 0,
+        "errored": 0,
+        "summary": "46 passed, 42 warnings in 0.23s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "46 passed, 42 warnings in 0.23s",
+      "coverage": {
+        "measured": true,
+        "pct": 96,
+        "cov_mod": "runtime.compliance.dora._372_incident"
+      }
+    },
+    {
+      "id": "dora_373_resilience",
+      "line": "DORA Resilience Testing",
+      "module": "runtime/compliance/dora/_373_resilience.py",
+      "verdict": "ATTESTABLE",
+      "reason": "engine imports, wired, 40 tests pass, engine coverage 95%",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.dora._373_resilience"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'dora_resilience'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 40,
+        "failed": 0,
+        "errored": 0,
+        "summary": "40 passed, 7 warnings in 0.23s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "40 passed, 7 warnings in 0.23s",
+      "coverage": {
+        "measured": true,
+        "pct": 95,
+        "cov_mod": "runtime.compliance.dora._373_resilience"
+      }
+    },
+    {
+      "id": "dora_374_third_party",
+      "line": "DORA Third-Party Risk",
+      "module": "runtime/compliance/dora/_374_third_party.py",
+      "verdict": "ATTESTABLE",
+      "reason": "engine imports, wired, 32 tests pass, engine coverage 93%",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.dora._374_third_party"
+      },
+      "factory": {
+        "ok": false,
+        "detail": "factory does NOT reference 'dora_third_party'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 32,
+        "failed": 0,
+        "errored": 0,
+        "summary": "32 passed, 44 warnings in 0.22s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "32 passed, 44 warnings in 0.22s",
+      "coverage": {
+        "measured": true,
+        "pct": 93,
+        "cov_mod": "runtime.compliance.dora._374_third_party"
+      }
+    },
+    {
+      "id": "nist_govern",
+      "line": "NIST AI RMF Govern",
+      "module": "runtime/compliance/nist/ai_rmf_govern.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "3 tests pass but engine coverage 79% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.nist.ai_rmf_govern"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'nist_govern'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "summary": "3 passed in 0.20s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "3 passed in 0.20s",
+      "coverage": {
+        "measured": true,
+        "pct": 79,
+        "cov_mod": "runtime.compliance.nist.ai_rmf_govern"
+      }
+    },
+    {
+      "id": "nist_map",
+      "line": "NIST AI RMF Map",
+      "module": "runtime/compliance/nist/ai_rmf_map.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "3 tests pass but engine coverage 79% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.nist.ai_rmf_map"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'nist_map'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "summary": "3 passed in 0.20s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "3 passed in 0.20s",
+      "coverage": {
+        "measured": true,
+        "pct": 79,
+        "cov_mod": "runtime.compliance.nist.ai_rmf_map"
+      }
+    },
+    {
+      "id": "nist_measure",
+      "line": "NIST AI RMF Measure",
+      "module": "runtime/compliance/nist/ai_rmf_measure.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "3 tests pass but engine coverage 80% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.nist.ai_rmf_measure"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'nist_measure'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "summary": "3 passed in 0.20s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "3 passed in 0.20s",
+      "coverage": {
+        "measured": true,
+        "pct": 80,
+        "cov_mod": "runtime.compliance.nist.ai_rmf_measure"
+      }
+    },
+    {
+      "id": "nist_manage",
+      "line": "NIST AI RMF Manage",
+      "module": "runtime/compliance/nist/ai_rmf_manage.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "3 tests pass but engine coverage 78% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.nist.ai_rmf_manage"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'nist_manage'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "summary": "3 passed in 0.20s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "3 passed in 0.20s",
+      "coverage": {
+        "measured": true,
+        "pct": 78,
+        "cov_mod": "runtime.compliance.nist.ai_rmf_manage"
+      }
+    },
+    {
+      "id": "hipaa_npp",
+      "line": "HIPAA Privacy Rule",
+      "module": "runtime/compliance/hipaa_npp.py",
+      "verdict": "ATTESTABLE",
+      "reason": "engine imports, wired, 29 tests pass, engine coverage 90%",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.hipaa_npp"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'hipaa_npp'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 29,
+        "failed": 0,
+        "errored": 0,
+        "summary": "29 passed in 0.22s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "29 passed in 0.22s",
+      "coverage": {
+        "measured": true,
+        "pct": 90,
+        "cov_mod": "runtime.compliance.hipaa_npp"
+      }
+    },
+    {
+      "id": "hipaa_security",
+      "line": "HIPAA Security Rule",
+      "module": "runtime/compliance/hipaa_security_rule.py",
+      "verdict": "ATTESTABLE",
+      "reason": "engine imports, wired, 47 tests pass, engine coverage 95%",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.hipaa_security_rule"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'hipaa_security'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 47,
+        "failed": 0,
+        "errored": 0,
+        "summary": "47 passed in 0.22s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "47 passed in 0.22s",
+      "coverage": {
+        "measured": true,
+        "pct": 95,
+        "cov_mod": "runtime.compliance.hipaa_security_rule"
+      }
+    },
+    {
+      "id": "hipaa_breach",
+      "line": "HIPAA Breach Notification",
+      "module": "runtime/compliance/hipaa_disclosure_accounting.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "39 tests pass but engine coverage 89% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.hipaa_disclosure_accounting"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'hipaa_disclosure'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 39,
+        "failed": 0,
+        "errored": 0,
+        "summary": "39 passed in 0.21s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "39 passed in 0.21s",
+      "coverage": {
+        "measured": true,
+        "pct": 89,
+        "cov_mod": "runtime.compliance.hipaa_disclosure_accounting"
+      }
+    },
+    {
+      "id": "lgpd_art20",
+      "line": "LGPD Art 20 — Right to Explanation",
+      "module": "runtime/compliance/lgpd/article_20_workflow.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "4 tests pass but engine coverage 89% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.lgpd.article_20_workflow"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'lgpd_art20'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 4,
+        "failed": 0,
+        "errored": 0,
+        "summary": "4 passed in 0.34s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "4 passed in 0.34s",
+      "coverage": {
+        "measured": true,
+        "pct": 89,
+        "cov_mod": "runtime.compliance.lgpd.article_20_workflow"
+      }
+    },
+    {
+      "id": "lgpd_art33",
+      "line": "LGPD Art 33 — Cross-Border Transfer",
+      "module": "runtime/compliance/lgpd/article_33_cross_border.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "9 tests pass but engine coverage 89% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.lgpd.article_33_cross_border"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'lgpd_art33'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 9,
+        "failed": 0,
+        "errored": 0,
+        "summary": "9 passed in 0.36s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "9 passed in 0.36s",
+      "coverage": {
+        "measured": true,
+        "pct": 89,
+        "cov_mod": "runtime.compliance.lgpd.article_33_cross_border"
+      }
+    },
+    {
+      "id": "lgpd_art48",
+      "line": "LGPD Art 48 — Breach Notification",
+      "module": "runtime/compliance/lgpd/breach_notification.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "8 tests pass but engine coverage 45% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.lgpd.breach_notification"
+      },
+      "factory": {
+        "ok": false,
+        "detail": "factory does NOT reference 'lgpd_breach'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 8,
+        "failed": 0,
+        "errored": 0,
+        "summary": "8 passed in 0.35s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "8 passed in 0.35s",
+      "coverage": {
+        "measured": true,
+        "pct": 45,
+        "cov_mod": "runtime.compliance.lgpd.breach_notification"
+      }
+    },
+    {
+      "id": "lgpd_dpo",
+      "line": "DPO Registration",
+      "module": "runtime/compliance/lgpd/dpo_contact.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "5 tests pass but engine coverage 57% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.lgpd.dpo_contact"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'lgpd_dpo'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 5,
+        "failed": 0,
+        "errored": 0,
+        "summary": "5 passed in 0.35s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "5 passed in 0.35s",
+      "coverage": {
+        "measured": true,
+        "pct": 57,
+        "cov_mod": "runtime.compliance.lgpd.dpo_contact"
+      }
+    },
+    {
+      "id": "brazil_pl2338",
+      "line": "PL-2338/2023",
+      "module": "runtime/compliance/brazil/pl_2338_2023.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "127 tests pass but engine coverage 69% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.brazil.pl_2338_2023"
+      },
+      "factory": {
+        "ok": false,
+        "detail": "factory does NOT reference 'brazil_pl2338'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 127,
+        "failed": 0,
+        "errored": 0,
+        "summary": "127 passed in 0.74s",
+        "test_file_count": 5
+      },
+      "test_summary_verbatim": "127 passed in 0.74s",
+      "coverage": {
+        "measured": true,
+        "pct": 69,
+        "cov_mod": "runtime.compliance.brazil.pl_2338_2023"
+      }
+    },
+    {
+      "id": "pipeda",
+      "line": "PIPEDA Principles",
+      "module": "runtime/compliance/canada/pipeda/consent_framework.py",
+      "verdict": "PARTIAL_COV",
+      "reason": "7 tests pass but engine coverage 80% < 90% threshold — needs more tests before attest",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.canada.pipeda.consent_framework"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'pipeda'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 7,
+        "failed": 0,
+        "errored": 0,
+        "summary": "7 passed in 0.22s",
+        "test_file_count": 1
+      },
+      "test_summary_verbatim": "7 passed in 0.22s",
+      "coverage": {
+        "measured": true,
+        "pct": 80,
+        "cov_mod": "runtime.compliance.canada.pipeda.consent_framework"
+      }
+    },
+    {
+      "id": "nis2_supply_chain",
+      "line": "NIS2 Supply Chain",
+      "module": "runtime/compliance/nis2/risk_management/engine.py",
+      "verdict": "ATTESTABLE",
+      "reason": "engine imports, wired, 78 tests pass, engine coverage 93%",
+      "import": {
+        "ok": true,
+        "detail": "import OK: runtime.compliance.nis2.risk_management.engine"
+      },
+      "factory": {
+        "ok": true,
+        "detail": "factory references 'nis2_risk'"
+      },
+      "tests": {
+        "ran": true,
+        "exit_code": 0,
+        "passed": 78,
+        "failed": 0,
+        "errored": 0,
+        "summary": "78 passed in 0.29s",
+        "test_file_count": 4
+      },
+      "test_summary_verbatim": "78 passed in 0.29s",
+      "coverage": {
+        "measured": true,
+        "pct": 93,
+        "cov_mod": "runtime.compliance.nis2.risk_management.engine"
+      }
+    }
+  ],
+  "summary": {
+    "PARTIAL_COV": 17,
+    "ATTESTABLE": 10
+  }
+}

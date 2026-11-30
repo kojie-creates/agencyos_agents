@@ -1,0 +1,1 @@
+"""Deployment pipeline tooling — build verification and release gates."""

@@ -1,0 +1,134 @@
+name: agencyos_agents
+
+# Secrets live in .env (gitignored). See .env.example. No default secrets in this file.
+# Apps default to the local broker. Set RABBITMQ_HOST in .env to use a remote one.
+# AMQP is published on all interfaces so other nodes can connect. Mgmt UI is localhost only.
+# Start: docker compose -f docker-compose.fixed.yml up -d --build rabbitmq supabase
+# Naming a service enables its profile. No --profile flag needed.
+
+x-app-build: &app-build
+  context: .
+  dockerfile: Dockerfile.fixed
+
+# Shared app settings. One image, built once, reused by all three app services.
+x-app: &app
+  build: *app-build
+  image: agencyos_agents:local
+  profiles: [ byteslayer, bitslayer ]
+  # Limited retries so a crashing app shows as Exited, not an endless restart loop.
+  restart: on-failure:3
+  networks:
+    - innerlight_net
+
+# Client-side broker settings. No broker admin creds here.
+x-rabbit-client: &rabbit-client
+  RABBITMQ_HOST: ${RABBITMQ_HOST:-rabbitmq}
+  RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+  RABBITMQ_USER: ${RABBITMQ_USER:?set in .env}
+  RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?set in .env}
+  RABBITMQ_VHOST: ${RABBITMQ_VHOST:-ISIG_AgentGateway_v3}
+
+# Client-side database settings. Defaults match the server service below.
+x-pg-client: &pg-client
+  POSTGRES_HOST: supabase
+  POSTGRES_DB: ${POSTGRES_DB:-Orin}
+  POSTGRES_USER: ${POSTGRES_USER:-isig_admin}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+
+# required:false -> broker may live on the other machine. Still waits for health when local.
+# Needs Docker Compose v2.20+. Use "docker compose", not "docker-compose".
+x-wait-rabbit: &wait-rabbit
+  rabbitmq:
+    condition: service_healthy
+    required: false
+
+services:
+  rabbitmq:
+    profiles: [ byteslayer, bitslayer ]
+    image: ${RABBITMQ_IMAGE:-rabbitmq:3-management}
+    container_name: bunny_rabbit
+    hostname: agencyos-rabbit
+    restart: unless-stopped
+    ports:
+      - "${RABBITMQ_HOST_PORT:-5674}:5672"
+      - "127.0.0.1:${RABBITMQ_MGMT_HOST_PORT:-15674}:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?set in .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?set in .env}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VHOST:-ISIG_AgentGateway_v3}
+    volumes:
+      - rabbit_data:/var/lib/rabbitmq
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - innerlight_net
+
+  # Plain Postgres, not Supabase. The service name is kept so POSTGRES_HOST still resolves.
+  supabase:
+    profiles: [ byteslayer, bitslayer ]
+    image: ${POSTGRES_IMAGE:-postgres:14-alpine}
+    container_name: agencyos_agents_supabase
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-Orin}
+      POSTGRES_USER: ${POSTGRES_USER:-isig_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes:
+      - supabase_db:/var/lib/postgresql/data
+      # Do NOT mount migrations yet. Init scripts run on first start only and abort on any error.
+      # The merged/ folder has duplicate numbers and a non-SQL manifest. Clean it first.
+      # - ./database/migration_scripts/clean:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - innerlight_net
+
+  rabbitmq_gateway_service:
+    <<: *app
+    container_name: bunny_network
+    hostname: rabbit-network
+    depends_on: *wait-rabbit
+    environment:
+      <<: *rabbit-client
+      NODE_A_IP: ${NODE_A_IP:-192.168.68.106}
+      NODE_B_IP: ${NODE_B_IP:-192.168.68.105}
+      NODE_C_IP: ${NODE_C_IP:-192.168.68.108}
+
+  # Compliance Validation Service (RCE enforcement layer)
+  compliance_validator:
+    <<: *app
+    container_name: rce_compliance_validator
+    hostname: compliance-validator
+    depends_on:
+      <<: *wait-rabbit
+      supabase:
+        condition: service_healthy
+    environment:
+      <<: [ *rabbit-client, *pg-client ]
+
+  # Evidence Store Service (Handles all external proofs/artifacts)
+  evidence_store:
+    <<: *app
+    container_name: agent_evidence_store
+    hostname: evidence-store
+    depends_on:
+      supabase:
+        condition: service_healthy
+    environment:
+      <<: *pg-client
+
+volumes:
+  rabbit_data:
+  supabase_db:
+
+networks:
+  innerlight_net:
+    driver: bridge

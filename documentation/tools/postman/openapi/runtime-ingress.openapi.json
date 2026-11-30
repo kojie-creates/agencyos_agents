@@ -1,0 +1,1326 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Runtime Ingress API",
+    "description": "InnerLight runtime ingress. FastAPI on port 8000. Governance engine, event upload, compliance, overrides, decision traces, prequal, chat, and WebSocket event stream. Also runs on port 8010 (event Upload) with mock R2.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000",
+      "description": "Runtime Ingress (production)"
+    },
+    {
+      "url": "http://localhost:8010",
+      "description": "Runtime Ingress (event Upload dev runner, mock R2)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Health & Debug",
+      "description": "Liveness, metrics, debug endpoints"
+    },
+    {
+      "name": "Governance Activity",
+      "description": "Governance activity feed, predictive alerts"
+    },
+    {
+      "name": "Governance Changes",
+      "description": "Governance change proposals, approval, rule conflicts"
+    },
+    {
+      "name": "Compliance",
+      "description": "EU AI Act, SLA metrics, coverage snapshots, sync"
+    },
+    {
+      "name": "Overrides",
+      "description": "Override CRUD, approval, rejection"
+    },
+    {
+      "name": "Demo",
+      "description": "Demo simulation endpoints (blocked action, reset)"
+    },
+    { "name": "Evaluate", "description": "Action evaluation" },
+    { "name": "Events", "description": "Event export, ingestion" },
+    {
+      "name": "Audit & Export",
+      "description": "Audit bundles, access logs, report reproduction"
+    },
+    {
+      "name": "Decision Trace",
+      "description": "Decision replay, full chain, attribution, boundary"
+    },
+    {
+      "name": "event Upload",
+      "description": "event file upload, confirm, discard"
+    },
+    {
+      "name": "PRISM (Runtime)",
+      "description": "PRISM report generation via runtime"
+    },
+    { "name": "Prequal", "description": "Prequalification session CRUD" },
+    {
+      "name": "Agents & Sessions",
+      "description": "Agent CRUD, session listing"
+    },
+    { "name": "Chat", "description": "Chat UI and turn routing" },
+    {
+      "name": "Snapshot & Legal",
+      "description": "Snapshots, legal holds, retention policies"
+    },
+    {
+      "name": "Regulator Proof",
+      "description": "Regulator proof generation and verification"
+    },
+    { "name": "Scope", "description": "Governance scope declarations" },
+    { "name": "Roles & Users", "description": "Role and user management" },
+    { "name": "WebSocket", "description": "Real-time event stream" },
+    { "name": "SPA", "description": "Single-page application fallback" }
+  ],
+  "paths": {
+    "/healthz": {
+      "get": {
+        "tags": ["Health & Debug"],
+        "summary": "Host liveness check",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/metrics": {
+      "get": {
+        "tags": ["Health & Debug"],
+        "summary": "System observability metrics snapshot",
+        "responses": { "200": { "description": "Metrics snapshot" } }
+      }
+    },
+    "/api/metrics/events": {
+      "get": {
+        "tags": ["Health & Debug"],
+        "summary": "Recent critical system events",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "default": 100, "maximum": 1000 }
+          }
+        ],
+        "responses": { "200": { "description": "Critical events" } }
+      }
+    },
+    "/api/trust/public-key": {
+      "get": {
+        "tags": ["Health & Debug"],
+        "summary": "Verification public key for artifacts",
+        "responses": { "200": { "description": "Public key" } }
+      }
+    },
+    "/debug": {
+      "get": {
+        "tags": ["Health & Debug"],
+        "summary": "Registry state and resolved provider",
+        "responses": { "200": { "description": "Debug state" } }
+      }
+    },
+    "/agents": {
+      "get": {
+        "tags": ["Agents & Sessions"],
+        "summary": "List agents",
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "offset", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Agent list" } }
+      }
+    },
+    "/agents/{agent_id}": {
+      "patch": {
+        "tags": ["Agents & Sessions"],
+        "summary": "Update agent tone/language/emphasis",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Agent updated" } }
+      },
+      "delete": {
+        "tags": ["Agents & Sessions"],
+        "summary": "Delete agent",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Agent deleted" } }
+      }
+    },
+    "/sessions": {
+      "get": {
+        "tags": ["Agents & Sessions"],
+        "summary": "List resolved sessions",
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "offset", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Session list" } }
+      }
+    },
+    "/state": {
+      "get": {
+        "tags": ["Agents & Sessions"],
+        "summary": "Minimal UI unlock state",
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "UI state" } }
+      }
+    },
+    "/api/ws/events": {
+      "get": {
+        "tags": ["WebSocket"],
+        "summary": "WebSocket upgrade for real-time governance event stream",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "Auth token"
+          }
+        ],
+        "responses": {
+          "101": { "description": "WebSocket upgrade" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/api/overrides": {
+      "post": {
+        "tags": ["Overrides"],
+        "summary": "Create an override",
+        "responses": { "201": { "description": "Override created" } }
+      }
+    },
+    "/api/overrides/pending": {
+      "get": {
+        "tags": ["Overrides"],
+        "summary": "List pending overrides",
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "offset", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Pending overrides" } }
+      }
+    },
+    "/api/overrides/{workflow_id}": {
+      "get": {
+        "tags": ["Overrides"],
+        "summary": "Get overrides for a workflow",
+        "parameters": [
+          {
+            "name": "workflow_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Workflow overrides" } }
+      }
+    },
+    "/api/overrides/{override_id}/approve": {
+      "post": {
+        "tags": ["Overrides"],
+        "summary": "Approve an override",
+        "parameters": [
+          {
+            "name": "override_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Override approved" } }
+      }
+    },
+    "/api/overrides/{override_id}/reject": {
+      "post": {
+        "tags": ["Overrides"],
+        "summary": "Reject an override",
+        "parameters": [
+          {
+            "name": "override_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Override rejected" } }
+      }
+    },
+    "/monitor": {
+      "get": {
+        "tags": ["Health & Debug"],
+        "summary": "Workflow baseline data and gap taxonomy",
+        "responses": { "200": { "description": "Monitor data" } }
+      }
+    },
+    "/api/compliance/eu-ai-act": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "EU AI Act alignment data",
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "event_log_path",
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "EU AI Act alignment" } }
+      }
+    },
+    "/api/compliance/eu-ai-act/export": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Export EU AI Act compliance report",
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "event_log_path",
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Compliance report export" } }
+      }
+    },
+    "/api/compliance/sla-metrics": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "SLA metrics",
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "event_log_path",
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "SLA metrics" } }
+      }
+    },
+    "/api/coverage/{framework}": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Coverage snapshot for framework",
+        "parameters": [
+          {
+            "name": "framework",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Coverage snapshot" } }
+      }
+    },
+    "/api/coverage/{framework}/{control_id}": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Control details",
+        "parameters": [
+          {
+            "name": "framework",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "control_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Control detail" } }
+      }
+    },
+    "/api/coverage/{framework}/{control_id}/history": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Control event history",
+        "parameters": [
+          {
+            "name": "framework",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "control_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Control history" } }
+      }
+    },
+    "/api/coverage/sync": {
+      "post": {
+        "tags": ["Compliance"],
+        "summary": "Sync coverage data",
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Coverage synced" } }
+      }
+    },
+    "/api/coverage/snapshots/{framework}": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "List snapshots for framework",
+        "parameters": [
+          {
+            "name": "framework",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Snapshot list" } }
+      }
+    },
+    "/api/coverage/export/{framework}": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Export coverage data for framework",
+        "parameters": [
+          {
+            "name": "framework",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Coverage export" } }
+      }
+    },
+    "/api/coverage/dashboard": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Summary of all frameworks with coverage percentages",
+        "responses": { "200": { "description": "Coverage dashboard" } }
+      }
+    },
+    "/api/governance/activity": {
+      "get": {
+        "tags": ["Governance Activity"],
+        "summary": "Governance activity feed",
+        "parameters": [
+          {
+            "name": "start_date",
+            "in": "query",
+            "schema": { "type": "string", "format": "date" }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "schema": { "type": "string", "format": "date" }
+          },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "offset", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Activity feed" } }
+      }
+    },
+    "/api/governance/predictive-alerts": {
+      "get": {
+        "tags": ["Governance Activity"],
+        "summary": "Predictive alerts",
+        "parameters": [
+          {
+            "name": "window_days",
+            "in": "query",
+            "schema": { "type": "integer" }
+          },
+          {
+            "name": "spike_factor",
+            "in": "query",
+            "schema": { "type": "number" }
+          },
+          {
+            "name": "proximity_pct",
+            "in": "query",
+            "schema": { "type": "number" }
+          },
+          {
+            "name": "hard_ceiling",
+            "in": "query",
+            "schema": { "type": "number" }
+          }
+        ],
+        "responses": { "200": { "description": "Predictive alerts" } }
+      }
+    },
+    "/api/demo/simulate-blocked-action": {
+      "post": {
+        "tags": ["Demo"],
+        "summary": "Produce blocked trace + pending override",
+        "responses": { "200": { "description": "Simulated blocked action" } }
+      }
+    },
+    "/api/evaluate": {
+      "post": {
+        "tags": ["Evaluate"],
+        "summary": "Evaluate an action",
+        "security": [{ "ScopeAuth": ["evaluate"] }],
+        "responses": { "200": { "description": "Evaluation result" } }
+      }
+    },
+    "/api/demo/reset": {
+      "post": {
+        "tags": ["Demo"],
+        "summary": "Wipe all demo simulation artifacts",
+        "responses": { "200": { "description": "Demo reset" } }
+      }
+    },
+    "/api/events/export": {
+      "get": {
+        "tags": ["Events"],
+        "summary": "Export events as JSON or CSV",
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "schema": { "type": "string", "enum": ["json", "csv"] }
+          },
+          {
+            "name": "start_date",
+            "in": "query",
+            "schema": { "type": "string", "format": "date" }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "schema": { "type": "string", "format": "date" }
+          },
+          { "name": "org", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Event export" } }
+      }
+    },
+    "/api/events/ingest": {
+      "post": {
+        "tags": ["Events"],
+        "summary": "Ingest event",
+        "security": [{ "ScopeAuth": ["submit"] }],
+        "responses": { "202": { "description": "Event ingested" } }
+      }
+    },
+    "/api/audit/export-bundle": {
+      "post": {
+        "tags": ["Audit & Export"],
+        "summary": "Export audit bundle",
+        "security": [{ "ScopeAuth": ["export"] }],
+        "parameters": [
+          { "name": "org_id", "in": "query", "schema": { "type": "string" } },
+          {
+            "name": "start_date",
+            "in": "query",
+            "schema": { "type": "string", "format": "date" }
+          },
+          {
+            "name": "end_date",
+            "in": "query",
+            "schema": { "type": "string", "format": "date" }
+          }
+        ],
+        "responses": { "200": { "description": "Audit bundle" } }
+      }
+    },
+    "/api/access-log": {
+      "get": {
+        "tags": ["Audit & Export"],
+        "summary": "Access log",
+        "parameters": [
+          { "name": "actor_id", "in": "query", "schema": { "type": "string" } },
+          { "name": "endpoint", "in": "query", "schema": { "type": "string" } },
+          { "name": "outcome", "in": "query", "schema": { "type": "string" } },
+          {
+            "name": "start_date",
+            "in": "query",
+            "schema": { "type": "string", "format": "date" }
+          }
+        ],
+        "responses": { "200": { "description": "Access log" } }
+      }
+    },
+    "/api/export/audit-bundle": {
+      "get": {
+        "tags": ["Audit & Export"],
+        "summary": "Export audit bundle (alternate)",
+        "parameters": [
+          {
+            "name": "event_log_path",
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Audit bundle" } }
+      }
+    },
+    "/api/replay/{trace_id}": {
+      "get": {
+        "tags": ["Decision Trace"],
+        "summary": "Replay a decision trace",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "parameters": [
+          {
+            "name": "trace_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Trace replay" } }
+      }
+    },
+    "/api/reports/{report_id}/reproduce": {
+      "get": {
+        "tags": ["Audit & Export"],
+        "summary": "Reproduce a report",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Report reproduction" } }
+      }
+    },
+    "/api/decision/{decision_id}/full-chain": {
+      "get": {
+        "tags": ["Decision Trace"],
+        "summary": "Full decision chain",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "parameters": [
+          {
+            "name": "decision_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Full decision chain" } }
+      }
+    },
+    "/api/attribution/{decision_id}": {
+      "get": {
+        "tags": ["Decision Trace"],
+        "summary": "Get attribution for a decision",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "parameters": [
+          {
+            "name": "decision_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Attribution" } }
+      }
+    },
+    "/api/trace": {
+      "get": {
+        "tags": ["Decision Trace"],
+        "summary": "Return trace events",
+        "security": [{ "ScopeAuth": ["export"] }],
+        "parameters": [
+          {
+            "name": "turn_number",
+            "in": "query",
+            "schema": { "type": "integer" }
+          },
+          { "name": "trace_id", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Trace events" } }
+      }
+    },
+    "/api/scope/{org_id}": {
+      "get": {
+        "tags": ["Scope"],
+        "summary": "Governance scope declaration for org",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Scope declaration" } }
+      }
+    },
+    "/api/scope/{org_id}/gaps": {
+      "get": {
+        "tags": ["Scope"],
+        "summary": "Scope gaps for org",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Scope gaps" } }
+      }
+    },
+    "/api/boundary/{decision_id}": {
+      "get": {
+        "tags": ["Decision Trace"],
+        "summary": "Boundary summary for decision",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "parameters": [
+          {
+            "name": "decision_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Boundary summary" } }
+      }
+    },
+    "/chat": {
+      "post": {
+        "tags": ["Chat"],
+        "summary": "Route user turn through InnerLight ingress",
+        "security": [{ "ScopeAuth": ["submit"] }],
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Chat response" } }
+      }
+    },
+    "/": {
+      "get": {
+        "tags": ["SPA"],
+        "summary": "Minimal chat UI (inline HTML or dist/index.html)",
+        "responses": { "200": { "description": "HTML page" } }
+      }
+    },
+    "/api/governance/changes/submit": {
+      "post": {
+        "tags": ["Governance Changes"],
+        "summary": "Submit governance change proposal",
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Proposal submitted" } }
+      }
+    },
+    "/api/governance/changes/{proposal_id}/approve": {
+      "post": {
+        "tags": ["Governance Changes"],
+        "summary": "Approve governance change proposal",
+        "parameters": [
+          {
+            "name": "proposal_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Proposal approved" } }
+      }
+    },
+    "/api/governance/changes/pending": {
+      "get": {
+        "tags": ["Governance Changes"],
+        "summary": "List pending governance change proposals",
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "offset", "in": "query", "schema": { "type": "integer" } },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Pending proposals" } }
+      }
+    },
+    "/api/governance/rules/conflicts": {
+      "get": {
+        "tags": ["Governance Changes"],
+        "summary": "List rule conflicts",
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "offset", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Rule conflicts" } }
+      }
+    },
+    "/api/governance/rules/{rule_id}/history": {
+      "get": {
+        "tags": ["Governance Changes"],
+        "summary": "Rule version history",
+        "parameters": [
+          {
+            "name": "rule_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Rule history" } }
+      }
+    },
+    "/api/retention/policies": {
+      "get": {
+        "tags": ["Snapshot & Legal"],
+        "summary": "List retention policies",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "responses": { "200": { "description": "Retention policies" } }
+      }
+    },
+    "/api/retention/holds": {
+      "post": {
+        "tags": ["Snapshot & Legal"],
+        "summary": "Place a legal hold",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "responses": { "201": { "description": "Legal hold placed" } }
+      }
+    },
+    "/api/retention/holds/{hold_id}": {
+      "delete": {
+        "tags": ["Snapshot & Legal"],
+        "summary": "Release a hold",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "parameters": [
+          {
+            "name": "hold_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "released_by",
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Hold released" } }
+      }
+    },
+    "/api/retention/purge/{category}": {
+      "post": {
+        "tags": ["Snapshot & Legal"],
+        "summary": "Purge category",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Purge initiated" } }
+      }
+    },
+    "/api/legal-hold/apply": {
+      "post": {
+        "tags": ["Snapshot & Legal"],
+        "summary": "Apply legal hold",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "responses": { "201": { "description": "Legal hold applied" } }
+      }
+    },
+    "/api/legal-hold/status": {
+      "get": {
+        "tags": ["Snapshot & Legal"],
+        "summary": "Legal hold status",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "parameters": [
+          { "name": "category", "in": "query", "schema": { "type": "string" } },
+          { "name": "object_id", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Legal hold status" } }
+      }
+    },
+    "/api/snapshot/{snapshot_id}": {
+      "get": {
+        "tags": ["Snapshot & Legal"],
+        "summary": "Get a snapshot",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "parameters": [
+          {
+            "name": "snapshot_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Snapshot" } }
+      }
+    },
+    "/api/decision/{decision_id}/snapshot": {
+      "get": {
+        "tags": ["Snapshot & Legal"],
+        "summary": "Get snapshot for decision",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "parameters": [
+          {
+            "name": "decision_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Decision snapshot" } }
+      }
+    },
+    "/api/decision/{decision_id}/accountability": {
+      "get": {
+        "tags": ["Decision Trace"],
+        "summary": "Get accountability binding",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "parameters": [
+          {
+            "name": "decision_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Accountability binding" } }
+      },
+      "post": {
+        "tags": ["Decision Trace"],
+        "summary": "Bind accountability",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "parameters": [
+          {
+            "name": "decision_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Accountability bound" } }
+      }
+    },
+    "/api/decision/{decision_id}/replay": {
+      "post": {
+        "tags": ["Decision Trace"],
+        "summary": "Replay a decision",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "parameters": [
+          {
+            "name": "decision_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Decision replayed" } }
+      },
+      "get": {
+        "tags": ["Decision Trace"],
+        "summary": "Get replay results",
+        "security": [{ "ScopeAuth": ["admin"] }],
+        "parameters": [
+          {
+            "name": "decision_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Replay results" } }
+      }
+    },
+    "/api/roles": {
+      "get": {
+        "tags": ["Roles & Users"],
+        "summary": "List roles",
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "offset", "in": "query", "schema": { "type": "integer" } },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Role list" } }
+      }
+    },
+    "/api/users": {
+      "get": {
+        "tags": ["Roles & Users"],
+        "summary": "List users",
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "offset", "in": "query", "schema": { "type": "integer" } },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "User list" } }
+      }
+    },
+    "/api/roles/assign": {
+      "post": {
+        "tags": ["Roles & Users"],
+        "summary": "Assign role to user",
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Role assigned" } }
+      }
+    },
+    "/api/roles/unassign": {
+      "post": {
+        "tags": ["Roles & Users"],
+        "summary": "Remove role from user",
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Role unassigned" } }
+      }
+    },
+    "/regulator/proof/{decision_id}": {
+      "get": {
+        "tags": ["Regulator Proof"],
+        "summary": "Get regulator proof",
+        "parameters": [
+          {
+            "name": "decision_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "framework",
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          { "name": "format", "in": "query", "schema": { "type": "string" } },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Regulator proof" } }
+      }
+    },
+    "/regulator/proof/{decision_id}/verify": {
+      "get": {
+        "tags": ["Regulator Proof"],
+        "summary": "Verify regulator proof",
+        "parameters": [
+          {
+            "name": "decision_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Verification result" } }
+      }
+    },
+    "/regulator/proof/{decision_id}/export": {
+      "get": {
+        "tags": ["Regulator Proof"],
+        "summary": "Export regulator proof",
+        "security": [{ "ScopeAuth": ["export"] }],
+        "parameters": [
+          {
+            "name": "decision_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          { "name": "framework", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Proof export" } }
+      }
+    },
+    "/api/event/upload": {
+      "post": {
+        "tags": ["event Upload"],
+        "summary": "Accept PDF/DOCX/XLSX event, sanitize and parse",
+        "security": [{ "ScopeAuth": ["submit"] }],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": { "type": "string", "format": "binary" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "File uploaded and parsed" } }
+      }
+    },
+    "/api/event/upload/confirm": {
+      "post": {
+        "tags": ["event Upload"],
+        "summary": "Practitioner-confirmed commit of uploaded event",
+        "security": [{ "ScopeAuth": ["submit"] }],
+        "responses": { "200": { "description": "event confirmed" } }
+      }
+    },
+    "/api/event/upload/discard": {
+      "post": {
+        "tags": ["event Upload"],
+        "summary": "Practitioner discard of uploaded event",
+        "security": [{ "ScopeAuth": ["submit"] }],
+        "responses": { "200": { "description": "event discarded" } }
+      }
+    },
+    "/api/event/sessions": {
+      "get": {
+        "tags": ["event Upload"],
+        "summary": "List confirmed event submissions",
+        "security": [{ "ScopeAuth": ["submit"] }],
+        "responses": { "200": { "description": "event submissions" } }
+      }
+    },
+    "/api/event/sessions/{submission_id}": {
+      "get": {
+        "tags": ["event Upload"],
+        "summary": "Full event submission data",
+        "security": [{ "ScopeAuth": ["submit"] }],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Submission detail" } }
+      },
+      "delete": {
+        "tags": ["event Upload"],
+        "summary": "Remove event session + associated PRISM report",
+        "security": [{ "ScopeAuth": ["submit"] }],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "204": { "description": "Deleted" } }
+      }
+    },
+    "/api/prism/reports": {
+      "post": {
+        "tags": ["PRISM (Runtime)"],
+        "summary": "Generate new PRISM report for event submission",
+        "security": [{ "ScopeAuth": ["submit"] }],
+        "responses": { "201": { "description": "Report generated" } }
+      }
+    },
+    "/api/prism/reports/by-session/{submission_id}": {
+      "get": {
+        "tags": ["PRISM (Runtime)"],
+        "summary": "Fetch PRISM report by event submission ID",
+        "security": [{ "ScopeAuth": ["submit"] }],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "PRISM report" } }
+      }
+    },
+    "/api/prequal/sessions": {
+      "post": {
+        "tags": ["Prequal"],
+        "summary": "Create a new prequal session",
+        "responses": { "201": { "description": "Prequal session created" } }
+      },
+      "get": {
+        "tags": ["Prequal"],
+        "summary": "List prequal sessions",
+        "parameters": [
+          { "name": "org_id", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Prequal session list" } }
+      }
+    },
+    "/api/prequal/sessions/{prequal_ref}": {
+      "get": {
+        "tags": ["Prequal"],
+        "summary": "Get a prequal session",
+        "parameters": [
+          {
+            "name": "prequal_ref",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Prequal session" } }
+      },
+      "patch": {
+        "tags": ["Prequal"],
+        "summary": "Update prequal session stage/answers",
+        "parameters": [
+          {
+            "name": "prequal_ref",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Prequal session updated" } }
+      }
+    },
+    "/{full_path:path}": {
+      "get": {
+        "tags": ["SPA"],
+        "summary": "SPA fallback — serve index.html for client-side routing",
+        "parameters": [
+          {
+            "name": "full_path",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "SPA index.html" } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      },
+      "ScopeAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Bearer token with required scope"
+      }
+    }
+  }
+}

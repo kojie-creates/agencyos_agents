@@ -1,0 +1,216 @@
+-- ============================================================================
+-- PHASE 2B VIOLATION DETECTION TEST HARNESS - SQLite Setup Script
+-- Generated: 2026-11-29
+-- Usage: Copy this to SQLite, run test scenarios, verify detection logic works
+-- ============================================================================
+
+PRAGMA foreign_keys = OFF;
+DROP VIEW IF EXISTS governance_violations_r001_evidence_threshold;
+DROP VIEW IF EXISTS governance_violations_r002_evidence_types;
+DROP VIEW IF EXISTS governance_violations_r003_submission_window;
+DROP VIEW IF EXISTS governance_violations_r004_evidence_freshness;
+DROP VIEW IF EXISTS governance_violations_r005_result_consistency;
+DROP VIEW IF EXISTS governance_all_violations_summary;
+DROP VIEW IF EXISTS governance_violation_metrics;
+
+-- ============================================================================
+-- Create test schema (matching Phase 2A migrated structure)
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS csmm_rules_evidence_items (
+    evidence_item_id INTEGER PRIMARY KEY,
+    event_id INTEGER,
+    assessment_item_id INTEGER,
+    evidence_type VARCHAR(100),
+    evidence_path TEXT,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    required_min_evidence_items INTEGER,
+    required_evidence_types VARCHAR(255),
+    required_hours INTEGER,
+    required_hours_since_last_validation INTEGER,
+    expected_assessment_outcome VARCHAR(100),
+    actual_assessment_result VARCHAR(100)
+);
+
+-- ============================================================================
+-- TEST DATA INSERTION (Run these to populate test scenarios)
+-- ============================================================================
+
+-- Clean existing data for fresh testing
+DELETE FROM csmm_rules_evidence_items;
+
+-- ============================================================================
+-- SCENARIO 1: SUFFICIENT EVIDENCE COUNT (GOV-R001 - PASS)
+-- Expected: NO violation detected
+-- ============================================================================
+
+INSERT INTO csmm_rules_evidence_items (
+    evidence_item_id, event_id, assessment_item_id, evidence_type, evidence_path,
+    created_at, required_min_evidence_items, required_evidence_types,
+    actual_assessment_result
+) VALUES 
+(1001, 1, 5001, 'screenshot', '/evidence/assessment_5001/screenshot1.png', NOW(), 3, NULL, 'pass'),
+(1002, 1, 5001, 'logs', '/evidence/assessment_5001/logs.txt', NOW(), 3, NULL, 'pass'),
+(1003, 1, 5001, 'report', '/evidence/assessment_5001/report.pdf', NOW(), 3, NULL, 'pass');
+
+-- ============================================================================
+-- SCENARIO 2: INSUFFICIENT EVIDENCE COUNT (GOV-R001 - VIOLATION)
+-- Expected: violation detected, severity=CRITICAL
+-- ============================================================================
+
+INSERT INTO csmm_rules_evidence_items (
+    evidence_item_id, event_id, assessment_item_id, evidence_type, evidence_path,
+    created_at, required_min_evidence_items, required_evidence_types,
+    actual_assessment_result
+) VALUES 
+(2001, 2, 5002, 'screenshot', '/evidence/assessment_5002/screenshot1.png', NOW() - INTERVAL '1 day', 5, NULL, 'pass');
+
+-- ============================================================================
+-- SCENARIO 3: MISSING REQUIRED EVIDENCE TYPE (GOV-R002 - VIOLATION)
+-- Expected: violation detected for missing type
+-- ============================================================================
+
+INSERT INTO csmm_rules_evidence_items (
+    evidence_item_id, event_id, assessment_item_id, evidence_type, evidence_path,
+    created_at, required_min_evidence_items, required_evidence_types,
+    actual_assessment_result
+) VALUES 
+(3001, 3, 5003, 'screenshot', '/evidence/assessment_5003/screenshot.png', NOW(), 2, 'screenshots,logs', 'pass'),
+-- Missing: logs evidence item for assessment_5003
+
+-- ============================================================================
+-- SCENARIO 4: SUBMISSION EXCEEDED TIME WINDOW (GOV-R003 - VIOLATION)
+-- Expected: violation detected if required_hours=24 and created before 48hrs ago
+-- ============================================================================
+
+INSERT INTO csmm_rules_evidence_items (
+    evidence_item_id, event_id, assessment_item_id, evidence_type, evidence_path,
+    created_at, required_min_evidence_items, required_hours,
+    actual_assessment_result
+) VALUES 
+(4001, 4, 5004, 'report', '/evidence/assessment_5004/report.pdf', NOW() - INTERVAL '2 days', NULL, 24, 'pass');
+
+-- ============================================================================
+-- SCENARIO 5: EVIDENCE NOT RECENTLY REVIEWED (GOV-R004 - VIOLATION)
+-- Expected: violation detected if required_hours_since_last_validation=72 and last_validated_at is old
+-- ============================================================================
+
+INSERT INTO csmm_rules_evidence_items (
+    evidence_item_id, event_id, assessment_item_id, evidence_type, evidence_path,
+    created_at, required_min_evidence_items, required_evidence_types, 
+    last_validated_at, required_hours_since_last_validation, actual_assessment_result
+) VALUES 
+(5001, 5, 5005, 'logs', '/evidence/assessment_5005/logs.txt', NOW() - INTERVAL '1 day', NULL, NULL,
+NOW() - INTERVAL '5 days', 72, 'pass');
+
+-- ============================================================================
+-- SCENARIO 6: ASSESSMENT RESULT MISMATCH (GOV-R005 - VIOLATION)
+-- Expected: violation detected if expected_assessment_outcome != actual_assessment_result
+-- ============================================================================
+
+INSERT INTO csmm_rules_evidence_items (
+    evidence_item_id, event_id, assessment_item_id, evidence_type, evidence_path,
+    created_at, required_min_evidence_items, required_evidence_types,
+    expected_assessment_outcome, actual_assessment_result
+) VALUES 
+(6001, 6, 5006, 'screenshot', '/evidence/assessment_5006/screenshot.png', NOW(), NULL, NULL,
+'pass', 'fail');
+
+-- ============================================================================
+-- SCENARIO 7: COMPLIANT EVIDENCE (ALL RULES PASSED)
+-- Expected: NO violations detected
+-- ============================================================================
+
+INSERT INTO csmm_rules_evidence_items (
+    evidence_item_id, event_id, assessment_item_id, evidence_type, evidence_path,
+    created_at, required_min_evidence_items, required_evidence_types,
+    actual_assessment_result
+) VALUES 
+(7001, 7, 5007, 'screenshot', '/evidence/assessment_5007/screenshot.png', NOW(), 2, NULL, 'pass'),
+(7002, 7, 5007, 'logs', '/evidence/assessment_5007/logs.txt', NOW(), 2, NULL, 'pass');
+
+-- ============================================================================
+-- SCENARIO 8: MIXED STATE (Some violations, some compliant)
+-- Expected: Only violations detected, metrics should reflect mix
+-- ============================================================================
+
+INSERT INTO csmm_rules_evidence_items (
+    evidence_item_id, event_id, assessment_item_id, evidence_type, evidence_path,
+    created_at, required_min_evidence_items, required_evidence_types,
+    actual_assessment_result
+) VALUES 
+(8001, 8, 5008, 'screenshot', '/evidence/assessment_5008/screenshot.png', NOW(), 2, NULL, 'pass'),
+(8002, 8, 5008, 'logs', '/evidence/assessment_5008/logs.txt', NOW() - INTERVAL '1 day', NULL, NULL, 'fail');
+
+-- ============================================================================
+-- SCENARIO 9: LARGE BATCH (Performance test with 100 items)
+-- Expected: Query should complete within acceptable time for dashboard refresh
+-- ============================================================================
+
+INSERT INTO csmm_rules_evidence_items (evidence_item_id, event_id, assessment_item_id, evidence_type, evidence_path, created_at)
+SELECT 
+    9001 + i as evidence_item_id,
+    MOD(i, 10) as event_id,
+    5009 + (i / 10) as assessment_item_id,
+    LIST['screenshot','logs','report'][((i % 3) + 1)],
+    '/evidence/assessment_5009/' || i || '.png',
+    NOW() - (i * INTERVAL '1 hour')
+FROM generate_series(1, 100) as t(i);
+
+-- ============================================================================
+-- TEST SCENARIO RESULTS (Run these queries to verify detection)
+-- ============================================================================
+
+SELECT '=== GOV-R001: Evidence Count Violations ===' AS test_scenario;
+SELECT event_id, evidence_item_id, required_min_evidence_items, actual_count
+FROM governance_violations_r001_evidence_threshold;
+
+SELECT '=== GOV-R002: Evidence Type Violations ===' AS test_scenario;
+SELECT event_id, evidence_item_id, violation_type FROM governance_violations_r002_evidence_types;
+
+SELECT '=== GOV-R003: Submission Window Violations ===' AS test_scenario;
+SELECT event_id, evidence_item_id, violation_type FROM governance_violations_r003_submission_window;
+
+SELECT '=== GOV-R004: Evidence Freshness Violations ===' AS test_scenario;
+SELECT event_id, evidence_item_id, violation_type FROM governance_violations_r004_evidence_freshness;
+
+SELECT '=== GOV-R005: Result Consistency Violations ===' AS test_scenario;
+SELECT event_id, evidence_item_id, violation_type FROM governance_violations_r005_result_consistency;
+
+SELECT '=== Summary Metrics ===' AS test_scenario;
+SELECT 
+    (SELECT COUNT(*) FROM csmm_rules_evidence_items) as total_items,
+    (SELECT COUNT(DISTINCT assessment_item_id) FROM csmm_rules_evidence_items) as total_assessments,
+    (SELECT COUNT(*) FROM governance_violations_r001_evidence_threshold) as r001_violations,
+    (SELECT COUNT(*) FROM governance_violations_r002_evidence_types) as r002_violations,
+    (SELECT COUNT(*) FROM governance_violations_r003_submission_window) as r003_violations,
+    (SELECT COUNT(*) FROM governance_violations_r004_evidence_freshness) as r004_violations,
+    (SELECT COUNT(*) FROM governance_violations_r005_result_consistency) as r005_violations;
+
+-- ============================================================================
+-- PERFORMANCE TEST (Run with large datasets to verify query efficiency)
+-- ============================================================================
+
+EXPLAIN ANALYZE
+SELECT * FROM csmm_rules_evidence_items WHERE event_id = 8;
+
+-- ============================================================================
+-- CLEANUP COMMAND (For resetting test data)
+-- ============================================================================
+
+/* DELETE ALL TEST DATA
+DELETE FROM csmm_rules_evidence_items; */
+
+-- ============================================================================
+-- END OF TEST HARNESS SETUP
+-- Expected Violation Counts by Scenario:
+--   Scenario 1 (Compliant): 0 violations
+--   Scenario 2 (R001): 1 CRITICAL violation (insufficient evidence count)
+--   Scenario 3 (R002): 1 HIGH violation (missing logs type)
+--   Scenario 4 (R003): 1 CRITICAL violation (exceeded time window)
+--   Scenario 5 (R004): 1 MEDIUM violation (not recently reviewed)
+--   Scenario 6 (R005): 1 HIGH violation (result mismatch)
+--   Scenario 7 (Compliant): 0 violations
+--   Scenario 8 (Mixed): Multiple violations across different rules
+--   Scenario 9 (Performance): Should query in <100ms for batch of 100+ items
+-- ============================================================================

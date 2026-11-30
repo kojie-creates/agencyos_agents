@@ -1,0 +1,16 @@
+Name:    Acme Corp
+  Org ID:  2ef729de-e189-4c1e-bb73-e669b7988eaf
+  API Key: ilk_1bd3bc100290c0d19d144f08182586190f3dde6db173c07e47cc41c72fb50158
+
+
+---------------------------------------------
+  Org created successfully
+---------------------------------------------
+  Name:    Acme Corp
+  Org ID:  e337d442-d50d-48a0-80c3-1408b5071de3
+  API Key: ilk_dbaa537d469562b18633680396be41320cef85566c7ba1be78e953518c4cb070
+---------------------------------------------
+  WARNING: Save your API key now. It will not be
+           shown again.
+---------------------------------------------
+

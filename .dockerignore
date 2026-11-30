@@ -1,0 +1,20 @@
+# Keep secrets, the virtualenv and bulk out of the build context and the image.
+.env*
+CUsers*
+.git/
+.gitignore
+.agencyos_virtenv/
+.venv/
+.venv-*/
+agent-env*/
+.pytest_cache/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.zip
+*.md
+docs/
+documentation/
+workspace_temp/
+floor_*.txt
+agent_*.txt

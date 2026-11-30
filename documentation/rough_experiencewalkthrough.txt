@@ -1,0 +1,55 @@
+- have envelope message format
+
+- need to initiate with current workspace, declare outside reference locations (saved locations via filesystem, for example)
+
+- with agency os turned on/ being used, model periodically sends information, the does an action. on the model, with harness PI, i can see the chain of thought and output message. 
+
+in order to complete bridge, independent reviewer could also create envelope messages, in JSON format, according to "C:\Users\felix\Desktop\workspace\agencyos_agents\src\Envelope_Message_2026-11-28.json", but on the operating surface, they should see "Envelope_Message_2026-11-28.json".
+
+
+- data repositories
+- use supabase = storage experience, correlation id for "experience moment"
+- use obsidian = analytical memory, post lessons learned to. / retrieve concepts knowledge
+- use RabbitMQ - to from, message
+
+{
+  "envelope_version": "1.0.0",
+  "correlation_id": "AGENTOS_CHECKIN_20240516_A9B3C7D1E", # <----  Experience Title
+  "message_id": "MSG-000123456",  # <---- event message moment
+  "ticket_id": null,
+  "from": "AgentRunnerService", # <---- Running Service, update identity
+  "to": "Owner/HumanArchitect", # <---- current correct
+  "created_at": "2024-05-16T14:30:00Z", # <---- align with current date timestamp
+  "message_content": {
+    "summary": "System status check and operational update.",
+    "payload": {
+      "system_status": "Operational (Development/Contract Phase)",
+      "current_focus": "Finalizing core contract definitions (ADR-007, SQL Schema, Message Envelope).",
+      "report": [
+        {
+          "component": "State Service",
+          "status": "Awaiting Contract Finalization",
+          "detail": "Schema migration script and process flow are ready for final review based oncommitted decisions regarding commit ownership and gate order."
+        },
+        {
+          "component": "Witness Chain",
+          "status": "Audited/Ready",
+          "detail": "The backfill mechanism (backfill_event.py) has been audited and confirmed functional, establishing a robust pattern for historical evidence reconstruction."
+        }
+      ],
+      "next_action_required": "Formal sign-off on the three outstanding contractual decisions to allow schema generation.",
+      "confidence_score": 0.98
+    }
+  }
+}
+
+-- payload --
+"system_status"
+"current_focus"
+"report"
+"next_action_required"
+confidence_score
+
+
+"next_action_required"
+"confidence_score": 0.98

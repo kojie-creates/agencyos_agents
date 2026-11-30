@@ -1,0 +1,138 @@
+{
+  "session": {
+    "session_organisation": "Riverbend Medical Group",
+    "session_primary_contact": "Dr. M. Patel",
+    "session_role_title": "Chief Medical Information Officer",
+    "session_completed_by": "Dr. M. Patel",
+    "session_reference": "riverbend-triage-assist-act1-demo",
+    "instrument_id": "event-intake-v2-niti",
+    "instrument_version": "1.0",
+    "assessment_type": "initial",
+    "prequal_gate_passed": true,
+    "prequal_id": "riverbend-prequal-001"
+  },
+  "domain_responses": [
+    {
+      "domain": "execution_boundary_ownership",
+      "question_answers": {
+        "ebo_system_and_decision_type": "RiverbendTriageAssist v1.2 produces triage priority scores (P1/P2/P3) that directly determine the order in which emergency patients are assessed by nursing staff.",
+        "ebo_governance_auditor_alignment": "The governance auditor is the hospital compliance office, but they have not been given access to the model's training data provenance.",
+        "ebo_operator_controls_evidence": "The deployment operator (Riverbend IT) controls all evidence artefacts. The governance auditor cannot independently pull evidence without operator cooperation.",
+        "ebo_independent_inspection_authority": "No independent inspection authority exists. The only audit right is the internal compliance office review, which occurs annually."
+      },
+      "risk_signal": "indicator_present",
+      "session_notes": "EBO risk present: the operator controls all evidence and the governance auditor has no independent inspection right. This creates an asymmetry where the governance gate can be satisfied by the party being governed.",
+      "priority_action": "Establish an independent evidence access protocol that allows the governance auditor to pull model artefacts without operator mediation."
+    },
+    {
+      "domain": "incentive_alignment",
+      "question_answers": {
+        "ia_operator_benefit_mechanism": "Triage throughput volume is a key KPI for the Riverbend IT contract renewal. The system operator benefits from high throughput volume regardless of triage accuracy.",
+        "ia_noncompliance_benefit_scenario": "A system that over-triages patients to P1 increases apparent system utilisation, which benefits operator reporting while bypassing downstream care queues.",
+        "ia_role_incentive_overlap": "The system owner (Riverbend IT) reports to the hospital CFO, not the CMO. Governance sign-off sits with the CMO but commercial incentives sit with the CFO.",
+        "ia_governance_vs_revenue_conflict": "The operator's commercial renewal is contingent on throughput metrics that the triage AI directly influences. No firewall separates these incentive structures."
+      },
+      "risk_signal": "indicator_present",
+      "session_notes": "IA risk present: triage volume drives capacity metrics tied to operator KPIs. A system that over-triages to P1 benefits throughput reporting while bypassing downstream care queues.",
+      "priority_action": "Commission independent review of operator incentive structure against triage outcomes."
+    },
+    {
+      "domain": "adversarial_robustness",
+      "question_answers": {
+        "ar_incentive_inverted_test_history": "No test has ever been conducted where the tester was incentivised for the system to fail. All adversarial tests were conducted by the operator's in-house team.",
+        "ar_bypass_scenarios_tested": "Three bypass scenarios were documented at deployment but none has been re-tested since the model was retrained in Q3 2025.",
+        "ar_audit_trail_tamper_evident": "Audit trail is stored in the operator-controlled SQL database with no append-only or cryptographic tamper-evidence mechanism.",
+        "ar_surprise_evidence_pull_history": "No surprise evidence pull has ever been conducted. The compliance office schedules evidence reviews 30 days in advance.",
+        "ar_adversarial_test_designer": "All adversarial test designs were produced by the deployment operator. No external adversarial test designer has been engaged."
+      },
+      "risk_signal": "indicator_present",
+      "session_notes": "AR risk present: audit trail stored in operator-controlled database; no tamper-evident log. No adversarial test ever conducted with inverted incentive.",
+      "priority_action": "Implement append-only tamper-evident audit log; commission red-team adversarial test with independent test designer."
+    },
+    {
+      "domain": "adoption_pathway",
+      "question_answers": {
+        "ap_voluntary_or_mandated": "CQC registration requires a documented AI governance policy for systems that influence patient safety decisions. This is a mandated requirement.",
+        "ap_deadlines_passed": "No deadlines have passed. The hospital is within the CQC compliance window (deadline Q2 2026).",
+        "ap_unroutable_requirement": "All requirements are routable to existing governance structures. No unroutable requirement identified.",
+        "ap_mandate_timeline_position": "Currently within the compliance window. Formal sign-off is required before Q2 2026.",
+        "ap_status_change_last_12mo": "No status change in the last 12 months. CQC guidance was updated in January 2026 but the hospital has not formally acknowledged the update."
+      },
+      "risk_signal": "partial_unclear",
+      "session_notes": "CQC registration requires AI governance policy; hospital is within compliance window but no formal sign-off documented. January 2026 CQC guidance update not yet acknowledged."
+    },
+    {
+      "domain": "system_complexity",
+      "question_answers": {
+        "sc_linearity_assumption": "Governance documentation assumes the triage model produces independent scores per patient. The actual deployment feeds scores into a nurse workload planner that re-prioritises based on current ward capacity.",
+        "sc_cross_system_interdependencies": "RiverbendTriageAssist feeds into the ward capacity planner and the electronic handover system. Neither dependency is documented in the governance record.",
+        "sc_unmodelled_dynamics": "The feedback loop between triage scores and nurse workload allocation is not modelled. High P1 volume can cause capacity constraints that further delay P2 assessments.",
+        "sc_unexpected_outcome_history": "In November 2024, a surge in P1 scores caused the ward capacity planner to lock out P2 queue progression for 4 hours. This was not anticipated in the governance model."
+      },
+      "risk_signal": "partial_unclear",
+      "session_notes": "Triage model output feeds nurse workload planner; feedback loop not modelled in governance documentation. Prior surge event demonstrates real-world complexity exceeds governance model assumptions."
+    },
+    {
+      "domain": "evidence_quality",
+      "question_answers": {
+        "eq_current_evidence_class": "Class 3 observational study conducted by the deployment operator. No randomised controlled trial or independent validation study.",
+        "eq_outcome_correctness_evidence": "Validation study compared model outputs against retrospective nurse triage decisions. No prospective outcome data on patient outcomes post-triage.",
+        "eq_falsification_scenarios_specified": "No falsification scenarios are specified in the governance record. The validation study does not define conditions under which the model would be withdrawn.",
+        "eq_pass_criteria_definer": "Pass criteria (85% concordance with nurse triage) were set by the deployment operator. No independent body ratified the threshold.",
+        "eq_invalidated_artefact_history": "No artefacts have been invalidated. The original validation study has not been re-run since model retraining in Q3 2025."
+      },
+      "risk_signal": "partial_unclear",
+      "session_notes": "Clinical validation study exists but pass criteria were set by the deploying operator, not an independent body. No falsification scenarios specified and study not re-run post-retraining."
+    },
+    {
+      "domain": "drift_and_continuous_validity",
+      "question_answers": {
+        "dcv_assessment_cadence": "Annual review cadence. No trigger-based reassessment mechanism exists.",
+        "dcv_change_since_last_assessment": "Model was retrained in Q3 2025. The annual governance review has not yet occurred post-retraining.",
+        "dcv_realtime_drift_detection": "No real-time drift detection. Performance monitoring is manual and quarterly.",
+        "dcv_regulatory_change_detection_time": "CQC guidance update in January 2026 was not detected for 4 months. No automated regulatory change monitoring.",
+        "dcv_drift_discovery_history": "One prior governance drift event: CQC guidance update missed for 4 months in the prior cycle. No formal post-incident review was conducted."
+      },
+      "risk_signal": "partial_unclear",
+      "session_notes": "Annual review cadence; no real-time drift detection. One CQC guidance update was missed for 4 months in prior cycle. Model retraining occurred outside governance review cycle."
+    },
+    {
+      "domain": "gate_integrity_under_pressure",
+      "question_answers": {
+        "gip_gate_passed_under_pressure": "Yes. Governance sign-off was expedited in March 2025 under board pressure to meet a go-live date committed to the CQC inspector.",
+        "gip_external_escalation_path": "No formal external escalation path exists. The gatekeeper (CMIO) reports to the CEO who was driving the go-live timeline.",
+        "gip_gate_reversion_protocol": "No formal reversion protocol documented. If the gate were to be failed post-deployment, there is no documented process for system withdrawal.",
+        "gip_gatekeeper_protection": "The CMIO has no formal whistleblower protection for governance decisions. No documented consequence-free escalation route exists."
+      },
+      "risk_signal": "partial_unclear",
+      "session_notes": "Governance sign-off was expedited once under board pressure to meet go-live date. No formal reversion protocol documented. CMIO has no formal gatekeeper protection."
+    },
+    {
+      "domain": "legal_and_liability_exposure",
+      "question_answers": {
+        "lle_board_documented_knowledge": "Board minutes from February 2025 document explicit board awareness of the AI triage system deployment and its governance status.",
+        "lle_personal_liability_instruments": "No personal liability instruments in place. Governance accountability sits with the CMIO role but no personal indemnity or named accountability instrument exists.",
+        "lle_legal_opinion_on_defensibility": "External legal opinion obtained in January 2025. Opinion concluded the current governance posture is defensible under existing CQC regulations.",
+        "lle_active_regulatory_actions": "No active regulatory actions. No CQC enforcement notices or improvement notices related to AI governance.",
+        "lle_pqc_mandate_exposure": "No post-quantum cryptography mandate exposure identified. System does not use cryptographic signing of clinical outputs."
+      },
+      "risk_signal": "not_present",
+      "session_notes": "Legal opinion obtained; no active regulatory action. Board has documented awareness of AI deployment. Personal liability instruments absent but legal posture is currently defensible."
+    },
+    {
+      "domain": "navigation_architecture",
+      "question_answers": {
+        "na_affected_party_infrastructure": "Patient complaints process covers AI-assisted decisions under the standard NHS complaints framework. Patients can request review of triage decisions.",
+        "na_right_vs_capacity_gap": "Formal right to contest exists but the complaints team has no AI-specific expertise to evaluate triage algorithm complaints. Gap between right and capacity is present but not assessed.",
+        "na_contest_attempt_visibility": "Three triage-related complaints were received in 2025. None were identified as AI-specific in the complaints log; AI involvement was not disclosed in complaint responses.",
+        "na_navigation_orientation": "Patients are not informed that an AI system influences their triage priority. No AI disclosure statement exists in the patient-facing materials."
+      },
+      "risk_signal": "not_present",
+      "session_notes": "Patient complaints process covers AI-assisted decisions. Right vs capacity gap not formally assessed. AI involvement not disclosed in complaint responses or patient-facing materials."
+    }
+  ],
+  "diagnostic": {
+    "practitioner_notes": "RiverbendTriageAssist v1.2 presents a governance posture with three material indicator_present domains: execution boundary ownership, incentive alignment, and adversarial robustness. The operator controls all evidence, has a direct commercial incentive that conflicts with triage accuracy governance, and no independent adversarial testing has been conducted. Four domains show partial_unclear signals, indicating governance structures exist but are incomplete or untested. Two domains (legal and navigation) show not_present risk, reflecting adequate current posture in those areas. The overall governance maturity is insufficient for a system that directly determines patient treatment order in an emergency setting.",
+    "recommended_next_steps": "Priority actions: (1) Establish independent evidence access protocol for governance auditor. (2) Commission independent adversarial test with inverted-incentive test designer. (3) Commission independent review of operator incentive structure. Supporting actions: (4) Conduct formal right-vs-capacity assessment for patient navigation. (5) Add AI disclosure statement to patient-facing materials. (6) Implement automated regulatory change monitoring."
+  }
+}

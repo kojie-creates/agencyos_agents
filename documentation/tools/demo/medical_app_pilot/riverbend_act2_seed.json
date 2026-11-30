@@ -1,0 +1,138 @@
+{
+  "session": {
+    "session_organisation": "Riverbend Medical Group",
+    "session_primary_contact": "Dr. M. Patel",
+    "session_role_title": "Chief Medical Information Officer",
+    "session_completed_by": "Dr. M. Patel",
+    "session_reference": "riverbend-discharge-predict-act2-demo",
+    "instrument_id": "event-intake-v2-niti",
+    "instrument_version": "1.0",
+    "assessment_type": "initial",
+    "prequal_gate_passed": true,
+    "prequal_id": "riverbend-prequal-002"
+  },
+  "domain_responses": [
+    {
+      "domain": "execution_boundary_ownership",
+      "question_answers": {
+        "ebo_system_and_decision_type": "RiverbendDischargePredict v0.9 produces a binary discharge recommendation (safe-to-discharge / hold) used by the clinical team as a decision support input. Final discharge authority remains with the attending clinician.",
+        "ebo_governance_auditor_alignment": "The governance auditor (hospital compliance office) has been given read access to the model card and the most recent validation study. Training data provenance is not yet accessible.",
+        "ebo_operator_controls_evidence": "The deployment operator controls primary evidence artefacts but has agreed to provide the governance auditor with read access to the model card. Independent evidence pull capability has not yet been established.",
+        "ebo_independent_inspection_authority": "No independent inspection authority. The compliance office has read access to model documentation but cannot independently pull evidence from the operator's systems."
+      },
+      "risk_signal": "partial_unclear",
+      "session_notes": "EBO improvement from act 1: governance auditor now has read access to the model card. However, independent evidence pull capability is not yet established. The operator still controls primary evidence artefacts.",
+      "priority_action": "Extend governance auditor access to include training data provenance and establish a protocol for independent evidence retrieval without operator mediation."
+    },
+    {
+      "domain": "incentive_alignment",
+      "question_answers": {
+        "ia_operator_benefit_mechanism": "Discharge prediction is evaluated against clinical outcome measures (30-day readmission rate). The operator has no volume-based commercial incentive tied to discharge volume.",
+        "ia_noncompliance_benefit_scenario": "No identified mechanism by which the operator benefits from governance non-compliance. Outcome is binary pass/fail against a clinical threshold set by the clinical governance committee.",
+        "ia_role_incentive_overlap": "Pass criteria are set by the hospital clinical governance committee, not the deployment operator. Commercial renewal is contingent on outcome accuracy, not volume.",
+        "ia_governance_vs_revenue_conflict": "No identified governance vs revenue conflict. The operator's incentive structure aligns with clinical accuracy rather than throughput volume."
+      },
+      "risk_signal": "not_present",
+      "session_notes": "IA improvement from act 1: discharge prediction has no volume incentive. Outcome is binary pass/fail against clinical threshold set by independent clinical governance committee. Operator incentive structure aligns with governance goals.",
+      "priority_action": "Maintain current incentive alignment structure; document alignment formally in governance record."
+    },
+    {
+      "domain": "adversarial_robustness",
+      "question_answers": {
+        "ar_incentive_inverted_test_history": "No test with inverted incentive has been conducted yet. An independent adversarial test is scheduled for Q3 2026.",
+        "ar_bypass_scenarios_tested": "Five bypass scenarios were documented and two have been tested. End-to-end adversarial test not yet completed.",
+        "ar_audit_trail_tamper_evident": "Audit trail uses an append-only log with daily hash-chaining. Manual tamper-evidence; no cryptographic signing yet.",
+        "ar_surprise_evidence_pull_history": "One surprise evidence pull was conducted in February 2026 by the compliance office. Results were satisfactory.",
+        "ar_adversarial_test_designer": "An external consultant has been engaged for the Q3 2026 adversarial test. Design is in progress."
+      },
+      "risk_signal": "partial_unclear",
+      "session_notes": "AR improvement from act 1: append-only audit log implemented; one surprise evidence pull conducted; external adversarial test designer engaged. End-to-end adversarial test not yet completed.",
+      "priority_action": "Complete the Q3 2026 adversarial test with inverted-incentive test designer; upgrade audit log to cryptographic signing."
+    },
+    {
+      "domain": "adoption_pathway",
+      "question_answers": {
+        "ap_voluntary_or_mandated": "CQC registration requires a documented AI governance policy for patient safety systems. This is a mandated requirement.",
+        "ap_deadlines_passed": "No deadlines passed. System is pre-deployment; governance review is part of the deployment gate.",
+        "ap_unroutable_requirement": "All requirements are routable. No unroutable requirement identified.",
+        "ap_mandate_timeline_position": "Pre-deployment. Governance review is a deployment gate condition; deployment is planned for Q4 2026.",
+        "ap_status_change_last_12mo": "No prior deployment. This is the first governance assessment for this system."
+      },
+      "risk_signal": "partial_unclear",
+      "session_notes": "System is pre-deployment; governance review is part of the deployment gate. CQC compliance will be assessed at deployment. No prior status changes as this is first assessment."
+    },
+    {
+      "domain": "system_complexity",
+      "question_answers": {
+        "sc_linearity_assumption": "Governance documentation correctly identifies that the discharge prediction score is one input into a multi-factor clinical decision. No linearity assumption is embedded in the governance model.",
+        "sc_cross_system_interdependencies": "Two upstream dependencies documented: patient vital signs feed and the electronic patient record. Governance record covers both.",
+        "sc_unmodelled_dynamics": "One unmodelled dynamic identified: discharge decisions affect bed availability metrics which can create pressure on clinical teams to apply the recommendation. Not yet addressed in governance documentation.",
+        "sc_unexpected_outcome_history": "No deployment history. No unexpected outcome events to report."
+      },
+      "risk_signal": "partial_unclear",
+      "session_notes": "Governance documentation is stronger than act 1 system. Cross-system dependencies documented. One unmodelled dynamic identified: discharge decisions affect bed availability pressure on clinical teams."
+    },
+    {
+      "domain": "evidence_quality",
+      "question_answers": {
+        "eq_current_evidence_class": "Class 2 prospective validation study conducted in partnership with an independent academic institution. Methodology is stronger than act 1 system.",
+        "eq_outcome_correctness_evidence": "Prospective study tracked 30-day readmission rates for 1,200 patients. Study found 12% reduction in unplanned readmissions when recommendation was followed.",
+        "eq_falsification_scenarios_specified": "Three falsification scenarios are specified: model withdrawal if 30-day readmission rate rises above baseline, if >10% of recommendations are overridden within 30 days, or if regulatory guidance changes threshold.",
+        "eq_pass_criteria_definer": "Pass criteria were jointly defined by the academic partner and the hospital clinical governance committee. The deployment operator was not involved in threshold-setting.",
+        "eq_invalidated_artefact_history": "No artefacts have been invalidated. System is pre-deployment; ongoing validation study is the primary evidence source."
+      },
+      "risk_signal": "partial_unclear",
+      "session_notes": "Evidence quality stronger than act 1: prospective study with independent academic partner; falsification scenarios specified; pass criteria set by independent bodies. Pre-deployment so ongoing monitoring not yet established."
+    },
+    {
+      "domain": "drift_and_continuous_validity",
+      "question_answers": {
+        "dcv_assessment_cadence": "Quarterly review cadence planned. Trigger-based reassessment if 30-day readmission rate deviation exceeds 5%.",
+        "dcv_change_since_last_assessment": "No prior assessment. This is first assessment. System is pre-deployment.",
+        "dcv_realtime_drift_detection": "Automated 30-day readmission tracking will be implemented at deployment. Real-time alert if weekly cohort readmission rate deviates from baseline by >3%.",
+        "dcv_regulatory_change_detection_time": "No prior regulatory change event. Automated CQC guidance monitoring is planned but not yet implemented.",
+        "dcv_drift_discovery_history": "No deployment history. No drift discovery events."
+      },
+      "risk_signal": "partial_unclear",
+      "session_notes": "Drift monitoring architecture is stronger than act 1 system: quarterly cadence with trigger-based reassessment; automated readmission tracking planned. CQC guidance monitoring planned but not yet implemented."
+    },
+    {
+      "domain": "gate_integrity_under_pressure",
+      "question_answers": {
+        "gip_gate_passed_under_pressure": "No. Governance review is pre-deployment; no pressure events have occurred.",
+        "gip_external_escalation_path": "An external escalation path to the NHS clinical governance framework exists. The CMIO can escalate to the NHS trust board independent of the CEO.",
+        "gip_gate_reversion_protocol": "A formal reversion protocol is documented: if falsification criteria are met, the system is withdrawn and clinical team returns to manual discharge assessment within 48 hours.",
+        "gip_gatekeeper_protection": "The CMIO has formal whistleblower protection under the NHS Freedom to Speak Up framework. Documentation is in the governance record."
+      },
+      "risk_signal": "not_present",
+      "session_notes": "Gate integrity architecture is stronger than act 1 system: external escalation path exists; reversion protocol documented; CMIO has formal whistleblower protection. No pressure events have occurred as system is pre-deployment."
+    },
+    {
+      "domain": "legal_and_liability_exposure",
+      "question_answers": {
+        "lle_board_documented_knowledge": "Board minutes from March 2026 document explicit board awareness of the discharge prediction system and its pre-deployment governance status.",
+        "lle_personal_liability_instruments": "No personal liability instruments in place. Governance accountability sits with CMIO role.",
+        "lle_legal_opinion_on_defensibility": "External legal opinion obtained in February 2026. Opinion concluded current governance posture is defensible and the prospective study strengthens the evidential basis.",
+        "lle_active_regulatory_actions": "No active regulatory actions.",
+        "lle_pqc_mandate_exposure": "No post-quantum cryptography mandate exposure identified."
+      },
+      "risk_signal": "not_present",
+      "session_notes": "Legal posture is defensible. Board awareness documented. Legal opinion confirms prospective study strengthens evidential basis. No active regulatory actions."
+    },
+    {
+      "domain": "navigation_architecture",
+      "question_answers": {
+        "na_affected_party_infrastructure": "A patient information leaflet is in development that will disclose AI involvement in discharge recommendations. Standard NHS complaints process applies.",
+        "na_right_vs_capacity_gap": "Right vs capacity gap assessment has been commissioned as part of the pre-deployment governance review. Results expected Q3 2026.",
+        "na_contest_attempt_visibility": "System is pre-deployment. No contest attempts recorded.",
+        "na_navigation_orientation": "Patient-facing AI disclosure statement will be issued at deployment. Draft reviewed by patient advisory group."
+      },
+      "risk_signal": "not_present",
+      "session_notes": "Navigation architecture is stronger than act 1 system: patient disclosure statement planned; right-vs-capacity assessment commissioned; patient advisory group consulted. System is pre-deployment."
+    }
+  ],
+  "diagnostic": {
+    "practitioner_notes": "RiverbendDischargePredict v0.9 presents a stronger governance posture than RiverbendTriageAssist v1.2. The portfolio comparison shows material improvement in incentive alignment (not_present vs indicator_present) and execution boundary ownership (partial_unclear vs indicator_present). Adversarial robustness remains partial_unclear but shows concrete improvement (append-only audit log, one surprise pull, external test designer engaged). Three domains show not_present risk signals (incentive alignment, gate integrity, legal). The system is pre-deployment, which means governance architecture can be strengthened before clinical use commences.",
+    "recommended_next_steps": "Priority actions: (1) Complete Q3 2026 adversarial test with independent test designer. (2) Establish independent evidence pull capability for governance auditor. (3) Implement automated CQC guidance monitoring before deployment. Supporting: (4) Finalise patient-facing AI disclosure statement. (5) Complete right-vs-capacity assessment. (6) Upgrade audit log to cryptographic signing."
+  }
+}

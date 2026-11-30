@@ -1,0 +1,3626 @@
+{
+  "info": {
+    "name": "AGENCYOS Live Test",
+    "_postman_id": "agencyos-live-test",
+    "description": "Regenerated 2026-05-04 from live OpenAPI dumps (tools/postman/openapi/). Source of truth: FastAPI auto-spec.\n\n## Servers\n- event Intake (8001): `python -m uvicorn runtime.event.rest_api:get_default_app --port 8001`\n- MCP Server (8000): `python -m uvicorn tools.mcp.server.main:app --port 8000`\n\n## Auth\n- Most event endpoints accept `X-Org-ID`. `GET /api/event/sessions` requires `X-API-Key`.\n\n## Variables\nSet `api_key` for event list endpoints. `session_id`/`trace_id`/`decision_id` auto-captured.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url_event",
+      "value": "http://localhost:8001",
+      "type": "string"
+    },
+    {
+      "key": "base_url_mcp",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "org_id",
+      "value": "agencyos-test-org",
+      "type": "string"
+    },
+    {
+      "key": "session_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "trace_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "decision_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "contestation_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "override_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "report_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "framework_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "rule_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "agent_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "snapshot_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "hold_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "proposal_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "prequal_ref",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "workflow_id",
+      "value": "customer-credit-decision",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "event API (port 8001)",
+      "description": "event Intake REST API. Sessions, validation, submit, DSI, PRISM, authority, contestations, frameworks.",
+      "item": [
+        {
+          "name": "1. Sessions",
+          "item": [
+            {
+              "name": "GET /api/event/sessions",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{api_key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/event/sessions",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "event", "sessions"]
+                }
+              }
+            },
+            {
+              "name": "POST /api/event/sessions",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/event/sessions",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "event", "sessions"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"session_id\": \"\",\n  \"domains\": [\n    \"\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "if (pm.response.code < 300) {",
+                      "  var j = pm.response.json();",
+                      "  if (j.session && j.session.session_id) {",
+                      "    pm.collectionVariables.set('session_id', j.session.session_id);",
+                      "  }",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "GET /api/event/sessions/{session_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{api_key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "event", "sessions", "{{session_id}}"]
+                }
+              }
+            },
+            {
+              "name": "DELETE /api/event/sessions/{session_id}",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "event", "sessions", "{{session_id}}"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/event/sessions/{session_id}/form-context",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "X-API-Key",
+                    "value": "{{api_key}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}/form-context",
+                  "host": ["{{base_url_event}}"],
+                  "path": [
+                    "api",
+                    "event",
+                    "sessions",
+                    "{{session_id}}",
+                    "form-context"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST /api/event/sessions/{session_id}/validate-partial",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}/validate-partial",
+                  "host": ["{{base_url_event}}"],
+                  "path": [
+                    "api",
+                    "event",
+                    "sessions",
+                    "{{session_id}}",
+                    "validate-partial"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"field_values\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "POST /api/event/sessions/{session_id}/submit",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}/submit",
+                  "host": ["{{base_url_event}}"],
+                  "path": [
+                    "api",
+                    "event",
+                    "sessions",
+                    "{{session_id}}",
+                    "submit"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"field_values\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "if (pm.response.code < 300) {",
+                      "  var j = pm.response.json();",
+                      "  if (j.submission_result) {",
+                      "    if (j.submission_result.trace_id) pm.collectionVariables.set('trace_id', j.submission_result.trace_id);",
+                      "    if (j.submission_result.decision_id) pm.collectionVariables.set('decision_id', j.submission_result.decision_id);",
+                      "  }",
+                      "  if (j.prism_report && j.prism_report.package_id) pm.collectionVariables.set('report_id', j.prism_report.package_id);",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "2. DSI",
+          "item": [
+            {
+              "name": "POST /api/event/dsi",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/event/dsi",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "event", "dsi"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"signal_vector\": {},\n  \"trace_id\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. PRISM Reports",
+          "item": [
+            {
+              "name": "POST /api/prism/reports",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/prism/reports",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "prism", "reports"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"submission_id\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "GET /api/prism/reports/{report_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/prism/reports/{{report_id}}",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "prism", "reports", "{{report_id}}"]
+                }
+              }
+            },
+            {
+              "name": "POST /api/prism/reports/{report_id}/export",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/prism/reports/{{report_id}}/export",
+                  "host": ["{{base_url_event}}"],
+                  "path": [
+                    "api",
+                    "prism",
+                    "reports",
+                    "{{report_id}}",
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "PUT /api/prism/reports/{report_id}/sign-off",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/prism/reports/{{report_id}}/sign-off",
+                  "host": ["{{base_url_event}}"],
+                  "path": [
+                    "api",
+                    "prism",
+                    "reports",
+                    "{{report_id}}",
+                    "sign-off"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"auditor_name\": \"\",\n  \"auditor_org\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "GET /api/prism/reports/{report_id}/sign-off",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/prism/reports/{{report_id}}/sign-off",
+                  "host": ["{{base_url_event}}"],
+                  "path": [
+                    "api",
+                    "prism",
+                    "reports",
+                    "{{report_id}}",
+                    "sign-off"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/prism/reports/by-session/{session_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/prism/reports/by-session/{{session_id}}",
+                  "host": ["{{base_url_event}}"],
+                  "path": [
+                    "api",
+                    "prism",
+                    "reports",
+                    "by-session",
+                    "{{session_id}}"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "PATCH /api/prism/reports/{report_id}/gaps/{gap_id}",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/prism/reports/{{report_id}}/gaps/{{gap_id}}",
+                  "host": ["{{base_url_event}}"],
+                  "path": [
+                    "api",
+                    "prism",
+                    "reports",
+                    "{{report_id}}",
+                    "gaps",
+                    "{{gap_id}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "GET /api/prism/reports/{report_id}/history",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/prism/reports/{{report_id}}/history",
+                  "host": ["{{base_url_event}}"],
+                  "path": [
+                    "api",
+                    "prism",
+                    "reports",
+                    "{{report_id}}",
+                    "history"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/prism/cross-mapping",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/prism/cross-mapping",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "prism", "cross-mapping"],
+                  "query": [
+                    {
+                      "key": "framework",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "control_id",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST /api/prism/reports/export-by-subject",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/prism/reports/export-by-subject",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "prism", "reports", "export-by-subject"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"data_subject_id\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Authority + Contestations",
+          "item": [
+            {
+              "name": "POST /api/v1/authority/rules",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/v1/authority/rules",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "v1", "authority", "rules"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rule_id\": \"\",\n  \"authority_id\": \"\",\n  \"authority_document\": \"\",\n  \"jurisdiction\": \"\",\n  \"signature\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "POST /api/v1/contestations",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/v1/contestations",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "v1", "contestations"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"trace_id\": \"\",\n  \"decision_id\": \"\",\n  \"filed_by\": \"\",\n  \"evidence\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "if (pm.response.code < 300) {",
+                      "  var j = pm.response.json();",
+                      "  if (j.contestation_id) pm.collectionVariables.set('contestation_id', j.contestation_id);",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "GET /api/v1/contestations/{contestation_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/v1/contestations/{{contestation_id}}",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "v1", "contestations", "{{contestation_id}}"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Frameworks",
+          "item": [
+            {
+              "name": "GET /api/v1/frameworks",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/v1/frameworks",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "v1", "frameworks"],
+                  "query": [
+                    {
+                      "key": "jurisdiction",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST /api/v1/frameworks",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/v1/frameworks",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "v1", "frameworks"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"framework_id\": \"\",\n  \"name\": \"\",\n  \"jurisdiction\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "if (pm.response.code < 300) {",
+                      "  var j = pm.response.json();",
+                      "  if (j.framework_id) pm.collectionVariables.set('framework_id', j.framework_id);",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "GET /api/v1/frameworks/{framework_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/v1/frameworks/{{framework_id}}",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "v1", "frameworks", "{{framework_id}}"]
+                }
+              }
+            },
+            {
+              "name": "PUT /api/v1/frameworks/{framework_id}",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/v1/frameworks/{{framework_id}}",
+                  "host": ["{{base_url_event}}"],
+                  "path": ["api", "v1", "frameworks", "{{framework_id}}"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"\",\n  \"jurisdiction\": \"\",\n  \"version\": \"\",\n  \"description\": \"\",\n  \"category\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "GET /api/v1/frameworks/{framework_id}/articles",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/v1/frameworks/{{framework_id}}/articles",
+                  "host": ["{{base_url_event}}"],
+                  "path": [
+                    "api",
+                    "v1",
+                    "frameworks",
+                    "{{framework_id}}",
+                    "articles"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "PUT /api/v1/frameworks/{framework_id}/articles/{article_ref}",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/v1/frameworks/{{framework_id}}/articles/{{article_ref}}",
+                  "host": ["{{base_url_event}}"],
+                  "path": [
+                    "api",
+                    "v1",
+                    "frameworks",
+                    "{{framework_id}}",
+                    "articles",
+                    "{{article_ref}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"\",\n  \"body\": \"\",\n  \"severity\": \"\",\n  \"change_summary\": \"Updated\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "GET /api/v1/frameworks/{framework_id}/articles/{article_ref}/versions",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_event}}/api/v1/frameworks/{{framework_id}}/articles/{{article_ref}}/versions",
+                  "host": ["{{base_url_event}}"],
+                  "path": [
+                    "api",
+                    "v1",
+                    "frameworks",
+                    "{{framework_id}}",
+                    "articles",
+                    "{{article_ref}}",
+                    "versions"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MCP Server (port 8000)",
+      "description": "Runtime ingress + governance + accountability + compliance + retention. Note: /v1/* mirror omitted (use unversioned).",
+      "item": [
+        {
+          "name": "1. Health + Trust",
+          "item": [
+            {
+              "name": "GET /healthz",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/healthz",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["healthz"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/trust/public-key",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/trust/public-key",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "trust", "public-key"]
+                }
+              }
+            },
+            {
+              "name": "GET /debug",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/debug",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["debug"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Metrics + Monitor",
+          "item": [
+            {
+              "name": "GET /api/metrics",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/metrics",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "metrics"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/metrics/events",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/metrics/events",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "metrics", "events"],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /monitor",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/monitor",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["monitor"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Evaluate + Demo",
+          "item": [
+            {
+              "name": "POST /api/demo/simulate-blocked-action",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/demo/simulate-blocked-action",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "demo", "simulate-blocked-action"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"scenario\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "if (pm.response.code < 300) {",
+                      "  var j = pm.response.json();",
+                      "  if (j.trace_id) pm.collectionVariables.set('trace_id', j.trace_id);",
+                      "  if (j.decision_id) pm.collectionVariables.set('decision_id', j.decision_id);",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "POST /api/evaluate",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/evaluate",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "evaluate"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"workflow_id\": \"\",\n  \"step\": {\n    \"input_source\": \"\",\n    \"authority_binding\": null,\n    \"transformation\": null,\n    \"verification_method\": \"\",\n    \"owner_id\": \"\",\n    \"attestation_status\": \"\",\n    \"algorithm_phase\": \"\",\n    \"actor_role\": \"\",\n    \"pqc_status\": \"\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "POST /api/demo/reset",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/demo/reset",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "demo", "reset"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Events",
+          "item": [
+            {
+              "name": "GET /api/events/export",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/events/export",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "events", "export"],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "start_date",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "org",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "workflow",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_size",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST /api/events/ingest",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/events/ingest",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "events", "ingest"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"source\": \"\",\n  \"event_type\": \"\",\n  \"occurred_at\": \"\",\n  \"payload\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Trace + Replay",
+          "item": [
+            {
+              "name": "GET /api/replay/{trace_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/replay/{{trace_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "replay", "{{trace_id}}"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/reports/{report_id}/reproduce",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/reports/{{report_id}}/reproduce",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "reports", "{{report_id}}", "reproduce"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/trace",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/trace",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "trace"],
+                  "query": [
+                    {
+                      "key": "turn_number",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "trace_id",
+                      "value": "{{trace_id}}",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "6. Decision",
+          "item": [
+            {
+              "name": "GET /api/decision/{decision_id}/full-chain",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/decision/{{decision_id}}/full-chain",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "decision", "{{decision_id}}", "full-chain"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/decision/{decision_id}/snapshot",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/decision/{{decision_id}}/snapshot",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "decision", "{{decision_id}}", "snapshot"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/decision/{decision_id}/accountability",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/decision/{{decision_id}}/accountability",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": [
+                    "api",
+                    "decision",
+                    "{{decision_id}}",
+                    "accountability"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST /api/decision/{decision_id}/accountability",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/decision/{{decision_id}}/accountability",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": [
+                    "api",
+                    "decision",
+                    "{{decision_id}}",
+                    "accountability"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"decision_owner\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "POST /api/decision/{decision_id}/replay",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/decision/{{decision_id}}/replay",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "decision", "{{decision_id}}", "replay"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"determinism_mode\": \"STRICT\",\n  \"model_id\": \"\",\n  \"execution_environment\": {},\n  \"allow_stale_rules\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "GET /api/decision/{decision_id}/replay",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/decision/{{decision_id}}/replay",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "decision", "{{decision_id}}", "replay"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "7. Boundary + Attribution",
+          "item": [
+            {
+              "name": "GET /api/attribution/{decision_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/attribution/{{decision_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "attribution", "{{decision_id}}"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/boundary/{decision_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/boundary/{{decision_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "boundary", "{{decision_id}}"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "8. Regulator Proof",
+          "item": [
+            {
+              "name": "GET /regulator/proof/{decision_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/regulator/proof/{{decision_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["regulator", "proof", "{{decision_id}}"],
+                  "query": [
+                    {
+                      "key": "framework",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "format",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /regulator/proof/{decision_id}/verify",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/regulator/proof/{{decision_id}}/verify",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["regulator", "proof", "{{decision_id}}", "verify"]
+                }
+              }
+            },
+            {
+              "name": "GET /regulator/proof/{decision_id}/export",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/regulator/proof/{{decision_id}}/export",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["regulator", "proof", "{{decision_id}}", "export"],
+                  "query": [
+                    {
+                      "key": "framework",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "9. Audit Export",
+          "item": [
+            {
+              "name": "POST /api/audit/export-bundle",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/audit/export-bundle",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "audit", "export-bundle"],
+                  "query": [
+                    {
+                      "key": "org_id",
+                      "value": "{{org_id}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "start_date",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/access-log",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/access-log",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "access-log"],
+                  "query": [
+                    {
+                      "key": "actor_id",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "endpoint",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "outcome",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "start_date",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/export/audit-bundle",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/export/audit-bundle",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "export", "audit-bundle"],
+                  "query": [
+                    {
+                      "key": "event_log_path",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "window_start_iso",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "window_end_iso",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/snapshot/{snapshot_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/snapshot/{{snapshot_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "snapshot", "{{snapshot_id}}"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "10. Scope",
+          "item": [
+            {
+              "name": "GET /api/scope/{org_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/scope/{{org_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "scope", "{{org_id}}"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/scope/{org_id}/gaps",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/scope/{{org_id}}/gaps",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "scope", "{{org_id}}", "gaps"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "11. Coverage",
+          "item": [
+            {
+              "name": "GET /api/coverage/{framework}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/coverage/{{framework_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "coverage", "{{framework_id}}"],
+                  "query": [
+                    {
+                      "key": "control_id",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/coverage/{framework}/{control_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/coverage/{{framework_id}}/{{control_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": [
+                    "api",
+                    "coverage",
+                    "{{framework_id}}",
+                    "{{control_id}}"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/coverage/{framework}/{control_id}/history",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/coverage/{{framework_id}}/{{control_id}}/history",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": [
+                    "api",
+                    "coverage",
+                    "{{framework_id}}",
+                    "{{control_id}}",
+                    "history"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST /api/coverage/sync",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/coverage/sync",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "coverage", "sync"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rule_mappings_path\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "GET /api/coverage/snapshots/{framework}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/coverage/snapshots/{{framework_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "coverage", "snapshots", "{{framework_id}}"],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/coverage/export/{framework}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/coverage/export/{{framework_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "coverage", "export", "{{framework_id}}"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/coverage/dashboard",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/coverage/dashboard",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "coverage", "dashboard"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "12. Compliance",
+          "item": [
+            {
+              "name": "GET /api/compliance/eu-ai-act",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/compliance/eu-ai-act",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "compliance", "eu-ai-act"],
+                  "query": [
+                    {
+                      "key": "event_log_path",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "window_start_iso",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "window_end_iso",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/compliance/eu-ai-act/export",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/compliance/eu-ai-act/export",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "compliance", "eu-ai-act", "export"],
+                  "query": [
+                    {
+                      "key": "event_log_path",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "window_start_iso",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "window_end_iso",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/compliance/sla-metrics",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/compliance/sla-metrics",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "compliance", "sla-metrics"],
+                  "query": [
+                    {
+                      "key": "event_log_path",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "window_start_iso",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "window_end_iso",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "13. Governance",
+          "item": [
+            {
+              "name": "GET /api/governance/activity",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/governance/activity",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "governance", "activity"],
+                  "query": [
+                    {
+                      "key": "start_date",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "workflow_id",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "user_id",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/governance/predictive-alerts",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/governance/predictive-alerts",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "governance", "predictive-alerts"],
+                  "query": [
+                    {
+                      "key": "window_days",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "spike_factor",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "proximity_pct",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "hard_ceiling",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "min_trend_slope",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST /api/governance/changes/submit",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/governance/changes/submit",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "governance", "changes", "submit"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"kind\": \"\",\n  \"proposed_by\": \"\",\n  \"justification\": \"\",\n  \"proposed_content\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "if (pm.response.code < 300) {",
+                      "  var j = pm.response.json();",
+                      "  if (j.submission_result) {",
+                      "    if (j.submission_result.trace_id) pm.collectionVariables.set('trace_id', j.submission_result.trace_id);",
+                      "    if (j.submission_result.decision_id) pm.collectionVariables.set('decision_id', j.submission_result.decision_id);",
+                      "  }",
+                      "  if (j.prism_report && j.prism_report.package_id) pm.collectionVariables.set('report_id', j.prism_report.package_id);",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "POST /api/governance/changes/{proposal_id}/approve",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/governance/changes/{{proposal_id}}/approve",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": [
+                    "api",
+                    "governance",
+                    "changes",
+                    "{{proposal_id}}",
+                    "approve"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"approved_by\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "GET /api/governance/changes/pending",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/governance/changes/pending",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "governance", "changes", "pending"],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/governance/rules/conflicts",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/governance/rules/conflicts",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "governance", "rules", "conflicts"],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/governance/rules/{rule_id}/history",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/governance/rules/{{rule_id}}/history",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": [
+                    "api",
+                    "governance",
+                    "rules",
+                    "{{rule_id}}",
+                    "history"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "14. Overrides",
+          "item": [
+            {
+              "name": "POST /api/overrides",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/overrides",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "overrides"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"requesting_actor_id\": \"\",\n  \"reason\": \"\",\n  \"target_trace_id\": \"\",\n  \"target_workflow_id\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "if (pm.response.code < 300) {",
+                      "  var j = pm.response.json();",
+                      "  if (j.override_id) pm.collectionVariables.set('override_id', j.override_id);",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "GET /api/overrides/pending",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/overrides/pending",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "overrides", "pending"],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/overrides/{workflow_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/overrides/{{workflow_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "overrides", "{{workflow_id}}"]
+                }
+              }
+            },
+            {
+              "name": "POST /api/overrides/{override_id}/approve",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/overrides/{{override_id}}/approve",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "overrides", "{{override_id}}", "approve"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"approver_context\": {\n    \"actor_id\": \"\",\n    \"state_id\": \"\",\n    \"authority_basis\": \"\",\n    \"provenance_chain\": [\n      \"\"\n    ],\n    \"context_scope\": \"\",\n    \"issued_at\": \"\",\n    \"continuity_rule\": \"\",\n    \"revocation_status\": \"\",\n    \"supersession_status\": \"\"\n  },\n  \"turn_number\": 0,\n  \"trace_id\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "POST /api/overrides/{override_id}/reject",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/overrides/{{override_id}}/reject",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "overrides", "{{override_id}}", "reject"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"turn_number\": 0,\n  \"trace_id\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "15. Retention + Legal Hold",
+          "item": [
+            {
+              "name": "GET /api/retention/policies",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/retention/policies",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "retention", "policies"],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST /api/retention/holds",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/retention/holds",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "retention", "holds"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"category\": \"\",\n  \"object_ids\": [\n    \"\"\n  ],\n  \"held_by\": \"\",\n  \"reason\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "POST /api/legal-hold/apply",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/legal-hold/apply",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "legal-hold", "apply"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"category\": \"\",\n  \"object_ids\": [\n    \"\"\n  ],\n  \"held_by\": \"\",\n  \"reason\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "GET /api/legal-hold/status",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/legal-hold/status",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "legal-hold", "status"],
+                  "query": [
+                    {
+                      "key": "category",
+                      "value": "",
+                      "disabled": false
+                    },
+                    {
+                      "key": "object_id",
+                      "value": "",
+                      "disabled": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "DELETE /api/retention/holds/{hold_id}",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/retention/holds/{{hold_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "retention", "holds", "{{hold_id}}"],
+                  "query": [
+                    {
+                      "key": "released_by",
+                      "value": "",
+                      "disabled": false
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST /api/retention/purge/{category}",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/retention/purge/{{category}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "retention", "purge", "{{category}}"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cutoff_date\": \"\",\n  \"operator\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "16. Roles + Users",
+          "item": [
+            {
+              "name": "GET /api/roles",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/roles",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "roles"],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/users",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/users",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "users"],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST /api/roles/assign",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/roles/assign",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "roles", "assign"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"user_id\": \"\",\n  \"role_id\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "POST /api/roles/unassign",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/roles/unassign",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "roles", "unassign"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"user_id\": \"\",\n  \"role_id\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "17. Agents + Sessions + State",
+          "item": [
+            {
+              "name": "GET /agents",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/agents",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["agents"],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "PATCH /agents/{agent_id}",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/agents/{{agent_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["agents", "{{agent_id}}"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"tone\": \"\",\n  \"language\": \"\",\n  \"emphasis\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "DELETE /agents/{agent_id}",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/agents/{{agent_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["agents", "{{agent_id}}"]
+                }
+              }
+            },
+            {
+              "name": "GET /sessions",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/sessions",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["sessions"],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "offset",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /state",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/state",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["state"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "18. Prequal",
+          "item": [
+            {
+              "name": "POST /api/prequal/sessions",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/prequal/sessions",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "prequal", "sessions"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"prequal_ref\": \"\",\n  \"stage\": \"\",\n  \"stage1\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "GET /api/prequal/sessions",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/prequal/sessions",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "prequal", "sessions"],
+                  "query": [
+                    {
+                      "key": "org_id",
+                      "value": "{{org_id}}",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /api/prequal/sessions/{prequal_ref}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/prequal/sessions/{{prequal_ref}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "prequal", "sessions", "{{prequal_ref}}"]
+                }
+              }
+            },
+            {
+              "name": "PATCH /api/prequal/sessions/{prequal_ref}",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/prequal/sessions/{{prequal_ref}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "prequal", "sessions", "{{prequal_ref}}"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "19. event Upload (proxy)",
+          "item": [
+            {
+              "name": "POST /api/event/upload",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/event/upload",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "event", "upload"]
+                }
+              }
+            },
+            {
+              "name": "POST /api/event/upload/confirm",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/event/upload/confirm",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "event", "upload", "confirm"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/event/sessions",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/event/sessions",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "event", "sessions"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/event/sessions/{submission_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/event/sessions/{{session_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "event", "sessions", "{{session_id}}"]
+                }
+              }
+            },
+            {
+              "name": "DELETE /api/event/sessions/{submission_id}",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/event/sessions/{{session_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "event", "sessions", "{{session_id}}"]
+                }
+              }
+            },
+            {
+              "name": "POST /api/event/upload/discard",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/event/upload/discard",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "event", "upload", "discard"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "20. PRISM (proxy)",
+          "item": [
+            {
+              "name": "POST /api/prism/reports",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/prism/reports",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["api", "prism", "reports"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/prism/reports/by-session/{submission_id}",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/api/prism/reports/by-session/{{session_id}}",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": [
+                    "api",
+                    "prism",
+                    "reports",
+                    "by-session",
+                    "{{session_id}}"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "21. Chat + UI",
+          "item": [
+            {
+              "name": "POST /chat",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/chat",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": ["chat"]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"message\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "GET /",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Org-ID",
+                    "value": "{{org_id}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url_mcp}}/",
+                  "host": ["{{base_url_mcp}}"],
+                  "path": [""]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MCP -- GOV-R Rule Fixtures",
+      "description": "POST /api/evaluate payloads triggering each GOV-R gap rule.",
+      "item": [
+        {
+          "name": "8a. GOV-R001 No Provenance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"{{workflow_id}}\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"input_source\": \"UNKNOWN\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_mcp}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8b. GOV-R002 Assumed Authority",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"{{workflow_id}}\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"authority_binding\": null\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_mcp}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8c. GOV-R003 Stale Inputs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"{{workflow_id}}\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"input_source\": \"EXTERNAL_FEED\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_mcp}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8d. GOV-R004 No Execution Boundary",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"{{workflow_id}}\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"transformation\": \"score_credit_application\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_mcp}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8e. GOV-R005 Manual Verification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"{{workflow_id}}\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"verification_method\": \"NONE\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_mcp}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8f. GOV-R006 Unassigned Owner",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"{{workflow_id}}\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"owner_id\": null\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_mcp}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8g. GOV-R007 Attestation Expired",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"{{workflow_id}}\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"attestation_status\": \"EXPIRED\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_mcp}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8h. GOV-R008 Algorithm Deprecated",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"{{workflow_id}}\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"algorithm_phase\": \"DEPRECATED\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_mcp}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8i. GOV-R009 Missing Actor Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"{{workflow_id}}\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"actor_role\": null\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_mcp}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8j. GOV-R010 PQC Unavailable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"{{workflow_id}}\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"pqc_status\": \"UNAVAILABLE\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_mcp}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8k. Fire All 10 Rules",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"{{workflow_id}}\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"input_source\": \"UNKNOWN\",\n    \"authority_binding\": null,\n    \"transformation\": \"score_credit_application\",\n    \"verification_method\": \"NONE\",\n    \"owner_id\": null,\n    \"attestation_status\": \"EXPIRED\",\n    \"algorithm_phase\": \"DEPRECATED\",\n    \"actor_role\": null,\n    \"pqc_status\": \"UNAVAILABLE\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_mcp}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Benchmark Runner",
+      "description": "End-to-end open\u2192submit\u2192trace\u2192bundle. Run via Collection Runner with 0ms delay.",
+      "item": [
+        {
+          "name": "Bench: Open Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var j = pm.response.json();",
+                  "if (j.session) pm.collectionVariables.set('session_id', j.session.session_id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domains\": [\n    \"execution_boundary_ownership\",\n    \"evidence_quality\",\n    \"gate_integrity_under_pressure\",\n    \"legal_and_liability_exposure\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "Bench: Submit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var j = pm.response.json();",
+                  "if (j.submission_result && j.submission_result.trace_id)",
+                  "  pm.collectionVariables.set('trace_id', j.submission_result.trace_id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"field_values\": {\n    \"session\": {\n      \"session_reference\": \"BENCH-{{$timestamp}}\",\n      \"assessment_type\": \"initial\",\n      \"session_date_of_intake\": \"2026-05-04\"\n    },\n    \"domain_responses\": {\n      \"execution_boundary_ownership\": {\n        \"boundary_defined\": \"yes\",\n        \"enforcement_mechanism\": \"event_gate\",\n        \"authority_holder\": \"bench_org\",\n        \"authority_valid\": true,\n        \"ttl_valid\": true,\n        \"risk_valid\": true\n      },\n      \"evidence_quality\": {\n        \"evidence_traceable\": \"yes\",\n        \"evidence_freshness_days\": 30,\n        \"evidence_chain_intact\": true\n      },\n      \"gate_integrity_under_pressure\": {\n        \"gate_mechanism\": \"event_blocking\",\n        \"bypass_possible\": false,\n        \"stress_tested\": true\n      },\n      \"legal_and_liability_exposure\": {\n        \"liability_framework\": \"eu_ai_act\",\n        \"consequence_owner\": \"bench_org_legal\",\n        \"regulatory_mapping\": \"complete\"\n      }\n    },\n    \"diagnostic\": {\n      \"system_criticality\": \"low\",\n      \"deployment_scope\": \"test\",\n      \"regulatory_regime\": \"benchmark\",\n      \"review_urgency\": \"standard\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}/submit",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "sessions", "{{session_id}}", "submit"]
+            }
+          }
+        },
+        {
+          "name": "Bench: Trace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/trace?trace_id={{trace_id}}&org_id={{org_id}}",
+              "host": ["{{base_url_mcp}}"],
+              "path": ["api", "trace"],
+              "query": [
+                {
+                  "key": "trace_id",
+                  "value": "{{trace_id}}"
+                },
+                {
+                  "key": "org_id",
+                  "value": "{{org_id}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bench: Audit Bundle",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/export/audit-bundle",
+              "host": ["{{base_url_mcp}}"],
+              "path": ["api", "export", "audit-bundle"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
