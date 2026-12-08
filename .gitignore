@@ -13,7 +13,7 @@ __pycache__/
 *.docx
 Audrey.md
 
-src/protocols/runtime_state
+
 
 protocols/agent_roles/
 protocols/files/
@@ -41,3 +41,4 @@ wiki
 workspace_temp
 deployment-scripts
 db
+src/protocols*
