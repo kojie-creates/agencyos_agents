@@ -1,0 +1,1943 @@
+{
+  "org-acme": {
+    "evaluation_count": 510,
+    "submission_count": 0,
+    "upload_count": 0,
+    "export_count": 0,
+    "sdk_invocations": 0,
+    "storage_bytes": 0
+  },
+  "175961da-3f98-482a-ae36-84b0cc135424": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "175961da-3f98-482a-ae36-84b0cc135424",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 11,
+      "upload_count": 17,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 6563
+    },
+    "2026-07-01T00:00:00Z": {
+      "org_id": "175961da-3f98-482a-ae36-84b0cc135424",
+      "period_start": "2026-07-01T00:00:00Z",
+      "period_end": "2026-08-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 1,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 4769
+    },
+    "2026-11-01T00:00:00Z": {
+      "org_id": "175961da-3f98-482a-ae36-84b0cc135424",
+      "period_start": "2026-11-01T00:00:00Z",
+      "period_end": "2026-12-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 1,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 4769
+    }
+  },
+  "org_a": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "org_a",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 38,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "org_b": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "org_b",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 19,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "9ad0dba8-6eea-4bef-9a76-99e06dfaa73e": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "9ad0dba8-6eea-4bef-9a76-99e06dfaa73e",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "7b0dfeb1-1f4e-488b-b8b2-4eab1cbd1a04": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "7b0dfeb1-1f4e-488b-b8b2-4eab1cbd1a04",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "c0165e54-0e0d-4a36-bcc7-2fdf063ceba7": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "c0165e54-0e0d-4a36-bcc7-2fdf063ceba7",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "f8c26454-8b43-4e5b-a639-443a1068f18d": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "f8c26454-8b43-4e5b-a639-443a1068f18d",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "be2e152f-7df1-4b79-a548-ba64507de6b8": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "be2e152f-7df1-4b79-a548-ba64507de6b8",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "42ab79be-c270-4ea6-9498-43e96af623c4": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "42ab79be-c270-4ea6-9498-43e96af623c4",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "d2492caa-6406-4120-95f2-0fa646f4463d": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "d2492caa-6406-4120-95f2-0fa646f4463d",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "org-A": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "org-A",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 0,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 15
+    }
+  },
+  "org-B": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "org-B",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 0,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 20
+    }
+  },
+  "org-Z": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "org-Z",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 0,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 72
+    }
+  },
+  "584f7232-32cf-459f-aef5-943b8faf19ad": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "584f7232-32cf-459f-aef5-943b8faf19ad",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "79fffd23-44d9-4ab2-a7ef-0183ecfda7d3": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "79fffd23-44d9-4ab2-a7ef-0183ecfda7d3",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "a6f4389f-f246-4d2b-83a5-2d5469067e00": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "a6f4389f-f246-4d2b-83a5-2d5469067e00",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "188f0082-3dfc-4317-a7ab-3f6bd436e726": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "188f0082-3dfc-4317-a7ab-3f6bd436e726",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "59194a53-46a1-494e-b990-e23586b53d69": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "59194a53-46a1-494e-b990-e23586b53d69",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "a154cecf-cc74-408b-9746-a57d689e9f62": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "a154cecf-cc74-408b-9746-a57d689e9f62",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "8489b8e3-2e1d-454b-80dc-d9c43064e50c": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "8489b8e3-2e1d-454b-80dc-d9c43064e50c",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "c721bf00-9e26-40a3-93e9-4b4082457d72": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "c721bf00-9e26-40a3-93e9-4b4082457d72",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "d7a12230-876a-45bc-8e1c-a6aab0934d7e": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "d7a12230-876a-45bc-8e1c-a6aab0934d7e",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "ff909847-5c9b-4fe6-aad9-6a3f4fdb0992": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "ff909847-5c9b-4fe6-aad9-6a3f4fdb0992",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "176b0636-f394-4217-9453-d72481d58b72": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "176b0636-f394-4217-9453-d72481d58b72",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "6e2bf8f0-2020-4b78-a42f-63e2fe0792d4": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "6e2bf8f0-2020-4b78-a42f-63e2fe0792d4",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "f4d32902-c789-4bd2-83fb-ea6a0c410483": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "f4d32902-c789-4bd2-83fb-ea6a0c410483",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "4b1139f9-1558-4575-94d3-3950310f0d43": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "4b1139f9-1558-4575-94d3-3950310f0d43",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "1bae5eed-ddc9-4c66-9800-7110d2ce8149": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "1bae5eed-ddc9-4c66-9800-7110d2ce8149",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "fcd48574-0f68-4aef-aa74-bf59618ed56a": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "fcd48574-0f68-4aef-aa74-bf59618ed56a",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "311afe7d-5db8-4bae-b169-f5ae26db3486": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "311afe7d-5db8-4bae-b169-f5ae26db3486",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "1f65988b-910e-4124-9b2e-3bf1a88b72ca": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "1f65988b-910e-4124-9b2e-3bf1a88b72ca",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "09162ac9-aab4-4c52-a642-8376af7e66f2": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "09162ac9-aab4-4c52-a642-8376af7e66f2",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "90a82094-2b07-432d-a024-c7d0ba9fb40e": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "90a82094-2b07-432d-a024-c7d0ba9fb40e",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "6fe19d75-b72c-4729-bffd-a2b68c46a500": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "6fe19d75-b72c-4729-bffd-a2b68c46a500",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "e192933a-2e63-4116-ada9-928de1b1a788": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "e192933a-2e63-4116-ada9-928de1b1a788",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "10e20e2a-751a-42ef-b8cd-52f058733ac1": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "10e20e2a-751a-42ef-b8cd-52f058733ac1",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "20f9e1c2-4c9d-49cd-aa99-8a1fb0aca625": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "20f9e1c2-4c9d-49cd-aa99-8a1fb0aca625",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "8fabc408-ee30-4b57-8d78-e553357e0be6": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "8fabc408-ee30-4b57-8d78-e553357e0be6",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "a908b8a9-e204-4b16-89be-9a01711625f2": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "a908b8a9-e204-4b16-89be-9a01711625f2",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "5bb7a3c7-e3da-46a7-9607-7d54b1039e94": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "5bb7a3c7-e3da-46a7-9607-7d54b1039e94",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "98fea882-3596-40e3-bb04-89c43004a754": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "98fea882-3596-40e3-bb04-89c43004a754",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "0aaeedea-688e-4864-a9f7-0953aa788641": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "0aaeedea-688e-4864-a9f7-0953aa788641",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "a7639ef1-4bbf-442c-ac5d-cfdd368e3ff8": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "a7639ef1-4bbf-442c-ac5d-cfdd368e3ff8",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "4835b436-9910-4208-a808-0aee097d325f": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "4835b436-9910-4208-a808-0aee097d325f",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "5d02ba1f-4d77-46ab-8937-732f6ad97080": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "5d02ba1f-4d77-46ab-8937-732f6ad97080",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "d28e0285-5828-420f-bd07-524097cb5c20": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "d28e0285-5828-420f-bd07-524097cb5c20",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "f458f6b0-be39-4dfd-939d-f21b235cbedc": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "f458f6b0-be39-4dfd-939d-f21b235cbedc",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "964747b8-ff06-464f-ba05-78a839af94ed": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "964747b8-ff06-464f-ba05-78a839af94ed",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "8ff19449-fc76-4a42-b1c6-c92fc509346c": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "8ff19449-fc76-4a42-b1c6-c92fc509346c",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "05f4e9ef-a7d8-4db6-9c3b-69864af8e180": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "05f4e9ef-a7d8-4db6-9c3b-69864af8e180",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "201e12da-93c1-4acf-b074-cccbd6a689a7": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "201e12da-93c1-4acf-b074-cccbd6a689a7",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "07dc9a15-941a-4359-9271-39bb80c5e95a": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "07dc9a15-941a-4359-9271-39bb80c5e95a",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "863e91ad-c794-4189-b31d-27eba04a2e80": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "863e91ad-c794-4189-b31d-27eba04a2e80",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "552d6bbe-6b93-42b3-a7d8-cf81a0aaa2d4": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "552d6bbe-6b93-42b3-a7d8-cf81a0aaa2d4",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "b16c2c63-53ee-42ff-8946-64e03fe370f5": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "b16c2c63-53ee-42ff-8946-64e03fe370f5",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "00597879-a0f2-4923-8720-ddb24c83db75": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "00597879-a0f2-4923-8720-ddb24c83db75",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "fefce792-4862-4719-a1f9-0d0119440f5f": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "fefce792-4862-4719-a1f9-0d0119440f5f",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "b9586fe8-b25f-485a-a81b-de39957327ff": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "b9586fe8-b25f-485a-a81b-de39957327ff",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "9185ea0b-b930-45f2-911b-173b4f2575a5": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "9185ea0b-b930-45f2-911b-173b4f2575a5",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "99c51273-8644-4e99-a957-dc88d702f266": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "99c51273-8644-4e99-a957-dc88d702f266",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "ea9db884-96dc-4dd7-93d0-1cf19bef54fc": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "ea9db884-96dc-4dd7-93d0-1cf19bef54fc",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "a1cbc9a4-deb1-43e2-8fca-4e5ba715d227": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "a1cbc9a4-deb1-43e2-8fca-4e5ba715d227",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "967c076e-4170-4e56-b804-fb5d764bd76e": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "967c076e-4170-4e56-b804-fb5d764bd76e",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "04790508-d05e-481b-a16d-e0c16da5a2ce": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "04790508-d05e-481b-a16d-e0c16da5a2ce",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "20d6ba06-18cb-4820-bd55-5026defa8dae": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "20d6ba06-18cb-4820-bd55-5026defa8dae",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "cd40b68b-3649-472a-a2c0-e227342cf511": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "cd40b68b-3649-472a-a2c0-e227342cf511",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "4437c6a8-967a-4bcc-8593-f79351762f4f": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "4437c6a8-967a-4bcc-8593-f79351762f4f",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "6d963ce2-b9e9-41b8-a9f3-d70a849836a1": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "6d963ce2-b9e9-41b8-a9f3-d70a849836a1",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "355c6121-3169-461a-bf73-fedccd35a74b": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "355c6121-3169-461a-bf73-fedccd35a74b",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "0734e866-2fe5-4221-a21c-dc11deba5b14": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "0734e866-2fe5-4221-a21c-dc11deba5b14",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "ec0c53b6-4b5f-4198-8fe3-497e3e685ce8": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "ec0c53b6-4b5f-4198-8fe3-497e3e685ce8",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "6d52620e-68f1-4fb6-bb82-a2d0740e37a1": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "6d52620e-68f1-4fb6-bb82-a2d0740e37a1",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "2511d2d2-390e-4ba9-ba43-1c1aa7bae867": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "2511d2d2-390e-4ba9-ba43-1c1aa7bae867",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "6efa1b02-a889-44ac-a090-339d5cde0104": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "6efa1b02-a889-44ac-a090-339d5cde0104",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "5d9f2ea7-e4ca-45e5-8ad6-e516cf5c4040": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "5d9f2ea7-e4ca-45e5-8ad6-e516cf5c4040",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "34a1f8e4-921a-423c-accf-96e444f8c26f": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "34a1f8e4-921a-423c-accf-96e444f8c26f",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "d110a6a4-9129-4b0c-a67c-3a23a5792be7": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "d110a6a4-9129-4b0c-a67c-3a23a5792be7",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "a32e0721-dae3-41b5-ac48-37c4f71bc98e": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "a32e0721-dae3-41b5-ac48-37c4f71bc98e",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "f47a3e91-893c-48b6-8f86-89cdef10c51e": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "f47a3e91-893c-48b6-8f86-89cdef10c51e",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "0cd961aa-3470-440d-8529-13bdb4120ac1": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "0cd961aa-3470-440d-8529-13bdb4120ac1",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "8c1549f4-6955-444d-8cd8-9b79307f8929": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "8c1549f4-6955-444d-8cd8-9b79307f8929",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "821fa948-eb17-4c90-925b-d89b3e8ab06b": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "821fa948-eb17-4c90-925b-d89b3e8ab06b",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "5e056390-20c8-4214-be9f-501c1c9f2396": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "5e056390-20c8-4214-be9f-501c1c9f2396",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "34edecd9-4e47-478d-9fa8-67813f365f6e": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "34edecd9-4e47-478d-9fa8-67813f365f6e",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "636920c1-2e76-4402-bb38-47ecd2fc0a6d": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "636920c1-2e76-4402-bb38-47ecd2fc0a6d",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "b029d7ef-6701-480a-b9a8-272d88d1cfc1": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "b029d7ef-6701-480a-b9a8-272d88d1cfc1",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "d97fff20-71e5-4ca0-800d-08d34101845d": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "d97fff20-71e5-4ca0-800d-08d34101845d",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "f39bfbae-4697-4c7d-9960-7e8b3d4d0869": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "f39bfbae-4697-4c7d-9960-7e8b3d4d0869",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "95dc1fe5-73da-4a6d-b13b-89a970f9da78": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "95dc1fe5-73da-4a6d-b13b-89a970f9da78",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "d4d793d0-bef6-414d-a038-b242eb663c53": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "d4d793d0-bef6-414d-a038-b242eb663c53",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "f95f7c76-ff35-4000-8aa2-9a3222331600": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "f95f7c76-ff35-4000-8aa2-9a3222331600",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "0669d3d9-6bb9-43c8-acab-70d311afa031": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "0669d3d9-6bb9-43c8-acab-70d311afa031",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "c440b853-be8a-4d69-91a4-c88d240d4fa1": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "c440b853-be8a-4d69-91a4-c88d240d4fa1",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "71dbfe7b-a8cc-44f5-87c2-55c0a6c57842": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "71dbfe7b-a8cc-44f5-87c2-55c0a6c57842",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "c5450ace-fc13-4207-a6df-6d5d739e3740": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "c5450ace-fc13-4207-a6df-6d5d739e3740",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "8b9ace01-c2ab-4f2c-91a6-88c6dd4b80fa": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "8b9ace01-c2ab-4f2c-91a6-88c6dd4b80fa",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "c96e1342-c50a-4d8a-9c6a-2566ae552598": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "c96e1342-c50a-4d8a-9c6a-2566ae552598",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "3d33257e-a367-417a-acaf-95859fa577b2": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "3d33257e-a367-417a-acaf-95859fa577b2",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "04a39818-bf3f-467b-861e-ca5ae6182dee": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "04a39818-bf3f-467b-861e-ca5ae6182dee",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "96f9e653-750b-4bdd-b0c0-fb6f33cf9a2f": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "96f9e653-750b-4bdd-b0c0-fb6f33cf9a2f",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "4a350613-342f-4602-afc1-ab67479a4853": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "4a350613-342f-4602-afc1-ab67479a4853",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "ef8871c8-b17a-4869-b8fe-bf541e27c339": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "ef8871c8-b17a-4869-b8fe-bf541e27c339",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "bddedf23-c8ee-46e3-9fb5-5b3df337269e": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "bddedf23-c8ee-46e3-9fb5-5b3df337269e",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "f0437f84-a13a-44fb-8ea6-566eff6494ba": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "f0437f84-a13a-44fb-8ea6-566eff6494ba",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "106c4df6-3b14-4477-b054-badcfa8685be": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "106c4df6-3b14-4477-b054-badcfa8685be",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "6942afa9-846f-4b3a-9774-45dfaf11d684": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "6942afa9-846f-4b3a-9774-45dfaf11d684",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "c202f693-c20a-4f9a-932d-3a1807853b19": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "c202f693-c20a-4f9a-932d-3a1807853b19",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "54b14e1c-5405-48ed-8447-ce4fd0ff6e31": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "54b14e1c-5405-48ed-8447-ce4fd0ff6e31",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "14ec0a10-e66d-4b51-a7f1-17f2fed7f159": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "14ec0a10-e66d-4b51-a7f1-17f2fed7f159",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "e246a1b5-667e-48be-8b68-7ef5de7a581c": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "e246a1b5-667e-48be-8b68-7ef5de7a581c",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "b2e0ab85-d17b-4f1a-9c39-d3c7e5f2c6a6": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "b2e0ab85-d17b-4f1a-9c39-d3c7e5f2c6a6",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "94d501a8-b5b0-4d68-9c60-0253af80119f": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "94d501a8-b5b0-4d68-9c60-0253af80119f",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "0eb165cb-0125-495f-9881-0e69a28cd6f8": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "0eb165cb-0125-495f-9881-0e69a28cd6f8",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "b74a4e5d-ae01-481f-88bc-b63b2c08b401": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "b74a4e5d-ae01-481f-88bc-b63b2c08b401",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "4a36e71a-d7bf-4ddf-a940-6a8e8a3122fc": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "4a36e71a-d7bf-4ddf-a940-6a8e8a3122fc",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "1d35875c-1e1f-49d7-b2e3-91a52ea19af3": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "1d35875c-1e1f-49d7-b2e3-91a52ea19af3",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "80426042-d2bd-4c7d-8b60-fc89690e2127": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "80426042-d2bd-4c7d-8b60-fc89690e2127",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "7d32d12f-92ed-4030-b185-05786b47e736": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "7d32d12f-92ed-4030-b185-05786b47e736",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "org1": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "org1",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 0,
+      "upload_count": 12,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "4c83ac2a-9c1f-4b3e-aada-19d0994c2054": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "4c83ac2a-9c1f-4b3e-aada-19d0994c2054",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "89410ce4-b94f-4f6e-8224-c8311e3b5213": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "89410ce4-b94f-4f6e-8224-c8311e3b5213",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "6473c80d-cdb5-4561-b46b-a0234aeee7a9": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "6473c80d-cdb5-4561-b46b-a0234aeee7a9",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "cd5865f6-f9d8-42e2-b3ca-57294c3d1a8e": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "cd5865f6-f9d8-42e2-b3ca-57294c3d1a8e",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "3b632358-e194-4bd1-8a9d-943e3f1d3279": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "3b632358-e194-4bd1-8a9d-943e3f1d3279",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "82406067-e4cf-4007-b2ea-e9cf528f467c": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "82406067-e4cf-4007-b2ea-e9cf528f467c",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "97e53a45-d32f-48de-bfcb-6f5f08b0342d": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "97e53a45-d32f-48de-bfcb-6f5f08b0342d",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "465fd03e-4aae-409d-83ec-bef3547dfc03": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "465fd03e-4aae-409d-83ec-bef3547dfc03",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "2cf16d95-b8a0-4c06-abc1-f8687ecd8b95": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "2cf16d95-b8a0-4c06-abc1-f8687ecd8b95",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "a52b1b3c-7017-4845-915e-9de36feeceaa": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "a52b1b3c-7017-4845-915e-9de36feeceaa",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "bc3b559e-0972-4c5c-b2d4-d74e0d6e0059": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "bc3b559e-0972-4c5c-b2d4-d74e0d6e0059",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "cf76bb35-5a4e-41a6-bffd-0f7785f90848": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "cf76bb35-5a4e-41a6-bffd-0f7785f90848",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "201f30ec-c95e-4fd5-b001-e4088ac1ab39": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "201f30ec-c95e-4fd5-b001-e4088ac1ab39",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "a89024d0-4d95-4d42-b36a-8d09a0fb5afc": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "a89024d0-4d95-4d42-b36a-8d09a0fb5afc",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "44a4c332-c87f-44ef-a4de-3e4671cbdce3": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "44a4c332-c87f-44ef-a4de-3e4671cbdce3",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 3,
+      "upload_count": 3,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 4769
+    }
+  },
+  "2b99a305-922a-4a4d-9497-050dfbe0aafc": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "2b99a305-922a-4a4d-9497-050dfbe0aafc",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "59e93ef8-a3cb-4bf4-95b4-c55f13995d48": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "59e93ef8-a3cb-4bf4-95b4-c55f13995d48",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "55f1871f-ba88-437b-8e5e-312c6ccd857c": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "55f1871f-ba88-437b-8e5e-312c6ccd857c",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "8d0dde89-3bb7-4d17-aaf1-180fe4a09337": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "8d0dde89-3bb7-4d17-aaf1-180fe4a09337",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 1,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "2ee7ce8f-64f7-4893-bf8a-2fd5ee739d9c": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "2ee7ce8f-64f7-4893-bf8a-2fd5ee739d9c",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "49bd5cb4-62b4-4765-9c97-fa14a644e3fb": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "49bd5cb4-62b4-4765-9c97-fa14a644e3fb",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "87d05c82-8951-4dab-be1a-04a4667f9a71": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "87d05c82-8951-4dab-be1a-04a4667f9a71",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "9fcccff5-8bb4-4ac9-872d-c86bb7322f17": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "9fcccff5-8bb4-4ac9-872d-c86bb7322f17",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "460afd2f-cf2e-4d71-9908-6ff4eb6005cd": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "460afd2f-cf2e-4d71-9908-6ff4eb6005cd",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "303bac02-bac4-4798-9377-1e86e855a64d": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "303bac02-bac4-4798-9377-1e86e855a64d",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "9ae20585-94c5-48bf-aedd-cfa7080612b4": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "9ae20585-94c5-48bf-aedd-cfa7080612b4",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "3f9922bd-a5a0-4578-a021-29ebcdc9622c": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "3f9922bd-a5a0-4578-a021-29ebcdc9622c",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  },
+  "5efe19ee-34d9-472b-9bcd-f225b7971a88": {
+    "2026-05-01T00:00:00Z": {
+      "org_id": "5efe19ee-34d9-472b-9bcd-f225b7971a88",
+      "period_start": "2026-05-01T00:00:00Z",
+      "period_end": "2026-06-01T00:00:00Z",
+      "evaluation_count": 0,
+      "submission_count": 2,
+      "upload_count": 0,
+      "export_count": 0,
+      "sdk_invocations": 0,
+      "storage_bytes": 0
+    }
+  }
+}

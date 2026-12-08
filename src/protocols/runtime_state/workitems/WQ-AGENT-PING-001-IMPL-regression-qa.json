@@ -1,0 +1,25 @@
+{
+  "record_type": "QA RUNTIME EVIDENCE (regression after item 4)",
+  "work_item": "WQ-AGENT-PING-001-IMPL",
+  "timestamp_utc": "2026-12-05T11:03:31Z",
+  "timestamp_source": "container clock via bash date -u",
+  "reviewer": "QA / Testing (@iris-bolt), manual run",
+  "case_1": {
+    "ping_result": "ok, correlation_id 74baf05c-78e8-4c4e-94e4-2264d2620451",
+    "responder_log": "one 'pong sent' line, same correlation_id",
+    "result": "PASS"
+  },
+  "case_3": {
+    "baseline": {"agents.reply.@bob": 0, "agents.atlas": 0, "agents.unroutable.q": 1, "agents.atlas.dlq": 8, "agents.audit.q": 12},
+    "action": "published 'not json' to agents.atlas via management UI",
+    "responder_log": "malformed request -> DLQ: Expecting value: line 1 column 1 (char 0), 03:02:52 local",
+    "after": {"agents.reply.@bob": 0, "agents.atlas": 0, "agents.atlas.dlq": 9},
+    "result": "PASS"
+  },
+  "unexplained_activity": {
+    "item": "pong sent for correlation_id f803fbc4-f767-400b-a2a9-3d769ee809fc at 03:01:41 local",
+    "audit_effect": "agents.audit.q 12 -> 14, consistent with one request leg and one reply leg for this ping",
+    "status": "a complete, answered ping. Its Window B output was not pasted; confirm who sent it and that it was intentional."
+  },
+  "pending": ["Case 4 retest", "Case 5 rerun (audit contents for the new Case 1 pair)"]
+}

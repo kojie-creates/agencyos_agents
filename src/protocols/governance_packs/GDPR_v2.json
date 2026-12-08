@@ -1,0 +1,21 @@
+{
+  "policy_id": "GDPR-v2",
+  "description": "Mandatory compliance framework for processing EU citizen data.",
+  "mandatory_checks": [
+    {
+      "check_name": "PII_MASKING_VERIFICATION",
+      "priority": 1,
+      "action_required": "Mask or delete PII fields before storage."
+    },
+    {
+      "check_name": "CONSENT_TRAIL_CHECK",
+      "priority": 2,
+      "action_required": "The proposal must link to a record proving explicit user consent was obtained for the purpose stated."
+    }
+  ],
+  "violation_protocol": {
+    "severity": "CRITICAL",
+    "mandate": "Any violation triggers an automatic BLOCK and requires manual review by Governance Council before proceeding.",
+    "error_codes": ["PII_UNMASKED", "NO_CONSENT"]
+  }
+}

@@ -1,0 +1,36 @@
+# SIBLING AGENCIES: separate workstreams, one broker. Queue prefix + own state each.
+# Run: docker compose -f base.yml -f patterns/sibling.yml up -d
+x-rabbit: &rabbit
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: ${RABBITMQ_DEFAULT_USER}
+  RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+  RABBITMQ_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+
+x-agent: &agent
+  build: { context: ., dockerfile: Dockerfile }
+  restart: unless-stopped
+  networks: [mesh]
+  depends_on:
+    rabbitmq: { condition: service_healthy }
+
+services:
+  agency_a:
+    <<: *agent
+    environment:
+      <<: *rabbit
+      AGENCY: a
+      QUEUE_PREFIX: "a."
+    volumes: [a_state:/state]
+
+  agency_b:
+    <<: *agent
+    environment:
+      <<: *rabbit
+      AGENCY: b
+      QUEUE_PREFIX: "b."
+    volumes: [b_state:/state]
+
+volumes:
+  a_state:
+  b_state:

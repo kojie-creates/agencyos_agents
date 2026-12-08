@@ -1,0 +1,3832 @@
+{
+  "org_s::wf_s": [
+    {
+      "snapshot_id": "f3eb99b7-6d69-4f2a-a3db-57ed4127a903",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-12T22:17:50.182982+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": null,
+      "new_gaps": [],
+      "weight_delta": 0.0,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "1ad57f09-1ab6-4d9a-9795-72e757c75e95",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-12T22:17:50.183030+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "f3eb99b7-6d69-4f2a-a3db-57ed4127a903",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "fa41b327-21da-4d52-80eb-edd7859041e8",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-12T23:45:31.842281+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "1ad57f09-1ab6-4d9a-9795-72e757c75e95",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "1ec505b5-3e75-4010-a67a-6ccdffd156a5",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-12T23:45:31.842339+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "fa41b327-21da-4d52-80eb-edd7859041e8",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "54384803-8ba8-450b-b2b7-5d9d405df132",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-12T23:47:20.073059+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "1ec505b5-3e75-4010-a67a-6ccdffd156a5",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "a8ba2ed3-3901-43b1-955c-67c4bef29b43",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-12T23:47:20.073104+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "54384803-8ba8-450b-b2b7-5d9d405df132",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "af1557eb-ec24-4d5c-bec8-9821d8a03472",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T02:01:15.726636+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "a8ba2ed3-3901-43b1-955c-67c4bef29b43",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "2b9680a9-36a9-4e05-8765-e06e79fb4b86",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T02:01:15.726720+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "af1557eb-ec24-4d5c-bec8-9821d8a03472",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "455f8d0c-0ea7-4514-a374-9e388c49d0ec",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T03:44:52.664759+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "2b9680a9-36a9-4e05-8765-e06e79fb4b86",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "4f4d2883-ef1c-427c-8a5f-57cb6ad3ba17",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T03:44:52.664806+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "455f8d0c-0ea7-4514-a374-9e388c49d0ec",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "d7b37a82-dccc-4819-8592-78f812f84ca4",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T03:45:05.260537+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "4f4d2883-ef1c-427c-8a5f-57cb6ad3ba17",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "b1a7b767-34d4-43cb-8c60-1193755c6455",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T03:45:05.260582+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "d7b37a82-dccc-4819-8592-78f812f84ca4",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "3c941157-f90a-4c6a-9361-9f927ff58b35",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T06:19:54.307637+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "b1a7b767-34d4-43cb-8c60-1193755c6455",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "6f373461-aca5-4ab8-92bf-67aec074baa6",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T06:19:54.307691+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "3c941157-f90a-4c6a-9361-9f927ff58b35",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "bdcd6623-75fd-4428-9f51-9770b1847981",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T07:14:32.986044+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "6f373461-aca5-4ab8-92bf-67aec074baa6",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "f0cf1ddf-2176-4ad0-8f37-884d9155aa5a",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T07:14:32.986092+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "bdcd6623-75fd-4428-9f51-9770b1847981",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "36bf5a68-64a9-4172-9262-455f9d9f7e3d",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T07:19:45.469125+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "f0cf1ddf-2176-4ad0-8f37-884d9155aa5a",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "ddfd7301-0017-40f8-b8b6-5110262c18d0",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T07:19:45.469191+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "36bf5a68-64a9-4172-9262-455f9d9f7e3d",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "7b163b3b-20f5-4f9c-9cb3-6ef480edffcc",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T07:48:10.981576+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "ddfd7301-0017-40f8-b8b6-5110262c18d0",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "761448f6-fd53-4e22-9e33-4375a95d6c0a",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T07:48:10.981627+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "7b163b3b-20f5-4f9c-9cb3-6ef480edffcc",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "2432a50e-d5ed-4cef-837f-67b4abda0129",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T07:58:13.660037+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "761448f6-fd53-4e22-9e33-4375a95d6c0a",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "c9e9869e-796d-4271-aef9-3569618c6589",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T07:58:13.660082+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "2432a50e-d5ed-4cef-837f-67b4abda0129",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "dd931796-c713-45d3-9ce3-d0da5e5adb4f",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T08:01:47.404468+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "c9e9869e-796d-4271-aef9-3569618c6589",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "77643072-4378-414e-9090-865029f6f933",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T08:01:47.404537+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "dd931796-c713-45d3-9ce3-d0da5e5adb4f",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "6790e726-e674-47bc-8d27-107c01efd84a",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T08:15:41.398882+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "77643072-4378-414e-9090-865029f6f933",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "479d1711-2242-412f-a31f-2ef62829c959",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T08:15:41.398978+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "6790e726-e674-47bc-8d27-107c01efd84a",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "9ad2c26a-caf9-4f03-9cd0-63cb33f5a7bc",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T08:20:24.554355+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "479d1711-2242-412f-a31f-2ef62829c959",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "f166ac81-04cb-4f61-bd53-c401d0edac3a",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T08:20:24.554399+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "9ad2c26a-caf9-4f03-9cd0-63cb33f5a7bc",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "0085738b-0824-4ddb-bad2-ba86f47b2682",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T08:23:28.770542+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "f166ac81-04cb-4f61-bd53-c401d0edac3a",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "4c34276f-5a6e-4dec-b97e-3681675a6bb3",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T08:23:28.770594+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "0085738b-0824-4ddb-bad2-ba86f47b2682",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "522e958c-4f10-4be1-9cf8-4bfefa4ac8dc",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T08:46:35.234610+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "4c34276f-5a6e-4dec-b97e-3681675a6bb3",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "f500ae2b-b4dc-4725-8672-169e828aa385",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T08:46:35.234655+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "522e958c-4f10-4be1-9cf8-4bfefa4ac8dc",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "02a409e4-ecd0-41bd-8a73-6a396f739008",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T08:49:32.281608+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "f500ae2b-b4dc-4725-8672-169e828aa385",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "92c91155-9a79-4a33-a8e7-b7494555fa06",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T08:49:32.281663+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "02a409e4-ecd0-41bd-8a73-6a396f739008",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "6bb8df0b-6e4c-40ae-9c07-7a77bf1b2ec5",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T08:51:43.213543+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "92c91155-9a79-4a33-a8e7-b7494555fa06",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "1ba7e111-9c0f-4035-92fc-932f4c22eb2f",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T08:51:43.213587+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "6bb8df0b-6e4c-40ae-9c07-7a77bf1b2ec5",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "11876bf8-b965-4209-900e-5e79b7a5fde9",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T09:03:59.154657+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "1ba7e111-9c0f-4035-92fc-932f4c22eb2f",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "86208c6a-377f-431f-86f3-280a87ecafb3",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T09:03:59.154731+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "11876bf8-b965-4209-900e-5e79b7a5fde9",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "5f199db3-13b9-4737-b64e-5c9e2f34eea4",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T15:52:46.425260+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "86208c6a-377f-431f-86f3-280a87ecafb3",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "6b9acef4-199e-4630-b720-4f08ea666bf2",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T15:52:46.425332+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "5f199db3-13b9-4737-b64e-5c9e2f34eea4",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "dbd3169d-cf76-464d-8ae1-87cdb3055034",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T16:25:37.381008+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "6b9acef4-199e-4630-b720-4f08ea666bf2",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "5d7da0d3-5a2e-4908-afde-90178d2c9e8b",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T16:25:37.381061+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "dbd3169d-cf76-464d-8ae1-87cdb3055034",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "4c89b053-17b4-4353-b10b-e7a870263c55",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T16:26:27.621076+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "5d7da0d3-5a2e-4908-afde-90178d2c9e8b",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "29953adc-82a2-4654-9c22-8ad17f8c6860",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T16:26:27.621123+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "4c89b053-17b4-4353-b10b-e7a870263c55",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "0a995f47-fe3e-49bf-a5fc-ee37d58700e2",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T16:26:50.130835+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "29953adc-82a2-4654-9c22-8ad17f8c6860",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "a5271966-3b36-4542-91ae-b8d27ab54f0e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T16:26:50.130917+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "0a995f47-fe3e-49bf-a5fc-ee37d58700e2",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "6c656ffd-1398-46f5-9ea2-fc1324304178",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T17:21:31.038193+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "a5271966-3b36-4542-91ae-b8d27ab54f0e",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "9a5843a3-44a9-495a-a19d-e87bc5923c1d",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T17:21:31.038248+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "6c656ffd-1398-46f5-9ea2-fc1324304178",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "49fb12ba-041c-4d3f-a614-cd03de0cc7d2",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T19:35:05.426192+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "9a5843a3-44a9-495a-a19d-e87bc5923c1d",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "1682a6e9-39e8-4b93-ba2c-4539380c282a",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T19:35:05.426241+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "49fb12ba-041c-4d3f-a614-cd03de0cc7d2",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "b587fcff-3af3-4f3f-9044-56a0237626d8",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-13T19:37:48.388251+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "1682a6e9-39e8-4b93-ba2c-4539380c282a",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "7fd00cba-83f7-431b-a7e1-6fa1f9e5ea87",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-13T19:37:48.388296+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "b587fcff-3af3-4f3f-9044-56a0237626d8",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "68420632-87cb-4007-87d6-71bddc67d9dd",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-16T18:10:17.472716+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "7fd00cba-83f7-431b-a7e1-6fa1f9e5ea87",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "6a01e500-c5a5-4a2c-b98e-11ad77d96fb3",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-16T18:10:17.472768+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "68420632-87cb-4007-87d6-71bddc67d9dd",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "0eb11fa1-ba32-4343-a241-708c6b6a4ef3",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-16T18:13:17.071215+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "6a01e500-c5a5-4a2c-b98e-11ad77d96fb3",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "f9f21a52-1358-422b-9856-343cd98c667e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-16T18:13:17.071262+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "0eb11fa1-ba32-4343-a241-708c6b6a4ef3",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "de247062-b53c-4a2b-b7dd-4281354787b1",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-16T18:13:46.085618+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "f9f21a52-1358-422b-9856-343cd98c667e",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "f1f48f98-8054-4868-9b54-458d2957b0b3",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-16T18:13:46.085673+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "de247062-b53c-4a2b-b7dd-4281354787b1",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "0a8ae5d6-04bd-4071-9732-ca414c8cbbb0",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-16T18:45:12.796934+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "f1f48f98-8054-4868-9b54-458d2957b0b3",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "78a13785-ed35-47ff-aa1d-143d1e49fa0b",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-16T18:45:12.796988+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "0a8ae5d6-04bd-4071-9732-ca414c8cbbb0",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "102eaa2a-6f7b-4161-82aa-36917c84ba91",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-16T18:50:45.937918+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "78a13785-ed35-47ff-aa1d-143d1e49fa0b",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "234e05a3-0f0d-4a73-bc50-c2e0f372f35e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-16T18:50:45.937963+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "102eaa2a-6f7b-4161-82aa-36917c84ba91",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "9b6d63ca-f82b-4091-a405-564c3fcf14b7",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-16T23:02:23.993589+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "234e05a3-0f0d-4a73-bc50-c2e0f372f35e",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "f574ddff-d633-4282-95c6-8c1de91082de",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-16T23:02:23.993752+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "9b6d63ca-f82b-4091-a405-564c3fcf14b7",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "61eaa910-d8cb-488f-97bf-29d0a64fbf3a",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-16T23:02:59.685441+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "f574ddff-d633-4282-95c6-8c1de91082de",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "5e45333a-5998-4ee9-98c1-b0d84856093c",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-16T23:02:59.685490+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "61eaa910-d8cb-488f-97bf-29d0a64fbf3a",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "cf6c3a45-8da6-479c-9d08-f697f0037605",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-18T22:44:43.308744+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "5e45333a-5998-4ee9-98c1-b0d84856093c",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "1b8259d1-14ad-4dc2-bcd1-eb6cb9b80a72",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-18T22:44:43.308787+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "cf6c3a45-8da6-479c-9d08-f697f0037605",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "1b5e4b31-29cf-49de-bc55-d05a016358df",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-18T22:45:50.786853+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "1b8259d1-14ad-4dc2-bcd1-eb6cb9b80a72",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "00d9e3a0-8af4-4c81-89ca-0699038ce9e1",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-18T22:45:50.786906+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "1b5e4b31-29cf-49de-bc55-d05a016358df",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "8bb7f430-9391-4482-a0cb-b62d31885aa3",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-18T23:00:02.672199+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "00d9e3a0-8af4-4c81-89ca-0699038ce9e1",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "05988fa4-f493-4b71-b90e-7785f9755b77",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-18T23:00:02.672250+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "8bb7f430-9391-4482-a0cb-b62d31885aa3",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "1b470e79-705e-427d-807d-eaf986b005eb",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-18T23:01:04.379092+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "05988fa4-f493-4b71-b90e-7785f9755b77",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "93f8aac0-abfa-4da2-a019-9973b631fb83",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-18T23:01:04.379141+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "1b470e79-705e-427d-807d-eaf986b005eb",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "f45d65e4-9032-42cb-ab2d-28aa4d19bb36",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-18T23:02:06.275443+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "93f8aac0-abfa-4da2-a019-9973b631fb83",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "ac44b065-a8fa-4b4f-b0e6-71c36906c37a",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-18T23:02:06.275495+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "f45d65e4-9032-42cb-ab2d-28aa4d19bb36",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "b1aae791-915b-4e42-b60c-39073b10f828",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-18T23:05:51.952099+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "ac44b065-a8fa-4b4f-b0e6-71c36906c37a",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "70eae2c3-5acb-4cb0-bafa-2c3a4db10908",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-18T23:05:51.952143+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "b1aae791-915b-4e42-b60c-39073b10f828",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "43d9ae9d-8fde-4a80-93cb-ab808a0c2be0",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-19T09:21:39.797524+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "70eae2c3-5acb-4cb0-bafa-2c3a4db10908",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "605b719f-d8fd-490d-a96d-a08d070cf277",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-19T09:21:39.797600+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "43d9ae9d-8fde-4a80-93cb-ab808a0c2be0",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "4be0e9fd-ab12-42fd-b857-28643bbf89f0",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-19T20:25:02.561028+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "605b719f-d8fd-490d-a96d-a08d070cf277",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "8ef8f8dc-69de-4e53-b2db-87b3e0d24774",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-19T20:25:02.561078+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "4be0e9fd-ab12-42fd-b857-28643bbf89f0",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "6e77c655-2417-48c7-bc71-fbf78c515bde",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-19T20:26:15.683345+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "8ef8f8dc-69de-4e53-b2db-87b3e0d24774",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "e30678c2-fd68-47af-84ee-56a3841b583e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-19T20:26:15.683397+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "6e77c655-2417-48c7-bc71-fbf78c515bde",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "e002d32c-6184-4e8f-b0fd-dd2b545eb3ab",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-19T20:29:41.107578+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "e30678c2-fd68-47af-84ee-56a3841b583e",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "779e9121-9c0c-4b9e-8d35-f93ccb7bfd40",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-19T20:29:41.107626+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "e002d32c-6184-4e8f-b0fd-dd2b545eb3ab",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "2ac4c651-4269-4c9b-998d-d595dad3190f",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-19T20:31:46.142449+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "779e9121-9c0c-4b9e-8d35-f93ccb7bfd40",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "d629400e-28fb-4029-a31d-13766aadf6b3",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-19T20:31:46.142503+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "2ac4c651-4269-4c9b-998d-d595dad3190f",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "10cf86be-046c-49ce-a0e1-c0311dc6aa54",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-19T20:33:55.273501+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "d629400e-28fb-4029-a31d-13766aadf6b3",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "c4365e70-51f9-4c0c-927f-3e1c7752a4bd",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-19T20:33:55.273544+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "10cf86be-046c-49ce-a0e1-c0311dc6aa54",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "04010bc1-d15b-4e72-9376-0dd01584069e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-19T20:35:57.095100+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "c4365e70-51f9-4c0c-927f-3e1c7752a4bd",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "01265e9e-f267-4fee-abf0-3fc48c1ff1d4",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-19T20:35:57.095144+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "04010bc1-d15b-4e72-9376-0dd01584069e",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "4aa70595-0c80-4962-9d24-49d295be0366",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-19T20:38:01.324139+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "01265e9e-f267-4fee-abf0-3fc48c1ff1d4",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "f10a5b31-5094-4b63-9acc-0e325cf1a5db",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-19T20:38:01.324193+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "4aa70595-0c80-4962-9d24-49d295be0366",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "8132263a-f464-4c87-8efe-93f232c35e4a",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-19T21:25:14.499796+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "f10a5b31-5094-4b63-9acc-0e325cf1a5db",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "f33faaf9-f685-4afe-831b-ac07c997ede8",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-19T21:25:14.499845+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "8132263a-f464-4c87-8efe-93f232c35e4a",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "b91c8360-3db4-48b6-b86a-cbc09e25a6ad",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-19T21:44:08.766390+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "f33faaf9-f685-4afe-831b-ac07c997ede8",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "05758231-fc0b-41bb-8ed5-11c2f23dc5da",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-19T21:44:08.766435+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "b91c8360-3db4-48b6-b86a-cbc09e25a6ad",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "0a4c6206-5c11-4a26-b7ef-2bf42f0d50a5",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-19T21:45:50.699124+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "05758231-fc0b-41bb-8ed5-11c2f23dc5da",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "d4f03b3b-4d53-4119-ad74-163d7d7e46d7",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-19T21:45:50.699173+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "0a4c6206-5c11-4a26-b7ef-2bf42f0d50a5",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "df9fdde8-0cda-49eb-a4b5-d381783ee85a",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-19T21:47:07.744741+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "d4f03b3b-4d53-4119-ad74-163d7d7e46d7",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "4846840b-4d60-43c0-86e6-00745b484143",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-19T21:47:07.744787+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "df9fdde8-0cda-49eb-a4b5-d381783ee85a",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "8c60d037-b018-4d08-b788-2ff96b3dbbc1",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-19T23:16:38.304700+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "4846840b-4d60-43c0-86e6-00745b484143",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "b596607a-ff47-426f-b13d-e6d9d2aeeaa1",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-19T23:16:38.304747+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "8c60d037-b018-4d08-b788-2ff96b3dbbc1",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "9a5d0366-8259-456e-9143-df57a3005eff",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-21T18:32:46.634511+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "b596607a-ff47-426f-b13d-e6d9d2aeeaa1",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "120a6dd7-a5cc-4fde-84a1-9bcf2de0cc16",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-21T18:32:46.634579+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "9a5d0366-8259-456e-9143-df57a3005eff",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "d9eb4411-cb74-42ff-8f1b-0a0634cafc3e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-21T18:34:38.478777+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "120a6dd7-a5cc-4fde-84a1-9bcf2de0cc16",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "fd31634f-5bec-464d-afa2-7abd4d77518d",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-21T18:34:38.478853+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "d9eb4411-cb74-42ff-8f1b-0a0634cafc3e",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "b0db6269-9821-46d4-a564-7653ce402152",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-21T18:35:53.711754+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "fd31634f-5bec-464d-afa2-7abd4d77518d",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "b14d5f5c-a51b-4104-b0c7-7af2e3733786",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-21T18:35:53.711797+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "b0db6269-9821-46d4-a564-7653ce402152",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "005373e2-fa37-4737-9554-977196e93fd2",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-21T18:40:59.363136+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "b14d5f5c-a51b-4104-b0c7-7af2e3733786",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "7dcba926-13ab-4f17-87bf-5992dcbb6654",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-21T18:40:59.363192+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "005373e2-fa37-4737-9554-977196e93fd2",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "6aee245b-09c2-4ddb-aa8a-00e33d794f93",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-21T18:42:29.716875+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "7dcba926-13ab-4f17-87bf-5992dcbb6654",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "cfee3ad9-aa34-4411-9cd9-2dc5d5f640c6",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-21T18:42:29.716921+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "6aee245b-09c2-4ddb-aa8a-00e33d794f93",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "8a72e389-4db1-413b-8c43-aab4108aa67b",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-22T17:18:53.175557+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "cfee3ad9-aa34-4411-9cd9-2dc5d5f640c6",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "e9682090-3705-4d55-8d16-ac427a87fcba",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-22T17:18:53.175601+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "8a72e389-4db1-413b-8c43-aab4108aa67b",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "530922a5-8b64-4284-980c-f64339593e0c",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-22T22:19:39.975783+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "e9682090-3705-4d55-8d16-ac427a87fcba",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "c1093a05-13b1-4a12-b44a-7b61e3a99f8c",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-22T22:19:39.975839+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "530922a5-8b64-4284-980c-f64339593e0c",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "aeedc197-0368-4b1f-b18b-6c41a4ecf75b",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-22T22:23:56.191592+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "c1093a05-13b1-4a12-b44a-7b61e3a99f8c",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "b4388cc7-1a1d-448d-88be-f34f24d8c14d",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-22T22:23:56.191665+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "aeedc197-0368-4b1f-b18b-6c41a4ecf75b",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "6fadb2fc-11ad-46b7-990d-c8984c6ff9e3",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-23T22:39:21.660155+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "b4388cc7-1a1d-448d-88be-f34f24d8c14d",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "54b0a52c-2465-44e4-9274-a70e7e5c8ddf",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-23T22:39:21.660203+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "6fadb2fc-11ad-46b7-990d-c8984c6ff9e3",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "94c2166a-7a2f-481c-bd08-3c61eb59e6f2",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-23T22:42:19.796035+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "54b0a52c-2465-44e4-9274-a70e7e5c8ddf",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "ae7b22c3-8b82-4a18-b981-e9dd053784b8",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-23T22:42:19.796081+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "94c2166a-7a2f-481c-bd08-3c61eb59e6f2",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "45ef84e1-bdff-4a8f-a668-877f7a3625cb",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-23T22:47:35.750236+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "ae7b22c3-8b82-4a18-b981-e9dd053784b8",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "5341088e-8d4c-4fdc-b33a-68546d48b893",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-23T22:47:35.750280+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "45ef84e1-bdff-4a8f-a668-877f7a3625cb",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "b8f9cc16-078e-44c9-9074-2999d9ecd025",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-23T22:50:09.554689+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "5341088e-8d4c-4fdc-b33a-68546d48b893",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "e4b5410c-ea72-419f-8e2c-f500135f9e81",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-23T22:50:09.554740+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "b8f9cc16-078e-44c9-9074-2999d9ecd025",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "8e3452a7-8262-4438-b850-a98eeb21eb12",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-23T22:52:46.822966+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "e4b5410c-ea72-419f-8e2c-f500135f9e81",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "1a44aad7-9fe1-44a4-87db-1d5e92c405ac",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-23T22:52:46.823009+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "8e3452a7-8262-4438-b850-a98eeb21eb12",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "c514f592-c7c6-461b-84b7-94f2e1d1f90d",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-23T23:02:54.290472+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "1a44aad7-9fe1-44a4-87db-1d5e92c405ac",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "d8e65ab2-27ec-4464-92ba-2d47e3dcf1d1",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-23T23:02:54.290521+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "c514f592-c7c6-461b-84b7-94f2e1d1f90d",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "dfccd10c-6aa7-4ce7-8574-98989a0b49d3",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-24T00:40:41.920616+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "d8e65ab2-27ec-4464-92ba-2d47e3dcf1d1",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "284a343f-b47e-4f40-8ed2-4ecb20ab2aec",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-24T00:40:41.920663+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "dfccd10c-6aa7-4ce7-8574-98989a0b49d3",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "4dabb181-f15a-4903-a94f-f82eb6f95d8c",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-24T00:43:01.121973+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "284a343f-b47e-4f40-8ed2-4ecb20ab2aec",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "8a87ff41-0eca-421b-8604-f52803721606",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-24T00:43:01.122017+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "4dabb181-f15a-4903-a94f-f82eb6f95d8c",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "5bea1be2-4268-4171-bb12-850012f4a324",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-24T00:45:42.467166+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "8a87ff41-0eca-421b-8604-f52803721606",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "45d34ad9-8457-400f-93a1-aa16366ee755",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-24T00:45:42.467216+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "5bea1be2-4268-4171-bb12-850012f4a324",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "f448cdb2-b161-4396-961a-fa3c5a148876",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-24T00:50:59.800563+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "45d34ad9-8457-400f-93a1-aa16366ee755",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "67fe9cfb-ae67-4122-9fcc-f2583273f47e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-24T00:50:59.800606+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "f448cdb2-b161-4396-961a-fa3c5a148876",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "bfb4386a-47ca-4cc7-9e29-1886cc5ceae8",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-24T00:54:34.569144+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "67fe9cfb-ae67-4122-9fcc-f2583273f47e",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "dd1976dc-dd57-4c4a-b5bf-3627e652965d",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-24T00:54:34.569190+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "bfb4386a-47ca-4cc7-9e29-1886cc5ceae8",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "bfd1165f-3281-4687-8c33-9e91a23cc10e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-24T00:57:45.262510+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "dd1976dc-dd57-4c4a-b5bf-3627e652965d",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "b394d773-8ef4-4606-942b-bd0ef72e591c",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-24T00:57:45.262596+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "bfd1165f-3281-4687-8c33-9e91a23cc10e",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "718f6514-6341-42ee-a80d-1d5d6a51264e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-24T16:23:07.729880+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "b394d773-8ef4-4606-942b-bd0ef72e591c",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "404e3696-ed77-4cb3-84dc-1665530671fd",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-24T16:23:07.729932+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "718f6514-6341-42ee-a80d-1d5d6a51264e",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "30e0b402-8cbd-45bd-9173-77996acd998e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-24T16:42:04.589403+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "404e3696-ed77-4cb3-84dc-1665530671fd",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "36b4f41f-eefa-4c67-8418-9057657fcbab",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-24T16:42:04.589449+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "30e0b402-8cbd-45bd-9173-77996acd998e",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "615c5467-76e2-4fe3-bc98-7029bd80f3dc",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-25T15:03:52.516918+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "36b4f41f-eefa-4c67-8418-9057657fcbab",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "8a1f6167-b27b-4f2e-90db-c83081dc7c01",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-25T15:03:52.516965+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "615c5467-76e2-4fe3-bc98-7029bd80f3dc",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "6c583151-1ff2-4f72-93ac-8283940dfa07",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-25T15:08:21.355430+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "8a1f6167-b27b-4f2e-90db-c83081dc7c01",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "0adbdffa-b943-4258-a5fb-eed883823dc2",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-25T15:08:21.355483+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "6c583151-1ff2-4f72-93ac-8283940dfa07",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "9c900290-5787-4883-aec2-03d7f77e293b",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-25T15:37:07.168651+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "0adbdffa-b943-4258-a5fb-eed883823dc2",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "194dced6-b9f9-411b-aa7b-653428f26ed7",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-25T15:37:07.168698+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "9c900290-5787-4883-aec2-03d7f77e293b",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "c2fde389-9057-424e-ad81-fc8fa9caccc6",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-26T02:37:37.021011+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "194dced6-b9f9-411b-aa7b-653428f26ed7",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "237b0445-1ac8-4965-84e8-d93b9924b034",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-26T02:37:37.021065+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "c2fde389-9057-424e-ad81-fc8fa9caccc6",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "35cb8f29-d5ee-4117-a907-452ab916e07a",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-26T02:39:37.788907+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "237b0445-1ac8-4965-84e8-d93b9924b034",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "3348f281-dc5b-476f-ac4d-24befa999cb4",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-26T02:39:37.788961+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "35cb8f29-d5ee-4117-a907-452ab916e07a",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "4f5cf471-49e3-496d-9c47-33d16a115aef",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-26T02:41:58.660887+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "3348f281-dc5b-476f-ac4d-24befa999cb4",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "fa6a9f54-0148-4f69-b4ba-45737cbaa95e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-26T02:41:58.660942+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "4f5cf471-49e3-496d-9c47-33d16a115aef",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "0e5fd4e4-d38f-4d8b-9e24-111d8c55de24",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-26T02:43:03.457812+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "fa6a9f54-0148-4f69-b4ba-45737cbaa95e",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "813040b3-8522-454b-9062-08763e5262f9",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-26T02:43:03.457865+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "0e5fd4e4-d38f-4d8b-9e24-111d8c55de24",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "77100669-970b-42d6-ad3d-954cc80dfaf1",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-26T02:50:33.190680+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "813040b3-8522-454b-9062-08763e5262f9",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "27252047-e59c-4cae-b11d-56d9a70328dc",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-26T02:50:33.190738+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "77100669-970b-42d6-ad3d-954cc80dfaf1",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "80f1be92-5211-4ac1-8f0a-54f202f9fea6",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-26T02:53:16.108339+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "27252047-e59c-4cae-b11d-56d9a70328dc",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "e0009e70-62f5-4790-b614-0def3d9f19d5",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-26T02:53:16.108386+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "80f1be92-5211-4ac1-8f0a-54f202f9fea6",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "30249486-a8d6-4c33-b66f-63cc414eec15",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-26T02:58:49.194164+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "e0009e70-62f5-4790-b614-0def3d9f19d5",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "042d59c5-2b32-4011-9a3e-8c4b81c24e89",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-26T02:58:49.194208+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "30249486-a8d6-4c33-b66f-63cc414eec15",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "558b44aa-23dd-47a2-91d3-9fa030475628",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-26T03:02:04.187086+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "042d59c5-2b32-4011-9a3e-8c4b81c24e89",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "0a92f6f6-7a2a-4e98-92da-9f250c9ecd85",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-26T03:02:04.187139+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "558b44aa-23dd-47a2-91d3-9fa030475628",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "4c4eab8e-8f54-43e4-8d0f-36fd422e9bd0",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-27T01:44:29.489504+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "0a92f6f6-7a2a-4e98-92da-9f250c9ecd85",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "296be219-3d62-41e5-80b2-e97767513aa5",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-27T01:44:29.489551+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "4c4eab8e-8f54-43e4-8d0f-36fd422e9bd0",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "a210c7d1-cba5-4945-b463-c8869feac011",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-27T01:45:42.953447+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "296be219-3d62-41e5-80b2-e97767513aa5",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "c17041ea-34ab-45de-ad46-eb6ed0696b47",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-27T01:45:42.953497+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "a210c7d1-cba5-4945-b463-c8869feac011",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "0e4fce80-c20f-44b2-8432-626049632e4e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-27T06:25:57.927161+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "c17041ea-34ab-45de-ad46-eb6ed0696b47",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "8a6dbbdf-c168-410f-8717-eeb6d030ef3e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-27T06:25:57.927256+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "0e4fce80-c20f-44b2-8432-626049632e4e",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "446a227c-9c14-44b2-b195-7b030558c152",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-27T06:39:54.193654+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "8a6dbbdf-c168-410f-8717-eeb6d030ef3e",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "129166a9-dd40-4f76-b2e2-be91c07dd20e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-27T06:39:54.193749+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "446a227c-9c14-44b2-b195-7b030558c152",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "c24c087a-aa1f-43eb-86ee-04ad37c7b1c1",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-27T06:44:43.806500+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "129166a9-dd40-4f76-b2e2-be91c07dd20e",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "931e35de-2a42-4fa4-b85c-2c3d69762c7c",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-27T06:44:43.806549+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "c24c087a-aa1f-43eb-86ee-04ad37c7b1c1",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "0aefeacc-f977-4a20-96b1-b51aa6ecda91",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-28T01:11:20.080977+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "931e35de-2a42-4fa4-b85c-2c3d69762c7c",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "3ee57c72-e109-496a-a33e-ec7d52ded31c",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-28T01:11:20.081034+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "0aefeacc-f977-4a20-96b1-b51aa6ecda91",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "22a2f6f4-e78d-4dc4-b46d-6b596fbd7613",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-28T01:31:59.773018+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "3ee57c72-e109-496a-a33e-ec7d52ded31c",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "e48d729c-d94c-4967-824c-5a372a359309",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-28T01:31:59.773071+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "22a2f6f4-e78d-4dc4-b46d-6b596fbd7613",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "649920e4-3f77-4e37-8f56-b2cfb8bf2403",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-28T01:34:09.024906+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "e48d729c-d94c-4967-824c-5a372a359309",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "2e64fff8-aa6a-485a-b12f-3369793853c3",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-28T01:34:09.024956+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "649920e4-3f77-4e37-8f56-b2cfb8bf2403",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "4199a6d5-6126-445b-ab06-c331e83a15e6",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-04-30T22:32:44.306810+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "2e64fff8-aa6a-485a-b12f-3369793853c3",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "e2d83021-4144-4261-9c7e-1a90efab62ff",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-04-30T22:32:44.306917+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "4199a6d5-6126-445b-ab06-c331e83a15e6",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "06899a19-f2ac-4c08-96ea-206dee490421",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-01T06:19:20.180757+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "e2d83021-4144-4261-9c7e-1a90efab62ff",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "87dc9076-a918-4a47-b0c7-210aa67fcc30",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-01T06:19:20.180858+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "06899a19-f2ac-4c08-96ea-206dee490421",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "ab3a3706-ea7b-4e5a-853f-c6e3236dca01",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-02T18:34:52.905321+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "87dc9076-a918-4a47-b0c7-210aa67fcc30",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "529ae68b-46de-41dd-962d-cc96c4169fb0",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-02T18:34:52.905382+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "ab3a3706-ea7b-4e5a-853f-c6e3236dca01",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "4beaa78a-1993-46e8-8213-9f607621316c",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-02T18:38:55.787393+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "529ae68b-46de-41dd-962d-cc96c4169fb0",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "5c01e967-77c4-493e-bf09-0112f736a8c8",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-02T18:38:55.787493+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "4beaa78a-1993-46e8-8213-9f607621316c",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "587eda79-c204-4787-810f-26d6935c595e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-02T19:51:39.641932+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "5c01e967-77c4-493e-bf09-0112f736a8c8",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "d037936b-19d5-4b61-836c-c1564047f345",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-02T19:51:39.641996+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "587eda79-c204-4787-810f-26d6935c595e",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "f6583559-f79a-4410-a775-acdf105dfa0f",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-04T05:49:23.464581+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "d037936b-19d5-4b61-836c-c1564047f345",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "6493cf7b-42b0-4428-a34c-0aa1b2c50ac0",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-04T05:49:23.464625+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "f6583559-f79a-4410-a775-acdf105dfa0f",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "ff48b86d-de6f-4b3f-a5fa-98df5c5fbf66",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-05T18:41:25.489088+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "6493cf7b-42b0-4428-a34c-0aa1b2c50ac0",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "818ffd12-a0da-40a0-a656-9c0558d58fae",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-05T18:41:25.489136+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "ff48b86d-de6f-4b3f-a5fa-98df5c5fbf66",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "ee27a0a5-586a-4611-9cc2-090c68eb7b0c",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-05T18:47:44.505952+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "818ffd12-a0da-40a0-a656-9c0558d58fae",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "fc9cfe17-ff67-413a-ac61-2ec5c318543f",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-05T18:47:44.506004+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "ee27a0a5-586a-4611-9cc2-090c68eb7b0c",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "dd506619-0a31-40a2-8f85-faf8fe956e04",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-05T22:44:38.660104+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "fc9cfe17-ff67-413a-ac61-2ec5c318543f",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "b6c82086-2283-48ab-8710-96834067749a",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-05T22:44:38.660163+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "dd506619-0a31-40a2-8f85-faf8fe956e04",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "868e5f2d-ca99-421c-b77a-c6bc0a74ab9d",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-07T19:03:43.135293+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "b6c82086-2283-48ab-8710-96834067749a",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "e8c21638-b6cb-4e2b-8fdc-89c8210f1dde",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-07T19:03:43.135345+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "868e5f2d-ca99-421c-b77a-c6bc0a74ab9d",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "24458b66-00ed-4849-9af1-7df99b90dd1f",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-07T19:08:11.580102+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "e8c21638-b6cb-4e2b-8fdc-89c8210f1dde",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "81085021-638e-40c9-82a9-e63ff37d4981",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-07T19:08:11.580152+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "24458b66-00ed-4849-9af1-7df99b90dd1f",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "515f22c8-a378-4936-943c-6abdda6a0354",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-07T19:15:06.281980+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "81085021-638e-40c9-82a9-e63ff37d4981",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "c2b33283-c6c7-40b9-8cdc-4714c4c7faef",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-07T19:15:06.282029+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "515f22c8-a378-4936-943c-6abdda6a0354",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "ad481fef-f2a9-46bd-93f0-8b5576b79342",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-07T20:27:21.466185+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "c2b33283-c6c7-40b9-8cdc-4714c4c7faef",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "029d3d83-4eb6-418e-87de-66d49ea41366",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-07T20:27:21.466234+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "ad481fef-f2a9-46bd-93f0-8b5576b79342",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "28fe6105-c2ac-4667-89c9-c827efa8a477",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-07T20:35:08.220900+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "029d3d83-4eb6-418e-87de-66d49ea41366",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "25e59cb8-4279-4ab9-9d5f-9d027c0e2aac",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-07T20:35:08.220958+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "28fe6105-c2ac-4667-89c9-c827efa8a477",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "2ff38f25-c01c-4509-b1a5-94e641e7433d",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-07T20:39:39.287472+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "25e59cb8-4279-4ab9-9d5f-9d027c0e2aac",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "7215ad13-0968-47cb-b6fe-95d57b2e6736",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-07T20:39:39.287585+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "2ff38f25-c01c-4509-b1a5-94e641e7433d",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "a7cb9558-cf77-4465-b1c3-a69ec375db11",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-07T20:43:38.410498+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "7215ad13-0968-47cb-b6fe-95d57b2e6736",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "d9f2e5d4-9781-45e9-95b4-1516a2192112",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-07T20:43:38.410570+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "a7cb9558-cf77-4465-b1c3-a69ec375db11",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "d136dc96-ee61-4b6c-9035-c0808ee36d65",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-07T20:50:14.368316+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "d9f2e5d4-9781-45e9-95b4-1516a2192112",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "584224c8-2dcc-4988-920f-5201f59a7fa1",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-07T20:50:14.368370+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "d136dc96-ee61-4b6c-9035-c0808ee36d65",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "ec304a54-0260-4a1e-b104-5b338f7a35ee",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-07T20:56:58.207219+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "584224c8-2dcc-4988-920f-5201f59a7fa1",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "c31a63f9-52bd-495e-a247-1e67f2bfde3e",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-07T20:56:58.207271+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "ec304a54-0260-4a1e-b104-5b338f7a35ee",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "832386f9-9e94-4fb9-8746-fd02990afb3f",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-07T21:01:07.921198+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "c31a63f9-52bd-495e-a247-1e67f2bfde3e",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "aaa603ea-fdc4-4c67-bec0-f5de76c04a33",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-07T21:01:07.921245+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "832386f9-9e94-4fb9-8746-fd02990afb3f",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "7367de62-4591-4df7-99c5-606e5b9a1a8f",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-07T21:06:57.343988+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "aaa603ea-fdc4-4c67-bec0-f5de76c04a33",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "3fb2403d-1b54-40f0-97bc-181f868d8af0",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-07T21:06:57.344055+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "7367de62-4591-4df7-99c5-606e5b9a1a8f",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "b59d1c96-7046-412b-a007-9dadc2ea1ba9",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-07T21:13:53.197880+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "3fb2403d-1b54-40f0-97bc-181f868d8af0",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "7d1c2a3f-b623-4b4e-a6cd-dbc40f4e4478",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-07T21:13:53.197956+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "b59d1c96-7046-412b-a007-9dadc2ea1ba9",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "2876246c-469b-4226-b20c-a50d28480fa3",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-07T21:52:54.489030+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "7d1c2a3f-b623-4b4e-a6cd-dbc40f4e4478",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "7f5113bf-abbc-415f-97d3-5df307b2d746",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-07T21:52:54.489088+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "2876246c-469b-4226-b20c-a50d28480fa3",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    },
+    {
+      "snapshot_id": "83704f68-136f-48be-9aca-f53e71046550",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A"
+      ],
+      "total_weight": 0.5,
+      "assessed_at": "2026-05-07T21:57:46.155177+00:00",
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "prior_snapshot_id": "7f5113bf-abbc-415f-97d3-5df307b2d746",
+      "new_gaps": [],
+      "weight_delta": -0.5,
+      "drift_detected": false
+    },
+    {
+      "snapshot_id": "3d821dcd-4457-48b1-8871-3cee7612b357",
+      "org_id": "org_s",
+      "workflow_name": "wf_s",
+      "gap_labels": [
+        "GAP_A",
+        "GAP_NEW"
+      ],
+      "total_weight": 1.0,
+      "assessed_at": "2026-05-07T21:57:46.155224+00:00",
+      "created_at": "2026-01-01T00:00:02+00:00",
+      "prior_snapshot_id": "83704f68-136f-48be-9aca-f53e71046550",
+      "new_gaps": [
+        "GAP_NEW"
+      ],
+      "weight_delta": 0.5,
+      "drift_detected": true
+    }
+  ]
+}

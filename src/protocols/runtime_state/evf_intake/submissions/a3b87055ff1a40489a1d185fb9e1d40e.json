@@ -1,0 +1,445 @@
+{
+  "submission_id": "a3b87055ff1a40489a1d185fb9e1d40e",
+  "schema_id": "evf-intake-v2-niti",
+  "submitted_by": "key:e0fbbb67-a864-4207-9472-eb414807be26@175961da-3f98-482a-ae36-84b0cc135424",
+  "data": {
+    "session": {
+      "session_organisation": "Northcrest Mutual Insurance plc (DEMO / SAMPLE)",
+      "session_primary_contact": "R. Sanderson, CEO; Dr. P. Achebe, CRO (SMF4); H. Yamamoto, CDO; F. Carmichael, Head of Compliance (SMF16)",
+      "session_role_title": "CEO / CRO / CDO / Head of Compliance",
+      "session_date_of_intake": "(sample, undated)",
+      "session_completed_by": "A. Kingsbury Barry",
+      "practitioner_name": "A. Kingsbury Barry",
+      "practitioner_email": "(sample, not provided in demo cohort)",
+      "session_reference": "NMI-EVF-001 (DEMO)",
+      "instrument_id": "evf-intake-v2-niti",
+      "instrument_version": "1.0",
+      "assessment_type": "initial",
+      "prequal_gate_passed": true,
+      "prequal_id": "PREQUAL-EVF-2026-04-DEMO-NMI"
+    },
+    "domains": [
+      {
+        "domain": "execution_boundary_ownership",
+        "risk_signal": "indicator_present",
+        "session_notes": "Mid-sized insurer with stronger external supervision than smaller cohorts. Internal Validation Function is a meaningful structural improvement on smaller-firm pattern. Same-entity boundary plus evidence pattern remains.",
+        "question_answers": {
+          "ebo_system_and_decision_type": "Northcrest Mutual owns the execution boundary across (1) underwriting decisions on personal lines (motor, home, contents, pet) supported by an AI underwriting platform deployed 2023, (2) claims decisions supported by AI fraud detection deployed 2024, (3) AI-assisted customer service deployed 2025, and (4) regulatory reporting (FCA RegData, Solvency UK QRTs). Personal lines underwriting AI is most material: ~3.2m policies in force, ~£420m GWP.",
+          "ebo_governance_auditor_alignment": "Layered. Internal Audit reports to Audit Committee chaired by non-executive director. Big Four external audit (annual). PRA supervision (CRR firm). FCA conduct supervision. Independent Customer Outcome Testing supplier provides quarterly fairness review. Internal Validation Function reviews AI underwriting models.",
+          "ebo_operator_controls_evidence": "Yes, with structural exceptions. Internal audit reports, model risk management documentation, FCA RegData submissions, Solvency UK ORSA. All firm-produced. External audit and Customer Outcome Testing supplier reports are externally produced under firm-engaged scope.",
+          "ebo_independent_inspection_authority": "Multiple. PRA under FSMA Part 9C has standing supervisory authority. FCA under Part 9A. Both can require documents, conduct s.166 skilled persons reviews. ICO under UK GDPR. FOS for individual complaints. Internal Validation Function provides above-floor (within-firm) review of AI models."
+        },
+        "priority_action": "Continue Internal Validation Function expansion. Map cross-system boundary explicitly with documented dependencies on vendor stack."
+      },
+      {
+        "domain": "incentive_alignment",
+        "risk_signal": "indicator_present",
+        "session_notes": "Insurance segment incentive geometry is segment-typical fee-and-loss-ratio inversion. SMCR + Consumer Duty + Internal Validation provide structural counter-pressure smaller cohorts lack.",
+        "question_answers": {
+          "ia_operator_benefit_mechanism": "Yes. Underwriting decisions affect loss ratio. Conservative AI (declines more, prices higher) reduces loss ratio but reduces top-line growth. Permissive AI grows top-line but risks loss ratio. Risk appetite set by Board; AI behaviour within appetite is commercial lever. Compliance architecture (Consumer Duty, fair value, PROD/ICOBS) designed to constrain AI where commercial optimisation would harm consumers.",
+          "ia_noncompliance_benefit_scenario": "Most material: pricing optimisation that produces material harm for vulnerable customer segments without surfacing in firm fairness metrics. Firm produces internal fairness metrics that are firm-defined; FCA Consumer Duty cross-cutting outcomes require firm to prove fair value but evidence is firm-produced.",
+          "ia_role_incentive_overlap": "Partial. CRO and CDO report to CEO; both have variable comp tied to firm performance. SMF16 Head of Compliance has direct Board access via Audit Committee. Internal Validation Function reports independently to Risk Committee. Pricing actuaries report via CFO with growth-oriented compensation. Mixed geometry; SMF personal accountability provides counter-pressure.",
+          "ia_governance_vs_revenue_conflict": "SMCR provides documented escalation (Conduct Rule 4 / SC2). Internal Validation Function has documented authority to block model deployment. Two instances in past 24 months where Validation concerns delayed model deployment by 4-8 weeks; both deployed with conditions. No instance escalated to FCA SUP 15."
+        },
+        "priority_action": "Document Consumer Duty fair value evidence pipeline. Insulate Internal Validation Function compensation from commercial pressure explicitly."
+      },
+      {
+        "domain": "adoption_pathway",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Comprehensive UK financial services regulatory perimeter. Firm operates a structured horizon-scanning function. Forward exposure on AI guidance evolution and PQC migration is recognised but partially integrated into operational compliance calendar.",
+        "question_answers": {
+          "ap_voluntary_or_mandated": "Mandated comprehensively. UK regime: FSMA, FCA Handbook (PRIN, COBS, ICOBS, PROD, SYSC, MAR), SMCR, Consumer Duty (PRIN 2A), MLR 2017, UK GDPR/DPA, NIS Regulations, Solvency UK, BCBS 239. EU regime via FSMA 2023 and direct application: EU AI Act not directly applicable post-Brexit but EU customers may be in scope. Voluntary: ISO 27001, NIST AI RMF (firm uses as reference).",
+          "ap_deadlines_passed": "No mandated deadlines currently in breach. Consumer Duty annual Board attestation filed. SMCR Certification cycle current. Solvency UK ORSA filed. Annual ICAAP and ILAAP filed. Most recent FCA s.166 review (operational resilience) concluded with limited findings, all remediated.",
+          "ap_unroutable_requirement": "Yes. PRA authorisation conditional on threshold conditions. Solvency UK capital requirements. SMCR Statements of Responsibility. FCA Consumer Duty annual attestation. Reinsurance requires external rating maintenance. FOS jurisdiction.",
+          "ap_mandate_timeline_position": "On track. Forward calendar: FCA AI guidance evolution, evolving Consumer Duty supervisory expectation, Operational Resilience review cycle, NCSC PQC migration timeline, FCA AI in financial services discussion (in progress).",
+          "ap_status_change_last_12mo": "Consumer Duty enforcement intensity increased. FCA published AI-related thematic findings. Solvency UK final reforms in force. NCSC PQC timeline updated. NIST FIPS 203/204/205 noted at vendor level."
+        },
+        "priority_action": "Maintain current cadence. Add NCSC PQC migration as discrete calendar item with milestone-level tracking."
+      },
+      {
+        "domain": "system_complexity",
+        "risk_signal": "indicator_present",
+        "session_notes": "Mid-cap complexity acknowledged in DORA-equivalent third-party register and ORSA but not modelled dynamically. Recent incident drove improvement in AI-specific monitoring.",
+        "question_answers": {
+          "sc_linearity_assumption": "Yes, structurally. Underwriting model deployment assumes pre-deployment validation predicts production behaviour. Consumer Duty outcome monitoring assumes outcome metrics summarise decision behaviour. ICAAP treats operational risk as additive.",
+          "sc_cross_system_interdependencies": "Yes, dense. AI underwriting decisions affect loss ratio affects capital adequacy affects Solvency UK position. AI fraud detection decisions affect claims handling time affects FOS complaints affects supervisory attention. AI customer service affects conduct outcome metrics affects Consumer Duty assessment. None modelled dynamically.",
+          "sc_unmodelled_dynamics": "Yes. Market regime changes affect portfolio risk metrics affect underwriting model calibration with multi-quarter lag. AI vendor model updates propagate through systems on vendor cycles, producing 30-90 day implementation lag.",
+          "sc_unexpected_outcome_history": "One material instance: 2024 AI underwriting model update produced unintended segment-level price drift affecting approximately 8,000 policyholders before detection at quarterly review. Customer remediation issued; FCA notified under SUP 15. No enforcement action followed. Internal post-incident analysis conducted; monitoring cadence improved."
+        },
+        "priority_action": "Build dynamic interdependency model across underwriting AI, fraud detection, customer service AI, and Solvency UK position. Operationalise post-incident analysis from 2024 incident."
+      },
+      {
+        "domain": "evidence_quality",
+        "risk_signal": "indicator_present",
+        "session_notes": "Stronger evidence base than smaller-firm cohorts due to Internal Validation Function and Customer Outcome Testing. Still structurally activity-centric outside specific outcome metrics.",
+        "question_answers": {
+          "eq_current_evidence_class": "Activity evidence dominates with structural exceptions. Specific recent artefact: 2025 Annual Compliance Monitoring Programme. Documents that 312 underwriting decisions reviewed, fraud detection accuracy at 94.2%, Consumer Duty outcomes within tolerance. Proves activities ran. Does not prove that decisions outside sample were correct.",
+          "eq_outcome_correctness_evidence": "Limited. Loss experience produces outcome correctness signal with multi-year lag and confounding. Customer Outcome Testing supplier provides closer-to-correctness evidence on quarterly basis but is firm-engaged and scope-bounded.",
+          "eq_falsification_scenarios_specified": "Limited. Internal Validation Function specifies model invalidity conditions for retired models. Live model invalidity conditions are not specified. CMP reports do not specify conditions under which sample would be invalidated. Solvency UK stress scenarios are stress, not falsification.",
+          "eq_pass_criteria_definer": "Mixed. SMCR and Consumer Duty externally defined. CMP thresholds firm-defined. Solvency UK technical provisions externally defined within Bank of England framework. AI model pass criteria vendor-defined and firm-validated.",
+          "eq_invalidated_artefact_history": "Yes. The 2024 AI underwriting incident retrospectively invalidated the pre-deployment validation report for that model release. Internal Validation Function re-baselined. Original report annotated, not formally retracted."
+        },
+        "priority_action": "Specify falsification conditions for live AI models. Have CMP pass criteria reviewed externally (s.166 voluntary scope)."
+      },
+      {
+        "domain": "adversarial_robustness",
+        "risk_signal": "indicator_present",
+        "session_notes": "Adversarial robustness stronger than smaller cohorts due to Internal Validation Function. Still segment-typical at the framework-level: gates exist but have not been adversarially tested under genuine incentive-inverted conditions.",
+        "question_answers": {
+          "ar_incentive_inverted_test_history": "No. PRA and FCA supervisory engagement operates under cooperative norms. s.166 reviews come with notice. Internal Audit and Internal Validation operate under cooperative scope. No incentive-inverted adversarial test conducted.",
+          "ar_bypass_scenarios_tested": "Limited. Annual external pen testing covers infrastructure. Operational resilience testing under FCA SS1/21 framework tests scenarios but is cooperative. AI model bypass testing (adversarial inputs, prompt injection on customer service AI) not formally conducted.",
+          "ar_audit_trail_tamper_evident": "Limited. Core systems audit logs vendor-controlled with firm administrative authority. AI model decision logs firm-controlled. No cryptographic chain of custody. External verification requires firm cooperation.",
+          "ar_surprise_evidence_pull_history": "Limited. FCA Dear CEO letters and supervisory information requests come with notice but with shorter response windows than smaller firms experience. Estimate: complete evidence package on 24 hours notice would require significant manual collation, particularly cross-system AI evidence.",
+          "ar_adversarial_test_designer": "Internal Validation Function designs model challenge scenarios but operates under firm-agreed scope. No truly external adversarial party has designed scenarios against firm AI deployment."
+        },
+        "priority_action": "Commission first incentive-inverted external adversarial test. Frame within FCA AI in financial services discussion paper trajectory."
+      },
+      {
+        "domain": "drift_and_continuous_validity",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Detection cadence more robust than smaller cohorts. Real-time AI model monitoring is a structural improvement on segment-typical periodic review.",
+        "question_answers": {
+          "dcv_assessment_cadence": "Multi-frequency layered. Continuous: AI model serving telemetry, fraud detection alerting, regulatory reporting flow. Daily: underwriting decision flow review. Weekly: Consumer Outcome Testing supplier review, claims handling KPI review. Monthly: Risk Committee, AI model performance review. Quarterly: CMP report, AI Validation review, Audit and Risk Assurance Committee. Annually: SMCR Certification, ICAAP, ILAAP, Consumer Duty attestation, ORSA. Triennially: external audit firm rotation.",
+          "dcv_change_since_last_assessment": "Last full annual cycle Q4 2025. Since then: AI underwriting model update (Q1 2026), one Customer Outcome Testing supplier transition, two SMF transitions including CFO departure, FCA Dear CEO letter on AI in pricing, NCSC PQC timeline update. Some changes triggered formal re-assessment; others operational.",
+          "dcv_realtime_drift_detection": "Partial. AI model performance monitoring (accuracy, calibration, fairness metrics) operates near-real-time. Consumer Outcome Testing provides weekly drift signal. SMCR Statement of Responsibility accuracy not continuously monitored.",
+          "dcv_regulatory_change_detection_time": "For headline changes: 7-30 days. Technical standards detail: 30-120 days. FCA Dear CEO letters and Consumer Duty supervisory communications: 1-7 days through compliance horizon-scanning. Vendor-side regulatory implementation: 60-180 days.",
+          "dcv_drift_discovery_history": "Yes. The 2024 AI underwriting incident is one example. Earlier: a 2023 internal review identified that model fairness metrics had drifted approximately 6 months before detection. Both instances triggered process improvements."
+        },
+        "priority_action": "Extend real-time AI model monitoring to SMCR Statement of Responsibility accuracy. Build cross-AI-system drift detection."
+      },
+      {
+        "domain": "gate_integrity_under_pressure",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Gate integrity stronger than smaller cohorts due to SMCR and Internal Validation. Below the threshold of formal Direction-type protection (which does not exist in private sector).",
+        "question_answers": {
+          "gip_gate_passed_under_pressure": "Firm declines to confirm a specific instance on the record. Head of Compliance acknowledges, generally, that month-end reporting deadlines and quarterly model release cycles produce time pressure. SMCR personal accountability provides counter-pressure. No documented gate-against-objection instance.",
+          "gip_external_escalation_path": "Limited. SMCR Conduct Rule 4 individual escalation. Head of Compliance has direct access to Audit and Risk Assurance Committee chair. FCA whistleblowing under FSMA s.131A. PRIN 11 obligation to deal with regulators openly. Practical use of external route would be career-defining.",
+          "gip_gate_reversion_protocol": "Limited. Internal Validation Function can flag retrospectively. AI model release gates have post-deployment monitoring that may trigger re-assessment. SMCR reattestation provides annual re-examination. For underwriting decisions and customer outcomes, no formal re-examination protocol absent identified harm.",
+          "gip_gatekeeper_protection": "Partial. SMCR codifies individual liability. SMF16 Head of Compliance has documented Audit Committee chair access. Compensation is firm-determined and not formally protected against revenue impact of held gates. Whistleblowing protections exist but are not routine gate-holding mechanism."
+        },
+        "priority_action": "Document gate-holding compensation insulation explicitly. Formalise Internal Validation Function authority in writing."
+      },
+      {
+        "domain": "legal_and_liability_exposure",
+        "risk_signal": "indicator_present",
+        "session_notes": "Forward exposure: SMCR plus Consumer Duty plus PQC trajectory creates a layered exposure that current legal posture has not comprehensively addressed.",
+        "question_answers": {
+          "lle_board_documented_knowledge": "Board (3 executive, 5 non-executive) receives quarterly risk report including AI model risk. Audit and Risk Assurance Committee (NED-chaired) receives detailed AI risk dashboard. Board has documented knowledge of activity-evidence pattern; has not received formal analysis classifying as governance gap relative to enforcement trajectory.",
+          "lle_personal_liability_instruments": "Yes, extensive. SMCR personal liability for SMF holders. FCA Conduct Rule 4 firm-wide. Consumer Duty individual SMCR accountability. UK NIS Regulations senior manager exposure. Insurance Distribution Directive transposition. Common law professional negligence. Bribery Act 2010. Fraud Act 2006.",
+          "lle_legal_opinion_on_defensibility": "Partial. Outside counsel has been engaged on Consumer Duty implementation and SMCR Statements of Responsibility. Specific AI-related legal trajectory review has not been commissioned. PI insurance current; AI-specific coverage is under negotiation.",
+          "lle_active_regulatory_actions": "None of immediately material concern currently disclosed. FCA supervisory engagement is current. Last s.166 closed with limited findings, remediated. No FOS upheld decisions in the period that triggered systemic review.",
+          "lle_pqc_mandate_exposure": "Partially assessed. Firm has FCA Operational Resilience framework with ICT vendor mapping. NCSC PQC timeline tracked. ICT vendor PQC trajectory partially mapped. Customer-facing encryption posture has not been mapped against post-quantum requirements as discrete exercise."
+        },
+        "priority_action": "Commission forward-trajectory legal review against SMCR + Consumer Duty + PQC migration trajectory."
+      },
+      {
+        "domain": "navigation_architecture",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Strongest navigation domain in cohort. UK financial services regulatory perimeter produces functional architecture for affected parties.",
+        "question_answers": {
+          "na_affected_party_infrastructure": "Mature. FCA DISP rules, FOS jurisdiction, FSCS cover. Firm operates Complaints Officer role within compliance. Customer Outcome Testing provides additional channel. EU AI Act Article 50 transparency not directly applicable but firm has voluntarily adopted disclosure that AI is used in underwriting decisions.",
+          "na_right_vs_capacity_gap": "Narrow for sophisticated customers (broker-introduced commercial customers). Broader for direct retail customers where capacity to challenge AI-specific decisions is limited. FOS infrastructure substantially closes the gap; firm bears FOS case fees and any redress.",
+          "na_contest_attempt_visibility": "Reasonable. Complaints Officer log under DISP. FOS-referred matters tracked. Customer Outcome Testing supplier provides additional signal on customer dissatisfaction. Internal informal complaints (not meeting DISP definition) logged where identified.",
+          "na_navigation_orientation": "Tilted toward person-oriented. DISP and Consumer Duty cross-cutting outcomes are person-oriented. Firm communications around decisions written for customer comprehension. Architecture is materially closer to person-oriented than smaller-cohort comparators."
+        },
+        "priority_action": "Continue current architecture. Extend AI-specific complaint handling to affected parties at remove (co-policyholders)."
+      },
+      {
+        "domain": "tdg",
+        "risk_signal": "indicator_present",
+        "session_notes": "Training data governance is strongest in this cohort due to Internal Validation Function. UK regulatory expectation under FCA Consumer Duty drives disclosure.\nIndustry pool data introduces systemic-bias risk that single-insurer training does not. Firm aware; Internal Validation monitors.\nLLM-based AI is the firm's most recent deployment and carries the most novel governance challenges.\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "tdg_provider_data_disclosure": "Vendor disclosed model trained on UK personal lines claims and policyholder data, supplemented with firm-specific historical data. Dataset composition disclosed in Internal Validation Function report. Demographic coverage disclosed.",
+          "tdg_bias_examination": "Yes. Internal Validation Function conducts annual fairness review against protected characteristics. Vendor provides quarterly demographic performance differential report. Methodology aligned with FCA Consumer Duty fair value expectations.",
+          "tdg_special_category_data": "Tool processes financial and personal data. Some categories may relate to health (life insurance, vehicle adapatations) and require Article 9 UK GDPR lawful basis. DPIA conducted.",
+          "tdg_dataset_documentation_accessible": "Yes. Internal Validation Function maintains documentation. Vendor training dataset partially documented under commercial confidentiality."
+        },
+        "priority_action": "Continue Internal Validation Function quarterly fairness review. Extend to industry-pool data origin examination."
+      },
+      {
+        "domain": "tdo",
+        "risk_signal": "indicator_present",
+        "session_notes": "Governance sign-off is mature and operationalised.\nGovernance pattern matches underwriting AI.\nDeployment recent (Q2 2025); governance pattern still stabilising.\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "tdo_annex_iv_documentation": "Not applicable to UK regulatory regime directly. Vendor maintains EU AI Act Annex IV equivalent for EU customer operations. Firm has access.",
+          "tdo_use_conditions_communicated": "Yes. Use conditions specified: UK personal lines, policy types in scope, age range, vehicle types. Firm internal usage policy enforces.",
+          "tdo_governance_sign_off": "Yes. Risk Committee sign-off on each major model release. Internal Validation Function review prior to release. Documented in committee minutes."
+        },
+        "priority_action": "Maintain current pattern. Document EU AI Act readiness for potential extraterritorial application."
+      },
+      {
+        "domain": "lca",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Logging cadence is mature. Cross-system pattern review operationalised through Internal Validation Function.\nLogging mature.\nLogging cadence is appropriate. LLM-specific monitoring is evolving (e.g. hallucination detection, prompt injection monitoring).\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "lca_required_data_elements": "Tool logs each underwriting decision with policy characteristics, recommendation, premium, and any human override. Firm-controlled.",
+          "lca_retention_and_access": "Logs retained 12 years (FCA record retention requirement). Firm controlled with vendor backup. Audit access documented in Internal Audit charter.",
+          "lca_review_process": "Quarterly Internal Validation review of decision logs. Customer Outcome Testing supplier weekly sample review. Annual fairness audit."
+        },
+        "priority_action": "Maintain current cadence. Continue cross-system pattern review."
+      },
+      {
+        "domain": "pdt",
+        "risk_signal": "indicator_present",
+        "session_notes": "Disclosure quality is strong relative to segment.\nDisclosure pattern matches underwriting AI.\nLLM-specific disclosure is evolving.\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "pdt_instructions_for_use": "Yes. Internal underwriting handbook covers AI tool use. Vendor IFU updated with major releases. Underwriter training current.",
+          "pdt_failure_mode_disclosure": "Partial. Vendor IFU lists known limitations. Specific failure modes by customer segment disclosed in Internal Validation reports but not in operational handbook.",
+          "pdt_automation_bias_disclosure": "Yes. Underwriter training includes explicit automation bias module. Override rate is monitored as a control."
+        },
+        "priority_action": "Add specific demographic differential failure mode to operational handbook."
+      },
+      {
+        "domain": "trc",
+        "risk_signal": "indicator_present",
+        "session_notes": "Testing and robustness disclosure is strongest in cohort. Adversarial testing remains the gap.\nTesting posture matches underwriting AI.\nLLM-specific testing posture is evolving with the broader industry.\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "trc_accuracy_metrics": "Yes. Vendor provides loss ratio prediction accuracy by segment. Internal Validation Function maintains independent metric set. Discrepancies investigated.",
+          "trc_adversarial_robustness_testing": "Limited. Internal Validation Function conducts model challenge but operates under firm scope. External adversarial testing not commissioned.",
+          "trc_ai_layer_cybersecurity": "ISO 27001 covers vendor stack. SOC 2 Type II for vendor. Firm operational resilience framework applies. AI-layer-specific cybersecurity not separately documented.",
+          "trc_performance_floor": "Yes. Loss ratio prediction accuracy floor specified; model would be flagged for re-validation if breached."
+        },
+        "priority_action": "Commission external adversarial testing of underwriting AI. Extend performance floor to fairness metrics."
+      },
+      {
+        "domain": "ail",
+        "risk_signal": "indicator_present",
+        "session_notes": "AI literacy posture stronger than smaller cohorts due to structured Internal Validation Function leadership and SMCR Certification framework. Forward exposure to EU AI Act Art 4 would be readily addressed but is not directly applicable to UK.",
+        "question_answers": {
+          "ail_role_specific_training": "Yes. AI literacy training is part of mandatory annual training for all client-facing and decision-supporting roles. Internal Validation Function leads tailored training for technical roles. Senior Managers receive AI-specific briefing as part of SMCR Certification.",
+          "ail_literacy_baseline_documented": "Yes. AI literacy baseline documented in HR training records. Annual refresh. Audit and Risk Assurance Committee receives annual AI literacy compliance report."
+        },
+        "priority_action": "Maintain current AI literacy baseline. Add LLM-specific module for customer service team."
+      },
+      {
+        "domain": "fria",
+        "risk_signal": "indicator_present",
+        "session_notes": "Voluntary FRIA-equivalent exercise positions firm ahead of UK regulatory requirement. EU AI Act extraterritorial implications for EU customers are tracked but firm's EU customer book is currently below threshold for EU AI Act applicability.",
+        "question_answers": {
+          "fria_applicability_confirmed": "not_required",
+          "fria_assessment_status": "draft",
+          "fria_decision_role": "recommendation",
+          "fria_assessment_conducted": "Partial. DPIA conducted for all AI systems. Customer Outcome Testing addresses some FRIA-equivalent concerns (fairness, vulnerability impact). EU AI Act Art 27 FRIA not directly applicable to UK insurer but voluntary FRIA-equivalent assessment has been initiated for the underwriting AI as a forward-looking exercise.",
+          "fria_affected_parties_informed": "Yes. Customers receive disclosure that AI is used in underwriting decisions (firm voluntarily adopted post-FCA discussion paper). Customers receive disclosure that AI may be used in claims investigation. Affected parties at remove (e.g. household co-policyholders) not separately informed.",
+          "fria_concern_escalation_path": "Yes. FCA DISP procedure with FOS escalation. Customer Service team trained to recognise AI-specific concerns and route appropriately. Internal Validation Function reviews patterns of AI-specific complaints.",
+          "fria_residual_risk_accepted": "accepted"
+        },
+        "priority_action": "Complete voluntary FRIA-equivalent assessment for underwriting AI. Position firm ahead of any future UK FRIA-equivalent regulation."
+      }
+    ],
+    "diagnostic": {
+      "practitioner_notes": "Practitioner NotesNorthcrest Mutual Insurance plc is a structurally typical UK mid-cap personal lines insurer operating under comprehensive UK financial services regulatory architecture (FSMA, SMCR, Consumer Duty, MLR, UK GDPR, NIS, Solvency UK).Strongest cluster: Navigation Architecture, Adoption Pathway, Drift Detection. Reflects mature FCA regulatory architecture and firm's investment in Internal Validation Function and Customer Outcome Testing.Weakest cluster: Adversarial Robustness, Legal Exposure (forward-trajectory), and AI tool sub-domains where vendor disclosure is below segment-best-practice. Customer service AI deployment is recent and carries most novel governance risk.FRIA equivalent voluntary work positions firm ahead of UK regulatory requirement. Forward exposure to EU AI Act extraterritorial application is tracked.Engagement disposition: Strong fit for OBEXGATE EVF + Adversarial Sufficiency programme with focus on adversarial testing of AI tools and forward-trajectory legal exposure. Recommend Audit and Risk Assurance Committee briefing as the first paid engagement.\nEnter response",
+      "recommended_next_steps": "Recommended Next Steps1. Commission first external incentive-inverted adversarial test of underwriting AI. Domain 6.2. Forward-trajectory legal review against SMCR + Consumer Duty + PQC migration. Domain 9.3. Customer service AI (LLM) firm-specific adversarial testing including prompt injection scenarios. Sub-domain TRC system 3.4. Complete voluntary FRIA-equivalent for underwriting AI. Domain 17.5. NCSC PQC migration plan with milestone-level tracking. Domain 9 / Domain 3.6. Address industry-pool data systemic bias risk for fraud detection AI. Sub-domain TDG system 2.Information contained is not legal advice, financial advice, or a guarantee of success.",
+      "domain_responses": [
+        {
+          "domain": "execution_boundary_ownership",
+          "risk_signal": "indicator_present",
+          "session_notes": "Mid-sized insurer with stronger external supervision than smaller cohorts. Internal Validation Function is a meaningful structural improvement on smaller-firm pattern. Same-entity boundary plus evidence pattern remains.",
+          "question_answers": {
+            "ebo_system_and_decision_type": "Northcrest Mutual owns the execution boundary across (1) underwriting decisions on personal lines (motor, home, contents, pet) supported by an AI underwriting platform deployed 2023, (2) claims decisions supported by AI fraud detection deployed 2024, (3) AI-assisted customer service deployed 2025, and (4) regulatory reporting (FCA RegData, Solvency UK QRTs). Personal lines underwriting AI is most material: ~3.2m policies in force, ~£420m GWP.",
+            "ebo_governance_auditor_alignment": "Layered. Internal Audit reports to Audit Committee chaired by non-executive director. Big Four external audit (annual). PRA supervision (CRR firm). FCA conduct supervision. Independent Customer Outcome Testing supplier provides quarterly fairness review. Internal Validation Function reviews AI underwriting models.",
+            "ebo_operator_controls_evidence": "Yes, with structural exceptions. Internal audit reports, model risk management documentation, FCA RegData submissions, Solvency UK ORSA. All firm-produced. External audit and Customer Outcome Testing supplier reports are externally produced under firm-engaged scope.",
+            "ebo_independent_inspection_authority": "Multiple. PRA under FSMA Part 9C has standing supervisory authority. FCA under Part 9A. Both can require documents, conduct s.166 skilled persons reviews. ICO under UK GDPR. FOS for individual complaints. Internal Validation Function provides above-floor (within-firm) review of AI models."
+          },
+          "priority_action": "Continue Internal Validation Function expansion. Map cross-system boundary explicitly with documented dependencies on vendor stack."
+        },
+        {
+          "domain": "incentive_alignment",
+          "risk_signal": "indicator_present",
+          "session_notes": "Insurance segment incentive geometry is segment-typical fee-and-loss-ratio inversion. SMCR + Consumer Duty + Internal Validation provide structural counter-pressure smaller cohorts lack.",
+          "question_answers": {
+            "ia_operator_benefit_mechanism": "Yes. Underwriting decisions affect loss ratio. Conservative AI (declines more, prices higher) reduces loss ratio but reduces top-line growth. Permissive AI grows top-line but risks loss ratio. Risk appetite set by Board; AI behaviour within appetite is commercial lever. Compliance architecture (Consumer Duty, fair value, PROD/ICOBS) designed to constrain AI where commercial optimisation would harm consumers.",
+            "ia_noncompliance_benefit_scenario": "Most material: pricing optimisation that produces material harm for vulnerable customer segments without surfacing in firm fairness metrics. Firm produces internal fairness metrics that are firm-defined; FCA Consumer Duty cross-cutting outcomes require firm to prove fair value but evidence is firm-produced.",
+            "ia_role_incentive_overlap": "Partial. CRO and CDO report to CEO; both have variable comp tied to firm performance. SMF16 Head of Compliance has direct Board access via Audit Committee. Internal Validation Function reports independently to Risk Committee. Pricing actuaries report via CFO with growth-oriented compensation. Mixed geometry; SMF personal accountability provides counter-pressure.",
+            "ia_governance_vs_revenue_conflict": "SMCR provides documented escalation (Conduct Rule 4 / SC2). Internal Validation Function has documented authority to block model deployment. Two instances in past 24 months where Validation concerns delayed model deployment by 4-8 weeks; both deployed with conditions. No instance escalated to FCA SUP 15."
+          },
+          "priority_action": "Document Consumer Duty fair value evidence pipeline. Insulate Internal Validation Function compensation from commercial pressure explicitly."
+        },
+        {
+          "domain": "adoption_pathway",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Comprehensive UK financial services regulatory perimeter. Firm operates a structured horizon-scanning function. Forward exposure on AI guidance evolution and PQC migration is recognised but partially integrated into operational compliance calendar.",
+          "question_answers": {
+            "ap_voluntary_or_mandated": "Mandated comprehensively. UK regime: FSMA, FCA Handbook (PRIN, COBS, ICOBS, PROD, SYSC, MAR), SMCR, Consumer Duty (PRIN 2A), MLR 2017, UK GDPR/DPA, NIS Regulations, Solvency UK, BCBS 239. EU regime via FSMA 2023 and direct application: EU AI Act not directly applicable post-Brexit but EU customers may be in scope. Voluntary: ISO 27001, NIST AI RMF (firm uses as reference).",
+            "ap_deadlines_passed": "No mandated deadlines currently in breach. Consumer Duty annual Board attestation filed. SMCR Certification cycle current. Solvency UK ORSA filed. Annual ICAAP and ILAAP filed. Most recent FCA s.166 review (operational resilience) concluded with limited findings, all remediated.",
+            "ap_unroutable_requirement": "Yes. PRA authorisation conditional on threshold conditions. Solvency UK capital requirements. SMCR Statements of Responsibility. FCA Consumer Duty annual attestation. Reinsurance requires external rating maintenance. FOS jurisdiction.",
+            "ap_mandate_timeline_position": "On track. Forward calendar: FCA AI guidance evolution, evolving Consumer Duty supervisory expectation, Operational Resilience review cycle, NCSC PQC migration timeline, FCA AI in financial services discussion (in progress).",
+            "ap_status_change_last_12mo": "Consumer Duty enforcement intensity increased. FCA published AI-related thematic findings. Solvency UK final reforms in force. NCSC PQC timeline updated. NIST FIPS 203/204/205 noted at vendor level."
+          },
+          "priority_action": "Maintain current cadence. Add NCSC PQC migration as discrete calendar item with milestone-level tracking."
+        },
+        {
+          "domain": "system_complexity",
+          "risk_signal": "indicator_present",
+          "session_notes": "Mid-cap complexity acknowledged in DORA-equivalent third-party register and ORSA but not modelled dynamically. Recent incident drove improvement in AI-specific monitoring.",
+          "question_answers": {
+            "sc_linearity_assumption": "Yes, structurally. Underwriting model deployment assumes pre-deployment validation predicts production behaviour. Consumer Duty outcome monitoring assumes outcome metrics summarise decision behaviour. ICAAP treats operational risk as additive.",
+            "sc_cross_system_interdependencies": "Yes, dense. AI underwriting decisions affect loss ratio affects capital adequacy affects Solvency UK position. AI fraud detection decisions affect claims handling time affects FOS complaints affects supervisory attention. AI customer service affects conduct outcome metrics affects Consumer Duty assessment. None modelled dynamically.",
+            "sc_unmodelled_dynamics": "Yes. Market regime changes affect portfolio risk metrics affect underwriting model calibration with multi-quarter lag. AI vendor model updates propagate through systems on vendor cycles, producing 30-90 day implementation lag.",
+            "sc_unexpected_outcome_history": "One material instance: 2024 AI underwriting model update produced unintended segment-level price drift affecting approximately 8,000 policyholders before detection at quarterly review. Customer remediation issued; FCA notified under SUP 15. No enforcement action followed. Internal post-incident analysis conducted; monitoring cadence improved."
+          },
+          "priority_action": "Build dynamic interdependency model across underwriting AI, fraud detection, customer service AI, and Solvency UK position. Operationalise post-incident analysis from 2024 incident."
+        },
+        {
+          "domain": "evidence_quality",
+          "risk_signal": "indicator_present",
+          "session_notes": "Stronger evidence base than smaller-firm cohorts due to Internal Validation Function and Customer Outcome Testing. Still structurally activity-centric outside specific outcome metrics.",
+          "question_answers": {
+            "eq_current_evidence_class": "Activity evidence dominates with structural exceptions. Specific recent artefact: 2025 Annual Compliance Monitoring Programme. Documents that 312 underwriting decisions reviewed, fraud detection accuracy at 94.2%, Consumer Duty outcomes within tolerance. Proves activities ran. Does not prove that decisions outside sample were correct.",
+            "eq_outcome_correctness_evidence": "Limited. Loss experience produces outcome correctness signal with multi-year lag and confounding. Customer Outcome Testing supplier provides closer-to-correctness evidence on quarterly basis but is firm-engaged and scope-bounded.",
+            "eq_falsification_scenarios_specified": "Limited. Internal Validation Function specifies model invalidity conditions for retired models. Live model invalidity conditions are not specified. CMP reports do not specify conditions under which sample would be invalidated. Solvency UK stress scenarios are stress, not falsification.",
+            "eq_pass_criteria_definer": "Mixed. SMCR and Consumer Duty externally defined. CMP thresholds firm-defined. Solvency UK technical provisions externally defined within Bank of England framework. AI model pass criteria vendor-defined and firm-validated.",
+            "eq_invalidated_artefact_history": "Yes. The 2024 AI underwriting incident retrospectively invalidated the pre-deployment validation report for that model release. Internal Validation Function re-baselined. Original report annotated, not formally retracted."
+          },
+          "priority_action": "Specify falsification conditions for live AI models. Have CMP pass criteria reviewed externally (s.166 voluntary scope)."
+        },
+        {
+          "domain": "adversarial_robustness",
+          "risk_signal": "indicator_present",
+          "session_notes": "Adversarial robustness stronger than smaller cohorts due to Internal Validation Function. Still segment-typical at the framework-level: gates exist but have not been adversarially tested under genuine incentive-inverted conditions.",
+          "question_answers": {
+            "ar_incentive_inverted_test_history": "No. PRA and FCA supervisory engagement operates under cooperative norms. s.166 reviews come with notice. Internal Audit and Internal Validation operate under cooperative scope. No incentive-inverted adversarial test conducted.",
+            "ar_bypass_scenarios_tested": "Limited. Annual external pen testing covers infrastructure. Operational resilience testing under FCA SS1/21 framework tests scenarios but is cooperative. AI model bypass testing (adversarial inputs, prompt injection on customer service AI) not formally conducted.",
+            "ar_audit_trail_tamper_evident": "Limited. Core systems audit logs vendor-controlled with firm administrative authority. AI model decision logs firm-controlled. No cryptographic chain of custody. External verification requires firm cooperation.",
+            "ar_surprise_evidence_pull_history": "Limited. FCA Dear CEO letters and supervisory information requests come with notice but with shorter response windows than smaller firms experience. Estimate: complete evidence package on 24 hours notice would require significant manual collation, particularly cross-system AI evidence.",
+            "ar_adversarial_test_designer": "Internal Validation Function designs model challenge scenarios but operates under firm-agreed scope. No truly external adversarial party has designed scenarios against firm AI deployment."
+          },
+          "priority_action": "Commission first incentive-inverted external adversarial test. Frame within FCA AI in financial services discussion paper trajectory."
+        },
+        {
+          "domain": "drift_and_continuous_validity",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Detection cadence more robust than smaller cohorts. Real-time AI model monitoring is a structural improvement on segment-typical periodic review.",
+          "question_answers": {
+            "dcv_assessment_cadence": "Multi-frequency layered. Continuous: AI model serving telemetry, fraud detection alerting, regulatory reporting flow. Daily: underwriting decision flow review. Weekly: Consumer Outcome Testing supplier review, claims handling KPI review. Monthly: Risk Committee, AI model performance review. Quarterly: CMP report, AI Validation review, Audit and Risk Assurance Committee. Annually: SMCR Certification, ICAAP, ILAAP, Consumer Duty attestation, ORSA. Triennially: external audit firm rotation.",
+            "dcv_change_since_last_assessment": "Last full annual cycle Q4 2025. Since then: AI underwriting model update (Q1 2026), one Customer Outcome Testing supplier transition, two SMF transitions including CFO departure, FCA Dear CEO letter on AI in pricing, NCSC PQC timeline update. Some changes triggered formal re-assessment; others operational.",
+            "dcv_realtime_drift_detection": "Partial. AI model performance monitoring (accuracy, calibration, fairness metrics) operates near-real-time. Consumer Outcome Testing provides weekly drift signal. SMCR Statement of Responsibility accuracy not continuously monitored.",
+            "dcv_regulatory_change_detection_time": "For headline changes: 7-30 days. Technical standards detail: 30-120 days. FCA Dear CEO letters and Consumer Duty supervisory communications: 1-7 days through compliance horizon-scanning. Vendor-side regulatory implementation: 60-180 days.",
+            "dcv_drift_discovery_history": "Yes. The 2024 AI underwriting incident is one example. Earlier: a 2023 internal review identified that model fairness metrics had drifted approximately 6 months before detection. Both instances triggered process improvements."
+          },
+          "priority_action": "Extend real-time AI model monitoring to SMCR Statement of Responsibility accuracy. Build cross-AI-system drift detection."
+        },
+        {
+          "domain": "gate_integrity_under_pressure",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Gate integrity stronger than smaller cohorts due to SMCR and Internal Validation. Below the threshold of formal Direction-type protection (which does not exist in private sector).",
+          "question_answers": {
+            "gip_gate_passed_under_pressure": "Firm declines to confirm a specific instance on the record. Head of Compliance acknowledges, generally, that month-end reporting deadlines and quarterly model release cycles produce time pressure. SMCR personal accountability provides counter-pressure. No documented gate-against-objection instance.",
+            "gip_external_escalation_path": "Limited. SMCR Conduct Rule 4 individual escalation. Head of Compliance has direct access to Audit and Risk Assurance Committee chair. FCA whistleblowing under FSMA s.131A. PRIN 11 obligation to deal with regulators openly. Practical use of external route would be career-defining.",
+            "gip_gate_reversion_protocol": "Limited. Internal Validation Function can flag retrospectively. AI model release gates have post-deployment monitoring that may trigger re-assessment. SMCR reattestation provides annual re-examination. For underwriting decisions and customer outcomes, no formal re-examination protocol absent identified harm.",
+            "gip_gatekeeper_protection": "Partial. SMCR codifies individual liability. SMF16 Head of Compliance has documented Audit Committee chair access. Compensation is firm-determined and not formally protected against revenue impact of held gates. Whistleblowing protections exist but are not routine gate-holding mechanism."
+          },
+          "priority_action": "Document gate-holding compensation insulation explicitly. Formalise Internal Validation Function authority in writing."
+        },
+        {
+          "domain": "legal_and_liability_exposure",
+          "risk_signal": "indicator_present",
+          "session_notes": "Forward exposure: SMCR plus Consumer Duty plus PQC trajectory creates a layered exposure that current legal posture has not comprehensively addressed.",
+          "question_answers": {
+            "lle_board_documented_knowledge": "Board (3 executive, 5 non-executive) receives quarterly risk report including AI model risk. Audit and Risk Assurance Committee (NED-chaired) receives detailed AI risk dashboard. Board has documented knowledge of activity-evidence pattern; has not received formal analysis classifying as governance gap relative to enforcement trajectory.",
+            "lle_personal_liability_instruments": "Yes, extensive. SMCR personal liability for SMF holders. FCA Conduct Rule 4 firm-wide. Consumer Duty individual SMCR accountability. UK NIS Regulations senior manager exposure. Insurance Distribution Directive transposition. Common law professional negligence. Bribery Act 2010. Fraud Act 2006.",
+            "lle_legal_opinion_on_defensibility": "Partial. Outside counsel has been engaged on Consumer Duty implementation and SMCR Statements of Responsibility. Specific AI-related legal trajectory review has not been commissioned. PI insurance current; AI-specific coverage is under negotiation.",
+            "lle_active_regulatory_actions": "None of immediately material concern currently disclosed. FCA supervisory engagement is current. Last s.166 closed with limited findings, remediated. No FOS upheld decisions in the period that triggered systemic review.",
+            "lle_pqc_mandate_exposure": "Partially assessed. Firm has FCA Operational Resilience framework with ICT vendor mapping. NCSC PQC timeline tracked. ICT vendor PQC trajectory partially mapped. Customer-facing encryption posture has not been mapped against post-quantum requirements as discrete exercise."
+          },
+          "priority_action": "Commission forward-trajectory legal review against SMCR + Consumer Duty + PQC migration trajectory."
+        },
+        {
+          "domain": "navigation_architecture",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Strongest navigation domain in cohort. UK financial services regulatory perimeter produces functional architecture for affected parties.",
+          "question_answers": {
+            "na_affected_party_infrastructure": "Mature. FCA DISP rules, FOS jurisdiction, FSCS cover. Firm operates Complaints Officer role within compliance. Customer Outcome Testing provides additional channel. EU AI Act Article 50 transparency not directly applicable but firm has voluntarily adopted disclosure that AI is used in underwriting decisions.",
+            "na_right_vs_capacity_gap": "Narrow for sophisticated customers (broker-introduced commercial customers). Broader for direct retail customers where capacity to challenge AI-specific decisions is limited. FOS infrastructure substantially closes the gap; firm bears FOS case fees and any redress.",
+            "na_contest_attempt_visibility": "Reasonable. Complaints Officer log under DISP. FOS-referred matters tracked. Customer Outcome Testing supplier provides additional signal on customer dissatisfaction. Internal informal complaints (not meeting DISP definition) logged where identified.",
+            "na_navigation_orientation": "Tilted toward person-oriented. DISP and Consumer Duty cross-cutting outcomes are person-oriented. Firm communications around decisions written for customer comprehension. Architecture is materially closer to person-oriented than smaller-cohort comparators."
+          },
+          "priority_action": "Continue current architecture. Extend AI-specific complaint handling to affected parties at remove (co-policyholders)."
+        },
+        {
+          "domain": "tdg",
+          "risk_signal": "indicator_present",
+          "session_notes": "Training data governance is strongest in this cohort due to Internal Validation Function. UK regulatory expectation under FCA Consumer Duty drives disclosure.\nIndustry pool data introduces systemic-bias risk that single-insurer training does not. Firm aware; Internal Validation monitors.\nLLM-based AI is the firm's most recent deployment and carries the most novel governance challenges.\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "tdg_provider_data_disclosure": "Vendor disclosed model trained on UK personal lines claims and policyholder data, supplemented with firm-specific historical data. Dataset composition disclosed in Internal Validation Function report. Demographic coverage disclosed.",
+            "tdg_bias_examination": "Yes. Internal Validation Function conducts annual fairness review against protected characteristics. Vendor provides quarterly demographic performance differential report. Methodology aligned with FCA Consumer Duty fair value expectations.",
+            "tdg_special_category_data": "Tool processes financial and personal data. Some categories may relate to health (life insurance, vehicle adapatations) and require Article 9 UK GDPR lawful basis. DPIA conducted.",
+            "tdg_dataset_documentation_accessible": "Yes. Internal Validation Function maintains documentation. Vendor training dataset partially documented under commercial confidentiality."
+          },
+          "priority_action": "Continue Internal Validation Function quarterly fairness review. Extend to industry-pool data origin examination."
+        },
+        {
+          "domain": "tdo",
+          "risk_signal": "indicator_present",
+          "session_notes": "Governance sign-off is mature and operationalised.\nGovernance pattern matches underwriting AI.\nDeployment recent (Q2 2025); governance pattern still stabilising.\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "tdo_annex_iv_documentation": "Not applicable to UK regulatory regime directly. Vendor maintains EU AI Act Annex IV equivalent for EU customer operations. Firm has access.",
+            "tdo_use_conditions_communicated": "Yes. Use conditions specified: UK personal lines, policy types in scope, age range, vehicle types. Firm internal usage policy enforces.",
+            "tdo_governance_sign_off": "Yes. Risk Committee sign-off on each major model release. Internal Validation Function review prior to release. Documented in committee minutes."
+          },
+          "priority_action": "Maintain current pattern. Document EU AI Act readiness for potential extraterritorial application."
+        },
+        {
+          "domain": "lca",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Logging cadence is mature. Cross-system pattern review operationalised through Internal Validation Function.\nLogging mature.\nLogging cadence is appropriate. LLM-specific monitoring is evolving (e.g. hallucination detection, prompt injection monitoring).\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "lca_required_data_elements": "Tool logs each underwriting decision with policy characteristics, recommendation, premium, and any human override. Firm-controlled.",
+            "lca_retention_and_access": "Logs retained 12 years (FCA record retention requirement). Firm controlled with vendor backup. Audit access documented in Internal Audit charter.",
+            "lca_review_process": "Quarterly Internal Validation review of decision logs. Customer Outcome Testing supplier weekly sample review. Annual fairness audit."
+          },
+          "priority_action": "Maintain current cadence. Continue cross-system pattern review."
+        },
+        {
+          "domain": "pdt",
+          "risk_signal": "indicator_present",
+          "session_notes": "Disclosure quality is strong relative to segment.\nDisclosure pattern matches underwriting AI.\nLLM-specific disclosure is evolving.\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "pdt_instructions_for_use": "Yes. Internal underwriting handbook covers AI tool use. Vendor IFU updated with major releases. Underwriter training current.",
+            "pdt_failure_mode_disclosure": "Partial. Vendor IFU lists known limitations. Specific failure modes by customer segment disclosed in Internal Validation reports but not in operational handbook.",
+            "pdt_automation_bias_disclosure": "Yes. Underwriter training includes explicit automation bias module. Override rate is monitored as a control."
+          },
+          "priority_action": "Add specific demographic differential failure mode to operational handbook."
+        },
+        {
+          "domain": "trc",
+          "risk_signal": "indicator_present",
+          "session_notes": "Testing and robustness disclosure is strongest in cohort. Adversarial testing remains the gap.\nTesting posture matches underwriting AI.\nLLM-specific testing posture is evolving with the broader industry.\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "trc_accuracy_metrics": "Yes. Vendor provides loss ratio prediction accuracy by segment. Internal Validation Function maintains independent metric set. Discrepancies investigated.",
+            "trc_adversarial_robustness_testing": "Limited. Internal Validation Function conducts model challenge but operates under firm scope. External adversarial testing not commissioned.",
+            "trc_ai_layer_cybersecurity": "ISO 27001 covers vendor stack. SOC 2 Type II for vendor. Firm operational resilience framework applies. AI-layer-specific cybersecurity not separately documented.",
+            "trc_performance_floor": "Yes. Loss ratio prediction accuracy floor specified; model would be flagged for re-validation if breached."
+          },
+          "priority_action": "Commission external adversarial testing of underwriting AI. Extend performance floor to fairness metrics."
+        },
+        {
+          "domain": "ail",
+          "risk_signal": "indicator_present",
+          "session_notes": "AI literacy posture stronger than smaller cohorts due to structured Internal Validation Function leadership and SMCR Certification framework. Forward exposure to EU AI Act Art 4 would be readily addressed but is not directly applicable to UK.",
+          "question_answers": {
+            "ail_role_specific_training": "Yes. AI literacy training is part of mandatory annual training for all client-facing and decision-supporting roles. Internal Validation Function leads tailored training for technical roles. Senior Managers receive AI-specific briefing as part of SMCR Certification.",
+            "ail_literacy_baseline_documented": "Yes. AI literacy baseline documented in HR training records. Annual refresh. Audit and Risk Assurance Committee receives annual AI literacy compliance report."
+          },
+          "priority_action": "Maintain current AI literacy baseline. Add LLM-specific module for customer service team."
+        },
+        {
+          "domain": "fria",
+          "risk_signal": "indicator_present",
+          "session_notes": "Voluntary FRIA-equivalent exercise positions firm ahead of UK regulatory requirement. EU AI Act extraterritorial implications for EU customers are tracked but firm's EU customer book is currently below threshold for EU AI Act applicability.",
+          "question_answers": {
+            "fria_applicability_confirmed": "not_required",
+            "fria_assessment_status": "draft",
+            "fria_decision_role": "recommendation",
+            "fria_assessment_conducted": "Partial. DPIA conducted for all AI systems. Customer Outcome Testing addresses some FRIA-equivalent concerns (fairness, vulnerability impact). EU AI Act Art 27 FRIA not directly applicable to UK insurer but voluntary FRIA-equivalent assessment has been initiated for the underwriting AI as a forward-looking exercise.",
+            "fria_affected_parties_informed": "Yes. Customers receive disclosure that AI is used in underwriting decisions (firm voluntarily adopted post-FCA discussion paper). Customers receive disclosure that AI may be used in claims investigation. Affected parties at remove (e.g. household co-policyholders) not separately informed.",
+            "fria_concern_escalation_path": "Yes. FCA DISP procedure with FOS escalation. Customer Service team trained to recognise AI-specific concerns and route appropriately. Internal Validation Function reviews patterns of AI-specific complaints.",
+            "fria_residual_risk_accepted": "accepted"
+          },
+          "priority_action": "Complete voluntary FRIA-equivalent assessment for underwriting AI. Position firm ahead of any future UK FRIA-equivalent regulation."
+        }
+      ]
+    }
+  },
+  "submitted_at": "2026-05-13T01:44:20.943552+00:00"
+}

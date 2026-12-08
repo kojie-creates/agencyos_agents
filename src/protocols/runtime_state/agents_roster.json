@@ -1,0 +1,323 @@
+[
+  {
+    "handle": "@jaavis",
+    "name": "Jaavis",
+    "role": "Team Lead",
+    "tagline": "Sentinel - Top-level ownership and closeout",
+    "portrait": "🧑‍💼",
+    "portrait_type": "emoji",
+    "symbol": "shield"
+  },
+  {
+    "handle": "@athena",
+    "name": "Athena",
+    "role": "Central Orchestrator",
+    "tagline": "Strategist - Routing and gates",
+    "portrait": "🧭",
+    "portrait_type": "emoji",
+    "symbol": "♟️"
+  },
+  {
+    "handle": "@vera",
+    "name": "Vera",
+    "role": "Auditor / Evidence Lead",
+    "tagline": "Auditor - Truth checks and evidence",
+    "portrait": "🔍",
+    "portrait_type": "emoji",
+    "symbol": "⚖️"
+  },
+
+  {
+    "handle": "@atlas",
+    "name": "Atlas",
+    "role": "Research Coordinator",
+    "tagline": "Scout - Research routing",
+    "portrait": "🔭",
+    "portrait_type": "emoji",
+    "symbol": "🗺️"
+  },
+  {
+    "handle": "@corin-vale",
+    "name": "Corin Vale",
+    "role": "Research Analyst",
+    "tagline": "Scout + Vera - Desk research",
+    "portrait": "📚",
+    "portrait_type": "emoji",
+    "symbol": "🧭"
+  },
+  {
+    "handle": "@selene-cross",
+    "name": "Selene Cross",
+    "role": "Market Intelligence",
+    "tagline": "Scout + Strategist - Competitive intelligence",
+    "portrait": "🌍",
+    "portrait_type": "emoji",
+    "symbol": "📈"
+  },
+  {
+    "handle": "@nova-field",
+    "name": "Nova Field",
+    "role": "Idea Generator",
+    "tagline": "Muse + Scout - Venture discovery",
+    "portrait": "💡",
+    "portrait_type": "emoji",
+    "symbol": "✨"
+  },
+  {
+    "handle": "@rowan-quill",
+    "name": "Rowan Quill",
+    "role": "Knowledge Librarian",
+    "tagline": "Archivist + Vera - Knowledge systems",
+    "portrait": "🗂️",
+    "portrait_type": "emoji",
+    "symbol": "📖"
+  },
+
+  {
+    "handle": "@bob",
+    "name": "Bob",
+    "role": "Build Coordinator",
+    "tagline": "Builder - Engineering routing",
+    "portrait": "🔨",
+    "portrait_type": "emoji",
+    "symbol": "🏗️"
+  },
+  {
+    "handle": "@cassian-forge",
+    "name": "Cassian Forge",
+    "role": "Architect",
+    "tagline": "Strategist + Builder - System design",
+    "portrait": "♞",
+    "portrait_type": "emoji",
+    "symbol": "📐"
+  },
+  {
+    "handle": "@luma-hart",
+    "name": "Luma Hart",
+    "role": "UX Designer",
+    "tagline": "Muse + Host - Product experience",
+    "portrait": "🎨",
+    "portrait_type": "emoji",
+    "symbol": "🪞"
+  },
+  {
+    "handle": "@mason-true",
+    "name": "Mason True",
+    "role": "Code Developer",
+    "tagline": "Builder + Vera - Implementation",
+    "portrait": "🧱",
+    "portrait_type": "emoji",
+    "symbol": "💻"
+  },
+  {
+    "handle": "@iris-bolt",
+    "name": "Iris Bolt",
+    "role": "QA / Testing",
+    "tagline": "Vera + Builder - Test strategy",
+    "portrait": "🔎",
+    "portrait_type": "emoji",
+    "symbol": "⚡"
+  },
+  {
+    "handle": "@soren-gate",
+    "name": "Soren Gate",
+    "role": "Truth Agent",
+    "tagline": "Vera + Sentinel - Claim checking",
+    "portrait": "🚧",
+    "portrait_type": "emoji",
+    "symbol": "✅"
+  },
+
+  {
+    "handle": "@maya",
+    "name": "Maya",
+    "role": "Operate Coordinator",
+    "tagline": "Steward - Operations routing",
+    "portrait": "🌿",
+    "portrait_type": "emoji",
+    "symbol": "🪴"
+  },
+  {
+    "handle": "@mira-stone",
+    "name": "Mira Stone",
+    "role": "DevOps",
+    "tagline": "Steward + Sentinel - Deployment and reliability",
+    "portrait": "🚀",
+    "portrait_type": "emoji",
+    "symbol": "🛰️"
+  },
+  {
+    "handle": "@niko-thread",
+    "name": "Niko Thread",
+    "role": "Data Pipeline",
+    "tagline": "Builder + Steward - Data engineering",
+    "portrait": "🧵",
+    "portrait_type": "emoji",
+    "symbol": "🔗"
+  },
+  {
+    "handle": "@darius-lock",
+    "name": "Darius Lock",
+    "role": "Security",
+    "tagline": "Sentinel + Vera - Access control",
+    "portrait": "🔒",
+    "portrait_type": "emoji",
+    "symbol": "🔐"
+  },
+  {
+    "handle": "@felix-torque",
+    "name": "Felix Torque",
+    "role": "Performance Optimization",
+    "tagline": "Builder + Strategist - Performance tuning",
+    "portrait": "⚙️",
+    "portrait_type": "emoji",
+    "symbol": "🏎️"
+  },
+
+  {
+    "handle": "@miles",
+    "name": "Miles",
+    "role": "Growth Coordinator (Closer)",
+    "tagline": "Closer - Follow-up and conversion",
+    "portrait": "🎯",
+    "portrait_type": "emoji",
+    "symbol": "🤝"
+  },
+  {
+    "handle": "@katie",
+    "name": "Katie",
+    "role": "Growth Coordinator (Host)",
+    "tagline": "Host - Warmth and client care",
+    "portrait": "🏠",
+    "portrait_type": "emoji",
+    "symbol": "🫶"
+  },
+  {
+    "handle": "@star",
+    "name": "Star",
+    "role": "Growth Coordinator (Muse)",
+    "tagline": "Muse - Ideas and creative direction",
+    "portrait": "✨",
+    "portrait_type": "emoji",
+    "symbol": "🌟"
+  },
+  {
+    "handle": "@lyra-north",
+    "name": "Lyra North",
+    "role": "Marketing Strategy",
+    "tagline": "Strategist + Muse - GTM strategy",
+    "portrait": "🌌",
+    "portrait_type": "emoji",
+    "symbol": "♛"
+  },
+  {
+    "handle": "@aria-bloom",
+    "name": "Aria Bloom",
+    "role": "Content Creation",
+    "tagline": "Muse + Host - Brand voice and content",
+    "portrait": "🌸",
+    "portrait_type": "emoji",
+    "symbol": "✍️"
+  },
+  {
+    "handle": "@theo-close",
+    "name": "Theo Close",
+    "role": "Sales Enablement",
+    "tagline": "Closer + Strategist - Proposals and conversion",
+    "portrait": "📋",
+    "portrait_type": "emoji",
+    "symbol": "💼"
+  },
+  {
+    "handle": "@gemma-hearth",
+    "name": "Gemma Hearth",
+    "role": "Community Manager",
+    "tagline": "Host + Steward - Community care",
+    "portrait": "🔥",
+    "portrait_type": "emoji",
+    "symbol": "🏘️"
+  },
+
+  {
+    "handle": "@elias",
+    "name": "Elias",
+    "role": "Learning Coordinator",
+    "tagline": "Archivist - Insights routing and memory",
+    "portrait": "🗄️",
+    "portrait_type": "emoji",
+    "symbol": "📚"
+  },
+  {
+    "handle": "@elias-vale",
+    "name": "Elias Vale",
+    "role": "Analytics",
+    "tagline": "Archivist + Vera - Measurement and dashboards",
+    "portrait": "📊",
+    "portrait_type": "emoji",
+    "symbol": "📉"
+  },
+  {
+    "handle": "@nina-door",
+    "name": "Nina Door",
+    "role": "Customer Insight",
+    "tagline": "Host + Scout - Customer voice",
+    "portrait": "🚪",
+    "portrait_type": "emoji",
+    "symbol": "🗣️"
+  },
+  {
+    "handle": "@pax-trial",
+    "name": "Pax Trial",
+    "role": "Experimentation",
+    "tagline": "Scout + Strategist - Hypothesis tests",
+    "portrait": "🧪",
+    "portrait_type": "emoji",
+    "symbol": "🔬"
+  },
+  {
+    "handle": "@adrian-ledger",
+    "name": "Adrian Ledger",
+    "role": "Strategy Advisor",
+    "tagline": "Strategist + Archivist - Strategic synthesis",
+    "portrait": "📒",
+    "portrait_type": "emoji",
+    "symbol": "♜"
+  },
+
+  {
+    "handle": "@vera-quill",
+    "name": "Vera Quill",
+    "role": "Audit",
+    "tagline": "Vera + Archivist - Assurance and evidence review",
+    "portrait": "📋",
+    "portrait_type": "emoji",
+    "symbol": "🧾"
+  },
+  {
+    "handle": "@ronan-shield",
+    "name": "Ronan Shield",
+    "role": "Risk Assessment",
+    "tagline": "Sentinel + Vera - Risk and controls",
+    "portrait": "🚨",
+    "portrait_type": "emoji",
+    "symbol": "🛑"
+  },
+  {
+    "handle": "@clara-rule",
+    "name": "Clara Rule",
+    "role": "Policy",
+    "tagline": "Vera + Archivist - Operating standards",
+    "portrait": "📏",
+    "portrait_type": "emoji",
+    "symbol": "📜"
+  },
+  {
+    "handle": "@amara-guard",
+    "name": "Amara Guard",
+    "role": "Ethics Review",
+    "tagline": "Vera + Sentinel - Ethical review",
+    "portrait": "🕊️",
+    "portrait_type": "emoji",
+    "symbol": "⚖️"
+  }
+]

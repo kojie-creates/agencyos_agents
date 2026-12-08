@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InnerLight OS — Governance Architecture Blueprint</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #07090f;
+    --grid:     rgba(30, 160, 255, 0.055);
+    --line:     rgba(30, 160, 255, 0.20);
+    --line-dim: rgba(30, 160, 255, 0.09);
+    --accent:   #1ea0ff;
+    --accent2:  #00e5c0;
+    --amber:    #f0a030;
+    --text:     #c8d8e8;
+    --text-mid: #7a9ab0;
+    --text-dim: #3a5060;
+    --surface:  #0c1018;
+    --mono:     'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    min-height: 100vh;
+  }
+
+  body {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 36px 36px;
+    padding: 40px 24px 80px;
+  }
+
+  .canvas { max-width: 960px; margin: 0 auto; }
+
+  /* ── Header ── */
+  .header {
+    border: 1px solid var(--line);
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: start;
+    background: var(--surface);
+  }
+  .bp-tag {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .title { font-size: 18px; font-weight: 500; color: #fff; letter-spacing: 0.06em; }
+  .subtitle { font-size: 10px; color: var(--text-dim); margin-top: 5px; letter-spacing: 0.12em; }
+  .meta { text-align: right; font-size: 10px; color: var(--text-dim); line-height: 2; letter-spacing: 0.08em; }
+  .meta span { color: var(--text-mid); }
+
+  /* ── Core Invariant ── */
+  .invariant {
+    border-left: 3px solid var(--accent2);
+    background: rgba(0,229,192,0.04);
+    padding: 14px 20px;
+    margin-bottom: 40px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .inv-id { font-size: 9px; color: var(--accent2); letter-spacing: 0.2em; white-space: nowrap; padding-top: 2px; }
+  .inv-text { font-size: 11px; color: #fff; line-height: 1.7; font-weight: 300; }
+  .inv-text em { color: var(--accent2); font-style: normal; font-weight: 500; }
+
+  /* ── Section label ── */
+  .sec-label {
+    font-size: 9px; letter-spacing: 0.22em; color: var(--accent);
+    text-transform: uppercase; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sec-label::after { content:''; flex:1; height:1px; background: var(--line-dim); }
+
+  /* ── Central hub ── */
+  .hub-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  /* Six dimensions radial layout */
+  .radial {
+    position: relative;
+    width: 680px;
+    height: 680px;
+    margin: 0 auto;
+  }
+
+  /* Center core */
+  .core {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    border: 1px solid var(--accent);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 10;
+  }
+  .core-label {
+    font-size: 8px; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 8px; text-transform: uppercase;
+  }
+  .core-name { font-size: 13px; font-weight: 500; color: #fff; letter-spacing: 0.05em; line-height: 1.3; }
+  .core-sub { font-size: 9px; color: var(--text-dim); margin-top: 6px; line-height: 1.5; letter-spacing: 0.05em; }
+  .core-badge {
+    margin-top: 10px;
+    font-size: 9px;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    border: 1px solid var(--accent2);
+    padding: 3px 8px;
+  }
+
+  /* SVG connector lines */
+  .connector-svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Dimension cards — positioned absolutely around center */
+  .dim-card {
+    position: absolute;
+    width: 168px;
+    border: 1px solid var(--line-dim);
+    background: var(--surface);
+    padding: 14px;
+    z-index: 5;
+    transition: border-color 0.2s;
+  }
+  .dim-card:hover { border-color: var(--accent); }
+
+  .dim-num { font-size: 8px; color: var(--text-dim); letter-spacing: 0.2em; margin-bottom: 5px; }
+  .dim-name { font-size: 11px; font-weight: 500; color: var(--accent); letter-spacing: 0.03em; margin-bottom: 8px; line-height: 1.3; }
+  .dim-desc { font-size: 9px; color: var(--text-mid); line-height: 1.55; font-weight: 300; }
+  .dim-status {
+    margin-top: 8px;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    color: var(--accent2);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .dim-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--accent2); flex-shrink: 0;
+  }
+  .dim-ref { margin-top: 4px; font-size: 8px; color: var(--text-dim); letter-spacing: 0.08em; }
+
+  /* Card positions — 6 around a circle, r≈230px from center (340,340) */
+  /* top-center:     340-84=256,  340-230-80=30   → (256, 30)   */
+  /* top-right:      340+130=470, 340-180-80=80   → (470, 80)   */
+  /* bottom-right:   340+130=470, 340+165=505     → (470, 505)  */
+  /* bottom-center:  340-84=256,  340+230=570     → (256, 570)  */
+  /* bottom-left:    340-300=40,  340+165=505     → (40, 505)   */
+  /* top-left:       340-300=40,  340-180-80=80   → (40, 80)    */
+  .d1 { top:  22px; left: 254px; }
+  .d2 { top:  72px; left: 474px; }
+  .d3 { top: 498px; left: 474px; }
+  .d4 { top: 562px; left: 254px; }
+  .d5 { top: 498px; left:  36px; }
+  .d6 { top:  72px; left:  36px; }
+
+  /* ── Trust basis ── */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line-dim);
+    border: 1px solid var(--line-dim);
+    margin-bottom: 40px;
+  }
+  .trust-cell {
+    background: var(--surface);
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .trust-num {
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 24px;
+  }
+  .trust-body {}
+  .trust-claim { font-size: 11px; font-weight: 500; color: #fff; margin-bottom: 4px; letter-spacing: 0.02em; }
+  .trust-detail { font-size: 10px; color: var(--text-mid); line-height: 1.5; font-weight: 300; }
+
+  /* ── Numbers bar ── */
+  .numbers-bar {
+    display: flex;
+    gap: 1px;
+    background: var(--line-dim);
+    border: 1px solid var(--line-dim);
+    margin-bottom: 40px;
+  }
+  .num-cell {
+    flex: 1;
+    background: var(--surface);
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .num-val { font-size: 22px; font-weight: 300; color: var(--accent2); letter-spacing: -0.02em; }
+  .num-label { font-size: 9px; color: var(--text-dim); letter-spacing: 0.12em; margin-top: 5px; text-transform: uppercase; }
+
+  /* ── State transition ── */
+  .transition-row {
+    border: 1px solid var(--line-dim);
+    background: var(--surface);
+    padding: 18px 20px;
+    margin-bottom: 40px;
+  }
+  .transition-flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .t-node {
+    font-size: 10px;
+    color: var(--text-mid);
+    padding: 6px 12px;
+    border: 1px solid var(--line-dim);
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+  .t-node.active { border-color: var(--accent); color: var(--accent); }
+  .t-node.terminal { border-color: var(--accent2); color: var(--accent2); }
+  .t-node.reject { border-color: #ff4455; color: #ff4455; }
+  .t-arrow {
+    font-size: 10px;
+    color: var(--line);
+    padding: 0 6px;
+  }
+  .t-label {
+    font-size: 8px; color: var(--text-dim); letter-spacing: 0.15em; margin-bottom: 10px;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    border-top: 1px solid var(--line-dim);
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+  .footer-mark { color: var(--accent); }
+
+  @media (max-width: 720px) {
+    .radial { width: 100%; height: auto; display: flex; flex-direction: column; gap: 8px; position: static; }
+    .dim-card { position: static; width: 100%; }
+    .core { position: static; width: 100%; height: auto; padding: 20px; margin-bottom: 8px; transform: none; }
+    .connector-svg { display: none; }
+    .trust-grid { grid-template-columns: 1fr; }
+    .numbers-bar { flex-wrap: wrap; }
+    .num-cell { min-width: 140px; }
+    .header { grid-template-columns: 1fr; }
+    .meta { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div class="bp-tag">Architecture Blueprint · Governance Layer · Rev 1</div>
+      <div class="title">INNERLIGHT OS</div>
+      <div class="subtitle">SIX-DIMENSION GOVERNANCE ARCHITECTURE · WQ-136 CLOSURE PROOF</div>
+    </div>
+    <div class="meta">
+      DATE <span>2026-04-07</span><br>
+      STATUS <span>GOVERNANCE-COMPLETE</span><br>
+      TICKETS <span>WQ-084–204 CLOSED</span><br>
+      AUTHORITY <span>innerlight_v_next/canonical/</span>
+    </div>
+  </div>
+
+  <!-- Core invariant -->
+  <div class="invariant">
+    <div class="inv-id">WQ-136 · GOVERNING DEFINITION</div>
+    <div class="inv-text">
+      Governance is complete when <em>no path exists</em> for invalid state to be constructed, represented, transmitted, or admitted at any boundary of the system — including execution, formation, persistence, ingestion, external grounding, and cross-system composability. Each dimension must be individually closed and collectively non-redundant.
+    </div>
+  </div>
+
+  <!-- Radial diagram -->
+  <div class="sec-label">01 · Six Governance Dimensions</div>
+  <div class="hub-wrap">
+    <div class="radial">
+
+      <!-- SVG connector lines from center (340,340) to each card midpoint -->
+      <svg class="connector-svg" viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg">
+        <!-- D1 top-center: card mid ≈ (340, 105) -->
+        <line x1="340" y1="240" x2="340" y2="142" stroke="rgba(30,160,255,0.25)" stroke-width="1" stroke-dasharray="4 4"/>
+        <!-- D2 top-right: card mid ≈ (558, 155) -->
+        <line x1="390" y1="265" x2="558" y2="200" stroke="rgba(30,160,255,0.25)" stroke-width="1" stroke-dasharray="4 4"/>
+        <!-- D3 bottom-right: card mid ≈ (558, 580) -->
+        <line x1="390" y1="415" x2="558" y2="540" stroke="rgba(30,160,255,0.25)" stroke-width="1" stroke-dasharray="4 4"/>
+        <!-- D4 bottom-center: card mid ≈ (340, 617) -->
+        <line x1="340" y1="440" x2="340" y2="590" stroke="rgba(30,160,255,0.25)" stroke-width="1" stroke-dasharray="4 4"/>
+        <!-- D5 bottom-left: card mid ≈ (120, 580) -->
+        <line x1="290" y1="415" x2="120" y2="540" stroke="rgba(30,160,255,0.25)" stroke-width="1" stroke-dasharray="4 4"/>
+        <!-- D6 top-left: card mid ≈ (120, 155) -->
+        <line x1="290" y1="265" x2="120" y2="200" stroke="rgba(30,160,255,0.25)" stroke-width="1" stroke-dasharray="4 4"/>
+        <!-- Outer ring (faint reference circle) -->
+        <circle cx="340" cy="340" r="228" fill="none" stroke="rgba(30,160,255,0.07)" stroke-width="1"/>
+        <!-- Inner ring -->
+        <circle cx="340" cy="340" r="100" fill="none" stroke="rgba(30,160,255,0.10)" stroke-width="1"/>
+      </svg>
+
+      <!-- Center core -->
+      <div class="core">
+        <div class="core-label">Admissibility Core</div>
+        <div class="core-name">INNERLIGHT OS</div>
+        <div class="core-sub">Only admissible states<br>are allowed to become real</div>
+        <div class="core-badge">6 / 6 CLOSED</div>
+      </div>
+
+      <!-- D1 — Execution Enforcement (top center) -->
+      <div class="dim-card d1">
+        <div class="dim-num">DIM-01 · WQ-067/145</div>
+        <div class="dim-name">Execution Enforcement</div>
+        <div class="dim-desc">Three non-bypassable bind points gate every dispatch path. Denial produces a named, externally observable DenialRecord. No host-specific path bypasses enforcement.</div>
+        <div class="dim-status"><span class="dim-dot"></span>CLOSED</div>
+        <div class="dim-ref">pre_routing · commit_boundary · execution_boundary</div>
+      </div>
+
+      <!-- D2 — Upstream Formation (top right) -->
+      <div class="dim-card d2">
+        <div class="dim-num">DIM-02 · WQ-112/120/194</div>
+        <div class="dim-name">Upstream Formation</div>
+        <div class="dim-desc">Construction gates enforce admissibility at the moment an object is built. Missing provenance, authority, or broken chain → object cannot be constructed. No partial state.</div>
+        <div class="dim-status"><span class="dim-dot"></span>CLOSED</div>
+        <div class="dim-ref">construction_gates.py · fires on real data</div>
+      </div>
+
+      <!-- D3 — Persistence Governance (bottom right) -->
+      <div class="dim-card d3">
+        <div class="dim-num">DIM-03 · WQ-117/152</div>
+        <div class="dim-name">Persistence Governance</div>
+        <div class="dim-desc">Memory tiers have authority contracts. Derived artifact authority is tracked. Nothing persists without clearing the same admissibility requirement that governs execution.</div>
+        <div class="dim-status"><span class="dim-dot"></span>CLOSED</div>
+        <div class="dim-ref">memory_store · persistent_context · derived artifacts</div>
+      </div>
+
+      <!-- D4 — Ingestion Closure (bottom center) -->
+      <div class="dim-card d4">
+        <div class="dim-num">DIM-04 · WQ-119/128</div>
+        <div class="dim-name">Ingestion Closure</div>
+        <div class="dim-desc">Six enumerated queue entry paths, all gated. The ingestion path registry serves simultaneously as the enforcement list and the closure proof.</div>
+        <div class="dim-status"><span class="dim-dot"></span>CLOSED</div>
+        <div class="dim-ref">queue_ingestion_gate.py · 6 paths · fail-closed</div>
+      </div>
+
+      <!-- D5 — External Grounding (bottom left) -->
+      <div class="dim-card d5">
+        <div class="dim-num">DIM-05 · WQ-129/140</div>
+        <div class="dim-name">External Grounding</div>
+        <div class="dim-desc">Claims entering from outside must trace to a canonical origin. Immutable input capture preserves exact content at ingress. Input drift is detectable. External origin is validated, not assumed.</div>
+        <div class="dim-status"><span class="dim-dot"></span>CLOSED</div>
+        <div class="dim-ref">immutable_input · origin_invariant</div>
+      </div>
+
+      <!-- D6 — Cross-System Composability (top left) -->
+      <div class="dim-card d6">
+        <div class="dim-num">DIM-06 · WQ-132/136</div>
+        <div class="dim-name">Cross-System Composability</div>
+        <div class="dim-desc">The admissibility contract travels with state across system boundaries. Composable systems cannot silently inherit invalid state.</div>
+        <div class="dim-status"><span class="dim-dot"></span>CLOSED</div>
+        <div class="dim-ref">cross_system_admissibility_contract.md</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- State transition -->
+  <div class="sec-label">02 · State Transition — Admissibility Path</div>
+  <div class="transition-row">
+    <div class="t-label">VALID PATH</div>
+    <div class="transition-flow">
+      <div class="t-node">SIGNAL</div>
+      <div class="t-arrow">→</div>
+      <div class="t-node active">FORMATION GATE</div>
+      <div class="t-arrow">→</div>
+      <div class="t-node">CANDIDATE</div>
+      <div class="t-arrow">→</div>
+      <div class="t-node active">EXECUTION BOUNDARY</div>
+      <div class="t-arrow">→</div>
+      <div class="t-node active">BIND POINT 1.3</div>
+      <div class="t-arrow">→</div>
+      <div class="t-node terminal">COMMITTED · CANONICAL</div>
+    </div>
+    <br>
+    <div class="t-label">REJECTION PATH</div>
+    <div class="transition-flow">
+      <div class="t-node">SIGNAL</div>
+      <div class="t-arrow">→</div>
+      <div class="t-node reject">GATE FAILS</div>
+      <div class="t-arrow">→</div>
+      <div class="t-node reject">DENIAL RECORD EMITTED</div>
+      <div class="t-arrow">→</div>
+      <div class="t-node">NO MEMORY · NO TRACE · NO BIAS</div>
+      <div class="t-arrow">→</div>
+      <div class="t-node reject">STATE NEVER EXISTED</div>
+    </div>
+  </div>
+
+  <!-- Trust basis -->
+  <div class="sec-label">03 · Trust Basis — Four Verifiable Claims</div>
+  <div class="trust-grid">
+    <div class="trust-cell">
+      <div class="trust-num">1</div>
+      <div class="trust-body">
+        <div class="trust-claim">Every failure is observable</div>
+        <div class="trust-detail">Structured warnings, denial records, causal traces. 32 silent blocks hardened across 13 files.</div>
+      </div>
+    </div>
+    <div class="trust-cell">
+      <div class="trust-num">2</div>
+      <div class="trust-body">
+        <div class="trust-claim">Every recovery is deterministic</div>
+        <div class="trust-detail">Governed state machine. Same failure class → same recovery action. Not implicit retry.</div>
+      </div>
+    </div>
+    <div class="trust-cell">
+      <div class="trust-num">3</div>
+      <div class="trust-body">
+        <div class="trust-claim">Every authority claim is verifiable</div>
+        <div class="trust-detail">Field-level tracking, provenance chains, source references. Per-field authority on every value-bearing field.</div>
+      </div>
+    </div>
+    <div class="trust-cell">
+      <div class="trust-num">4</div>
+      <div class="trust-body">
+        <div class="trust-claim">No state transition can bypass enforcement</div>
+        <div class="trust-detail">3 bind points, construction gates, execution proof. No host-specific bypass path exists.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Numbers -->
+  <div class="sec-label">04 · Evidence</div>
+  <div class="numbers-bar">
+    <div class="num-cell">
+      <div class="num-val">121</div>
+      <div class="num-label">Tickets closed</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-val">958</div>
+      <div class="num-label">Tests passing</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-val">6/6</div>
+      <div class="num-label">Dimensions closed</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-val">32</div>
+      <div class="num-label">Silent blocks hardened</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-val">0</div>
+      <div class="num-label">Open tickets</div>
+    </div>
+    <div class="num-cell">
+      <div class="num-val">0</div>
+      <div class="num-label">Regressions</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div><span class="footer-mark">INNERLIGHT OS</span> · AUTHORITY: innerlight_v_next/canonical/ · WQ-136</div>
+    <div>GOVERNANCE-COMPLETE · 2026-04-07</div>
+  </div>
+
+</div>
+</body>
+</html>

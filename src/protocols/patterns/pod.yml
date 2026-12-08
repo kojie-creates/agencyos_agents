@@ -1,0 +1,45 @@
+# POD MODEL: one account, one owner, own memory. Shared platform broker, own vhost + DB.
+# NOT standalone: base.yml stack must be running (provides network agencyos_mesh).
+# Provision once: docker compose -f base.yml exec rabbitmq rabbitmqctl add_vhost pod_<id>
+# Run: docker compose --env-file pods/<id>.env -f patterns/pod.yml up -d
+name: pod-${POD_ID}
+
+services:
+  agent:
+    build: { context: ., dockerfile: Dockerfile }
+    restart: unless-stopped
+    networks: [platform, internal]
+    depends_on:
+      memory: { condition: service_healthy }
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USER: ${POD_RABBIT_USER}
+      RABBITMQ_PASSWORD: ${POD_RABBIT_PASS}
+      RABBITMQ_VHOST: pod_${POD_ID}
+      POD_ID: ${POD_ID}
+      MEMORY_DSN: postgres://${POD_DB_USER}:${POD_DB_PASS}@memory:5432/${POD_DB_NAME}
+
+  memory:                                  # internal net only: other pods cannot reach it
+    image: ${POSTGRES_IMAGE:-postgres:14-alpine}
+    restart: unless-stopped
+    networks: [internal]
+    environment:
+      POSTGRES_DB: ${POD_DB_NAME}
+      POSTGRES_USER: ${POD_DB_USER}
+      POSTGRES_PASSWORD: ${POD_DB_PASS}
+    volumes: [memory:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POD_DB_USER} -d ${POD_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  platform:
+    external: true
+    name: ${PLATFORM_NETWORK:-agencyos_mesh}
+  internal: {}
+
+volumes:
+  memory:

@@ -1,0 +1,26 @@
+ARCHITECT DISPOSITION (2026-04-20) — pending Kojie review, stage unchanged
+
+DUAL-MODULE LAYOUT CONFIRMED
+- runtime/compliance/rbac/ (586 lines: __init__ 44, enforcer 200, models 76, permissions 99, resolver 167) — PRODUCTION. Imported by runtime/evf/intake/engine.py (5 call sites: submit_field_value, bind_evidence, finalize_submission, run_evaluation), runtime/usage_visibility/auth.py, runtime/usage_visibility/api.py, tools/mcp/server/main.py. Zero dedicated tests.
+- runtime/onboarding/rbac.py (272 lines) — ORPHAN. Only consumer is sibling test file runtime/onboarding/test_wq146_rbac.py (489 lines). No production import site.
+- tests/test_wq_uni_220_public_api.py — tests API-key layer (_has_sufficient_role from runtime.api), not RBACEnforcer.
+
+DISPOSITION
+1. SURVIVOR: runtime/compliance/rbac/ (production, wired, depended-on by 216/219/EVF intake). Keep.
+2. DELETE: runtime/onboarding/rbac.py and runtime/onboarding/test_wq146_rbac.py. Orphan module + tests that green the suite while covering nothing real. Removal is additive to correctness (shadow-module risk eliminated) and removes 761 lines of misleading signal.
+3. MIGRATE NOTHING: onboarding tests assert an onboarding-shaped API that differs from compliance/rbac (different import surface). Straight migration would mask a contract mismatch. Write fresh tests against the production surface: ActorContext, RuntimeAction, RBACEnforcer, SharedCanonicalRoleResolver, RuntimeActionPermissions.
+4. COVERAGE TARGET: 100% of runtime/compliance/rbac/ per strict coverage policy; required call paths = the 5 EVFIntakeEngine entry points + usage_visibility/auth.py + MCP server enforcement path. Tests live under tests/ (not runtime/onboarding/).
+
+146 ↔ 349 RELATIONSHIP
+349 SUBSUMED by 146. 349 precisely scopes the test gap that 146's "enforce role-based permissions" was always meant to cover; 146 stalled at engineering because the wired module was never the one Lane A tested. Close 349 as duplicate-of-146 on 146 closure. Cross-link in both tickets.
+
+ENGINEERING BRIEF (Lane A, on approval)
+- Scope: (a) delete runtime/onboarding/rbac.py + runtime/onboarding/test_wq146_rbac.py; (b) add tests/test_wq_uni_146_rbac.py covering 100% of runtime/compliance/rbac/ at the public surface re-exported by __init__; (c) integration test: EVFIntakeEngine submit_field_value/bind_evidence/finalize_submission/run_evaluation correctly deny when RBAC rejects and allow when permitted; (d) usage_visibility/auth.py enforcement path.
+- Constraints: do NOT modify runtime/compliance/rbac/ behavior (tests first, characterize current behavior). If tests reveal a production defect, raise as separate defect ticket — do not fix inline.
+- Blast radius check required before delete: confirm runtime/onboarding/rbac.py has zero non-test importers (current grep: zero).
+
+OPEN QUESTIONS FOR KOJIE
+Q1. Confirm deletion of runtime/onboarding/rbac.py + its test, vs. soft-deprecation (rename to _deprecated_). Deletion is cleaner; soft-dep preserves archaeological trail.
+Q2. Confirm 349 closes as duplicate-of-146, vs. 349 remains open as the coverage-audit trail (meta-governance) with 146 closing on the test work.
+Q3. WQ-UNI-216 (multi-tenant) and WQ-UNI-219 (usage visibility) — do those tickets need coverage assertions added to their DoD referencing this same production RBAC module, or is 146 sufficient?
+Q4. Should an architectural note be added that runtime/onboarding/ is not a valid home for compliance primitives (prevents recurrence)?

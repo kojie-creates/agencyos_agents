@@ -1,0 +1,27 @@
+{
+  "record_type": "QA VERDICT",
+  "work_item": "WQ-AGENT-PING-001-IMPL",
+  "timestamp_utc": "2026-12-05T11:10:26Z",
+  "timestamp_source": "container clock via bash date -u",
+  "from": "QA / Testing (@iris-bolt), manual run",
+  "verdict": "PASS",
+  "scope": "Done_when items 1 to 6, against the amended criteria. Item 7 (@soren-gate truth check) is outside QA.",
+  "done_when": [
+    {"item": "1. ping returns exactly one pong, matching correlation_id", "result": "PASS", "evidence": "Case 1 rerun: 74baf05c, one 'pong sent' line; audit has one reply leg for it."},
+    {"item": "2. reply to missing reply queue goes to DLQ, no requeue loop", "result": "PASS", "evidence": "Case 4 retest qa-004c: NO_ROUTE, one 'reply unroutable -> DLQ' line, DLQ 9 to 10. Header verified on qa-004b."},
+    {"item": "3. malformed request lands in DLQ, no reply", "result": "PASS", "evidence": "Case 3 retest: DLQ 8 to 9, one malformed line, reply queue 0."},
+    {"item": "4 (amended). request to agents.atlas with no responder expires to DLQ (reason expired) after SENDER_TIMEOUT_S; no reply", "result": "PASS", "evidence": "Case 2 rerun 7a2cc985: expired to agents.atlas.dlq with x-death reason expired, about 10 s after send; no orphan in agents.reply.@bob."},
+    {"item": "4 (new test). unbound routing key lands in agents.unroutable.q, not DLQ", "result": "PASS", "evidence": "unbound_key_test.py run 99d26be7: unroutable_delta 1, dlq_delta 0."},
+    {"item": "5. both legs appear in agents.audit.q", "result": "PASS", "evidence": "Audit contents: request and reply legs share correlation_id for aa58dd71, 2903c74e, 74baf05c and f803fbc4. Timeouts show request leg only. Queue count 14."},
+    {"item": "6. queue depths visible in management UI", "result": "PASS", "evidence": "Counts read in the management UI and via rabbitmqctl throughout."}
+  ],
+  "known_items_not_blocking": [
+    "F7: Ctrl+C traceback on responder. Non-blocking.",
+    "F2: DLQ publish failure escapes the callback. Non-blocking, broker-fault only.",
+    "F3: no responder health check in compose. Non-blocking, DevOps change.",
+    "F4: timestamp not validated. Non-blocking.",
+    "agents.unroutable.q holds 1 test message. Owner (Mira) clears it."
+  ],
+  "route": "@soren-gate (Truth Agent) before deploy. Deploy via @athena per routing packet.",
+  "governance": "Manual QA record. @vera review at intake still required. Amendments accepted by Kojie: TTL (10:29:59Z), item 4 (10:54:45Z)."
+}

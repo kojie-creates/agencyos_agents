@@ -1,0 +1,28 @@
+{
+  "record_type": "IMPLEMENTATION ARTIFACT (item 4)",
+  "run_type": "manual run of persona @mason-true (code-developer.md); not tested; QA pending",
+  "timestamp_utc": "2026-12-05T10:55:32Z",
+  "timestamp_source": "container clock via bash date -u",
+  "from": "Code Developer (@mason-true)",
+  "feature": "Item 4 decision: done_when wording and unbound-key test",
+  "architecture_spec_followed": "WQ-AGENT-PING-001-ADR-amendment-decision-item4.json (accepted by Kojie 2026-12-05T10:54:45Z)",
+  "files_produced": [
+    "WQ-AGENT-PING-001-IMPL.json: item 4 reworded; previous wording kept in done_when_changelog",
+    "src/services/agent_messaging/unbound_key_test.py: publishes to agents.unbound-test via agents.direct; reports unroutable and DLQ deltas"
+  ],
+  "routing_note": "The routing packet named WQ-AGENT-PING-001-responder-spec.json for the wording change. Item 4 is not in that file; its done_when has three items. The change was applied to WQ-AGENT-PING-001-IMPL.json, where item 4 exists. Bob should confirm this is the intended target.",
+  "runner_responder_ping_client_untouched": true,
+  "known_limitations": [
+    "Not executed. QA must run it.",
+    "The test leaves one message in agents.unroutable.q each run. Counts drift upward. Owner (Mira) clears it, or QA records the baseline before each run.",
+    "The test reads queue depth with a passive declare. That counts ready messages only; unacked messages are not included. No consumer runs on agents.unroutable.q, so this does not hide anything today.",
+    "SETTLE_S = 2 s is a fixed wait. A slow broker could show a false FAIL. Rerun before treating it as a defect."
+  ],
+  "test_instructions": {
+    "setup": "Stack up, rabbitmq healthy, vhost ISIG_AgentGateway_v4. Responder can be running or stopped; the test does not depend on it.",
+    "run": "python src/services/agent_messaging/unbound_key_test.py (env loaded from .env)",
+    "expected": {"unroutable_delta": 1, "dlq_delta": 0, "status": "PASS"}
+  },
+  "regression": "Cases 1, 3, 4 and 5 from the QA-runtime record, unchanged.",
+  "handoff_to": "@bob (Build coordinator), then @iris-bolt (QA)"
+}

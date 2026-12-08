@@ -1,0 +1,39 @@
+{
+  "packet_type": "BUILD OUTPUT PACKET",
+  "run_type": "manual run of persona @bob (build-coordinator.md); packaging and handoff only",
+  "timestamp_utc": "2026-12-05T11:12:01Z",
+  "timestamp_source": "container clock via bash date -u",
+  "from": "Build Coordinator (@bob)",
+  "to": "Central Orchestrator (@athena)",
+  "work_item": "WQ-AGENT-PING-001-IMPL",
+  "output_summary": "Agent ping: agents.atlas responder, ping client, shared topology with TTL amendment, and an unbound-key test. Item 4 wording updated to the expiry behavior.",
+  "artifacts": [
+    "src/services/agent_messaging/topology.py",
+    "src/services/agent_messaging/atlas_responder.py",
+    "src/services/agent_messaging/ping_client.py",
+    "src/services/agent_messaging/unbound_key_test.py",
+    "workitems/WQ-AGENT-PING-001-IMPL.json (item 4 reworded; changelog kept)",
+    "workitems/WQ-AGENT-PING-001-ADR.json",
+    "workitems/WQ-AGENT-PING-001-ADR-amendment-decision.json (TTL, accepted 10:29:59Z)",
+    "workitems/WQ-AGENT-PING-001-ADR-amendment-decision-item4.json (item 4, accepted 10:54:45Z)",
+    "workitems/WQ-AGENT-PING-001-IMPL-qa-verdict-final.json",
+    "workitems/WQ-AGENT-PING-001-IMPL-truth-report.json"
+  ],
+  "qa_status": "PASS (WQ-AGENT-PING-001-IMPL-qa-verdict-final.json, 11:10:26Z)",
+  "truth_status": "PASS (WQ-AGENT-PING-001-IMPL-truth-report.json, 11:11:12Z)",
+  "truth_notes_acknowledged": [
+    {"id": "T1", "action": "status field in WQ-AGENT-PING-001-IMPL.json updated to reflect QA and truth PASS"},
+    {"id": "T2", "action": "Build confirms the item 4 change in WQ-AGENT-PING-001-IMPL.json is the intended target. The routing packet's spec-file reference was an error; the spec file has no item 4."},
+    {"id": "T3", "action": "Precondition for deploy: @vera intake review of the TTL and item 4 amendments. Not yet done. Build does not route to Operate."}
+  ],
+  "recommended_next_layer": "Operate (@mira-stone, DevOps), via Central Orchestrator, after @vera review clears",
+  "deploy_steps_for_operate": [
+    "Delete agents.atlas and agents.reply.@bob once (already done per the redeclare; confirm before deploying to a fresh broker)",
+    "Redeploy the responder and ping client with the TTL arguments in topology.py",
+    "Confirm agents.atlas shows x-message-ttl 10000 and dead-letter routing key agents.atlas.dlq",
+    "Clear the one test message in agents.unroutable.q, or record it as baseline",
+    "Add responder health check (F3) as a separate DevOps item if wanted"
+  ],
+  "build_stop_condition": "Artifact passed QA and truth. Packaged and handed to Central Orchestrator. Build role ends here.",
+  "iteration": {"count": 0, "cap": 15}
+}

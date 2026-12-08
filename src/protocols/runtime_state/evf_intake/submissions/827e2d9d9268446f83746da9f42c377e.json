@@ -1,0 +1,445 @@
+{
+  "submission_id": "827e2d9d9268446f83746da9f42c377e",
+  "schema_id": "evf-intake-v2-niti",
+  "submitted_by": "key:e0fbbb67-a864-4207-9472-eb414807be26@175961da-3f98-482a-ae36-84b0cc135424",
+  "data": {
+    "session": {
+      "session_organisation": "Cascade Health Network (DEMO / SAMPLE)",
+      "session_primary_contact": "Dr. M. Tanaka, CMO; J. Whitfield, CIO; Dr. K. Henderson, CMIO; A. Rodriguez, Chief Compliance Officer",
+      "session_role_title": "CMO / CIO / CMIO / CCO",
+      "session_date_of_intake": "(sample, undated)",
+      "session_completed_by": "A. Kingsbury Barry",
+      "practitioner_name": "A. Kingsbury Barry",
+      "practitioner_email": "(sample, not provided in demo cohort)",
+      "session_reference": "CHN-EVF-001 (DEMO)",
+      "instrument_id": "evf-intake-v2-niti",
+      "instrument_version": "1.0",
+      "assessment_type": "initial",
+      "prequal_gate_passed": true,
+      "prequal_id": "PREQUAL-EVF-2026-04-DEMO-CHN"
+    },
+    "domains": [
+      {
+        "domain": "execution_boundary_ownership",
+        "risk_signal": "indicator_present",
+        "session_notes": "Mid-cap US health system with stronger external supervision than private practice but with the structural feature of healthcare operator owning evidence. AI tool deployment is segment-typical for academic-affiliated regional networks.",
+        "question_answers": {
+          "ebo_system_and_decision_type": "Cascade Health Network owns the execution boundary across (1) clinical decision support recommendations through Epic-integrated AI tools (deployed 2023), (2) radiology AI for screening mammography and chest CT (deployed 2024), (3) AI sepsis prediction through Epic Deterioration Index (deployed 2022), and (4) coding and claim submission decisions including CMS reporting. Network spans 4 hospitals, 22 outpatient clinics, ~3,100 admissions per month.",
+          "ebo_governance_auditor_alignment": "Layered. Internal Audit reports to Board Audit Committee. External audit (Big Four). The Joint Commission accreditation cycle (every 3 years). CMS conditions of participation. State department of health licensing reviews. Independent IRB for research applications. Clinical Quality Council provides quarterly oversight.",
+          "ebo_operator_controls_evidence": "Yes, with structural exceptions. Internal audit reports, quality metrics, sentinel event reports, clinical effectiveness reviews, AI tool usage logs (vendor-supplied), HIPAA Security Risk Assessment, OIG Compliance Program documentation. All firm-produced or vendor-produced. The Joint Commission accreditation report is externally produced but cooperative.",
+          "ebo_independent_inspection_authority": "Multiple. CMS has standing oversight under conditions of participation. OIG can investigate under False Claims Act and Anti-Kickback Statute authority. State medical board over individual physicians. FDA has authority over AI tools as Software as a Medical Device (SaMD) where applicable. State AG consumer protection. None constitute continuous external presence."
+        },
+        "priority_action": "Continue Internal Audit and Clinical Quality Council expansion. Map cross-system boundary explicitly."
+      },
+      {
+        "domain": "incentive_alignment",
+        "risk_signal": "indicator_present",
+        "session_notes": "Incentive geometry is segment-typical for US health systems. False Claims Act creates substantial counter-pressure (treble damages, qui tam) but operates post-hoc rather than concurrent.",
+        "question_answers": {
+          "ia_operator_benefit_mechanism": "Yes. Network earns under fee-for-service plus value-based arrangements (ACO, bundled payments). AI tools that increase documented severity (and thus DRG-driven revenue) produce measurable benefit. AI tools that flag potentially missed diagnoses produce protective benefit (avoids malpractice). AI that improves quality metrics (sepsis bundle compliance, readmission rate) produces value-based contract benefit. Compliance architecture (False Claims Act, OIG Work Plan, RAC audits) is designed to constrain AI use that would produce inappropriate billing.",
+          "ia_noncompliance_benefit_scenario": "Most material: AI clinical decision support that systematically recommends documentation patterns aligning with higher DRG categories. Vendor-tuned to optimise for CDI (Clinical Documentation Integrity) but tuning may shade into up-coding. Network does not currently audit AI documentation recommendations against retrospective clinical correctness.",
+          "ia_role_incentive_overlap": "Partial. Chief Compliance Officer reports to CEO with documented Audit Committee access. CMIO reports to CMO with operational responsibilities for AI deployment. Coders report through revenue cycle leadership with productivity metrics. Mixed incentive geometry; OIG Compliance Program provides structural expectation but not insulation.",
+          "ia_governance_vs_revenue_conflict": "Resolution structured but informal at sub-CCO level. CCO has documented authority to escalate to Audit Committee. Two instances in past 24 months where AI documentation pattern raised CCO concern; both resolved through workflow adjustment without external escalation. No SUP-equivalent self-disclosure (US has voluntary self-disclosure to OIG; not invoked)."
+        },
+        "priority_action": "Document AI-CDS-to-DRG audit pipeline. Add structural separation between CDI optimisation and AI tool tuning."
+      },
+      {
+        "domain": "adoption_pathway",
+        "risk_signal": "partial_unclear",
+        "session_notes": "US healthcare regulatory perimeter is comprehensive but fragmented across federal and state. State-level AI in healthcare laws are creating multi-jurisdictional compliance complexity that mid-cap networks are partially equipped to manage.",
+        "question_answers": {
+          "ap_voluntary_or_mandated": "Mandated comprehensively. Federal regime: HIPAA Privacy and Security Rules, HITECH, 21st Century Cures Act information blocking provisions, EMTALA, Medicare Conditions of Participation, False Claims Act, Anti-Kickback Statute, Stark Law, FDA SaMD regulations where applicable. State regime: medical practice act, hospital licensing, state privacy law (state varies). Voluntary: The Joint Commission accreditation, Magnet Recognition, AHA/AAMC AI guidance, NIST AI RMF (network uses as reference). Future: HHS rulemaking on AI in healthcare under ACA Section 1557 implementing regulations (proposed 2024).",
+          "ap_deadlines_passed": "No mandated deadlines currently in breach. HIPAA Security Risk Assessment current. CMS Quality Reporting Program submissions current. Information blocking attestations current. The Joint Commission survey passed (2024). State licensure renewals current.",
+          "ap_unroutable_requirement": "Yes. CMS Conditions of Participation required for Medicare billing. The Joint Commission accreditation required for deemed-status. State licensure required to operate. HIPAA obligations attach to operations. FDA regulation attaches to AI tools where they meet SaMD definition.",
+          "ap_mandate_timeline_position": "On track. Forward calendar: HHS Section 1557 AI rulemaking, FDA's evolving AI/ML SaMD regulatory framework, state AI in healthcare laws (California AB-3030 disclosure requirement, Illinois HB 1023), CMS hospital quality programs evolution, PQC migration via NIST FIPS 203/204/205 for HIPAA Security Rule update (NPRM 2025).",
+          "ap_status_change_last_12mo": "California AB-3030 came into force (AI in healthcare disclosure to patients). Illinois HB 1023 effective. HHS Section 1557 proposed rule on AI nondiscrimination. FDA published updated AI/ML SaMD guidance. NIST FIPS 203/204/205 published. CMS updated Hospital Quality Star Ratings methodology."
+        },
+        "priority_action": "Track HHS Section 1557 NPRM trajectory and state AI laws. Build PQC migration plan against HIPAA Security Rule update."
+      },
+      {
+        "domain": "system_complexity",
+        "risk_signal": "indicator_present",
+        "session_notes": "Mid-cap network complexity is real and partially addressed. Recent Epic incident drove improved AI-specific monitoring.",
+        "question_answers": {
+          "sc_linearity_assumption": "Yes, structurally. Quality metric reporting assumes that documented compliance with bundle measures predicts patient outcome. Risk-adjustment models assume that documented comorbidities summarise patient risk. AI clinical decision support assumes that vendor validation generalises across patient populations. None of these assumptions are stated explicitly.",
+          "sc_cross_system_interdependencies": "Yes, dense. AI clinical decision support feeds documentation feeds DRG assignment feeds revenue. AI sepsis prediction feeds treatment timing feeds CMS quality metrics feeds value-based payment. AI radiology feeds diagnostic accuracy feeds downstream care pathway. Epic platform updates affect AI tool integration. None modelled dynamically.",
+          "sc_unmodelled_dynamics": "Yes. Patient demographic shifts in service area affect AI model calibration. Vendor model updates may produce silent behavioural changes. Documentation pattern shifts at one hospital affect cross-network quality metrics with multi-month lag.",
+          "sc_unexpected_outcome_history": "One material instance: 2024 Epic Deterioration Index update introduced calibration shift that produced increased false-positive sepsis alerts for approximately 6 weeks before detection. No patient harm identified. Internal post-incident analysis triggered improved monitoring. Vendor notified."
+        },
+        "priority_action": "Build dynamic interdependency model. Operationalise post-incident analysis from 2024 Epic incident."
+      },
+      {
+        "domain": "evidence_quality",
+        "risk_signal": "indicator_present",
+        "session_notes": "Stronger evidence base than smaller-firm cohorts due to The Joint Commission accreditation and CMS quality reporting. Still structurally activity-centric outside specific outcome metrics.",
+        "question_answers": {
+          "eq_current_evidence_class": "Activity evidence dominates. Specific recent artefact: 2025 Annual Compliance Report including HIPAA Security Risk Assessment, OIG Compliance Program documentation, internal coding audit (sample-based, quarterly), AI tool effectiveness review (annual). Documents activities ran. Does not document decision correctness across AI-supported clinical decisions.",
+          "eq_outcome_correctness_evidence": "Limited. Mortality and readmission outcome data provide delayed correctness signal with confounding. Sentinel event review provides retrospective evidence on specific decisions. Quality measures (CMS Hospital Compare) provide aggregate outcome evidence. AI-specific decision correctness measured only on sentinel events.",
+          "eq_falsification_scenarios_specified": "No. No artefact specifies invalidity conditions. AI vendor validation reports do not specify conditions under which vendor validation would be invalidated. HIPAA Security Risk Assessment is implicitly invalidated by material change.",
+          "eq_pass_criteria_definer": "Mixed. CMS quality measures and conditions of participation externally defined. The Joint Commission standards externally defined. Internal coding audit thresholds firm-defined. AI tool pass criteria vendor-defined and firm-validated.",
+          "eq_invalidated_artefact_history": "Yes. The 2024 Epic Deterioration Index incident retrospectively invalidated the prior assumption about model behaviour. Vendor validation report not formally retracted."
+        },
+        "priority_action": "Specify falsification conditions for AI tools. Have CMP pass criteria reviewed externally."
+      },
+      {
+        "domain": "adversarial_robustness",
+        "risk_signal": "indicator_present",
+        "session_notes": "Adversarial robustness consistent with US health system segment. AI deployment occurring without adversarial testing of governance architecture.",
+        "question_answers": {
+          "ar_incentive_inverted_test_history": "No. The Joint Commission survey is closest to incentive-inverted but operates under cooperative norms. CMS validation audits come with notice. RAC audits are post-hoc on submitted claims. No incentive-inverted adversarial test of AI deployment has been conducted.",
+          "ar_bypass_scenarios_tested": "Limited. Annual external pen testing covers infrastructure. EHR access controls tested. Specific AI tool bypass scenarios (adversarial inputs to clinical decision support, prompt manipulation of any LLM components) not tested.",
+          "ar_audit_trail_tamper_evident": "Limited. Epic audit logs vendor-controlled with firm administrative authority. AI tool decision logs vendor-supplied or firm-controlled depending on tool. No cryptographic chain of custody.",
+          "ar_surprise_evidence_pull_history": "No. CMS audits come with notice. OIG investigations would have notice unless triggered by enforcement action. RAC audits are documentary review of submitted claims with response windows.",
+          "ar_adversarial_test_designer": "Not applicable. No adversarial scenarios designed by external party against AI deployment."
+        },
+        "priority_action": "Commission first incentive-inverted external adversarial test. Include AI tool decision logic in scope."
+      },
+      {
+        "domain": "drift_and_continuous_validity",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Detection cadence robust due to The Joint Commission and CMS reporting cycles. Real-time AI monitoring is improving but varies by AI tool.",
+        "question_answers": {
+          "dcv_assessment_cadence": "Multi-frequency. Continuous: Epic audit log, AI tool decision logging, sentinel event reporting. Daily: clinical operations. Weekly: clinical leadership huddle, quality metric review. Monthly: clinical effectiveness committee, AI tool performance review. Quarterly: internal audit, OIG Compliance Committee, Audit and Compliance Committee. Annually: HIPAA SRA, OIG Compliance Program review, AI tool effectiveness review, external audit. Triennially: The Joint Commission survey.",
+          "dcv_change_since_last_assessment": "Last full annual cycle Q4 2025. Since then: Epic platform release update, AI radiology tool vendor change, CDS tool model refresh, two physician staff transitions, California AB-3030 effective, HHS Section 1557 NPRM activity. Some changes triggered formal re-assessment.",
+          "dcv_realtime_drift_detection": "Partial. AI sepsis tool has real-time false-positive rate monitoring. AI radiology has near-real-time disagreement-rate monitoring. CDS tool effectiveness measured monthly. SMCR-equivalent (medical staff credentialing) reviewed annually.",
+          "dcv_regulatory_change_detection_time": "For headline federal changes: 7-30 days through compliance horizon-scanning and counsel updates. State law changes: 30-90 days as different states evolve at different rates. CMS quality program updates: same-day notification through provider portals.",
+          "dcv_drift_discovery_history": "Yes. The 2024 Epic Deterioration Index incident is one example. Earlier: a 2023 review identified that one hospital's documentation patterns had drifted relative to network standard, identified at quarterly internal audit."
+        },
+        "priority_action": "Extend real-time AI monitoring across all three AI tools. Build cross-AI-system drift detection."
+      },
+      {
+        "domain": "gate_integrity_under_pressure",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Gate integrity stronger than smaller cohorts due to OIG Compliance Program structural expectation. Still segment-typical at sub-CCO level.",
+        "question_answers": {
+          "gip_gate_passed_under_pressure": "Network declines to confirm specific instances on the record. CCO acknowledges, generally, that fiscal year-end and value-based contract reporting deadlines produce time pressure. Joint Commission preparation creates pre-survey pressure that compresses gate review depth.",
+          "gip_external_escalation_path": "Yes. CCO has Audit Committee chair access. OIG voluntary self-disclosure available. State medical board for individual physician concerns. Joint Commission Sentinel Event reporting for serious patient safety events. CMS quality reporting anomaly disclosure routes. State whistleblower protection.",
+          "gip_gate_reversion_protocol": "Limited. Sentinel event review provides retrospective gate examination. AI tool effectiveness review provides annual gate revisit. For routine clinical decisions and coding submissions, no formal gate reversion protocol absent identified harm or external trigger.",
+          "gip_gatekeeper_protection": "Partial. CCO has documented Audit Committee access. Whistleblower protection under federal and state law. Medical staff bylaws provide clinical autonomy protection. Coders and compliance staff have no equivalent formal protection. Compensation for compliance roles not formally insulated from revenue impact."
+        },
+        "priority_action": "Document gate-holding compensation insulation for compliance and clinical staff."
+      },
+      {
+        "domain": "legal_and_liability_exposure",
+        "risk_signal": "indicator_present",
+        "session_notes": "Forward exposure: HIPAA Security Rule update + ACA Section 1557 + state AI laws creates layered exposure. Activity-evidence posture would not survive enforcement contact under the trajectory.",
+        "question_answers": {
+          "lle_board_documented_knowledge": "Board (community-representative non-profit governance, 9 trustees) receives quarterly compliance and quality reports. Audit and Compliance Committee receives detailed AI risk dashboard. Board has documented knowledge of activity-evidence pattern; has not received formal analysis classifying as governance gap relative to enforcement trajectory.",
+          "lle_personal_liability_instruments": "Yes, extensive. False Claims Act personal exposure under qui tam (treble damages). HIPAA civil and criminal penalties (criminal liability for wilful violations). Anti-Kickback Statute and Stark Law personal exposure. State medical board for individual physicians. Sarbanes-Oxley does not apply to non-profit but state non-profit governance laws attach. Common law professional negligence. State AG consumer protection actions. Emerging: ACA Section 1557 individual liability for AI nondiscrimination violations once finalized.",
+          "lle_legal_opinion_on_defensibility": "Partial. Outside counsel engaged on FCA matters and AKS/Stark compliance. Specific AI-related forward-trajectory legal review not commissioned. Insurance posture (D&O, professional liability) current; AI-specific coverage being negotiated at renewal.",
+          "lle_active_regulatory_actions": "None of immediately material concern currently disclosed. CMS validation audits routine. One RAC audit closed in 2025 with small recoupment. No qui tam matter currently disclosed. State medical board has one open complaint against an individual physician (unrelated to AI tools).",
+          "lle_pqc_mandate_exposure": "Partially assessed. HIPAA Security Rule NPRM contemplates PQC alignment with NIST FIPS 203/204/205. Network ICT vendor stack PQC trajectory partially mapped. Epic vendor PQC roadmap tracked. Customer-facing patient portal encryption posture not separately mapped against post-quantum requirements."
+        },
+        "priority_action": "Commission forward-trajectory legal review against HHS Section 1557 + state AI laws + PQC migration. AI-specific D&O coverage."
+      },
+      {
+        "domain": "navigation_architecture",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Stronger navigation than UK GP or solo-practice cohorts due to scale and resources. AI-specific transparency is the evolving gap.",
+        "question_answers": {
+          "na_affected_party_infrastructure": "Mature for general clinical concerns. Patients have rights of complaint via patient relations, state medical board, CMS, OCR (for HIPAA), state AG, civil action. Medicare beneficiary ombudsman. Joint Commission has complaint process. California AB-3030 requires AI disclosure to patients (network operates in CA-adjacent states; voluntary adoption considered).",
+          "na_right_vs_capacity_gap": "Substantial gap on AI-specific concerns. Patients receive AI-influenced care without consistent disclosure of AI involvement. Capacity to challenge AI decisions specifically is structurally absent for patients without independent advisory support. Patient advocates and ombudsman partially close gap.",
+          "na_contest_attempt_visibility": "Reasonable for clinical complaints. Limited for AI-specific. Patient relations log captures inquiries. Sentinel event review covers serious incidents. Network does not separately track patient awareness or concern about AI involvement.",
+          "na_navigation_orientation": "Mixed. Clinical complaint architecture is person-oriented. Patient portal disclosure of AI use is evolving (network is considering voluntary AB-3030-style disclosure). EU AI Act Article 50 not applicable but principles influence US evolution."
+        },
+        "priority_action": "Implement voluntary AB-3030-style patient disclosure of AI in care. Document AI-specific complaint route."
+      },
+      {
+        "domain": "tdg",
+        "risk_signal": "indicator_present",
+        "session_notes": "Training data governance is segment-typical. Vendor disclosure has improved over deployment period.\nFDA SaMD pathway provides stronger structural disclosure than non-FDA-cleared AI tools.\nMost-studied AI tool in cohort. Public literature provides above-floor scrutiny that other tools lack.\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "tdg_provider_data_disclosure": "Vendor (large EHR vendor's AI subsidiary) disclosed model trained on multi-system de-identified clinical data. Specific dataset composition disclosed in vendor white paper. Demographic coverage partially disclosed.",
+          "tdg_bias_examination": "Vendor publishes annual bias examination report by race, gender, age, payer mix. Network has reviewed and filed in compliance file.",
+          "tdg_special_category_data": "Tool processes Protected Health Information. HIPAA Privacy Rule basis: treatment, payment, healthcare operations. Vendor BAA in place.",
+          "tdg_dataset_documentation_accessible": "Yes, partially. Vendor white paper accessible. Detailed training composition under commercial confidentiality."
+        },
+        "priority_action": "Continue annual fairness audit. Extend to vendor training data examination."
+      },
+      {
+        "domain": "tdo",
+        "risk_signal": "indicator_present",
+        "session_notes": "Governance sign-off operationalised.\nGovernance pattern strong.\nMature governance pattern.\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "tdo_annex_iv_documentation": "Not applicable to US regime directly. Vendor maintains Annex IV for EU operations. Network has not requested.",
+          "tdo_use_conditions_communicated": "Yes, in vendor IFU and network internal CDS policy. Use conditions: hospital and ambulatory clinical decision support, CDS-as-decision-support not as decision-replacement.",
+          "tdo_governance_sign_off": "Yes. Clinical Quality Council sign-off at deployment. Annual review."
+        },
+        "priority_action": "Maintain current pattern."
+      },
+      {
+        "domain": "lca",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Logging mature.\nLogging mature.\nLogging cadence is strong due to sepsis bundle regulatory exposure.\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "lca_required_data_elements": "Tool logs each CDS firing with patient ID hash, encounter ID, recommendation issued, clinician action (accept, override, dismiss), and clinician role.",
+          "lca_retention_and_access": "Logs retained 10 years per HIPAA and state retention. Network controlled. Audit access documented.",
+          "lca_review_process": "Monthly review of override rate. Quarterly clinical effectiveness review. Annual fairness audit."
+        },
+        "priority_action": "Maintain monthly override rate review."
+      },
+      {
+        "domain": "pdt",
+        "risk_signal": "indicator_present",
+        "session_notes": "Disclosure quality strong relative to segment.\nFDA SaMD framework drives strong disclosure.\nDisclosure strong due to academic scrutiny.\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "pdt_instructions_for_use": "Yes. Vendor IFU. Network internal CDS policy. Provider training current.",
+          "pdt_failure_mode_disclosure": "Partial. Vendor IFU lists known limitations at high level. Specific failure modes by demographic and diagnosis category disclosed in fairness report.",
+          "pdt_automation_bias_disclosure": "Yes. Provider training includes automation bias module. Override rate is a clinical effectiveness KPI."
+        },
+        "priority_action": "Add specific demographic failure modes to provider training."
+      },
+      {
+        "domain": "trc",
+        "risk_signal": "indicator_present",
+        "session_notes": "Testing posture strong relative to segment.\nFDA SaMD pathway is the strongest segment for testing disclosure but adversarial testing remains the gap.\nTesting posture stronger than other AI tools due to academic literature.\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "trc_accuracy_metrics": "Yes. Vendor publishes accuracy metrics by clinical scenario. Network maintains independent monitoring via clinical effectiveness review.",
+          "trc_adversarial_robustness_testing": "Limited. Vendor reports general adversarial testing. Network-specific testing not commissioned.",
+          "trc_ai_layer_cybersecurity": "Vendor stack HITRUST certified, SOC 2 Type II. AI-layer-specific cybersecurity included in vendor documentation.",
+          "trc_performance_floor": "Yes. Vendor specifies accuracy floor for tool withdrawal."
+        },
+        "priority_action": "Commission network-specific adversarial testing of CDS."
+      },
+      {
+        "domain": "ail",
+        "risk_signal": "indicator_present",
+        "session_notes": "AI literacy posture is structurally stronger than smaller US healthcare cohorts due to academic-affiliation culture and CMIO leadership.",
+        "question_answers": {
+          "ail_role_specific_training": "Yes. Network has implemented AI literacy training as part of annual clinical competency curriculum for providers and clinical staff. CMIO leads physician AI literacy initiative. Quality and compliance staff receive role-specific training.",
+          "ail_literacy_baseline_documented": "Yes. AI literacy baseline documented per role in HR records. Annual refresh."
+        },
+        "priority_action": "Maintain current AI literacy programme. Add LLM-specific module for emerging tool deployments."
+      },
+      {
+        "domain": "fria",
+        "risk_signal": "partial_unclear",
+        "session_notes": "EU AI Act Art 27 not applicable to US healthcare. ACA Section 1557 NPRM and California AB-3030 create FRIA-adjacent forward exposure. Voluntary assessment is appropriate given trajectory.",
+        "question_answers": {
+          "fria_applicability_confirmed": "not_required",
+          "fria_assessment_status": "draft",
+          "fria_decision_role": "recommendation",
+          "fria_assessment_conducted": "Voluntary FRIA-equivalent assessment conducted for AI sepsis tool (most-studied). Not yet conducted for CDS or radiology AI. EU AI Act Art 27 not directly applicable but ACA Section 1557 AI nondiscrimination NPRM creates equivalent forward exposure.",
+          "fria_affected_parties_informed": "Limited. Network is considering voluntary California AB-3030-style disclosure that AI is used in patient care. Currently no patient-facing notice that AI is involved in clinical decision support, radiology screening, or sepsis prediction. Patient Bill of Rights addresses AI in general terms.",
+          "fria_concern_escalation_path": "Yes. Patient relations, ombudsman, state medical board, OCR. AI-specific path not signposted.",
+          "fria_residual_risk_accepted": "accepted"
+        },
+        "priority_action": "Complete voluntary FRIA-equivalent for CDS and radiology AI. Position network ahead of HHS Section 1557 final rule."
+      }
+    ],
+    "diagnostic": {
+      "practitioner_notes": "Practitioner NotesCascade Health Network is a structurally typical US regional non-profit health system operating under comprehensive federal and state regulatory architecture (HIPAA, CMS, OIG, state licensure, The Joint Commission, FDA SaMD where applicable).Strongest cluster: Adoption Pathway, AI Literacy, Drift Detection. Reflects network's investment in CMIO leadership and structured AI governance.Weakest cluster: Adversarial Robustness, Legal Exposure (forward-trajectory under HHS Section 1557 + state AI laws), and AI tool sub-domains where vendor disclosure is below segment best practice.FRIA-equivalent voluntary work positions network ahead of US regulatory requirement. EU AI Act Art 27 not directly applicable.Engagement disposition: Strong fit for OBEXGATE EVF + Adversarial Sufficiency programme. Recommend Audit and Compliance Committee briefing as the first paid engagement.\nEnter response",
+      "recommended_next_steps": "Recommended Next Steps1. Commission first external incentive-inverted adversarial test of AI deployment. Domain 6.2. Forward-trajectory legal review against HHS Section 1557 + state AI + PQC migration. Domain 9.3. Voluntary FRIA-equivalent assessment for CDS and radiology AI. Domain 17.4. Patient-facing AB-3030-style AI disclosure. Domain 10.5. Network-specific adversarial testing per AI tool. Sub-domains TRC.6. PQC migration plan against HIPAA Security Rule update. Domain 9 / Domain 3.Information contained is not medical advice, legal advice, or a guarantee of success.",
+      "domain_responses": [
+        {
+          "domain": "execution_boundary_ownership",
+          "risk_signal": "indicator_present",
+          "session_notes": "Mid-cap US health system with stronger external supervision than private practice but with the structural feature of healthcare operator owning evidence. AI tool deployment is segment-typical for academic-affiliated regional networks.",
+          "question_answers": {
+            "ebo_system_and_decision_type": "Cascade Health Network owns the execution boundary across (1) clinical decision support recommendations through Epic-integrated AI tools (deployed 2023), (2) radiology AI for screening mammography and chest CT (deployed 2024), (3) AI sepsis prediction through Epic Deterioration Index (deployed 2022), and (4) coding and claim submission decisions including CMS reporting. Network spans 4 hospitals, 22 outpatient clinics, ~3,100 admissions per month.",
+            "ebo_governance_auditor_alignment": "Layered. Internal Audit reports to Board Audit Committee. External audit (Big Four). The Joint Commission accreditation cycle (every 3 years). CMS conditions of participation. State department of health licensing reviews. Independent IRB for research applications. Clinical Quality Council provides quarterly oversight.",
+            "ebo_operator_controls_evidence": "Yes, with structural exceptions. Internal audit reports, quality metrics, sentinel event reports, clinical effectiveness reviews, AI tool usage logs (vendor-supplied), HIPAA Security Risk Assessment, OIG Compliance Program documentation. All firm-produced or vendor-produced. The Joint Commission accreditation report is externally produced but cooperative.",
+            "ebo_independent_inspection_authority": "Multiple. CMS has standing oversight under conditions of participation. OIG can investigate under False Claims Act and Anti-Kickback Statute authority. State medical board over individual physicians. FDA has authority over AI tools as Software as a Medical Device (SaMD) where applicable. State AG consumer protection. None constitute continuous external presence."
+          },
+          "priority_action": "Continue Internal Audit and Clinical Quality Council expansion. Map cross-system boundary explicitly."
+        },
+        {
+          "domain": "incentive_alignment",
+          "risk_signal": "indicator_present",
+          "session_notes": "Incentive geometry is segment-typical for US health systems. False Claims Act creates substantial counter-pressure (treble damages, qui tam) but operates post-hoc rather than concurrent.",
+          "question_answers": {
+            "ia_operator_benefit_mechanism": "Yes. Network earns under fee-for-service plus value-based arrangements (ACO, bundled payments). AI tools that increase documented severity (and thus DRG-driven revenue) produce measurable benefit. AI tools that flag potentially missed diagnoses produce protective benefit (avoids malpractice). AI that improves quality metrics (sepsis bundle compliance, readmission rate) produces value-based contract benefit. Compliance architecture (False Claims Act, OIG Work Plan, RAC audits) is designed to constrain AI use that would produce inappropriate billing.",
+            "ia_noncompliance_benefit_scenario": "Most material: AI clinical decision support that systematically recommends documentation patterns aligning with higher DRG categories. Vendor-tuned to optimise for CDI (Clinical Documentation Integrity) but tuning may shade into up-coding. Network does not currently audit AI documentation recommendations against retrospective clinical correctness.",
+            "ia_role_incentive_overlap": "Partial. Chief Compliance Officer reports to CEO with documented Audit Committee access. CMIO reports to CMO with operational responsibilities for AI deployment. Coders report through revenue cycle leadership with productivity metrics. Mixed incentive geometry; OIG Compliance Program provides structural expectation but not insulation.",
+            "ia_governance_vs_revenue_conflict": "Resolution structured but informal at sub-CCO level. CCO has documented authority to escalate to Audit Committee. Two instances in past 24 months where AI documentation pattern raised CCO concern; both resolved through workflow adjustment without external escalation. No SUP-equivalent self-disclosure (US has voluntary self-disclosure to OIG; not invoked)."
+          },
+          "priority_action": "Document AI-CDS-to-DRG audit pipeline. Add structural separation between CDI optimisation and AI tool tuning."
+        },
+        {
+          "domain": "adoption_pathway",
+          "risk_signal": "partial_unclear",
+          "session_notes": "US healthcare regulatory perimeter is comprehensive but fragmented across federal and state. State-level AI in healthcare laws are creating multi-jurisdictional compliance complexity that mid-cap networks are partially equipped to manage.",
+          "question_answers": {
+            "ap_voluntary_or_mandated": "Mandated comprehensively. Federal regime: HIPAA Privacy and Security Rules, HITECH, 21st Century Cures Act information blocking provisions, EMTALA, Medicare Conditions of Participation, False Claims Act, Anti-Kickback Statute, Stark Law, FDA SaMD regulations where applicable. State regime: medical practice act, hospital licensing, state privacy law (state varies). Voluntary: The Joint Commission accreditation, Magnet Recognition, AHA/AAMC AI guidance, NIST AI RMF (network uses as reference). Future: HHS rulemaking on AI in healthcare under ACA Section 1557 implementing regulations (proposed 2024).",
+            "ap_deadlines_passed": "No mandated deadlines currently in breach. HIPAA Security Risk Assessment current. CMS Quality Reporting Program submissions current. Information blocking attestations current. The Joint Commission survey passed (2024). State licensure renewals current.",
+            "ap_unroutable_requirement": "Yes. CMS Conditions of Participation required for Medicare billing. The Joint Commission accreditation required for deemed-status. State licensure required to operate. HIPAA obligations attach to operations. FDA regulation attaches to AI tools where they meet SaMD definition.",
+            "ap_mandate_timeline_position": "On track. Forward calendar: HHS Section 1557 AI rulemaking, FDA's evolving AI/ML SaMD regulatory framework, state AI in healthcare laws (California AB-3030 disclosure requirement, Illinois HB 1023), CMS hospital quality programs evolution, PQC migration via NIST FIPS 203/204/205 for HIPAA Security Rule update (NPRM 2025).",
+            "ap_status_change_last_12mo": "California AB-3030 came into force (AI in healthcare disclosure to patients). Illinois HB 1023 effective. HHS Section 1557 proposed rule on AI nondiscrimination. FDA published updated AI/ML SaMD guidance. NIST FIPS 203/204/205 published. CMS updated Hospital Quality Star Ratings methodology."
+          },
+          "priority_action": "Track HHS Section 1557 NPRM trajectory and state AI laws. Build PQC migration plan against HIPAA Security Rule update."
+        },
+        {
+          "domain": "system_complexity",
+          "risk_signal": "indicator_present",
+          "session_notes": "Mid-cap network complexity is real and partially addressed. Recent Epic incident drove improved AI-specific monitoring.",
+          "question_answers": {
+            "sc_linearity_assumption": "Yes, structurally. Quality metric reporting assumes that documented compliance with bundle measures predicts patient outcome. Risk-adjustment models assume that documented comorbidities summarise patient risk. AI clinical decision support assumes that vendor validation generalises across patient populations. None of these assumptions are stated explicitly.",
+            "sc_cross_system_interdependencies": "Yes, dense. AI clinical decision support feeds documentation feeds DRG assignment feeds revenue. AI sepsis prediction feeds treatment timing feeds CMS quality metrics feeds value-based payment. AI radiology feeds diagnostic accuracy feeds downstream care pathway. Epic platform updates affect AI tool integration. None modelled dynamically.",
+            "sc_unmodelled_dynamics": "Yes. Patient demographic shifts in service area affect AI model calibration. Vendor model updates may produce silent behavioural changes. Documentation pattern shifts at one hospital affect cross-network quality metrics with multi-month lag.",
+            "sc_unexpected_outcome_history": "One material instance: 2024 Epic Deterioration Index update introduced calibration shift that produced increased false-positive sepsis alerts for approximately 6 weeks before detection. No patient harm identified. Internal post-incident analysis triggered improved monitoring. Vendor notified."
+          },
+          "priority_action": "Build dynamic interdependency model. Operationalise post-incident analysis from 2024 Epic incident."
+        },
+        {
+          "domain": "evidence_quality",
+          "risk_signal": "indicator_present",
+          "session_notes": "Stronger evidence base than smaller-firm cohorts due to The Joint Commission accreditation and CMS quality reporting. Still structurally activity-centric outside specific outcome metrics.",
+          "question_answers": {
+            "eq_current_evidence_class": "Activity evidence dominates. Specific recent artefact: 2025 Annual Compliance Report including HIPAA Security Risk Assessment, OIG Compliance Program documentation, internal coding audit (sample-based, quarterly), AI tool effectiveness review (annual). Documents activities ran. Does not document decision correctness across AI-supported clinical decisions.",
+            "eq_outcome_correctness_evidence": "Limited. Mortality and readmission outcome data provide delayed correctness signal with confounding. Sentinel event review provides retrospective evidence on specific decisions. Quality measures (CMS Hospital Compare) provide aggregate outcome evidence. AI-specific decision correctness measured only on sentinel events.",
+            "eq_falsification_scenarios_specified": "No. No artefact specifies invalidity conditions. AI vendor validation reports do not specify conditions under which vendor validation would be invalidated. HIPAA Security Risk Assessment is implicitly invalidated by material change.",
+            "eq_pass_criteria_definer": "Mixed. CMS quality measures and conditions of participation externally defined. The Joint Commission standards externally defined. Internal coding audit thresholds firm-defined. AI tool pass criteria vendor-defined and firm-validated.",
+            "eq_invalidated_artefact_history": "Yes. The 2024 Epic Deterioration Index incident retrospectively invalidated the prior assumption about model behaviour. Vendor validation report not formally retracted."
+          },
+          "priority_action": "Specify falsification conditions for AI tools. Have CMP pass criteria reviewed externally."
+        },
+        {
+          "domain": "adversarial_robustness",
+          "risk_signal": "indicator_present",
+          "session_notes": "Adversarial robustness consistent with US health system segment. AI deployment occurring without adversarial testing of governance architecture.",
+          "question_answers": {
+            "ar_incentive_inverted_test_history": "No. The Joint Commission survey is closest to incentive-inverted but operates under cooperative norms. CMS validation audits come with notice. RAC audits are post-hoc on submitted claims. No incentive-inverted adversarial test of AI deployment has been conducted.",
+            "ar_bypass_scenarios_tested": "Limited. Annual external pen testing covers infrastructure. EHR access controls tested. Specific AI tool bypass scenarios (adversarial inputs to clinical decision support, prompt manipulation of any LLM components) not tested.",
+            "ar_audit_trail_tamper_evident": "Limited. Epic audit logs vendor-controlled with firm administrative authority. AI tool decision logs vendor-supplied or firm-controlled depending on tool. No cryptographic chain of custody.",
+            "ar_surprise_evidence_pull_history": "No. CMS audits come with notice. OIG investigations would have notice unless triggered by enforcement action. RAC audits are documentary review of submitted claims with response windows.",
+            "ar_adversarial_test_designer": "Not applicable. No adversarial scenarios designed by external party against AI deployment."
+          },
+          "priority_action": "Commission first incentive-inverted external adversarial test. Include AI tool decision logic in scope."
+        },
+        {
+          "domain": "drift_and_continuous_validity",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Detection cadence robust due to The Joint Commission and CMS reporting cycles. Real-time AI monitoring is improving but varies by AI tool.",
+          "question_answers": {
+            "dcv_assessment_cadence": "Multi-frequency. Continuous: Epic audit log, AI tool decision logging, sentinel event reporting. Daily: clinical operations. Weekly: clinical leadership huddle, quality metric review. Monthly: clinical effectiveness committee, AI tool performance review. Quarterly: internal audit, OIG Compliance Committee, Audit and Compliance Committee. Annually: HIPAA SRA, OIG Compliance Program review, AI tool effectiveness review, external audit. Triennially: The Joint Commission survey.",
+            "dcv_change_since_last_assessment": "Last full annual cycle Q4 2025. Since then: Epic platform release update, AI radiology tool vendor change, CDS tool model refresh, two physician staff transitions, California AB-3030 effective, HHS Section 1557 NPRM activity. Some changes triggered formal re-assessment.",
+            "dcv_realtime_drift_detection": "Partial. AI sepsis tool has real-time false-positive rate monitoring. AI radiology has near-real-time disagreement-rate monitoring. CDS tool effectiveness measured monthly. SMCR-equivalent (medical staff credentialing) reviewed annually.",
+            "dcv_regulatory_change_detection_time": "For headline federal changes: 7-30 days through compliance horizon-scanning and counsel updates. State law changes: 30-90 days as different states evolve at different rates. CMS quality program updates: same-day notification through provider portals.",
+            "dcv_drift_discovery_history": "Yes. The 2024 Epic Deterioration Index incident is one example. Earlier: a 2023 review identified that one hospital's documentation patterns had drifted relative to network standard, identified at quarterly internal audit."
+          },
+          "priority_action": "Extend real-time AI monitoring across all three AI tools. Build cross-AI-system drift detection."
+        },
+        {
+          "domain": "gate_integrity_under_pressure",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Gate integrity stronger than smaller cohorts due to OIG Compliance Program structural expectation. Still segment-typical at sub-CCO level.",
+          "question_answers": {
+            "gip_gate_passed_under_pressure": "Network declines to confirm specific instances on the record. CCO acknowledges, generally, that fiscal year-end and value-based contract reporting deadlines produce time pressure. Joint Commission preparation creates pre-survey pressure that compresses gate review depth.",
+            "gip_external_escalation_path": "Yes. CCO has Audit Committee chair access. OIG voluntary self-disclosure available. State medical board for individual physician concerns. Joint Commission Sentinel Event reporting for serious patient safety events. CMS quality reporting anomaly disclosure routes. State whistleblower protection.",
+            "gip_gate_reversion_protocol": "Limited. Sentinel event review provides retrospective gate examination. AI tool effectiveness review provides annual gate revisit. For routine clinical decisions and coding submissions, no formal gate reversion protocol absent identified harm or external trigger.",
+            "gip_gatekeeper_protection": "Partial. CCO has documented Audit Committee access. Whistleblower protection under federal and state law. Medical staff bylaws provide clinical autonomy protection. Coders and compliance staff have no equivalent formal protection. Compensation for compliance roles not formally insulated from revenue impact."
+          },
+          "priority_action": "Document gate-holding compensation insulation for compliance and clinical staff."
+        },
+        {
+          "domain": "legal_and_liability_exposure",
+          "risk_signal": "indicator_present",
+          "session_notes": "Forward exposure: HIPAA Security Rule update + ACA Section 1557 + state AI laws creates layered exposure. Activity-evidence posture would not survive enforcement contact under the trajectory.",
+          "question_answers": {
+            "lle_board_documented_knowledge": "Board (community-representative non-profit governance, 9 trustees) receives quarterly compliance and quality reports. Audit and Compliance Committee receives detailed AI risk dashboard. Board has documented knowledge of activity-evidence pattern; has not received formal analysis classifying as governance gap relative to enforcement trajectory.",
+            "lle_personal_liability_instruments": "Yes, extensive. False Claims Act personal exposure under qui tam (treble damages). HIPAA civil and criminal penalties (criminal liability for wilful violations). Anti-Kickback Statute and Stark Law personal exposure. State medical board for individual physicians. Sarbanes-Oxley does not apply to non-profit but state non-profit governance laws attach. Common law professional negligence. State AG consumer protection actions. Emerging: ACA Section 1557 individual liability for AI nondiscrimination violations once finalized.",
+            "lle_legal_opinion_on_defensibility": "Partial. Outside counsel engaged on FCA matters and AKS/Stark compliance. Specific AI-related forward-trajectory legal review not commissioned. Insurance posture (D&O, professional liability) current; AI-specific coverage being negotiated at renewal.",
+            "lle_active_regulatory_actions": "None of immediately material concern currently disclosed. CMS validation audits routine. One RAC audit closed in 2025 with small recoupment. No qui tam matter currently disclosed. State medical board has one open complaint against an individual physician (unrelated to AI tools).",
+            "lle_pqc_mandate_exposure": "Partially assessed. HIPAA Security Rule NPRM contemplates PQC alignment with NIST FIPS 203/204/205. Network ICT vendor stack PQC trajectory partially mapped. Epic vendor PQC roadmap tracked. Customer-facing patient portal encryption posture not separately mapped against post-quantum requirements."
+          },
+          "priority_action": "Commission forward-trajectory legal review against HHS Section 1557 + state AI laws + PQC migration. AI-specific D&O coverage."
+        },
+        {
+          "domain": "navigation_architecture",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Stronger navigation than UK GP or solo-practice cohorts due to scale and resources. AI-specific transparency is the evolving gap.",
+          "question_answers": {
+            "na_affected_party_infrastructure": "Mature for general clinical concerns. Patients have rights of complaint via patient relations, state medical board, CMS, OCR (for HIPAA), state AG, civil action. Medicare beneficiary ombudsman. Joint Commission has complaint process. California AB-3030 requires AI disclosure to patients (network operates in CA-adjacent states; voluntary adoption considered).",
+            "na_right_vs_capacity_gap": "Substantial gap on AI-specific concerns. Patients receive AI-influenced care without consistent disclosure of AI involvement. Capacity to challenge AI decisions specifically is structurally absent for patients without independent advisory support. Patient advocates and ombudsman partially close gap.",
+            "na_contest_attempt_visibility": "Reasonable for clinical complaints. Limited for AI-specific. Patient relations log captures inquiries. Sentinel event review covers serious incidents. Network does not separately track patient awareness or concern about AI involvement.",
+            "na_navigation_orientation": "Mixed. Clinical complaint architecture is person-oriented. Patient portal disclosure of AI use is evolving (network is considering voluntary AB-3030-style disclosure). EU AI Act Article 50 not applicable but principles influence US evolution."
+          },
+          "priority_action": "Implement voluntary AB-3030-style patient disclosure of AI in care. Document AI-specific complaint route."
+        },
+        {
+          "domain": "tdg",
+          "risk_signal": "indicator_present",
+          "session_notes": "Training data governance is segment-typical. Vendor disclosure has improved over deployment period.\nFDA SaMD pathway provides stronger structural disclosure than non-FDA-cleared AI tools.\nMost-studied AI tool in cohort. Public literature provides above-floor scrutiny that other tools lack.\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "tdg_provider_data_disclosure": "Vendor (large EHR vendor's AI subsidiary) disclosed model trained on multi-system de-identified clinical data. Specific dataset composition disclosed in vendor white paper. Demographic coverage partially disclosed.",
+            "tdg_bias_examination": "Vendor publishes annual bias examination report by race, gender, age, payer mix. Network has reviewed and filed in compliance file.",
+            "tdg_special_category_data": "Tool processes Protected Health Information. HIPAA Privacy Rule basis: treatment, payment, healthcare operations. Vendor BAA in place.",
+            "tdg_dataset_documentation_accessible": "Yes, partially. Vendor white paper accessible. Detailed training composition under commercial confidentiality."
+          },
+          "priority_action": "Continue annual fairness audit. Extend to vendor training data examination."
+        },
+        {
+          "domain": "tdo",
+          "risk_signal": "indicator_present",
+          "session_notes": "Governance sign-off operationalised.\nGovernance pattern strong.\nMature governance pattern.\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "tdo_annex_iv_documentation": "Not applicable to US regime directly. Vendor maintains Annex IV for EU operations. Network has not requested.",
+            "tdo_use_conditions_communicated": "Yes, in vendor IFU and network internal CDS policy. Use conditions: hospital and ambulatory clinical decision support, CDS-as-decision-support not as decision-replacement.",
+            "tdo_governance_sign_off": "Yes. Clinical Quality Council sign-off at deployment. Annual review."
+          },
+          "priority_action": "Maintain current pattern."
+        },
+        {
+          "domain": "lca",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Logging mature.\nLogging mature.\nLogging cadence is strong due to sepsis bundle regulatory exposure.\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "lca_required_data_elements": "Tool logs each CDS firing with patient ID hash, encounter ID, recommendation issued, clinician action (accept, override, dismiss), and clinician role.",
+            "lca_retention_and_access": "Logs retained 10 years per HIPAA and state retention. Network controlled. Audit access documented.",
+            "lca_review_process": "Monthly review of override rate. Quarterly clinical effectiveness review. Annual fairness audit."
+          },
+          "priority_action": "Maintain monthly override rate review."
+        },
+        {
+          "domain": "pdt",
+          "risk_signal": "indicator_present",
+          "session_notes": "Disclosure quality strong relative to segment.\nFDA SaMD framework drives strong disclosure.\nDisclosure strong due to academic scrutiny.\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "pdt_instructions_for_use": "Yes. Vendor IFU. Network internal CDS policy. Provider training current.",
+            "pdt_failure_mode_disclosure": "Partial. Vendor IFU lists known limitations at high level. Specific failure modes by demographic and diagnosis category disclosed in fairness report.",
+            "pdt_automation_bias_disclosure": "Yes. Provider training includes automation bias module. Override rate is a clinical effectiveness KPI."
+          },
+          "priority_action": "Add specific demographic failure modes to provider training."
+        },
+        {
+          "domain": "trc",
+          "risk_signal": "indicator_present",
+          "session_notes": "Testing posture strong relative to segment.\nFDA SaMD pathway is the strongest segment for testing disclosure but adversarial testing remains the gap.\nTesting posture stronger than other AI tools due to academic literature.\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "trc_accuracy_metrics": "Yes. Vendor publishes accuracy metrics by clinical scenario. Network maintains independent monitoring via clinical effectiveness review.",
+            "trc_adversarial_robustness_testing": "Limited. Vendor reports general adversarial testing. Network-specific testing not commissioned.",
+            "trc_ai_layer_cybersecurity": "Vendor stack HITRUST certified, SOC 2 Type II. AI-layer-specific cybersecurity included in vendor documentation.",
+            "trc_performance_floor": "Yes. Vendor specifies accuracy floor for tool withdrawal."
+          },
+          "priority_action": "Commission network-specific adversarial testing of CDS."
+        },
+        {
+          "domain": "ail",
+          "risk_signal": "indicator_present",
+          "session_notes": "AI literacy posture is structurally stronger than smaller US healthcare cohorts due to academic-affiliation culture and CMIO leadership.",
+          "question_answers": {
+            "ail_role_specific_training": "Yes. Network has implemented AI literacy training as part of annual clinical competency curriculum for providers and clinical staff. CMIO leads physician AI literacy initiative. Quality and compliance staff receive role-specific training.",
+            "ail_literacy_baseline_documented": "Yes. AI literacy baseline documented per role in HR records. Annual refresh."
+          },
+          "priority_action": "Maintain current AI literacy programme. Add LLM-specific module for emerging tool deployments."
+        },
+        {
+          "domain": "fria",
+          "risk_signal": "partial_unclear",
+          "session_notes": "EU AI Act Art 27 not applicable to US healthcare. ACA Section 1557 NPRM and California AB-3030 create FRIA-adjacent forward exposure. Voluntary assessment is appropriate given trajectory.",
+          "question_answers": {
+            "fria_applicability_confirmed": "not_required",
+            "fria_assessment_status": "draft",
+            "fria_decision_role": "recommendation",
+            "fria_assessment_conducted": "Voluntary FRIA-equivalent assessment conducted for AI sepsis tool (most-studied). Not yet conducted for CDS or radiology AI. EU AI Act Art 27 not directly applicable but ACA Section 1557 AI nondiscrimination NPRM creates equivalent forward exposure.",
+            "fria_affected_parties_informed": "Limited. Network is considering voluntary California AB-3030-style disclosure that AI is used in patient care. Currently no patient-facing notice that AI is involved in clinical decision support, radiology screening, or sepsis prediction. Patient Bill of Rights addresses AI in general terms.",
+            "fria_concern_escalation_path": "Yes. Patient relations, ombudsman, state medical board, OCR. AI-specific path not signposted.",
+            "fria_residual_risk_accepted": "accepted"
+          },
+          "priority_action": "Complete voluntary FRIA-equivalent for CDS and radiology AI. Position network ahead of HHS Section 1557 final rule."
+        }
+      ]
+    }
+  },
+  "submitted_at": "2026-05-13T01:41:33.484441+00:00"
+}

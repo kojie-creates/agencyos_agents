@@ -1,0 +1,22 @@
+{
+  "packet_type": "HANDOFF PACKET",
+  "run_type": "manual routing by assistant on behalf of @athena; intake INTAKE-002 PASS",
+  "timestamp_utc": "2026-12-05T10:07:49Z",
+  "timestamp_source": "container clock via bash date -u",
+  "from": "Central Orchestrator (@athena)",
+  "to": "Build Coordinator (@bob)",
+  "wq_id": "WQ-AGENT-PING-001-IMPL",
+  "work_item": "Build the agents.atlas responder and the bus client ping path per the accepted ADR.",
+  "signal_classification": "Build",
+  "context": "ADR WQ-AGENT-PING-001-ADR.json accepted by Kojie; both conditions closed (startup order, dead-letter owner); intake INTAKE-002 PASS. Stack healthy: rabbitmq, supabase, agent_runner_service, knowledge_linker, message_bus_client. Vhost ISIG_AgentGateway_v4 exists.",
+  "expected_output": "Build output for the ping path, with QA evidence against done_when, delivered to @soren-gate for truth check before @mira-stone.",
+  "team_sequence": [
+    "@mason-true (Code Developer): build per ADR constraints",
+    "@iris-bolt (QA Testing): verify each done_when item",
+    "@soren-gate (Truth Agent): check build output before deploy",
+    "@mira-stone (DevOps): deploy and runtime checks; owns dead-letter queues"
+  ],
+  "constraints_summary": "Shared topology module; mandatory=true replies with DLQ on basic.return; bus client declares reply queue first; only bus client publishes to agents.audit; no model calls; runner untouched.",
+  "iteration": {"count": 0, "cap": 15},
+  "handoff_to": "@bob"
+}

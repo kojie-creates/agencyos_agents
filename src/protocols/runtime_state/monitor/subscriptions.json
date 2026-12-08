@@ -1,0 +1,17 @@
+{
+  "9ae20585-94c5-48bf-aedd-cfa7080612b4::regression_test_workflow": {
+    "org_id": "9ae20585-94c5-48bf-aedd-cfa7080612b4",
+    "workflow_name": "regression_test_workflow",
+    "webhook_url": "http://example.com/hook"
+  },
+  "175961da-3f98-482a-ae36-84b0cc135424::customer-credit-decision": {
+    "org_id": "175961da-3f98-482a-ae36-84b0cc135424",
+    "workflow_name": "customer-credit-decision",
+    "webhook_url": null
+  },
+  "175961da-3f98-482a-ae36-84b0cc135424::regulatory-doc-review": {
+    "org_id": "175961da-3f98-482a-ae36-84b0cc135424",
+    "workflow_name": "regulatory-doc-review",
+    "webhook_url": null
+  }
+}

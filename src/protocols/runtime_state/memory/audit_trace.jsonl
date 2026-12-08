@@ -1,0 +1,3 @@
+{"what": "test_event", "when": "2026-04-05T09:29:26.397535+00:00", "why": "smoke test", "who": ["VerifierAgent"], "where": "test", "how": "direct call", "admissible": true, "non_influential": true, "rejection_reason": null}
+{"what": "rejected_event", "when": "2026-04-05T09:29:26.401267+00:00", "why": "smoke test rejection", "who": ["AdmissibilityGate"], "where": "gate", "how": "gate block", "admissible": false, "non_influential": true, "rejection_reason": "test_block"}
+{"what": "rtk_check", "when": "2026-04-05T09:36:07.647096+00:00", "why": "truth check", "who": ["RTK"], "where": "truth", "how": "direct", "admissible": true, "non_influential": true, "rejection_reason": null}

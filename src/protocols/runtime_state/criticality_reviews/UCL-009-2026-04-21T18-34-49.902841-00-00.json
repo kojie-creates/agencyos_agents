@@ -1,0 +1,16 @@
+{
+  "record_id": "94d501b2689c5ee59fb3fe31df0d822b",
+  "request_id": "de3a469cc9c885a5056b78c3e6f3b8f5",
+  "control_id": "UCL-009",
+  "old_tier": "T3",
+  "new_tier": "T2",
+  "basis": [
+    "Q2"
+  ],
+  "derivation": "Test 2",
+  "consequence_owner": "engineering",
+  "accountable_role": "architect",
+  "ownership_basis": "Architect",
+  "authorized_by": "Architect",
+  "decided_at": "2026-04-21T18:34:49.902841+00:00"
+}

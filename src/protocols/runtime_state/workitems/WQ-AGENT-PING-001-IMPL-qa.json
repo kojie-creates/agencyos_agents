@@ -1,0 +1,47 @@
+{
+  "record_type": "QA VERDICT",
+  "run_type": "manual run of persona @iris-bolt (qa-testing.md); static review only; no runtime execution",
+  "timestamp_utc": "2026-12-05T10:09:57Z",
+  "timestamp_source": "container clock via bash date -u",
+  "from": "QA / Testing (@iris-bolt)",
+  "feature": "WQ-AGENT-PING-001-IMPL: agents.atlas responder and ping client",
+  "verdict": "NOT VERIFIED. No pass. Static review found no blocking defects; runtime tests have not run.",
+  "reason_no_pass": "Every done_when item requires a running broker. Nothing has been executed. Per QA boundaries, a pass needs evidence, and none exists yet.",
+  "done_when_review": [
+    {"item": "ping returns exactly one pong, matching correlation_id", "static": "consistent with code", "runtime": "not run"},
+    {"item": "reply to missing reply queue goes to DLQ, no requeue loop", "static": "consistent: mandatory publish raises UnroutableError, handler sends to DLQ and acks", "runtime": "not run"},
+    {"item": "malformed request lands in DLQ, no reply", "static": "consistent: JSON and field validation both route to DLQ and ack", "runtime": "not run"},
+    {"item": "request before responder binds goes to agents.unroutable.q and times out at sender", "static": "consistent: alternate exchange takes the message; sender sees timeout", "runtime": "not run"},
+    {"item": "both legs appear in agents.audit.q", "static": "consistent: request audited before publish, reply audited on match", "runtime": "not run"},
+    {"item": "queue depths visible in management UI", "static": "not testable from code; durable queues exist by declaration", "runtime": "deploy check for @mira-stone"}
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "non-blocking",
+      "finding": "ping_client.py UnroutableError branch is effectively unreachable. The alternate exchange agents.unroutable catches messages with no binding, so basic_publish does not raise. The 'request_unroutable' audit and return value never fire; the sender gets 'timeout' instead.",
+      "effect": "Outcome still meets done_when item 4 ('times out at sender'). The audit label is misleading and the dead branch should be removed or documented."
+    },
+    {
+      "id": "F2",
+      "severity": "non-blocking",
+      "finding": "If the DLQ publish itself fails inside on_request, the exception escapes the pika callback. The message is left unacked and the consumer may die.",
+      "effect": "Only under broker faults. Fix: wrap _dead_letter in try/except, nack with requeue on failure."
+    },
+    {
+      "id": "F3",
+      "severity": "non-blocking",
+      "finding": "The responder health check from the spec is not implemented. Compose has none for the responder, and none was in the done_when list.",
+      "effect": "Responder health is unknown after startup. Route to @mira-stone with the compose change."
+    },
+    {
+      "id": "F4",
+      "severity": "non-blocking",
+      "finding": "Malformed check does not validate timestamp format. The spec's request contract lists ISO 8601 UTC.",
+      "effect": "A bad timestamp passes validation and gets a pong. Low risk; fix in the next artifact."
+    }
+  ],
+  "blocking_failures": [],
+  "next": "Run the five test cases in WQ-AGENT-PING-001-IMPL-artifact.json against the live stack, then return the results here. Pass or fail is decided on that evidence.",
+  "route": "Return to @bob for routing. Do not route to @soren-gate until a runtime verdict is PASS."
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "binding_id": "26e92fe4-7273-43ba-be19-d674eadf2bcb",
+    "rule_id": "GOV-R001",
+    "rule_version": "1.0.0",
+    "policy_id": "POL-DATA-PROV-001",
+    "policy_version": "1.3.0",
+    "bound_at": "2026-04-25T00:18:12.560875+00:00",
+    "bound_by": "4521ba90-2940-4a82-af33-6e4d50d79862",
+    "org_id": "system",
+    "supersedes_binding_id": null,
+    "is_retirement": false
+  },
+  {
+    "binding_id": "4f8c7ed2-d27a-4764-8c7a-af347ce07605",
+    "rule_id": "GOV-R001",
+    "rule_version": "1.0.0",
+    "policy_id": "POL-DATA-PROV-001",
+    "policy_version": "1.4.0",
+    "bound_at": "2026-04-25T00:18:51.630812+00:00",
+    "bound_by": "4521ba90-2940-4a82-af33-6e4d50d79862",
+    "org_id": "system",
+    "supersedes_binding_id": "26e92fe4-7273-43ba-be19-d674eadf2bcb",
+    "is_retirement": false
+  }
+]

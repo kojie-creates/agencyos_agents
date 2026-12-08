@@ -17,8 +17,9 @@ Audrey.md
 protocols/agent_roles/
 protocols/files/
 node_modules/
-src/protocols
+
 !.agencyos_virtenv
+
 agencyos
 agent-workspace
 

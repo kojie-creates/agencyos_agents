@@ -1,0 +1,15 @@
+{
+  "record_type": "QA RUNTIME EVIDENCE (Case 4 retest after item 4)",
+  "work_item": "WQ-AGENT-PING-001-IMPL",
+  "timestamp_utc": "2026-12-05T11:06:29Z",
+  "timestamp_source": "container clock via bash date -u",
+  "reviewer": "QA / Testing (@iris-bolt), manual run",
+  "case_4": {
+    "action": "published missing-reply-queue message (correlation_id qa-004c, reply_to agents.reply.@nobody) to agents.direct, routing key agents.atlas",
+    "responder_log": ["Published message was returned: NO_ROUTE for routing_key agents.reply.@nobody at 03:05:54 local", "reply unroutable (agents.reply.@nobody) -> DLQ, one line, no repeats"],
+    "queues": {"agents.reply.@bob": 0, "agents.atlas": 0, "agents.atlas.dlq": "9 -> 10"},
+    "header_check": "not re-read for qa-004c. Header was verified on qa-004b with the same path; re-read if a strict per-message check is required.",
+    "result": "PASS"
+  },
+  "pending": ["Case 5 final check: read agents.audit.q contents for 74baf05c-78e8-4c4e-94e4-2264d2620451 (Case 1 at 03:00) and f803fbc4-f767-400b-a2a9-3d769ee809fc (ping at 03:01). Each should show request and reply legs."]
+}

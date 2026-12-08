@@ -1,0 +1,17 @@
+# WQ-UNI-116
+# Runtime package dependencies — declared here because runtime/ consumes these
+# directly and must not rely on server/requirements.txt as a transitive source.
+#
+# pynacl: used by runtime/audit/ (snapshot_creator, snapshot_verifier, bootstrap),
+#         runtime/decision_artifact/ (generator, verifier), and
+#         runtime/regulator_proof/ (generator, verifier) via nacl.signing / nacl.exceptions.
+#
+# cryptography: used by runtime/encryption/at_rest.py via
+#               cryptography.hazmat.primitives.hashes and
+#               cryptography.hazmat.primitives.kdf.hkdf.
+#
+# No version pins are present in the project (server/requirements.txt is also
+# unpinned). Pin these to the installed versions (pip show pynacl cryptography)
+# before locking a production release.
+pynacl
+cryptography

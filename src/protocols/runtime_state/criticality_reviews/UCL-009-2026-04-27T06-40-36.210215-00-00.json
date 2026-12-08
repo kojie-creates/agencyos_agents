@@ -1,0 +1,17 @@
+{
+  "record_id": "5d5ab30d93e80aeea0f99a9d935b41ff",
+  "request_id": "c0f9715d81253523374aa986de914c26",
+  "control_id": "UCL-009",
+  "old_tier": "T3",
+  "new_tier": "T1",
+  "basis": [
+    "Q1",
+    "Q3"
+  ],
+  "derivation": "Audit and integrity bypass",
+  "consequence_owner": "engineering",
+  "accountable_role": "architect",
+  "ownership_basis": "Architect has policy authority",
+  "authorized_by": "Architect",
+  "decided_at": "2026-04-27T06:40:36.210215+00:00"
+}

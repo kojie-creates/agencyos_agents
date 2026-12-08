@@ -1,0 +1,66 @@
+{
+  "wq_id": "WQ-AGENT-PING-001",
+  "wq_id_status": "placeholder: replace with Supabase wq_id once database connection is established",
+  "packet_type": "responder_spec_draft",
+  "status": "routed to @cassian-forge for structural review",
+  "routing_record": {"decision": "Path A: structural review first, implementation as separate item", "decided_by": "@jaavis", "intake_ref": "INTAKE-001", "timestamp_utc": "2026-12-05T10:01:13Z", "timestamp_source": "container clock via bash date -u"},
+  "signal": "structural_design",
+  "primary_owner": "@cassian-forge (Architect)",
+  "supporting_roles": [
+    "@bob (Build coordinator)"
+  ],
+  "requested_by": "@bob",
+  "purpose": "Consume requests addressed to @atlas and reply. No model call. One ping in, one reply out.",
+  "topology": {
+    "exchange": {"name": "agents.direct", "type": "direct", "durable": true},
+    "queues": [
+      {"name": "agents.atlas", "durable": true, "binding": {"exchange": "agents.direct", "routing_key": "agents.atlas"}},
+      {"name": "agents.atlas.dlq", "durable": true}
+    ],
+    "notes": "Reply queues are declared by each sender, not by the responder. Declare on startup, idempotent."
+  },
+  "request_contract": {
+    "required_fields": ["correlation_id", "reply_to", "from_handle", "to_handle", "type", "timestamp"],
+    "reply_to_format": "agents.reply.<sender-handle>",
+    "to_handle": "@atlas",
+    "type": "ping",
+    "timestamp_format": "ISO 8601 UTC",
+    "malformed_handling": "reject without reply; send raw body to agents.atlas.dlq"
+  },
+  "reply_contract": {
+    "publish_target": "UNRESOLVED: default exchange with routing key = reply_to, or agents.direct with same key",
+    "fields": ["correlation_id", "from_handle", "type", "status", "timestamp"],
+    "values": {"from_handle": "@atlas", "type": "pong", "status": "ok"},
+    "correlation_id": "same as request",
+    "delivery": "persistent"
+  },
+  "consume_behavior": {
+    "prefetch": 1,
+    "ack": "manual; ack only after reply publish succeeds",
+    "publish_failure": "nack with requeue; do not ack",
+    "handler_exception": "send to agents.atlas.dlq, then ack",
+    "duplicate_correlation_id": "reply again with same content; no dedup store"
+  },
+  "failure_modes": [
+    {"case": "unroutable request (no binding)", "risk": "broker drops it silently", "decision": "UNRESOLVED: alternate exchange or mandatory publish"},
+    {"case": "reply queue missing", "risk": "reply lost", "decision": "sender declares its queue before sending"}
+  ],
+  "health": "compose healthcheck: AMQP login plus agents.atlas queue exists",
+  "out_of_scope": [
+    "any model call",
+    "personas other than @atlas",
+    "audit writes (bus client logs both legs)",
+    "compliance queues"
+  ],
+  "done_when": [
+    "agents.atlas exists after startup",
+    "ping produces one pong with matching correlation_id",
+    "malformed request lands in agents.atlas.dlq with no reply"
+  ],
+  "open_for_architect": [
+    "reply routing: default exchange or agents.direct",
+    "unroutable handling: alternate exchange or mandatory",
+    "audit exchange: none declared yet"
+  ],
+  "handoff_to": "@bob"
+}

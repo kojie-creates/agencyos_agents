@@ -1,0 +1,445 @@
+{
+  "submission_id": "2457c3b3e7af40a1851e54fe1facdd0f",
+  "schema_id": "evf-intake-v2-niti",
+  "submitted_by": "key:e0fbbb67-a864-4207-9472-eb414807be26@175961da-3f98-482a-ae36-84b0cc135424",
+  "data": {
+    "session": {
+      "session_organisation": "Calderbrook Borough Council",
+      "session_primary_contact": "Joanne Pemberton",
+      "session_role_title": "Director of Housing Services and Senior Information Risk Owner",
+      "session_date_of_intake": "2026-05-06",
+      "session_completed_by": "A. Kingsbury Barry, Niti Logic",
+      "practitioner_name": "A. Kingsbury Barry",
+      "practitioner_email": "amelie@nitilogic.com",
+      "session_reference": "DEMO-EVF-20260506-CBC",
+      "instrument_id": "evf-intake-v2-niti",
+      "instrument_version": "1.0",
+      "assessment_type": "initial",
+      "prequal_gate_passed": true,
+      "prequal_id": "PREQUAL-EVF-20260429T093000Z"
+    },
+    "domains": [
+      {
+        "domain": "execution_boundary_ownership",
+        "risk_signal": "indicator_present",
+        "session_notes": "The Director acknowledged the structural gap. CCS framework re-procurement is scheduled for autumn 2027; vendor inspection-rights clauses are flagged for revision. Practitioner observation: this is the highest-leverage point for OBEXGATE positioning.",
+        "question_answers": {
+          "ebo_system_and_decision_type": "AllocaTrust produces the binding banding output for approximately 38 per cent of applications without officer review (Bands A and D). The execution boundary sits inside HousingSync Ltd’s hosted platform. The council receives the band post-decision. VulnerScore produces a recommended vulnerability score; execution boundary is shared between the vendor scoring engine and the Housing Options officer accepting or overriding the score.",
+          "ebo_governance_auditor_alignment": "Calderbrook is the audited entity for PSED, UK GDPR, Local Government and Social Care Ombudsman complaints, and Housing Ombudsman jurisdiction where applicable. The entity controlling the AllocaTrust decision point is HousingSync. There is a structural mismatch between the audited controller and the operational controller, particularly for Bands A and D outputs.",
+          "ebo_operator_controls_evidence": "HousingSync produces a quarterly summary report covering volumes by band, gender, age band, and ethnicity proxy. The council cannot retrieve raw inference logs on demand. Model versioning records are not exposed to the deployer. PathwayAnalytics provides equivalent quarterly data for VulnerScore.",
+          "ebo_independent_inspection_authority": "No third party currently has authority to inspect the HousingSync execution boundary without the vendor’s prior cooperation. The contract permits a single annual audit visit with 21 days’ notice. Local Government and Social Care Ombudsman has post-decision investigatory powers but no real-time inspection right. ICO has standing investigatory powers but has not exercised them at Calderbrook."
+        },
+        "priority_action": "Renegotiate the HousingSync contract at next CCS framework refresh to grant the council direct access to inference logs and an unannounced inspection right. Interim: codify a vendor cooperation SLA with named contract manager and 5 working day evidence-pull commitment. Target: contract variation signed by 2026-09-30."
+      },
+      {
+        "domain": "incentive_alignment",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Director will raise role separation at next corporate management team. ATRS publication, currently delayed by the council, will create external scrutiny pressure and is the natural forcing function for governance separation.",
+        "question_answers": {
+          "ia_operator_benefit_mechanism": "HousingSync is paid on a per-applicant licence basis, not per banding outcome, so there is no direct decision-volume incentive. There is an indirect incentive: high officer-throughput correlates with renewed contract value at the next CCS reseller round, and HousingSync uses Calderbrook as a reference site. PathwayAnalytics has a similar structural position.",
+          "ia_noncompliance_benefit_scenario": "A model that under-classifies vulnerability (lower Band scores for borderline cases) reduces the Bands B and C officer review queue, lifting council operational throughput against MHCLG performance metrics. Cost falls on applicants who lose priority and may experience extended temporary accommodation. Indirect benefit to the council is meaningful at the year-end performance reporting window.",
+          "ia_role_incentive_overlap": "The Housing Service Director is both the SIRO for the AI system and the budget holder for the housing options service whose throughput is measured. Same individual approves model updates and owns the operational KPI. No separation of governance and operational accountability has been established.",
+          "ia_governance_vs_revenue_conflict": "One documented instance: cabinet meeting minutes January 2026 record a member challenge on the algorithm’s age-band performance differential. Service argued continued use was necessary to meet statutory homelessness targets; data was not re-examined."
+        },
+        "priority_action": "Separate the SIRO designation from operational service KPI ownership for AllocaTrust and VulnerScore. Target: corporate management team decision by 2026-07-31, implementation by 2026-09-30."
+      },
+      {
+        "domain": "adoption_pathway",
+        "risk_signal": "not_present",
+        "session_notes": "Council operating within a regime that is rapidly tightening soft-compliance expectations without commensurate hard mandate. Practitioner interpretation: mandate timeline favours early hardening rather than late catch-up.",
+        "question_answers": {
+          "ap_voluntary_or_mandated": "Mixed. UK regime: PSED (Equality Act 2010 s.149), UK GDPR/DPA 2018, Housing Act 1996 Parts 6 and 7, Localism Act 2011 allocations duty, ICO AI guidance, ATRS (mandatory for central government departments and arm’s-length bodies, expected for local authorities by HMG transparency commitment). EU AI Act Article 27 deployer FRIA obligation is not directly applicable to a UK public authority but is treated as a governance reference point.",
+          "ap_deadlines_passed": "ATRS publication target was Q1 2026 per local government commitment to the CDDO Algorithmic Transparency Standard; not published. No statutory deadline missed. DPIA refresh due Q3 2026 not yet started.",
+          "ap_unroutable_requirement": "PSED is unroutable. UK GDPR Article 22 right to contest is unroutable. Local Government and Social Care Ombudsman complaint route is unroutable. CCS framework re-procurement timeline is contractual. Allocations Code of Guidance is statutory under s.169 Housing Act 1996.",
+          "ap_mandate_timeline_position": "On track for hard statutory obligations. Behind the soft compliance frontier (ATRS publication, AI-specific DPIA refresh, EIA refresh post-deployment). Practitioner judgment: soft frontier is hardening faster than the council cycle accommodates.",
+          "ap_status_change_last_12mo": "ATRS expectations strengthened (LGA member guidance Sep 2025). ICO updated guidance on automated decision-making in public services Feb 2026. New post-Lloyd v Google damages line developing for Article 22 cases."
+        },
+        "priority_action": "Publish ATRS records for AllocaTrust and VulnerScore by 2026-09-30. No further statutory action required. Add EU AI Act developments to the corporate horizon-scanning bulletin as a reference standard."
+      },
+      {
+        "domain": "system_complexity",
+        "risk_signal": "indicator_present",
+        "session_notes": "The October 2025 incident is the centre of gravity for any forward audit. Practitioner recommends time-bounded incident review as a precondition for next vendor contract renewal.",
+        "question_answers": {
+          "sc_linearity_assumption": "AllocaTrust banding is treated as deterministic at officer level. Cross-system interactions with adult social care, council tax support, and school admissions are not modelled. Linearity assumption is implicit in the allocations scheme documentation rather than tested.",
+          "sc_cross_system_interdependencies": "Banding affects offer sequencing, which affects move-in date, which affects school place allocation, council tax band, and adult social care assessment timing. A drift event in banding propagates across at least four downstream systems with no circuit-breaker. VulnerScore output feeds homelessness pathway routing, which feeds temporary accommodation procurement.",
+          "sc_unmodelled_dynamics": "Demographic shift (recent asylum dispersal scheme cohort) has materially changed the input distribution since the model was last calibrated in mid-2024. Cumulative effect on Band A hit rates not measured. Seasonal pressure (winter homelessness presentations) interacts with VulnerScore thresholds in ways not modelled.",
+          "sc_unexpected_outcome_history": "One incident in October 2025: a configuration change at HousingSync flipped the gender weighting on a vulnerability sub-feature for approximately 9 days. Detected via a councillor’s casework escalation, not via internal monitoring. Estimated 140 applicants affected. Remediation: rebanding exercise across the affected cohort, councillor briefing, no formal regulatory notification."
+        },
+        "priority_action": "Add a circuit-breaker between AllocaTrust band changes and downstream systems (offers, council tax, school admissions linkage). Trigger: band change rate deviation greater than 1.5 sigma from baseline. Implementation: 2026-10-31."
+      },
+      {
+        "domain": "evidence_quality",
+        "risk_signal": "indicator_present",
+        "session_notes": "This is the most acute EVF gap for Calderbrook. The next council audit cycle should mandate falsifiable correctness criteria as a sign-off condition.",
+        "question_answers": {
+          "eq_current_evidence_class": "Operational metrics only. Quarterly volumes by band, demographic breakdown, complaints volume. No decision-level correctness evidence. Last DPIA refresh evidence pack (April 2025) demonstrates that processes ran; does not demonstrate that any individual banding decision was correct against the allocations scheme.",
+          "eq_outcome_correctness_evidence": "The council cannot demonstrate that an individual banding decision was correct against the published allocations scheme rubric. Outcomes are inferred via complaints rate (Local Government and Social Care Ombudsman: 6 upheld in 2025 covering 11 individual complaints). VulnerScore correctness is inferred from officer override rate; methodology not validated.",
+          "eq_falsification_scenarios_specified": "No falsification scenarios specified. The team cannot articulate what evidence would prove a banding decision wrong at the case level. Practitioner probe revealed that the allocations scheme uses qualitative criteria that are not currently mapped to AllocaTrust feature thresholds.",
+          "eq_pass_criteria_definer": "HousingSync defined the banding rubric mapping in vendor documentation and the council accepted it as proxy for the published allocations scheme. The council has not independently codified what a correct band looks like at the case level. PathwayAnalytics rubric for VulnerScore similarly accepted without independent validation.",
+          "eq_invalidated_artefact_history": "No formal invalidation. The October 2025 incident retrospectively invalidated three months of monitoring reports but this is not recorded as a formal invalidation event. Practitioner judgment: this is itself a governance gap."
+        },
+        "priority_action": "Define falsifiable correctness criteria for AllocaTrust banding decisions at the individual case level, mapped to the published allocations scheme. Engage external assurance for validation. Target: 2026-10-31."
+      },
+      {
+        "domain": "adversarial_robustness",
+        "risk_signal": "indicator_present",
+        "session_notes": "OBEXGATE Witness Tetrad would close the tamper-evidence and cryptographic chain-of-custody gap directly. Practitioner flag for solution mapping.",
+        "question_answers": {
+          "ar_incentive_inverted_test_history": "No incentive-inverted testing has been performed against AllocaTrust or VulnerScore. Internal Audit reviews are work-programme-based and notice-based. External Audit (PSAA-appointed) does not cover AI governance.",
+          "ar_bypass_scenarios_tested": "Standard penetration testing covers the council application layer (case management, tenancy database). AI-layer bypass scenarios (feature gaming on declared income, vulnerability self-attestation patterns, gaming of household composition fields) have not been tested.",
+          "ar_audit_trail_tamper_evident": "Audit trails are stored in HousingSync’s standard application database with vendor write access. No tamper-evidence (cryptographic chaining, append-only ledger). Council cannot independently verify integrity. Equivalent position for VulnerScore.",
+          "ar_surprise_evidence_pull_history": "Never. All Internal Audit and ICO engagements have been pre-announced. Practitioner estimate from operations lead: full evidence package preparation takes 6 to 8 working days from notification.",
+          "ar_adversarial_test_designer": "No adversarial testing function exists. Local Government and Social Care Ombudsman complaints function as informal adversarial pressure but are post-decision and individual rather than systemic. No external party has designed adversarial test scenarios for either system."
+        },
+        "priority_action": "Commission AI-layer adversarial testing across both systems. Implement tamper-evident audit logging (OBEXGATE Witness Tetrad candidate). Target: 2026-11-30."
+      },
+      {
+        "domain": "drift_and_continuous_validity",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Real-time drift detection would shorten the October 2025 incident window from 9 days to under 24 hours. Cost of incident exceeded GBP 80k in officer rebanding time and member case escalation handling.",
+        "question_answers": {
+          "dcv_assessment_cadence": "Annual model review for AllocaTrust (last completed November 2025). VulnerScore review embedded in annual housing strategy review. No real-time drift monitoring on either system. Quarterly demographic reports do not feed back into model calibration.",
+          "dcv_change_since_last_assessment": "AllocaTrust: minor recalibration December 2025. VulnerScore: rubric update following Homelessness Code of Guidance change February 2026, applied without revalidation. Asylum dispersal cohort introduced January 2026 without input distribution check. Cabinet membership change post-May 2026 local elections may alter governance posture.",
+          "dcv_realtime_drift_detection": "No real-time drift detection on either system. Population stability index reported quarterly post-hoc. No automated alert on input distribution shift.",
+          "dcv_regulatory_change_detection_time": "Statutory horizon-scanning via LGA bulletin (weekly) and council legal team. Time-to-detect on the Homelessness Code of Guidance revision was approximately 5 weeks. EU AI Act developments tracked at corporate level only and not specifically applied to live deployments.",
+          "dcv_drift_discovery_history": "One drift event identified retrospectively in October 2025 (see SC notes); detection took 9 days. A second event in February 2024 around school catchment data feed; detection took approximately 3 weeks. No formal drift discovery on VulnerScore; practitioner observation that absence of detection is not absence of drift."
+        },
+        "priority_action": "Implement real-time drift detection for AllocaTrust input distribution. Add quarterly review for VulnerScore. Establish demographic-shift trigger for forced revalidation. Target: 2026-12-15."
+      },
+      {
+        "domain": "gate_integrity_under_pressure",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Manual reversion drill should be added to the business continuity exercise calendar before Q4 winter pressure cycle.",
+        "question_answers": {
+          "gip_gate_passed_under_pressure": "One documented gate-hold instance: November 2024 winter homelessness pressure. Allocations team requested AllocaTrust threshold relaxation to clear Band B queue ahead of Christmas. Director held the gate. No documented instances of gates being passed against criteria, but capacity-pressure escalations are recurrent at year-end and during the homelessness winter pressure cycle.",
+          "gip_external_escalation_path": "Internal: Director to Chief Executive to Cabinet Member. External: Local Government and Social Care Ombudsman; Information Commissioner’s Office; judicial review; Housing Ombudsman where tenancy is in scope. No documented escalation route specifically for AI governance concerns.",
+          "gip_gate_reversion_protocol": "Reversion to fully manual banding is documented in the business continuity plan but has not been rehearsed. Capacity to absorb full volume manually is unknown; informal estimate from operations lead is approximately 60 per cent of current throughput. Reversion drill has not been added to the business continuity exercise calendar.",
+          "gip_gatekeeper_protection": "Service Director role description includes governance hold authority but no separate indemnity. Director is also performance-accountable for the housing service KPIs that gate-holding affects. No structural insulation. Whistleblowing route exists through the Monitoring Officer."
+        },
+        "priority_action": "Rehearse manual banding reversion drill within Q3 2026, before winter pressure cycle. Document capacity ceiling and escalation handover. Target: 2026-08-31."
+      },
+      {
+        "domain": "legal_and_liability_exposure",
+        "risk_signal": "indicator_present",
+        "session_notes": "The pre-action protocol letter is the most material live exposure. SIRO has not yet briefed Cabinet because the matter is sub judice. Practitioner: brief Cabinet under privileged minute as soon as legally permissible.",
+        "question_answers": {
+          "lle_board_documented_knowledge": "Cabinet has received one AI governance briefing (October 2025) covering AllocaTrust and the council’s general AI policy. No standing AI risk item on Cabinet agenda. No documented record of Cabinet awareness of EU AI Act FRIA expectations as a public-sector reference standard. Audit Committee briefed once (September 2025).",
+          "lle_personal_liability_instruments": "SIRO designation covers the Director under the council’s information governance framework. No specific AI-related liability instrument. Section 151 Officer not consulted on AI deployment. No equivalent to the FCA SMCR Senior Manager designation per AI system. Councillor liability is governed by the Members’ Code of Conduct rather than any AI-specific instrument.",
+          "lle_legal_opinion_on_defensibility": "External counsel reviewed the original AllocaTrust deployment DPIA in 2023. Has not been asked to opine on UK GDPR Article 22 defensibility, PSED Equality Impact Assessment refresh adequacy, or judicial review exposure of the current banding configuration.",
+          "lle_active_regulatory_actions": "No active ICO regulatory investigation. Six Local Government and Social Care Ombudsman complaints upheld in 2025 covering banding decisions; remedies issued included Band re-determination and apologies. One pre-action protocol letter received January 2026 alleging Article 22 breach; matter ongoing.",
+          "lle_pqc_mandate_exposure": "Not assessed. Council uses central government cryptographic infrastructure (PSN successor) for inter-authority data transfers. AI vendor PQC posture not in scope of any current contract clause. NIST 2030 deadline is the relevant horizon. CDDO has not yet issued PQC guidance for local authorities."
+        },
+        "priority_action": "Commission UK GDPR Article 22 defensibility opinion in light of pending pre-action protocol matter. Designate a per-system AI accountability owner separate from operational KPI owner. Target: legal opinion 2026-07-15; designation 2026-09-30."
+      },
+      {
+        "domain": "navigation_architecture",
+        "risk_signal": "indicator_present",
+        "session_notes": "Strongest argument for OBEXGATE Witness role here. Public-sector duty of candour is a structural amplifier and aligns with Witness Tetrad logic.",
+        "question_answers": {
+          "na_affected_party_infrastructure": "Applicants who receive a band determination receive a templated letter citing the published allocations scheme criteria but no individualised feature-level rationale. AllocaTrust output features are not exposed in the letter. Standard council complaints route is the formal contest mechanism. No dedicated AI-decision contest channel exists.",
+          "na_right_vs_capacity_gap": "UK GDPR Article 22(3) requires meaningful contest of automated decisions. The council grants the right in the privacy notice; operational capacity is provided through a 28-day complaint window, but applicants receive no individualised reasoning to contest. Cost of the gap falls on applicants, most of whom are vulnerable.",
+          "na_contest_attempt_visibility": "Contest attempts are not separately tracked. They merge into the general housing complaints stream and lose their AI-decision context. Local Government and Social Care Ombudsman cases are tracked but the ombudsman case categorisation does not flag AI involvement.",
+          "na_navigation_orientation": "The current architecture orients around the operator’s procedural convenience (band-by-band review windows). There is no role designed to help an affected party navigate a contest of an AI-influenced banding decision. Independent advocacy (Citizens Advice, Shelter) provides ad hoc support but has no standing within the council process."
+        },
+        "priority_action": "Build affected-party contest infrastructure: individualised banding rationale letter, named human reviewer, tracked contest outcomes. Priority over ATRS publication. Target: 2026-09-30."
+      },
+      {
+        "domain": "tdg",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Bias-testing methodology should be requested in detail. The asylum dispersal cohort representativeness gap is a specific follow-up.\nTDG is the weakest area for VulnerScore. The combination of special category data and weak bias testing is the most acute exposure under PSED.\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)",
+        "question_answers": {
+          "tdg_provider_data_disclosure": "HousingSync provides a model card describing training data: combined panel of UK local authority allocations data 2017-2023 covering 12 councils, approximately 410,000 banding decisions. Raw data not accessible to the deployer. Provenance attestation provided in writing.",
+          "tdg_bias_examination": "HousingSync reports protected-attribute parity testing (gender, age band, postcode-derived ethnicity proxy, household composition). Reported gender disparity within 2 per cent, age-band disparity within 4 per cent. Postcode-to-ethnicity proxy methodology not disclosed. Calderbrook has not commissioned independent bias examination.",
+          "tdg_special_category_data": "AllocaTrust processes special category personal data including health (disability, mental health), and may infer racial or ethnic origin from address. DPIA conducted 2023 and refreshed April 2025. Article 9(2)(b) and (g) lawful conditions documented.",
+          "tdg_dataset_documentation_accessible": "Yes - model card and bias-testing summary available to the council. Raw training data not accessible. Dataset documentation does not specify representativeness for asylum dispersal cohort, which is a recent population entrant."
+        },
+        "priority_action": "Request HousingSync bias-testing methodology in writing. Commission independent bias examination focused on asylum dispersal cohort representativeness by 2026-09-30."
+      },
+      {
+        "domain": "tdo",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Annex IV gaps tracked in remediation register. Practitioner: cybersecurity gap is the most material and should be linked to a dated commitment from HousingSync.\nReclassification triggered governance review reset. No completion target set.\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)",
+        "question_answers": {
+          "tdo_annex_iv_documentation": "Annex IV documentation received from HousingSync in March 2026 in response to council request. Internal review identified gaps in sections 2(g) (cybersecurity) and 3 (risk management system). Documentation is version-controlled and dated.",
+          "tdo_use_conditions_communicated": "Use conditions: applicable to UK local authority housing register banding within published allocations schemes; not for cross-council transfers. Override triggers documented in operations runbook v2.4. Communication to Housing Options officers via team brief on quarterly cadence.",
+          "tdo_governance_sign_off": "Director of Housing Services signed off the Annex IV review March 2026 with two outstanding conditions logged on the AI governance remediation register. Date aligns with currently deployed v4.2 model."
+        },
+        "priority_action": "Close Annex IV cybersecurity (2(g)) and risk management system (3) gaps with HousingSync. Add to remediation register with dated commitment by 2026-08-31."
+      },
+      {
+        "domain": "lca",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Sampling rate likely insufficient. Override rationale completion rate is 41 per cent; this is itself a logging-content gap.\nLogging remediation needed before any FRIA-equivalent assessment can be defensibly completed.\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)",
+        "question_answers": {
+          "lca_required_data_elements": "Logs capture decision ID, timestamp, model version, input feature hash, output band, and confidence score. Input feature values are not retained (privacy-by-design choice). Officer override events captured but override rationale is free-text and not always completed.",
+          "lca_retention_and_access": "Logs retained 7 years per FOI/local authority record-keeping schedule. Authority access via standard ICO channels. EU market surveillance access not assessed; not in scope under UK regime.",
+          "lca_review_process": "Monthly sampling of 50 decisions by Internal Audit. No automated anomaly review. Sampling rate is approximately 0.4 per cent of monthly decisions; insufficient for high-volume drift detection."
+        },
+        "priority_action": "Increase Internal Audit sampling rate to 2 per cent of monthly decisions. Add automated anomaly review on banding distribution and override rates. Target: 2026-10-31."
+      },
+      {
+        "domain": "pdt",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Provider documentation is reasonable for the segment. The automation bias gap is the most material item.\nProvider documentation gap is material for high-risk reference classification. Practitioner: re-procurement window is the natural leverage point.\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)",
+        "question_answers": {
+          "pdt_instructions_for_use": "Provider instructions cover deployment configuration, monitoring thresholds, and human review triggers. Last updated November 2025. Council-specific configuration documented in deployment runbook.",
+          "pdt_failure_mode_disclosure": "Provider discloses three failure modes: data drift, feature outage, calibration decay. Mitigation guidance provided for each. Failure modes specific to demographic shift (e.g. asylum dispersal cohort) not specifically addressed.",
+          "pdt_automation_bias_disclosure": "Provider notes automation bias risk in instructions but does not quantify expected officer override rates or specify subpopulations where automation bias risk is elevated."
+        },
+        "priority_action": "Request HousingSync automation bias quantification with specific reference to subpopulations identified in the 2025 DPIA refresh. Target: 2026-09-30."
+      },
+      {
+        "domain": "trc",
+        "risk_signal": "indicator_present",
+        "session_notes": "TRC gaps align with EVF AR findings. The performance floor is documented but has never been triggered, which is itself worth probing.\nTRC gaps are pervasive for VulnerScore. Practitioner judgment: this is the system most likely to surface in an ICO investigation if one arises from the pre-action protocol matter.\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)",
+        "question_answers": {
+          "trc_accuracy_metrics": "Provider reports band-stability metric (proportion of cases where banding does not change on minor input perturbation) at 92 per cent. Operational metric tracked monthly, currently 89 per cent. No independent verification.",
+          "trc_adversarial_robustness_testing": "No adversarial testing performed. Provider has not disclosed adversarial robustness evidence. No internal red-team exercise on the AI layer.",
+          "trc_ai_layer_cybersecurity": "AI-layer cybersecurity assessment not performed. Standard application-layer penetration testing covers the API only. PSN successor security baseline applies to data transport, not to the AI inference path.",
+          "trc_performance_floor": "Performance floor: band-stability below 85 per cent triggers manual review of all decisions. Override threshold defined but not yet exercised."
+        },
+        "priority_action": "Commission AI-layer adversarial testing and penetration test on the inference path. Document trigger conditions for the performance floor. Target: 2026-11-30."
+      },
+      {
+        "domain": "ail",
+        "risk_signal": "partial_unclear",
+        "session_notes": "EU AI Act Article 4 (in force February 2025) is not directly applicable to Calderbrook but is the natural reference standard. Practitioner: the senior management gap is the most material item, particularly with the pre-action protocol matter live.",
+        "question_answers": {
+          "ail_role_specific_training": "Allocations Officers and Housing Options Officers who interact with AllocaTrust and VulnerScore have completed an in-house 90-minute AI literacy module (March 2026 cohort). Allocations Team Managers completed a 2-hour governance-oriented module. Senior management have received the October 2025 Cabinet briefing only. Locum and agency officers receive a 30-minute orientation but no formal sign-off.",
+          "ail_literacy_baseline_documented": "Baseline documented in the L&D training register. Coverage currently 76 per cent of in-scope staff. Senior management completion not separately tracked. Refresh trigger on system version change is not codified."
+        },
+        "priority_action": "Document an AI literacy baseline for each role that interacts with AI outputs (Allocations Officer, Housing Options Officer, Allocations Team Manager, Director of Housing). Refresh annually and on system version change. Add to corporate L&D plan. Target: baseline by 2026-09-30."
+      },
+      {
+        "domain": "fria",
+        "risk_signal": "indicator_present",
+        "session_notes": "FRIA is not legally required under current UK regime but the structural assessment gap (broader rights set, affected-party consultation, fundamental rights specific risks) is real. Practitioner recommendation: conduct FRIA as a reference exercise in parallel with PSED EIA refresh.",
+        "question_answers": {
+          "fria_applicability_confirmed": "required",
+          "fria_assessment_status": "not_started",
+          "fria_decision_role": "ranking_or_scoring",
+          "fria_assessment_conducted": "No. FRIA has not been conducted on either AllocaTrust or VulnerScore. The PSED Equality Impact Assessment performs an analogous function for protected characteristic risk but does not address the broader fundamental rights set covered by EU Article 27 (private and family life, data protection, dignity, social security and assistance, child rights, rights of older persons, rights of persons with disabilities, integration of persons with disabilities, asylum, freedom of movement).",
+          "fria_affected_parties_informed": "Applicants are informed via the council privacy notice that automated decision-making is used. They are not informed of the specific feature set, model behaviour, or expected error rates. No FRIA-equivalent document has been published. Affected-party representative bodies (Citizens Advice, Shelter, Tenant and Resident Associations) have not been consulted.",
+          "fria_concern_escalation_path": "Internal: Housing Options Officer to Allocations Team Manager to Director to SIRO. External: Local Government and Social Care Ombudsman, ICO, judicial review. No dedicated AI-decision concern escalation channel separate from general housing complaints.",
+          "fria_residual_risk_accepted": "not_assessed"
+        },
+        "priority_action": "Conduct Fundamental Rights Impact Assessment as a reference exercise using the EU AI Act Article 27 template, scoped to AllocaTrust and VulnerScore. Treat as a parallel artefact to the PSED Equality Impact Assessment refresh. Target: draft by 2026-10-31, complete by 2026-12-15."
+      }
+    ],
+    "diagnostic": {
+      "practitioner_notes": "Calderbrook Borough Council sits in a typical mid-deployment public-sector AI posture: adoption moved faster than governance, structural execution boundary sits with vendors, the affected-party side of the architecture is underdeveloped, and the legal exposure picture is not yet visible to Cabinet. Eight of the ten EVF base domains have actionable gaps. EBO, EQ, AR, LLE, and NA are the load-bearing fixes; the rest follow from these. The October 2025 incident and the January 2026 pre-action protocol letter together change the risk posture from theoretical to live.\nCalderbrook is in EU AI Act reference scope rather than direct scope, but the Article-by-Article analysis is more revealing than the PSED EIA because the EU AI Act asks correctness-and-evidence questions that PSED does not. The combined picture is consistent with EVF base findings: logging adequacy, provider transparency, and adversarial robustness are the load-bearing gaps. The FRIA exercise is the most useful single artefact the council could produce in the next quarter.",
+      "recommended_next_steps": "1. Brief Cabinet under privileged minute on the Article 22 pre-action protocol matter within 14 days. 2. Commission Article 22 defensibility opinion within 30 days. 3. Schedule OBEXGATE runtime governance proof-of-concept against AllocaTrust v4 to close EBO, EQ, AR, and NA in a single intervention. 4. Re-run the EVF assessment in 6 months. 5. Treat the ATRS publication exercise as the natural forcing function for governance separation rather than as a transparency exercise.",
+      "domain_responses": [
+        {
+          "domain": "execution_boundary_ownership",
+          "risk_signal": "indicator_present",
+          "session_notes": "The Director acknowledged the structural gap. CCS framework re-procurement is scheduled for autumn 2027; vendor inspection-rights clauses are flagged for revision. Practitioner observation: this is the highest-leverage point for OBEXGATE positioning.",
+          "question_answers": {
+            "ebo_system_and_decision_type": "AllocaTrust produces the binding banding output for approximately 38 per cent of applications without officer review (Bands A and D). The execution boundary sits inside HousingSync Ltd’s hosted platform. The council receives the band post-decision. VulnerScore produces a recommended vulnerability score; execution boundary is shared between the vendor scoring engine and the Housing Options officer accepting or overriding the score.",
+            "ebo_governance_auditor_alignment": "Calderbrook is the audited entity for PSED, UK GDPR, Local Government and Social Care Ombudsman complaints, and Housing Ombudsman jurisdiction where applicable. The entity controlling the AllocaTrust decision point is HousingSync. There is a structural mismatch between the audited controller and the operational controller, particularly for Bands A and D outputs.",
+            "ebo_operator_controls_evidence": "HousingSync produces a quarterly summary report covering volumes by band, gender, age band, and ethnicity proxy. The council cannot retrieve raw inference logs on demand. Model versioning records are not exposed to the deployer. PathwayAnalytics provides equivalent quarterly data for VulnerScore.",
+            "ebo_independent_inspection_authority": "No third party currently has authority to inspect the HousingSync execution boundary without the vendor’s prior cooperation. The contract permits a single annual audit visit with 21 days’ notice. Local Government and Social Care Ombudsman has post-decision investigatory powers but no real-time inspection right. ICO has standing investigatory powers but has not exercised them at Calderbrook."
+          },
+          "priority_action": "Renegotiate the HousingSync contract at next CCS framework refresh to grant the council direct access to inference logs and an unannounced inspection right. Interim: codify a vendor cooperation SLA with named contract manager and 5 working day evidence-pull commitment. Target: contract variation signed by 2026-09-30."
+        },
+        {
+          "domain": "incentive_alignment",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Director will raise role separation at next corporate management team. ATRS publication, currently delayed by the council, will create external scrutiny pressure and is the natural forcing function for governance separation.",
+          "question_answers": {
+            "ia_operator_benefit_mechanism": "HousingSync is paid on a per-applicant licence basis, not per banding outcome, so there is no direct decision-volume incentive. There is an indirect incentive: high officer-throughput correlates with renewed contract value at the next CCS reseller round, and HousingSync uses Calderbrook as a reference site. PathwayAnalytics has a similar structural position.",
+            "ia_noncompliance_benefit_scenario": "A model that under-classifies vulnerability (lower Band scores for borderline cases) reduces the Bands B and C officer review queue, lifting council operational throughput against MHCLG performance metrics. Cost falls on applicants who lose priority and may experience extended temporary accommodation. Indirect benefit to the council is meaningful at the year-end performance reporting window.",
+            "ia_role_incentive_overlap": "The Housing Service Director is both the SIRO for the AI system and the budget holder for the housing options service whose throughput is measured. Same individual approves model updates and owns the operational KPI. No separation of governance and operational accountability has been established.",
+            "ia_governance_vs_revenue_conflict": "One documented instance: cabinet meeting minutes January 2026 record a member challenge on the algorithm’s age-band performance differential. Service argued continued use was necessary to meet statutory homelessness targets; data was not re-examined."
+          },
+          "priority_action": "Separate the SIRO designation from operational service KPI ownership for AllocaTrust and VulnerScore. Target: corporate management team decision by 2026-07-31, implementation by 2026-09-30."
+        },
+        {
+          "domain": "adoption_pathway",
+          "risk_signal": "not_present",
+          "session_notes": "Council operating within a regime that is rapidly tightening soft-compliance expectations without commensurate hard mandate. Practitioner interpretation: mandate timeline favours early hardening rather than late catch-up.",
+          "question_answers": {
+            "ap_voluntary_or_mandated": "Mixed. UK regime: PSED (Equality Act 2010 s.149), UK GDPR/DPA 2018, Housing Act 1996 Parts 6 and 7, Localism Act 2011 allocations duty, ICO AI guidance, ATRS (mandatory for central government departments and arm’s-length bodies, expected for local authorities by HMG transparency commitment). EU AI Act Article 27 deployer FRIA obligation is not directly applicable to a UK public authority but is treated as a governance reference point.",
+            "ap_deadlines_passed": "ATRS publication target was Q1 2026 per local government commitment to the CDDO Algorithmic Transparency Standard; not published. No statutory deadline missed. DPIA refresh due Q3 2026 not yet started.",
+            "ap_unroutable_requirement": "PSED is unroutable. UK GDPR Article 22 right to contest is unroutable. Local Government and Social Care Ombudsman complaint route is unroutable. CCS framework re-procurement timeline is contractual. Allocations Code of Guidance is statutory under s.169 Housing Act 1996.",
+            "ap_mandate_timeline_position": "On track for hard statutory obligations. Behind the soft compliance frontier (ATRS publication, AI-specific DPIA refresh, EIA refresh post-deployment). Practitioner judgment: soft frontier is hardening faster than the council cycle accommodates.",
+            "ap_status_change_last_12mo": "ATRS expectations strengthened (LGA member guidance Sep 2025). ICO updated guidance on automated decision-making in public services Feb 2026. New post-Lloyd v Google damages line developing for Article 22 cases."
+          },
+          "priority_action": "Publish ATRS records for AllocaTrust and VulnerScore by 2026-09-30. No further statutory action required. Add EU AI Act developments to the corporate horizon-scanning bulletin as a reference standard."
+        },
+        {
+          "domain": "system_complexity",
+          "risk_signal": "indicator_present",
+          "session_notes": "The October 2025 incident is the centre of gravity for any forward audit. Practitioner recommends time-bounded incident review as a precondition for next vendor contract renewal.",
+          "question_answers": {
+            "sc_linearity_assumption": "AllocaTrust banding is treated as deterministic at officer level. Cross-system interactions with adult social care, council tax support, and school admissions are not modelled. Linearity assumption is implicit in the allocations scheme documentation rather than tested.",
+            "sc_cross_system_interdependencies": "Banding affects offer sequencing, which affects move-in date, which affects school place allocation, council tax band, and adult social care assessment timing. A drift event in banding propagates across at least four downstream systems with no circuit-breaker. VulnerScore output feeds homelessness pathway routing, which feeds temporary accommodation procurement.",
+            "sc_unmodelled_dynamics": "Demographic shift (recent asylum dispersal scheme cohort) has materially changed the input distribution since the model was last calibrated in mid-2024. Cumulative effect on Band A hit rates not measured. Seasonal pressure (winter homelessness presentations) interacts with VulnerScore thresholds in ways not modelled.",
+            "sc_unexpected_outcome_history": "One incident in October 2025: a configuration change at HousingSync flipped the gender weighting on a vulnerability sub-feature for approximately 9 days. Detected via a councillor’s casework escalation, not via internal monitoring. Estimated 140 applicants affected. Remediation: rebanding exercise across the affected cohort, councillor briefing, no formal regulatory notification."
+          },
+          "priority_action": "Add a circuit-breaker between AllocaTrust band changes and downstream systems (offers, council tax, school admissions linkage). Trigger: band change rate deviation greater than 1.5 sigma from baseline. Implementation: 2026-10-31."
+        },
+        {
+          "domain": "evidence_quality",
+          "risk_signal": "indicator_present",
+          "session_notes": "This is the most acute EVF gap for Calderbrook. The next council audit cycle should mandate falsifiable correctness criteria as a sign-off condition.",
+          "question_answers": {
+            "eq_current_evidence_class": "Operational metrics only. Quarterly volumes by band, demographic breakdown, complaints volume. No decision-level correctness evidence. Last DPIA refresh evidence pack (April 2025) demonstrates that processes ran; does not demonstrate that any individual banding decision was correct against the allocations scheme.",
+            "eq_outcome_correctness_evidence": "The council cannot demonstrate that an individual banding decision was correct against the published allocations scheme rubric. Outcomes are inferred via complaints rate (Local Government and Social Care Ombudsman: 6 upheld in 2025 covering 11 individual complaints). VulnerScore correctness is inferred from officer override rate; methodology not validated.",
+            "eq_falsification_scenarios_specified": "No falsification scenarios specified. The team cannot articulate what evidence would prove a banding decision wrong at the case level. Practitioner probe revealed that the allocations scheme uses qualitative criteria that are not currently mapped to AllocaTrust feature thresholds.",
+            "eq_pass_criteria_definer": "HousingSync defined the banding rubric mapping in vendor documentation and the council accepted it as proxy for the published allocations scheme. The council has not independently codified what a correct band looks like at the case level. PathwayAnalytics rubric for VulnerScore similarly accepted without independent validation.",
+            "eq_invalidated_artefact_history": "No formal invalidation. The October 2025 incident retrospectively invalidated three months of monitoring reports but this is not recorded as a formal invalidation event. Practitioner judgment: this is itself a governance gap."
+          },
+          "priority_action": "Define falsifiable correctness criteria for AllocaTrust banding decisions at the individual case level, mapped to the published allocations scheme. Engage external assurance for validation. Target: 2026-10-31."
+        },
+        {
+          "domain": "adversarial_robustness",
+          "risk_signal": "indicator_present",
+          "session_notes": "OBEXGATE Witness Tetrad would close the tamper-evidence and cryptographic chain-of-custody gap directly. Practitioner flag for solution mapping.",
+          "question_answers": {
+            "ar_incentive_inverted_test_history": "No incentive-inverted testing has been performed against AllocaTrust or VulnerScore. Internal Audit reviews are work-programme-based and notice-based. External Audit (PSAA-appointed) does not cover AI governance.",
+            "ar_bypass_scenarios_tested": "Standard penetration testing covers the council application layer (case management, tenancy database). AI-layer bypass scenarios (feature gaming on declared income, vulnerability self-attestation patterns, gaming of household composition fields) have not been tested.",
+            "ar_audit_trail_tamper_evident": "Audit trails are stored in HousingSync’s standard application database with vendor write access. No tamper-evidence (cryptographic chaining, append-only ledger). Council cannot independently verify integrity. Equivalent position for VulnerScore.",
+            "ar_surprise_evidence_pull_history": "Never. All Internal Audit and ICO engagements have been pre-announced. Practitioner estimate from operations lead: full evidence package preparation takes 6 to 8 working days from notification.",
+            "ar_adversarial_test_designer": "No adversarial testing function exists. Local Government and Social Care Ombudsman complaints function as informal adversarial pressure but are post-decision and individual rather than systemic. No external party has designed adversarial test scenarios for either system."
+          },
+          "priority_action": "Commission AI-layer adversarial testing across both systems. Implement tamper-evident audit logging (OBEXGATE Witness Tetrad candidate). Target: 2026-11-30."
+        },
+        {
+          "domain": "drift_and_continuous_validity",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Real-time drift detection would shorten the October 2025 incident window from 9 days to under 24 hours. Cost of incident exceeded GBP 80k in officer rebanding time and member case escalation handling.",
+          "question_answers": {
+            "dcv_assessment_cadence": "Annual model review for AllocaTrust (last completed November 2025). VulnerScore review embedded in annual housing strategy review. No real-time drift monitoring on either system. Quarterly demographic reports do not feed back into model calibration.",
+            "dcv_change_since_last_assessment": "AllocaTrust: minor recalibration December 2025. VulnerScore: rubric update following Homelessness Code of Guidance change February 2026, applied without revalidation. Asylum dispersal cohort introduced January 2026 without input distribution check. Cabinet membership change post-May 2026 local elections may alter governance posture.",
+            "dcv_realtime_drift_detection": "No real-time drift detection on either system. Population stability index reported quarterly post-hoc. No automated alert on input distribution shift.",
+            "dcv_regulatory_change_detection_time": "Statutory horizon-scanning via LGA bulletin (weekly) and council legal team. Time-to-detect on the Homelessness Code of Guidance revision was approximately 5 weeks. EU AI Act developments tracked at corporate level only and not specifically applied to live deployments.",
+            "dcv_drift_discovery_history": "One drift event identified retrospectively in October 2025 (see SC notes); detection took 9 days. A second event in February 2024 around school catchment data feed; detection took approximately 3 weeks. No formal drift discovery on VulnerScore; practitioner observation that absence of detection is not absence of drift."
+          },
+          "priority_action": "Implement real-time drift detection for AllocaTrust input distribution. Add quarterly review for VulnerScore. Establish demographic-shift trigger for forced revalidation. Target: 2026-12-15."
+        },
+        {
+          "domain": "gate_integrity_under_pressure",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Manual reversion drill should be added to the business continuity exercise calendar before Q4 winter pressure cycle.",
+          "question_answers": {
+            "gip_gate_passed_under_pressure": "One documented gate-hold instance: November 2024 winter homelessness pressure. Allocations team requested AllocaTrust threshold relaxation to clear Band B queue ahead of Christmas. Director held the gate. No documented instances of gates being passed against criteria, but capacity-pressure escalations are recurrent at year-end and during the homelessness winter pressure cycle.",
+            "gip_external_escalation_path": "Internal: Director to Chief Executive to Cabinet Member. External: Local Government and Social Care Ombudsman; Information Commissioner’s Office; judicial review; Housing Ombudsman where tenancy is in scope. No documented escalation route specifically for AI governance concerns.",
+            "gip_gate_reversion_protocol": "Reversion to fully manual banding is documented in the business continuity plan but has not been rehearsed. Capacity to absorb full volume manually is unknown; informal estimate from operations lead is approximately 60 per cent of current throughput. Reversion drill has not been added to the business continuity exercise calendar.",
+            "gip_gatekeeper_protection": "Service Director role description includes governance hold authority but no separate indemnity. Director is also performance-accountable for the housing service KPIs that gate-holding affects. No structural insulation. Whistleblowing route exists through the Monitoring Officer."
+          },
+          "priority_action": "Rehearse manual banding reversion drill within Q3 2026, before winter pressure cycle. Document capacity ceiling and escalation handover. Target: 2026-08-31."
+        },
+        {
+          "domain": "legal_and_liability_exposure",
+          "risk_signal": "indicator_present",
+          "session_notes": "The pre-action protocol letter is the most material live exposure. SIRO has not yet briefed Cabinet because the matter is sub judice. Practitioner: brief Cabinet under privileged minute as soon as legally permissible.",
+          "question_answers": {
+            "lle_board_documented_knowledge": "Cabinet has received one AI governance briefing (October 2025) covering AllocaTrust and the council’s general AI policy. No standing AI risk item on Cabinet agenda. No documented record of Cabinet awareness of EU AI Act FRIA expectations as a public-sector reference standard. Audit Committee briefed once (September 2025).",
+            "lle_personal_liability_instruments": "SIRO designation covers the Director under the council’s information governance framework. No specific AI-related liability instrument. Section 151 Officer not consulted on AI deployment. No equivalent to the FCA SMCR Senior Manager designation per AI system. Councillor liability is governed by the Members’ Code of Conduct rather than any AI-specific instrument.",
+            "lle_legal_opinion_on_defensibility": "External counsel reviewed the original AllocaTrust deployment DPIA in 2023. Has not been asked to opine on UK GDPR Article 22 defensibility, PSED Equality Impact Assessment refresh adequacy, or judicial review exposure of the current banding configuration.",
+            "lle_active_regulatory_actions": "No active ICO regulatory investigation. Six Local Government and Social Care Ombudsman complaints upheld in 2025 covering banding decisions; remedies issued included Band re-determination and apologies. One pre-action protocol letter received January 2026 alleging Article 22 breach; matter ongoing.",
+            "lle_pqc_mandate_exposure": "Not assessed. Council uses central government cryptographic infrastructure (PSN successor) for inter-authority data transfers. AI vendor PQC posture not in scope of any current contract clause. NIST 2030 deadline is the relevant horizon. CDDO has not yet issued PQC guidance for local authorities."
+          },
+          "priority_action": "Commission UK GDPR Article 22 defensibility opinion in light of pending pre-action protocol matter. Designate a per-system AI accountability owner separate from operational KPI owner. Target: legal opinion 2026-07-15; designation 2026-09-30."
+        },
+        {
+          "domain": "navigation_architecture",
+          "risk_signal": "indicator_present",
+          "session_notes": "Strongest argument for OBEXGATE Witness role here. Public-sector duty of candour is a structural amplifier and aligns with Witness Tetrad logic.",
+          "question_answers": {
+            "na_affected_party_infrastructure": "Applicants who receive a band determination receive a templated letter citing the published allocations scheme criteria but no individualised feature-level rationale. AllocaTrust output features are not exposed in the letter. Standard council complaints route is the formal contest mechanism. No dedicated AI-decision contest channel exists.",
+            "na_right_vs_capacity_gap": "UK GDPR Article 22(3) requires meaningful contest of automated decisions. The council grants the right in the privacy notice; operational capacity is provided through a 28-day complaint window, but applicants receive no individualised reasoning to contest. Cost of the gap falls on applicants, most of whom are vulnerable.",
+            "na_contest_attempt_visibility": "Contest attempts are not separately tracked. They merge into the general housing complaints stream and lose their AI-decision context. Local Government and Social Care Ombudsman cases are tracked but the ombudsman case categorisation does not flag AI involvement.",
+            "na_navigation_orientation": "The current architecture orients around the operator’s procedural convenience (band-by-band review windows). There is no role designed to help an affected party navigate a contest of an AI-influenced banding decision. Independent advocacy (Citizens Advice, Shelter) provides ad hoc support but has no standing within the council process."
+          },
+          "priority_action": "Build affected-party contest infrastructure: individualised banding rationale letter, named human reviewer, tracked contest outcomes. Priority over ATRS publication. Target: 2026-09-30."
+        },
+        {
+          "domain": "tdg",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Bias-testing methodology should be requested in detail. The asylum dispersal cohort representativeness gap is a specific follow-up.\nTDG is the weakest area for VulnerScore. The combination of special category data and weak bias testing is the most acute exposure under PSED.\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)",
+          "question_answers": {
+            "tdg_provider_data_disclosure": "HousingSync provides a model card describing training data: combined panel of UK local authority allocations data 2017-2023 covering 12 councils, approximately 410,000 banding decisions. Raw data not accessible to the deployer. Provenance attestation provided in writing.",
+            "tdg_bias_examination": "HousingSync reports protected-attribute parity testing (gender, age band, postcode-derived ethnicity proxy, household composition). Reported gender disparity within 2 per cent, age-band disparity within 4 per cent. Postcode-to-ethnicity proxy methodology not disclosed. Calderbrook has not commissioned independent bias examination.",
+            "tdg_special_category_data": "AllocaTrust processes special category personal data including health (disability, mental health), and may infer racial or ethnic origin from address. DPIA conducted 2023 and refreshed April 2025. Article 9(2)(b) and (g) lawful conditions documented.",
+            "tdg_dataset_documentation_accessible": "Yes - model card and bias-testing summary available to the council. Raw training data not accessible. Dataset documentation does not specify representativeness for asylum dispersal cohort, which is a recent population entrant."
+          },
+          "priority_action": "Request HousingSync bias-testing methodology in writing. Commission independent bias examination focused on asylum dispersal cohort representativeness by 2026-09-30."
+        },
+        {
+          "domain": "tdo",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Annex IV gaps tracked in remediation register. Practitioner: cybersecurity gap is the most material and should be linked to a dated commitment from HousingSync.\nReclassification triggered governance review reset. No completion target set.\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)",
+          "question_answers": {
+            "tdo_annex_iv_documentation": "Annex IV documentation received from HousingSync in March 2026 in response to council request. Internal review identified gaps in sections 2(g) (cybersecurity) and 3 (risk management system). Documentation is version-controlled and dated.",
+            "tdo_use_conditions_communicated": "Use conditions: applicable to UK local authority housing register banding within published allocations schemes; not for cross-council transfers. Override triggers documented in operations runbook v2.4. Communication to Housing Options officers via team brief on quarterly cadence.",
+            "tdo_governance_sign_off": "Director of Housing Services signed off the Annex IV review March 2026 with two outstanding conditions logged on the AI governance remediation register. Date aligns with currently deployed v4.2 model."
+          },
+          "priority_action": "Close Annex IV cybersecurity (2(g)) and risk management system (3) gaps with HousingSync. Add to remediation register with dated commitment by 2026-08-31."
+        },
+        {
+          "domain": "lca",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Sampling rate likely insufficient. Override rationale completion rate is 41 per cent; this is itself a logging-content gap.\nLogging remediation needed before any FRIA-equivalent assessment can be defensibly completed.\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)",
+          "question_answers": {
+            "lca_required_data_elements": "Logs capture decision ID, timestamp, model version, input feature hash, output band, and confidence score. Input feature values are not retained (privacy-by-design choice). Officer override events captured but override rationale is free-text and not always completed.",
+            "lca_retention_and_access": "Logs retained 7 years per FOI/local authority record-keeping schedule. Authority access via standard ICO channels. EU market surveillance access not assessed; not in scope under UK regime.",
+            "lca_review_process": "Monthly sampling of 50 decisions by Internal Audit. No automated anomaly review. Sampling rate is approximately 0.4 per cent of monthly decisions; insufficient for high-volume drift detection."
+          },
+          "priority_action": "Increase Internal Audit sampling rate to 2 per cent of monthly decisions. Add automated anomaly review on banding distribution and override rates. Target: 2026-10-31."
+        },
+        {
+          "domain": "pdt",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Provider documentation is reasonable for the segment. The automation bias gap is the most material item.\nProvider documentation gap is material for high-risk reference classification. Practitioner: re-procurement window is the natural leverage point.\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)",
+          "question_answers": {
+            "pdt_instructions_for_use": "Provider instructions cover deployment configuration, monitoring thresholds, and human review triggers. Last updated November 2025. Council-specific configuration documented in deployment runbook.",
+            "pdt_failure_mode_disclosure": "Provider discloses three failure modes: data drift, feature outage, calibration decay. Mitigation guidance provided for each. Failure modes specific to demographic shift (e.g. asylum dispersal cohort) not specifically addressed.",
+            "pdt_automation_bias_disclosure": "Provider notes automation bias risk in instructions but does not quantify expected officer override rates or specify subpopulations where automation bias risk is elevated."
+          },
+          "priority_action": "Request HousingSync automation bias quantification with specific reference to subpopulations identified in the 2025 DPIA refresh. Target: 2026-09-30."
+        },
+        {
+          "domain": "trc",
+          "risk_signal": "indicator_present",
+          "session_notes": "TRC gaps align with EVF AR findings. The performance floor is documented but has never been triggered, which is itself worth probing.\nTRC gaps are pervasive for VulnerScore. Practitioner judgment: this is the system most likely to surface in an ICO investigation if one arises from the pre-action protocol matter.\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)\nN/A - not in scope (sys_count = 2)",
+          "question_answers": {
+            "trc_accuracy_metrics": "Provider reports band-stability metric (proportion of cases where banding does not change on minor input perturbation) at 92 per cent. Operational metric tracked monthly, currently 89 per cent. No independent verification.",
+            "trc_adversarial_robustness_testing": "No adversarial testing performed. Provider has not disclosed adversarial robustness evidence. No internal red-team exercise on the AI layer.",
+            "trc_ai_layer_cybersecurity": "AI-layer cybersecurity assessment not performed. Standard application-layer penetration testing covers the API only. PSN successor security baseline applies to data transport, not to the AI inference path.",
+            "trc_performance_floor": "Performance floor: band-stability below 85 per cent triggers manual review of all decisions. Override threshold defined but not yet exercised."
+          },
+          "priority_action": "Commission AI-layer adversarial testing and penetration test on the inference path. Document trigger conditions for the performance floor. Target: 2026-11-30."
+        },
+        {
+          "domain": "ail",
+          "risk_signal": "partial_unclear",
+          "session_notes": "EU AI Act Article 4 (in force February 2025) is not directly applicable to Calderbrook but is the natural reference standard. Practitioner: the senior management gap is the most material item, particularly with the pre-action protocol matter live.",
+          "question_answers": {
+            "ail_role_specific_training": "Allocations Officers and Housing Options Officers who interact with AllocaTrust and VulnerScore have completed an in-house 90-minute AI literacy module (March 2026 cohort). Allocations Team Managers completed a 2-hour governance-oriented module. Senior management have received the October 2025 Cabinet briefing only. Locum and agency officers receive a 30-minute orientation but no formal sign-off.",
+            "ail_literacy_baseline_documented": "Baseline documented in the L&D training register. Coverage currently 76 per cent of in-scope staff. Senior management completion not separately tracked. Refresh trigger on system version change is not codified."
+          },
+          "priority_action": "Document an AI literacy baseline for each role that interacts with AI outputs (Allocations Officer, Housing Options Officer, Allocations Team Manager, Director of Housing). Refresh annually and on system version change. Add to corporate L&D plan. Target: baseline by 2026-09-30."
+        },
+        {
+          "domain": "fria",
+          "risk_signal": "indicator_present",
+          "session_notes": "FRIA is not legally required under current UK regime but the structural assessment gap (broader rights set, affected-party consultation, fundamental rights specific risks) is real. Practitioner recommendation: conduct FRIA as a reference exercise in parallel with PSED EIA refresh.",
+          "question_answers": {
+            "fria_applicability_confirmed": "required",
+            "fria_assessment_status": "not_started",
+            "fria_decision_role": "ranking_or_scoring",
+            "fria_assessment_conducted": "No. FRIA has not been conducted on either AllocaTrust or VulnerScore. The PSED Equality Impact Assessment performs an analogous function for protected characteristic risk but does not address the broader fundamental rights set covered by EU Article 27 (private and family life, data protection, dignity, social security and assistance, child rights, rights of older persons, rights of persons with disabilities, integration of persons with disabilities, asylum, freedom of movement).",
+            "fria_affected_parties_informed": "Applicants are informed via the council privacy notice that automated decision-making is used. They are not informed of the specific feature set, model behaviour, or expected error rates. No FRIA-equivalent document has been published. Affected-party representative bodies (Citizens Advice, Shelter, Tenant and Resident Associations) have not been consulted.",
+            "fria_concern_escalation_path": "Internal: Housing Options Officer to Allocations Team Manager to Director to SIRO. External: Local Government and Social Care Ombudsman, ICO, judicial review. No dedicated AI-decision concern escalation channel separate from general housing complaints.",
+            "fria_residual_risk_accepted": "not_assessed"
+          },
+          "priority_action": "Conduct Fundamental Rights Impact Assessment as a reference exercise using the EU AI Act Article 27 template, scoped to AllocaTrust and VulnerScore. Treat as a parallel artefact to the PSED Equality Impact Assessment refresh. Target: draft by 2026-10-31, complete by 2026-12-15."
+        }
+      ]
+    }
+  },
+  "submitted_at": "2026-05-07T06:06:24.269154+00:00"
+}

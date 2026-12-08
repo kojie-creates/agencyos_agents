@@ -1,0 +1,31 @@
+{
+  "record_type": "QA RUNTIME EVIDENCE",
+  "work_item": "WQ-AGENT-PING-001-IMPL",
+  "timestamp_utc": "2026-12-05T10:19:59Z",
+  "timestamp_source": "container clock via bash date -u",
+  "reviewer": "QA / Testing (@iris-bolt), manual run",
+  "cases": [
+    {
+      "case": 1,
+      "done_when": "ping returns exactly one pong with matching correlation_id",
+      "evidence": {"status": "ok", "reply_correlation_id": "aa58dd71-c595-4e48-88c0-d65afd3c952b", "reply_type": "pong", "reply_from": "@atlas", "reply_status": "ok", "reply_timestamp": "2026-12-05T10:13:04.193070+00:00"},
+      "result": "PASS",
+      "notes": "ping_client reports ok only when reply correlation_id equals the request's. Responder log shows exactly one 'pong sent' line for correlation_id aa58dd71-c595-4e48-88c0-d65afd3c952b (02:13:04 local, which is 10:13:04 UTC, matching the reply timestamp). Logs use local time (UTC-8); governance records use UTC."
+    },
+    {"case": 2, "done_when": "request before responder binds goes to agents.unroutable.q and times out at sender", "evidence": {"agents.unroutable.q": 0, "agents.atlas": 1, "agents.audit.q": 3, "agents.reply.@bob": 0, "timestamp_utc": "2026-12-05T10:21:16Z"}, "result": "FAIL (as written)", "notes": "Responder was stopped. The ping was NOT unroutable. It sat in agents.atlas (1 message) because the binding persists after the consumer stops. Only a request with no binding reaches agents.unroutable.q, and the ping client declares the topology, so it always has one. Done_when item 4 cannot be met as worded. Sender still timed out. Audit count 3 = request and reply from case 1, plus the case 2 request."},
+    {"case": "2-rerun", "timestamp_utc": "2026-12-05T10:43:09Z", "done_when": "no orphan in agents.reply.@bob; timed-out ping expires to agents.atlas.dlq", "evidence": {"ping": "timeout, correlation_id 7a2cc985-ae7e-401b-b103-ab05130f04e7", "agents.reply.@bob": 0, "agents.atlas": 0, "agents.atlas.dlq": 5, "agents.audit.q": 8, "dlq_contents": ["malformed (Case 3)", "reply_unroutable (Case 4)", "expired 12279cbd-a632-4d46-a80a-d834e59f58a0 at 10:33:02Z", "expired 56b9a2ca-cba3-42c2-87da-543958f59555 at 10:35:27Z", "expired 7a2cc985-ae7e-401b-b103-ab05130f04e7 at 10:37:47Z (rerun)"], "x_death": "reason expired, queue agents.atlas, exchange agents.direct, count 1 on all three", "ttl_check": "death time minus send time = about 10 s on all three"}, "result": "PASS against the amendment criteria. Item 4 as written still unmet.", "notes": "The two extra DLQ and audit entries are explained. They are pings from @bob sent at 10:33 and 10:35, expired without consumption, so the responder was not consuming then. Expected DLQ +1 and audit +1 from the rerun were both met; the rest is the two earlier pings. Orphan check passes. Item 4 still says a request goes to agents.unroutable.q. That never happens with the topology declared, so the wording is wrong and needs a decision."},
+    {"case": 3, "done_when": "malformed request lands in DLQ, no reply", "evidence": {"responder_log": "malformed request -> DLQ: Expecting value: line 1 column 1 (char 0) at 02:16:44 local", "agents.atlas.dlq": 1, "agents.reply.@bob": 1, "note": "reply.@bob count unchanged from the orphan pong in F5; no new reply"}, "result": "PASS"},
+    {"case": 4, "done_when": "reply to missing reply queue goes to DLQ, no requeue loop", "evidence": {"responder_log": "Basic.Return NO_ROUTE for routing_key agents.reply.@nobody at 02:17:44; then 'reply unroutable -> DLQ'", "agents.atlas.dlq": 6, "retest": {"message": "qa-004b", "timestamp_utc": "2026-12-05T10:52:48Z", "x_reason": "reply_unroutable: agents.reply.@nobody", "x_death": "absent", "responder_log": "Basic.Return NO_ROUTE at 02:50:24 local; one 'reply unroutable -> DLQ' line; no repeats", "dlq_count": "5 to 6"}, "result": "PASS"},
+    {"case": 5, "done_when": "both legs appear in agents.audit.q", "evidence": {"aa58dd71-c595-4e48-88c0-d65afd3c952b": ["request leg, 10:13:04.102663Z", "reply leg, 10:13:04.197471Z"], "d7c9ced5-999f-4906-af26-3c0409e116e0": ["request leg only, 10:14:24.355983Z; no reply leg, consistent with timeout"], "note": "Both legs share one correlation_id. Payloads match the ping request and pong."}, "result": "PASS"}
+  ],
+  "verdict": "Cases 1, 3, 4 (behavior), 5 PASS. Case 2 FAIL as written. Not a full PASS: done_when item 4 is unmet. Design decision needed before overall pass.",
+  "timestamp_utc": "2026-12-05T10:27:54Z",
+  "verdict_update": "Case 3 DLQ header verified: malformed: Expecting value: line 1 column 1 (char 0). Case 4 header verified. Cases 1, 3, 4, 5 PASS. Case 2 FAIL as written.",
+  "findings_added": [
+    {"id": "F5", "severity": "non-blocking, design", "finding": "Pong for timed-out ping d7c9 went to agents.reply.@bob after the sender gave up. agents.reply.@bob now holds 1 orphan message, and nothing reads it. Confirms the stale-reply leak predicted for Case 2."},
+    {"id": "F6", "severity": "non-blocking, correction", "finding": "Earlier I called d7c9 a second Case 2 timeout. It was the only stale ping. The expected counts I gave for agents.atlas (2) and audit (4) were wrong."},
+    {"id": "F8", "severity": "resolved", "finding": "Redelivered flag on DLQ and audit messages. Resolved 2026-12-05T10:44:06Z: the flag is set by the management UI's Get Messages with requeue on. Responder logs show no requeue. Audit contents confirm the same pattern on all eight messages."},
+    {"id": "F7", "severity": "non-blocking", "finding": "Ctrl+C on the responder prints a traceback. Shutdown is clean but the exit is not handled. Add a KeyboardInterrupt handler."}
+  ],
+  "next": "Decide done_when item 4 and the F5 orphan-reply leak with @cassian-forge. Explain F8 (Redelivered flag on DLQ message)."
+}

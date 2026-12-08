@@ -1,0 +1,23 @@
+{
+  "record_type": "QA RUNTIME EVIDENCE (item 4)",
+  "work_item": "WQ-AGENT-PING-001-IMPL",
+  "timestamp_utc": "2026-12-05T10:57:36Z",
+  "timestamp_source": "container clock via bash date -u",
+  "reviewer": "QA / Testing (@iris-bolt), manual run",
+  "baseline": {"agents.atlas.dlq": 6, "agents.unroutable.q": 0, "agents.audit.q": 8, "agents.reply.@bob": 0, "agents.atlas": 0},
+  "unbound_key_test": {
+    "correlation_id": "99d26be7-fd38-412f-bd11-a7c8e54006f7",
+    "routing_key": "agents.unbound-test",
+    "unroutable_delta": 1,
+    "dlq_delta": 0,
+    "result": "PASS",
+    "note": "agents.unroutable.q now holds 1 message from this test. Owner (Mira) clears it, or the baseline is reset before the next run."
+  },
+  "regression": {
+    "case_1": "pending",
+    "case_3": "pending",
+    "case_4": "pending",
+    "case_5": "pending"
+  },
+  "next": "Start the responder, then run Cases 1, 3, 4 and 5 against the baseline above."
+}

@@ -1,0 +1,347 @@
+{
+  "control_evaluations": [],
+  "decision_package": {
+    "ai_generated_content_disclosure": null,
+    "deployable": false,
+    "domain_evaluations": [
+      {
+        "domain": "governance",
+        "evaluated_at": "2026-05-01T06:18:59.552205+00:00",
+        "evidence_refs": [],
+        "findings": [],
+        "score": 1.0
+      },
+      {
+        "domain": "technical",
+        "evaluated_at": "2026-05-01T06:18:59.552205+00:00",
+        "evidence_refs": [],
+        "findings": [],
+        "score": 1.0
+      },
+      {
+        "domain": "operational",
+        "evaluated_at": "2026-05-01T06:18:59.552205+00:00",
+        "evidence_refs": [],
+        "findings": [],
+        "score": 1.0
+      },
+      {
+        "domain": "legal",
+        "evaluated_at": "2026-05-01T06:18:59.552205+00:00",
+        "evidence_refs": [],
+        "findings": [],
+        "score": 1.0
+      },
+      {
+        "domain": "financial",
+        "evaluated_at": "2026-05-01T06:18:59.552205+00:00",
+        "evidence_refs": [],
+        "findings": [],
+        "score": 1.0
+      }
+    ],
+    "explanation": null,
+    "explanation_id": null,
+    "gaps": [
+      {
+        "criterion_id": "GOV-001",
+        "description": "Required field 'gov_policy_owner' has no value and no evidence bound",
+        "domain": "governance",
+        "gap_type": "missing",
+        "severity": "critical"
+      },
+      {
+        "criterion_id": "GOV-002",
+        "description": "Required field 'gov_review_date' has no value and no evidence bound",
+        "domain": "governance",
+        "gap_type": "missing",
+        "severity": "critical"
+      },
+      {
+        "criterion_id": "GOV-003",
+        "description": "Required field 'gov_approval_status' has no value and no evidence bound",
+        "domain": "governance",
+        "gap_type": "missing",
+        "severity": "critical"
+      },
+      {
+        "criterion_id": "TECH-001",
+        "description": "Required field 'tech_system_id' has no value and no evidence bound",
+        "domain": "technical",
+        "gap_type": "missing",
+        "severity": "critical"
+      },
+      {
+        "criterion_id": "TECH-002",
+        "description": "Required field 'tech_version' has no value and no evidence bound",
+        "domain": "technical",
+        "gap_type": "missing",
+        "severity": "critical"
+      },
+      {
+        "criterion_id": "TECH-003",
+        "description": "Required field 'tech_vulnerability_scan' has no value and no evidence bound",
+        "domain": "technical",
+        "gap_type": "missing",
+        "severity": "critical"
+      },
+      {
+        "criterion_id": "OPS-001",
+        "description": "Required field 'ops_runbook_ref' has no value and no evidence bound",
+        "domain": "operational",
+        "gap_type": "missing",
+        "severity": "critical"
+      },
+      {
+        "criterion_id": "OPS-002",
+        "description": "Required field 'ops_incident_count_30d' has no value and no evidence bound",
+        "domain": "operational",
+        "gap_type": "missing",
+        "severity": "critical"
+      },
+      {
+        "criterion_id": "OPS-003",
+        "description": "Required field 'ops_on_call_contact' has no value and no evidence bound",
+        "domain": "operational",
+        "gap_type": "missing",
+        "severity": "critical"
+      },
+      {
+        "criterion_id": "LEGAL-001",
+        "description": "Required field 'legal_jurisdiction' has no value and no evidence bound",
+        "domain": "legal",
+        "gap_type": "missing",
+        "severity": "critical"
+      },
+      {
+        "criterion_id": "LEGAL-002",
+        "description": "Required field 'legal_dpa_executed' has no value and no evidence bound",
+        "domain": "legal",
+        "gap_type": "missing",
+        "severity": "critical"
+      },
+      {
+        "criterion_id": "LEGAL-003",
+        "description": "Required field 'legal_retention_period_days' has no value and no evidence bound",
+        "domain": "legal",
+        "gap_type": "missing",
+        "severity": "critical"
+      },
+      {
+        "criterion_id": "FIN-001",
+        "description": "Required field 'fin_budget_code' has no value and no evidence bound",
+        "domain": "financial",
+        "gap_type": "missing",
+        "severity": "critical"
+      },
+      {
+        "criterion_id": "FIN-002",
+        "description": "Required field 'fin_approved_spend' has no value and no evidence bound",
+        "domain": "financial",
+        "gap_type": "missing",
+        "severity": "critical"
+      }
+    ],
+    "generated_at": "2026-05-01T06:18:59.552390+00:00",
+    "overall_score": 1.0,
+    "package_id": "93beaf73-ac29-48cc-8286-05cd1ee16a7c",
+    "remediation_actions": [
+      {
+        "accountable_role": "",
+        "action_id": "aaf7fad5-dd99-4bb8-b8de-9de83af83245",
+        "consequence_owner": "",
+        "description": "Address missing gap for criterion GOV-001: Required field 'gov_policy_owner' has no value and no evidence bound",
+        "estimated_effort": "2-4 hours",
+        "gap_ref": "GOV-001",
+        "owner_role": "Governance Lead",
+        "ownership_basis": "",
+        "priority": "immediate",
+        "regulatory_context": null,
+        "system_id": "Acme"
+      },
+      {
+        "accountable_role": "",
+        "action_id": "430a1994-7c88-4c6d-bb3d-3d5c6a312039",
+        "consequence_owner": "",
+        "description": "Address missing gap for criterion GOV-002: Required field 'gov_review_date' has no value and no evidence bound",
+        "estimated_effort": "2-4 hours",
+        "gap_ref": "GOV-002",
+        "owner_role": "Governance Lead",
+        "ownership_basis": "",
+        "priority": "immediate",
+        "regulatory_context": null,
+        "system_id": "Acme"
+      },
+      {
+        "accountable_role": "",
+        "action_id": "271f7eae-0b21-473e-b820-3105f66f93d2",
+        "consequence_owner": "",
+        "description": "Address missing gap for criterion GOV-003: Required field 'gov_approval_status' has no value and no evidence bound",
+        "estimated_effort": "2-4 hours",
+        "gap_ref": "GOV-003",
+        "owner_role": "Governance Lead",
+        "ownership_basis": "",
+        "priority": "immediate",
+        "regulatory_context": null,
+        "system_id": "Acme"
+      },
+      {
+        "accountable_role": "",
+        "action_id": "57eec95e-ff8b-4647-8cdd-8995b368c007",
+        "consequence_owner": "",
+        "description": "Address missing gap for criterion TECH-001: Required field 'tech_system_id' has no value and no evidence bound",
+        "estimated_effort": "2-4 hours",
+        "gap_ref": "TECH-001",
+        "owner_role": "Technical Lead",
+        "ownership_basis": "",
+        "priority": "immediate",
+        "regulatory_context": null,
+        "system_id": "Acme"
+      },
+      {
+        "accountable_role": "",
+        "action_id": "0db7d52c-d1f4-4a5a-83a0-a1148bb9b355",
+        "consequence_owner": "",
+        "description": "Address missing gap for criterion TECH-002: Required field 'tech_version' has no value and no evidence bound",
+        "estimated_effort": "2-4 hours",
+        "gap_ref": "TECH-002",
+        "owner_role": "Technical Lead",
+        "ownership_basis": "",
+        "priority": "immediate",
+        "regulatory_context": null,
+        "system_id": "Acme"
+      },
+      {
+        "accountable_role": "",
+        "action_id": "c00fcb3f-4cc6-4f63-a51e-193fe657fb90",
+        "consequence_owner": "",
+        "description": "Address missing gap for criterion TECH-003: Required field 'tech_vulnerability_scan' has no value and no evidence bound",
+        "estimated_effort": "2-4 hours",
+        "gap_ref": "TECH-003",
+        "owner_role": "Technical Lead",
+        "ownership_basis": "",
+        "priority": "immediate",
+        "regulatory_context": null,
+        "system_id": "Acme"
+      },
+      {
+        "accountable_role": "",
+        "action_id": "185b7c32-ab15-45ec-b458-f64736679351",
+        "consequence_owner": "",
+        "description": "Address missing gap for criterion OPS-001: Required field 'ops_runbook_ref' has no value and no evidence bound",
+        "estimated_effort": "2-4 hours",
+        "gap_ref": "OPS-001",
+        "owner_role": "Operations Lead",
+        "ownership_basis": "",
+        "priority": "immediate",
+        "regulatory_context": null,
+        "system_id": "Acme"
+      },
+      {
+        "accountable_role": "",
+        "action_id": "be83908b-6f4d-4d76-afc3-e4ad9eb6772e",
+        "consequence_owner": "",
+        "description": "Address missing gap for criterion OPS-002: Required field 'ops_incident_count_30d' has no value and no evidence bound",
+        "estimated_effort": "2-4 hours",
+        "gap_ref": "OPS-002",
+        "owner_role": "Operations Lead",
+        "ownership_basis": "",
+        "priority": "immediate",
+        "regulatory_context": null,
+        "system_id": "Acme"
+      },
+      {
+        "accountable_role": "",
+        "action_id": "ea94df8e-bc7f-4219-b3ff-8d2a95d70b1a",
+        "consequence_owner": "",
+        "description": "Address missing gap for criterion OPS-003: Required field 'ops_on_call_contact' has no value and no evidence bound",
+        "estimated_effort": "2-4 hours",
+        "gap_ref": "OPS-003",
+        "owner_role": "Operations Lead",
+        "ownership_basis": "",
+        "priority": "immediate",
+        "regulatory_context": null,
+        "system_id": "Acme"
+      },
+      {
+        "accountable_role": "",
+        "action_id": "bcf310cf-22c5-4625-9c0f-b21352f0f5c2",
+        "consequence_owner": "",
+        "description": "Address missing gap for criterion LEGAL-001: Required field 'legal_jurisdiction' has no value and no evidence bound",
+        "estimated_effort": "2-4 hours",
+        "gap_ref": "LEGAL-001",
+        "owner_role": "Legal Counsel",
+        "ownership_basis": "",
+        "priority": "immediate",
+        "regulatory_context": null,
+        "system_id": "Acme"
+      },
+      {
+        "accountable_role": "",
+        "action_id": "7d477f1e-88e0-4476-9f24-91d97d18b6f5",
+        "consequence_owner": "",
+        "description": "Address missing gap for criterion LEGAL-002: Required field 'legal_dpa_executed' has no value and no evidence bound",
+        "estimated_effort": "2-4 hours",
+        "gap_ref": "LEGAL-002",
+        "owner_role": "Legal Counsel",
+        "ownership_basis": "",
+        "priority": "immediate",
+        "regulatory_context": null,
+        "system_id": "Acme"
+      },
+      {
+        "accountable_role": "",
+        "action_id": "2b6a422a-b890-40c9-b16a-b81753d2d991",
+        "consequence_owner": "",
+        "description": "Address missing gap for criterion LEGAL-003: Required field 'legal_retention_period_days' has no value and no evidence bound",
+        "estimated_effort": "2-4 hours",
+        "gap_ref": "LEGAL-003",
+        "owner_role": "Legal Counsel",
+        "ownership_basis": "",
+        "priority": "immediate",
+        "regulatory_context": null,
+        "system_id": "Acme"
+      },
+      {
+        "accountable_role": "",
+        "action_id": "a3f1d458-301b-43c8-8ed6-2bad20f2d24f",
+        "consequence_owner": "",
+        "description": "Address missing gap for criterion FIN-001: Required field 'fin_budget_code' has no value and no evidence bound",
+        "estimated_effort": "2-4 hours",
+        "gap_ref": "FIN-001",
+        "owner_role": "Finance Lead",
+        "ownership_basis": "",
+        "priority": "immediate",
+        "regulatory_context": null,
+        "system_id": "Acme"
+      },
+      {
+        "accountable_role": "",
+        "action_id": "1316453b-578c-4494-bf51-b11533c8970e",
+        "consequence_owner": "",
+        "description": "Address missing gap for criterion FIN-002: Required field 'fin_approved_spend' has no value and no evidence bound",
+        "estimated_effort": "2-4 hours",
+        "gap_ref": "FIN-002",
+        "owner_role": "Finance Lead",
+        "ownership_basis": "",
+        "priority": "immediate",
+        "regulatory_context": null,
+        "system_id": "Acme"
+      }
+    ],
+    "system_id": "Acme",
+    "trace_id": null
+  },
+  "exception_listings": [],
+  "generated_at": "2026-05-01T06:18:59.552405+00:00",
+  "generated_by_org_id": "7d21821b-240b-4934-bc65-2a25b5bd059e",
+  "mode_render_blocks": [],
+  "prism_mode": "c_suite",
+  "report_id": "320aa899-022a-453e-94e6-04a88d196fb9",
+  "resolved_gap_ids": [],
+  "sample_selection_log": [],
+  "schema_version": "prism_report.v4",
+  "score_history": [],
+  "source_submission_id": "e8f715eb44f24912aef0d872a675d478",
+  "source_witness_event_id": null
+}

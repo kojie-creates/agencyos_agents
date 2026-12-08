@@ -1,0 +1,294 @@
+{
+  "$schema": "dispatch_closure_proof.v1",
+  "artifact_version": "1.0",
+  "epic_id": "WQ-UNI-295",
+  "tickets_in_scope": [
+    "WQ-UNI-295.0",
+    "WQ-UNI-295.1",
+    "WQ-UNI-295.2",
+    "WQ-UNI-295.3"
+  ],
+  "gate_version": "4aa8c92a942f06972fc71c986e47c0ad731902a7",
+  "replay_timestamp": "2026-04-20T22:58:16.409099+00:00",
+  "ledger_snapshot_hash": "ledger_absent",
+  "aggregated": {
+    "total_tickets": 4,
+    "pass_count": 0,
+    "reject_count": 4,
+    "all_passed": false
+  },
+  "per_ticket_reports": [
+    {
+      "ticket_id": "WQ-UNI-295.0",
+      "stage_at_closure": "closed",
+      "closure_proof": {
+        "decision": "reject",
+        "evaluated_invariants": [
+          "G-meta",
+          "G1",
+          "G2",
+          "G3",
+          "G4",
+          "G5",
+          "G6",
+          "G7"
+        ],
+        "violations": [
+          {
+            "invariant_id": "G1",
+            "predicate_kind": "must_contain_field",
+            "violation_class": "attestation_field_absent",
+            "violation_detail": "missing field(s): ['clean_env_verified', 'clean_env_scope', 'coverage_pct', 'test_files', 'evidence_paths']",
+            "evidence_excerpt": null,
+            "violation_location": "structured_fields"
+          },
+          {
+            "invariant_id": "G2",
+            "predicate_kind": "must_contain_field",
+            "violation_class": "attestation_field_absent",
+            "violation_detail": "missing field(s): ['clean_env_verified', 'clean_env_scope']",
+            "evidence_excerpt": null,
+            "violation_location": "structured_fields"
+          },
+          {
+            "invariant_id": "G3",
+            "predicate_kind": "must_contain_section",
+            "violation_class": "section_missing_or_empty",
+            "violation_detail": "missing section(s): ['DO NOT']",
+            "evidence_excerpt": null,
+            "violation_location": "markdown_text"
+          },
+          {
+            "invariant_id": "G4",
+            "predicate_kind": "must_equal_numeric",
+            "violation_class": "coverage_below_floor",
+            "violation_detail": "coverage_pct=None does not equal expected 100 and no pragma_bridge waiver is present",
+            "evidence_excerpt": null,
+            "violation_location": "structured_fields.coverage_pct"
+          },
+          {
+            "invariant_id": "G5",
+            "predicate_kind": "must_not_contain_term",
+            "violation_class": "firewall_violation",
+            "violation_detail": "banned term(s) found in markdown_text: ['OM', 'Ontology Manager', 'PCS', 'Persistent Constraint Store', 'admission layer', 'admission gate', 'deterministic execution boundary', 'reduces what the system is allowed to become', 'upstream formation and persistence']",
+            "evidence_excerpt": "seed=<32 bytes>` â†’ `Ed25519PrivateKey.from_private_bytes(seed)`. **Test-fixture on",
+            "violation_location": "markdown_text:char_offset=2383"
+          },
+          {
+            "invariant_id": "G6",
+            "predicate_kind": "must_contain_section",
+            "violation_class": "section_missing_or_empty",
+            "violation_detail": "missing section(s): ['GROUND TRUTH', 'JOB', 'ATTESTATION TEMPLATE', 'READ DISCIPLINE', 'DO NOT', 'DONE WHEN']",
+            "evidence_excerpt": null,
+            "violation_location": "markdown_text"
+          }
+        ],
+        "gate_evidence": "S52F7CF4B785F48109112039D1"
+      }
+    },
+    {
+      "ticket_id": "WQ-UNI-295.1",
+      "stage_at_closure": "closed",
+      "closure_proof": {
+        "decision": "reject",
+        "evaluated_invariants": [
+          "G-meta",
+          "G1",
+          "G2",
+          "G3",
+          "G4",
+          "G5",
+          "G6",
+          "G7"
+        ],
+        "violations": [
+          {
+            "invariant_id": "G1",
+            "predicate_kind": "must_contain_field",
+            "violation_class": "attestation_field_absent",
+            "violation_detail": "missing field(s): ['clean_env_verified', 'clean_env_scope', 'coverage_pct', 'test_files', 'evidence_paths']",
+            "evidence_excerpt": null,
+            "violation_location": "structured_fields"
+          },
+          {
+            "invariant_id": "G2",
+            "predicate_kind": "must_contain_field",
+            "violation_class": "attestation_field_absent",
+            "violation_detail": "missing field(s): ['clean_env_verified', 'clean_env_scope']",
+            "evidence_excerpt": null,
+            "violation_location": "structured_fields"
+          },
+          {
+            "invariant_id": "G3",
+            "predicate_kind": "must_contain_section",
+            "violation_class": "section_missing_or_empty",
+            "violation_detail": "missing section(s): ['DO NOT']",
+            "evidence_excerpt": null,
+            "violation_location": "markdown_text"
+          },
+          {
+            "invariant_id": "G4",
+            "predicate_kind": "must_equal_numeric",
+            "violation_class": "coverage_below_floor",
+            "violation_detail": "coverage_pct=None does not equal expected 100 and no pragma_bridge waiver is present",
+            "evidence_excerpt": null,
+            "violation_location": "structured_fields.coverage_pct"
+          },
+          {
+            "invariant_id": "G5",
+            "predicate_kind": "must_not_contain_term",
+            "violation_class": "firewall_violation",
+            "violation_detail": "banned term(s) found in markdown_text: ['OM', 'Ontology Manager', 'PCS', 'Persistent Constraint Store', 'admission layer', 'admission gate', 'deterministic execution boundary', 'reduces what the system is allowed to become', 'upstream formation and persistence']",
+            "evidence_excerpt": "      \"scope_fence\",\n        \"dispatch_completeness\",\n        \"meta\"\n      ]\n    }",
+            "violation_location": "markdown_text:char_offset=1168"
+          },
+          {
+            "invariant_id": "G6",
+            "predicate_kind": "must_contain_section",
+            "violation_class": "section_missing_or_empty",
+            "violation_detail": "missing section(s): ['GROUND TRUTH', 'JOB', 'ATTESTATION TEMPLATE', 'READ DISCIPLINE', 'DO NOT', 'DONE WHEN']",
+            "evidence_excerpt": null,
+            "violation_location": "markdown_text"
+          },
+          {
+            "invariant_id": "G7",
+            "predicate_kind": "must_contain_section",
+            "violation_class": "dispatch_incompleteness",
+            "violation_detail": "authoritative-inputs section 'AUTHORITATIVE INPUTS ENUMERATED UP FRONT' not found; short-circuit â€” downstream checks skipped",
+            "evidence_excerpt": null,
+            "violation_location": "markdown_text"
+          }
+        ],
+        "gate_evidence": "S9FEB692CF684406E82F464B02"
+      }
+    },
+    {
+      "ticket_id": "WQ-UNI-295.2",
+      "stage_at_closure": "closed",
+      "closure_proof": {
+        "decision": "reject",
+        "evaluated_invariants": [
+          "G-meta",
+          "G1",
+          "G2",
+          "G3",
+          "G4",
+          "G5",
+          "G6",
+          "G7"
+        ],
+        "violations": [
+          {
+            "invariant_id": "G1",
+            "predicate_kind": "must_contain_field",
+            "violation_class": "attestation_field_absent",
+            "violation_detail": "missing field(s): ['clean_env_verified', 'clean_env_scope', 'coverage_pct', 'test_files', 'evidence_paths']",
+            "evidence_excerpt": null,
+            "violation_location": "structured_fields"
+          },
+          {
+            "invariant_id": "G2",
+            "predicate_kind": "must_contain_field",
+            "violation_class": "attestation_field_absent",
+            "violation_detail": "missing field(s): ['clean_env_verified', 'clean_env_scope']",
+            "evidence_excerpt": null,
+            "violation_location": "structured_fields"
+          },
+          {
+            "invariant_id": "G4",
+            "predicate_kind": "must_equal_numeric",
+            "violation_class": "coverage_below_floor",
+            "violation_detail": "coverage_pct=None does not equal expected 100 and no pragma_bridge waiver is present",
+            "evidence_excerpt": null,
+            "violation_location": "structured_fields.coverage_pct"
+          },
+          {
+            "invariant_id": "G5",
+            "predicate_kind": "must_not_contain_term",
+            "violation_class": "firewall_violation",
+            "violation_detail": "banned term(s) found in markdown_text: ['OM', 'Ontology Manager', 'PCS', 'Persistent Constraint Store', 'admission layer', 'admission gate', 'deterministic execution boundary', 'reduces what the system is allowed to become', 'upstream formation and persistence']",
+            "evidence_excerpt": "t (stratum field present) |\n| `runtime/compliance/invariant/` | Read-only referenc",
+            "violation_location": "markdown_text:char_offset=1314"
+          },
+          {
+            "invariant_id": "G6",
+            "predicate_kind": "must_contain_section",
+            "violation_class": "section_missing_or_empty",
+            "violation_detail": "missing section(s): ['GROUND TRUTH', 'JOB', 'ATTESTATION TEMPLATE', 'READ DISCIPLINE', 'DONE WHEN']",
+            "evidence_excerpt": null,
+            "violation_location": "markdown_text"
+          }
+        ],
+        "gate_evidence": "SF595B9EB927640E2815313E71"
+      }
+    },
+    {
+      "ticket_id": "WQ-UNI-295.3",
+      "stage_at_closure": "closed",
+      "closure_proof": {
+        "decision": "reject",
+        "evaluated_invariants": [
+          "G-meta",
+          "G1",
+          "G2",
+          "G3",
+          "G4",
+          "G5",
+          "G6",
+          "G7"
+        ],
+        "violations": [
+          {
+            "invariant_id": "G1",
+            "predicate_kind": "must_contain_field",
+            "violation_class": "attestation_field_absent",
+            "violation_detail": "missing field(s): ['clean_env_verified', 'clean_env_scope', 'coverage_pct', 'test_files', 'evidence_paths']",
+            "evidence_excerpt": null,
+            "violation_location": "structured_fields"
+          },
+          {
+            "invariant_id": "G2",
+            "predicate_kind": "must_contain_field",
+            "violation_class": "attestation_field_absent",
+            "violation_detail": "missing field(s): ['clean_env_verified', 'clean_env_scope']",
+            "evidence_excerpt": null,
+            "violation_location": "structured_fields"
+          },
+          {
+            "invariant_id": "G4",
+            "predicate_kind": "must_equal_numeric",
+            "violation_class": "coverage_below_floor",
+            "violation_detail": "coverage_pct=None does not equal expected 100 and no pragma_bridge waiver is present",
+            "evidence_excerpt": null,
+            "violation_location": "structured_fields.coverage_pct"
+          },
+          {
+            "invariant_id": "G5",
+            "predicate_kind": "must_not_contain_term",
+            "violation_class": "firewall_violation",
+            "violation_detail": "banned term(s) found in markdown_text: ['OM']",
+            "evidence_excerpt": "spatchLedgerStore` â€” target for `audit_completeness()`; WAL swallow site |\n| `runt",
+            "violation_location": "markdown_text:char_offset=802"
+          },
+          {
+            "invariant_id": "G6",
+            "predicate_kind": "must_contain_section",
+            "violation_class": "section_missing_or_empty",
+            "violation_detail": "missing section(s): ['GROUND TRUTH', 'JOB', 'ATTESTATION TEMPLATE', 'READ DISCIPLINE', 'DONE WHEN']",
+            "evidence_excerpt": null,
+            "violation_location": "markdown_text"
+          }
+        ],
+        "gate_evidence": "SEA5C355F4C3F4A0E8BBF27818"
+      }
+    }
+  ],
+  "witness_tetrad_mapping": {
+    "deed": "PS-authored briefs for WQ-UNI-295.0-295.3",
+    "witness": "Dispatch Invariant Ledger G1-G7",
+    "testimony": "Per-ticket gate evaluation audit events",
+    "arbiter": "Replay engine + Architect + Product Steward closure review"
+  },
+  "architect_signature": "4b0a818794e6c387a121a74690ba203e3c162646e02e89d7c8357bdc273db121258c0cb9366a321bd3048f1b6f40493861d257bd9e847ca368e4ba3efe0b8d0a",
+  "signer_role": "architect"
+}

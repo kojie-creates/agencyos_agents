@@ -1,0 +1,98 @@
+{
+  "template_id": "soc2_section3_v1",
+  "framework": "SOC2",
+  "description": "SOC 2 Section III System Description per AICPA TSP 100 Description Criteria. 5 required elements with sub-element guidance.",
+  "version": "1.2",
+  "aicpa_disclosure_fields": [
+    {
+      "field_id": "service_organization_name",
+      "label": "Service Organization Name",
+      "required": true,
+      "description": "Legal name of the service organization being audited."
+    },
+    {
+      "field_id": "report_type",
+      "label": "Report Type",
+      "required": true,
+      "description": "Type I (design suitability) or Type II (operating effectiveness)."
+    },
+    {
+      "field_id": "report_period_start",
+      "label": "Report Period Start",
+      "required": true,
+      "description": "Start date of the SOC 2 examination period."
+    },
+    {
+      "field_id": "report_period_end",
+      "label": "Report Period End",
+      "required": true,
+      "description": "End date of the SOC 2 examination period."
+    },
+    {
+      "field_id": "service_auditor_name",
+      "label": "Service Auditor Name",
+      "required": false,
+      "description": "Name of the independent service auditor firm."
+    },
+    {
+      "field_id": "responsible_party",
+      "label": "Responsible Party",
+      "required": true,
+      "description": "Party responsible for the system description and controls."
+    }
+  ],
+  "required_elements": [
+    {
+      "section_id": "org_description",
+      "title": "Organization Description",
+      "description": "Description of the organization's services, principal parties, and system purpose per TSP 100 §1.20.",
+      "sub_elements": [
+        "types_of_services_provided",
+        "principal_parties",
+        "system_purpose"
+      ]
+    },
+    {
+      "section_id": "system_boundary",
+      "title": "System Boundary",
+      "description": "Boundaries of the system including components, people, and infrastructure per TSP 100 §1.21.",
+      "sub_elements": [
+        "infrastructure_components",
+        "software_components",
+        "people_involvement"
+      ]
+    },
+    {
+      "section_id": "system_components",
+      "title": "System Components",
+      "description": "Detailed system component descriptions including hardware, software, data, networks, and personnel per TSP 100 §1.22.",
+      "sub_elements": [
+        "hardware",
+        "software",
+        "data",
+        "networks",
+        "personnel"
+      ]
+    },
+    {
+      "section_id": "control_environment",
+      "title": "Control Environment",
+      "description": "Entity-level controls, COSO components, and organizational structure per TSP 100 §1.23.",
+      "sub_elements": [
+        "coso_components",
+        "entity_level_controls",
+        "organizational_structure"
+      ]
+    },
+    {
+      "section_id": "monitoring",
+      "title": "Monitoring",
+      "description": "Ongoing evaluations and separate evaluations of controls per TSP 100 §1.24-.26.",
+      "sub_elements": [
+        "ongoing_evaluations",
+        "separate_evaluations",
+        "remediation_process"
+      ]
+    }
+  ]
+}

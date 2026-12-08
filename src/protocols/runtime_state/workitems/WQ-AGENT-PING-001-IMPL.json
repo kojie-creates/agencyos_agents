@@ -1,0 +1,54 @@
+{
+  "wq_id": "WQ-AGENT-PING-001-IMPL",
+  "wq_id_status": "placeholder: replace with Supabase wq_id once database connection is established",
+  "packet_type": "implementation_work_item",
+  "status": "QA PASS (11:10:26Z); truth PASS (11:11:12Z); Build output packet to @athena (11:12:01Z). Deploy pending @vera intake review.",
+  "requested_by": "@jaavis (manual invocation by Kojie)",
+  "signal": "implementation",
+  "layer": "Build",
+  "primary_owner": "@bob (Build coordinator)",
+  "supporting_roles": [
+    "@mason-true (Code Developer)",
+    "@iris-bolt (QA Testing)",
+    "@soren-gate (Truth Agent)",
+    "@mira-stone (DevOps, Operations): owns agents.atlas.dlq and agents.unroutable.q"
+  ],
+  "ux_design_needed": false,
+  "ux_design_reason": "Backend messaging, no user-facing surface.",
+  "inputs": [
+    "WQ-AGENT-PING-001-ADR.json (accepted by Kojie; conditions closed by manual @cassian-forge run)",
+    "WQ-AGENT-PING-001-responder-spec.json (draft, routed for structural review)"
+  ],
+  "task_goal": "Build the agents.atlas responder and the bus client ping path per the ADR.",
+  "constraints": [
+    "Shared topology module: both services declare agents.direct (alternate-exchange agents.unroutable), agents.audit, agents.atlas, agents.atlas.dlq, agents.unroutable.q, agents.audit.q with identical arguments",
+    "Replies: default exchange, routing key = reply_to, mandatory=true; on basic.return, send original request to agents.atlas.dlq and ack; never requeue",
+    "Bus client declares agents.reply.<handle> before sending any request",
+    "Only the bus client publishes to agents.audit",
+    "Sender treats no reply within timeout as failure",
+    "No model calls"
+  ],
+  "excluded_scope": [
+    "runner changes (runner_service.py exchange is not touched)",
+    "compliance queues",
+    "long-task poll semantics",
+    "harness dispatch/poll tools",
+    "dead-letter replay"
+  ],
+  "done_when_changelog": {
+    "item_4_previous": "request sent before responder binds goes to agents.unroutable.q and times out at sender",
+    "item_4_changed_by": "WQ-AGENT-PING-001-ADR-amendment-decision-item4.json (accepted by Kojie 2026-12-05T10:54:45Z)"
+  },
+  "done_when": [
+    "ping to agents.atlas returns exactly one pong with matching correlation_id",
+    "reply to a missing reply queue goes to agents.atlas.dlq, no requeue loop",
+    "malformed request lands in agents.atlas.dlq, no reply",
+    "request to agents.atlas with no responder consuming expires to agents.atlas.dlq (reason expired) after SENDER_TIMEOUT_S; sender sees timeout; no reply is produced",
+    "both legs appear in agents.audit.q",
+    "queue depths visible in management UI",
+    "@soren-gate has checked build output before deploy"
+  ],
+  "stop_condition": "All done_when items verified by @iris-bolt; @soren-gate truth check passed; @mira-stone deploy checks passed.",
+  "timestamp_utc": "2026-12-05T10:06:53Z",
+  "handoff_to": "@athena"
+}

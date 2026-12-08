@@ -1,0 +1,54 @@
+{
+  "wq_id": "WQ-AGENT-PING-001",
+  "wq_id_status": "placeholder: replace with Supabase wq_id once database connection is established",
+  "signal": "implementation",
+  "primary_owner": "@bob (Build coordinator)",
+  "supporting_roles": [
+    "@cassian-forge (Architect): routing and topology review",
+    "@mason-true (Code Developer)",
+    "@iris-bolt (QA Testing)",
+    "@soren-gate (Truth Agent)",
+    "@mira-stone (DevOps, Operations)"
+  ],
+  "requested_by": "@jaavis",
+  "routing": [
+    "intake gate (@vera primary, @elias support)",
+    "@athena",
+    "@bob (Build coordinator)",
+    "@cassian-forge",
+    "@mason-true",
+    "@iris-bolt",
+    "@soren-gate",
+    "@mira-stone"
+  ],
+  "ux_design_needed": false,
+  "ux_design_reason": "Backend messaging, no user-facing surface.",
+  "task_goal": "Agent-to-agent ping, one hop, one agent (@atlas).",
+  "inputs": [
+    "Running stack: rabbitmq, supabase, agent_runner_service, knowledge_linker, message_bus_client (all healthy)",
+    "Vhost ISIG_AgentGateway_v4"
+  ],
+  "constraints": [
+    "Exchange: agents.direct (durable, direct)",
+    "Routing keys: agents.<handle>, e.g. agents.atlas",
+    "Reply: durable per-sender queue agents.reply.<sender-handle>; request sets reply_to and correlation_id",
+    "Runner unchanged for agent traffic; compliance queues untouched",
+    "Each hop is one bounded packet (transport_boundary.md)"
+  ],
+  "components": [
+    "responder service: declares agents.direct, binds agents.atlas, publishes reply to reply_to with same correlation_id",
+    "message bus client: declares its reply queue, sends ping, awaits reply, logs both legs to audit fanout"
+  ],
+  "excluded_scope": [
+    "Long-task poll semantics (later item)",
+    "Harness dispatch/poll tools (later item)",
+    "Persona model calls (ping only, no model)"
+  ],
+  "stop_condition": [
+    "ping to agents.atlas returns exactly one reply",
+    "correlation_id matches on request and reply",
+    "audit fanout logs both legs",
+    "@soren-gate has checked build output before deploy"
+  ],
+  "handoff_to": "@athena"
+}

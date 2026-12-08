@@ -1,0 +1,6 @@
+{
+  "modelSummaries": [
+    {"modelId": "anthropic.claude-3-sonnet"},
+    {"modelId": "amazon.titan-text"}
+  ]
+}

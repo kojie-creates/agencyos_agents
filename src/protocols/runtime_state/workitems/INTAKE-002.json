@@ -1,0 +1,21 @@
+{
+  "record_type": "intake_decision",
+  "intake_id": "INTAKE-002",
+  "timestamp_utc": "2026-12-05T10:06:53Z",
+  "timestamp_source": "container clock via bash date -u; verify against host clock",
+  "gate": "intake gate (manual run; @vera primary and @elias support not yet involved)",
+  "work_item": "WQ-AGENT-PING-001-IMPL",
+  "work_item_title": "agent ping implementation",
+  "requested_by": "@jaavis (manual invocation by Kojie)",
+  "result": "PASS",
+  "reason": "ADR accepted by Kojie; both open conditions closed; scope bounded; requester is @jaavis",
+  "checks": {
+    "scope": {"result": "ok", "detail": "bounded to one hop, one agent (@atlas); runner and compliance queues excluded"},
+    "permission": {"result": "ok", "detail": "requested by @jaavis; ADR accepted by Kojie"},
+    "signal": {"result": "ok", "detail": "implementation; routes to Build"},
+    "duplicate": {"result": "not_run", "detail": "no registry to check against"}
+  },
+  "iteration": {"count": 0, "cap": 15, "note": "no HOLD on this item; INTAKE-001 HOLD was on WQ-AGENT-PING-001 and does not count here"},
+  "handoff": {"to": "@athena", "packet": "WQ-AGENT-PING-001-IMPL.json", "next": "@athena routes to @bob"},
+  "governance_status": "manual record; not a governance sign-off; @vera review still required"
+}

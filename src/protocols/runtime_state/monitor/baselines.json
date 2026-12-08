@@ -1,0 +1,297 @@
+{
+  "9ae20585-94c5-48bf-aedd-cfa7080612b4::regression_test_workflow": {
+    "workflow_name": "regression_test_workflow",
+    "org_id": "9ae20585-94c5-48bf-aedd-cfa7080612b4",
+    "gap_labels": [
+      "No Provenance",
+      "Assumed Authority",
+      "Stale Inputs",
+      "No Execution Boundary",
+      "Manual-Only Verification"
+    ],
+    "rule_ids": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "total_weight": 1.0,
+    "assessed_at": "2026-05-22T04:51:06.977890Z",
+    "owner_id": null,
+    "default_approver_ids": [],
+    "assigned_at": null,
+    "assigned_by": null,
+    "workflow_version_id": null,
+    "step_findings": [
+      {
+        "step_id": "step_1",
+        "step_name": "Degraded Step",
+        "gap_label": "No Provenance",
+        "rule_id": "GOV-R001",
+        "reason": "Input source is unknown \u2014 inputs cannot be traced to an origin."
+      },
+      {
+        "step_id": "step_1",
+        "step_name": "Degraded Step",
+        "gap_label": "Assumed Authority",
+        "rule_id": "GOV-R002",
+        "reason": "No authority binding is declared \u2014 decision accountability is unassigned."
+      },
+      {
+        "step_id": "step_1",
+        "step_name": "Degraded Step",
+        "gap_label": "Stale Inputs",
+        "rule_id": "GOV-R003",
+        "reason": "Unknown input source \u2014 recency of inputs cannot be established."
+      },
+      {
+        "step_id": "step_1",
+        "step_name": "Degraded Step",
+        "gap_label": "No Execution Boundary",
+        "rule_id": "GOV-R004",
+        "reason": "No input fields defined \u2014 entry condition for this step is undefined."
+      },
+      {
+        "step_id": "step_1",
+        "step_name": "Degraded Step",
+        "gap_label": "Manual-Only Verification",
+        "rule_id": "GOV-R005",
+        "reason": "Verification method is 'none' \u2014 outputs are not validated."
+      }
+    ]
+  },
+  "3f9922bd-a5a0-4578-a021-29ebcdc9622c::rwf": {
+    "workflow_name": "rwf",
+    "org_id": "3f9922bd-a5a0-4578-a021-29ebcdc9622c",
+    "gap_labels": [
+      "No Provenance",
+      "Assumed Authority",
+      "Stale Inputs",
+      "No Execution Boundary",
+      "Manual-Only Verification"
+    ],
+    "rule_ids": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "total_weight": 1.0,
+    "assessed_at": "2026-05-22T04:51:07.143564Z",
+    "owner_id": null,
+    "default_approver_ids": [],
+    "assigned_at": null,
+    "assigned_by": null,
+    "workflow_version_id": null,
+    "step_findings": [
+      {
+        "step_id": "s1",
+        "step_name": "bad",
+        "gap_label": "No Provenance",
+        "rule_id": "GOV-R001",
+        "reason": "Input source is unknown \u2014 inputs cannot be traced to an origin."
+      },
+      {
+        "step_id": "s1",
+        "step_name": "bad",
+        "gap_label": "Assumed Authority",
+        "rule_id": "GOV-R002",
+        "reason": "No authority binding is declared \u2014 decision accountability is unassigned."
+      },
+      {
+        "step_id": "s1",
+        "step_name": "bad",
+        "gap_label": "Stale Inputs",
+        "rule_id": "GOV-R003",
+        "reason": "Unknown input source \u2014 recency of inputs cannot be established."
+      },
+      {
+        "step_id": "s1",
+        "step_name": "bad",
+        "gap_label": "No Execution Boundary",
+        "rule_id": "GOV-R004",
+        "reason": "No input fields defined \u2014 entry condition for this step is undefined."
+      },
+      {
+        "step_id": "s1",
+        "step_name": "bad",
+        "gap_label": "Manual-Only Verification",
+        "rule_id": "GOV-R005",
+        "reason": "Verification method is 'none' \u2014 outputs are not validated."
+      }
+    ]
+  },
+  "5efe19ee-34d9-472b-9bcd-f225b7971a88::rwf2": {
+    "workflow_name": "rwf2",
+    "org_id": "5efe19ee-34d9-472b-9bcd-f225b7971a88",
+    "gap_labels": [
+      "No Provenance",
+      "Assumed Authority",
+      "Stale Inputs",
+      "No Execution Boundary",
+      "Manual-Only Verification"
+    ],
+    "rule_ids": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "total_weight": 1.0,
+    "assessed_at": "2026-05-22T04:51:07.306440Z",
+    "owner_id": null,
+    "default_approver_ids": [],
+    "assigned_at": null,
+    "assigned_by": null,
+    "workflow_version_id": null,
+    "step_findings": [
+      {
+        "step_id": "s1",
+        "step_name": "bad",
+        "gap_label": "No Provenance",
+        "rule_id": "GOV-R001",
+        "reason": "Input source is unknown \u2014 inputs cannot be traced to an origin."
+      },
+      {
+        "step_id": "s1",
+        "step_name": "bad",
+        "gap_label": "Assumed Authority",
+        "rule_id": "GOV-R002",
+        "reason": "No authority binding is declared \u2014 decision accountability is unassigned."
+      },
+      {
+        "step_id": "s1",
+        "step_name": "bad",
+        "gap_label": "Stale Inputs",
+        "rule_id": "GOV-R003",
+        "reason": "Unknown input source \u2014 recency of inputs cannot be established."
+      },
+      {
+        "step_id": "s1",
+        "step_name": "bad",
+        "gap_label": "No Execution Boundary",
+        "rule_id": "GOV-R004",
+        "reason": "No input fields defined \u2014 entry condition for this step is undefined."
+      },
+      {
+        "step_id": "s1",
+        "step_name": "bad",
+        "gap_label": "Manual-Only Verification",
+        "rule_id": "GOV-R005",
+        "reason": "Verification method is 'none' \u2014 outputs are not validated."
+      }
+    ]
+  },
+  "175961da-3f98-482a-ae36-84b0cc135424::customer-credit-decision": {
+    "workflow_name": "customer-credit-decision",
+    "org_id": "175961da-3f98-482a-ae36-84b0cc135424",
+    "gap_labels": [
+      "No Provenance",
+      "Assumed Authority",
+      "Manual-Only Verification"
+    ],
+    "rule_ids": [
+      "",
+      "",
+      ""
+    ],
+    "total_weight": 0.65,
+    "assessed_at": "2026-11-01T04:05:37.704705Z",
+    "owner_id": "25dda535-683a-553b-af31-d73790bbcfd4",
+    "default_approver_ids": [],
+    "assigned_at": null,
+    "assigned_by": null,
+    "workflow_version_id": null,
+    "step_findings": [
+      {
+        "step_id": "s2",
+        "step_name": "Score application",
+        "gap_label": "No Provenance",
+        "rule_id": "GOV-R001",
+        "reason": "Inputs come from a prior step but no authority binding is declared, breaking the provenance chain."
+      },
+      {
+        "step_id": "s2",
+        "step_name": "Score application",
+        "gap_label": "Assumed Authority",
+        "rule_id": "GOV-R002",
+        "reason": "No authority binding is declared \u2014 decision accountability is unassigned."
+      },
+      {
+        "step_id": "s2",
+        "step_name": "Score application",
+        "gap_label": "Manual-Only Verification",
+        "rule_id": "GOV-R005",
+        "reason": "Verification method is 'none' \u2014 outputs are not validated."
+      }
+    ]
+  },
+  "175961da-3f98-482a-ae36-84b0cc135424::regulatory-doc-review": {
+    "workflow_name": "regulatory-doc-review",
+    "org_id": "175961da-3f98-482a-ae36-84b0cc135424",
+    "gap_labels": [
+      "No Provenance",
+      "Assumed Authority",
+      "Manual-Only Verification"
+    ],
+    "rule_ids": [
+      "",
+      "",
+      ""
+    ],
+    "total_weight": 0.65,
+    "assessed_at": "2026-05-27T18:04:35.576332Z",
+    "owner_id": "25dda535-683a-553b-af31-d73790bbcfd4",
+    "default_approver_ids": [],
+    "assigned_at": null,
+    "assigned_by": null,
+    "workflow_version_id": null,
+    "step_findings": [
+      {
+        "step_id": "s2",
+        "step_name": "Classify document type and risk tier",
+        "gap_label": "No Provenance",
+        "rule_id": "GOV-R001",
+        "reason": "Inputs come from a prior step but no authority binding is declared, breaking the provenance chain."
+      },
+      {
+        "step_id": "s2",
+        "step_name": "Classify document type and risk tier",
+        "gap_label": "Assumed Authority",
+        "rule_id": "GOV-R002",
+        "reason": "No authority binding is declared \u2014 decision accountability is unassigned."
+      },
+      {
+        "step_id": "s2",
+        "step_name": "Classify document type and risk tier",
+        "gap_label": "Manual-Only Verification",
+        "rule_id": "GOV-R005",
+        "reason": "Verification method is 'none' \u2014 outputs are not validated."
+      },
+      {
+        "step_id": "s3",
+        "step_name": "Extract key obligations and deadlines",
+        "gap_label": "No Provenance",
+        "rule_id": "GOV-R001",
+        "reason": "Inputs come from a prior step but no authority binding is declared, breaking the provenance chain."
+      },
+      {
+        "step_id": "s3",
+        "step_name": "Extract key obligations and deadlines",
+        "gap_label": "Assumed Authority",
+        "rule_id": "GOV-R002",
+        "reason": "No authority binding is declared \u2014 decision accountability is unassigned."
+      },
+      {
+        "step_id": "s3",
+        "step_name": "Extract key obligations and deadlines",
+        "gap_label": "Manual-Only Verification",
+        "rule_id": "GOV-R005",
+        "reason": "Verification method is 'none' \u2014 outputs are not validated."
+      }
+    ]
+  }
+}

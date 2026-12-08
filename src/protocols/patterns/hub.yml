@@ -1,0 +1,35 @@
+# HUB-AND-SPOKE: one intake, many lanes. Only intake is exposed to the host. Topic routing.
+# Run: docker compose -f base.yml -f patterns/hub.yml up -d
+x-rabbit: &rabbit
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: ${RABBITMQ_DEFAULT_USER}
+  RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+  RABBITMQ_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+
+x-agent: &agent
+  build: { context: ., dockerfile: Dockerfile }
+  restart: unless-stopped
+  networks: [mesh]
+  depends_on:
+    rabbitmq: { condition: service_healthy }
+
+services:
+  intake:
+    <<: *agent
+    ports: ["127.0.0.1:${INTAKE_PORT:-8080}:8080"]   # the single door
+    environment:
+      <<: *rabbit
+      AGENT_ID: intake
+      EXCHANGE: hub.requests         # topic exchange
+      ROUTES: "rev.*,ops.*,risk.*"
+
+  lane_rev:
+    <<: *agent
+    environment: { <<: *rabbit, AGENT_ID: rev, EXCHANGE: hub.requests, BINDING_KEY: "rev.*", QUEUE_IN: hub.rev }
+  lane_ops:
+    <<: *agent
+    environment: { <<: *rabbit, AGENT_ID: ops, EXCHANGE: hub.requests, BINDING_KEY: "ops.*", QUEUE_IN: hub.ops }
+  lane_risk:
+    <<: *agent
+    environment: { <<: *rabbit, AGENT_ID: risk, EXCHANGE: hub.requests, BINDING_KEY: "risk.*", QUEUE_IN: hub.risk }

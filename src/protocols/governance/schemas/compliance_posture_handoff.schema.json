@@ -1,0 +1,145 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Compliance Posture Handoff Validator",
+  "schema_version": "1.0.0",
+  "attribution": {
+    "derived_from": [
+      "Niti Logic Execution Viability Framework (EVF), DOI: 10.5281/zenodo.19410642",
+      "Adversarial Sufficiency, DOI: 10.5281/zenodo.19583197",
+      "The Governance Window, DOI: 10.5281/zenodo.19433302",
+      "PRISM Framework (Niti Logic proprietary)"
+    ],
+    "copyright": "2026 Niti Logic LLC. CC BY 4.0 for derived schema structure.",
+    "license": "CC BY 4.0"
+  },
+  "type": "object",
+  "required": [
+    "schema_version",
+    "handoff_id",
+    "source_role",
+    "target_role",
+    "handoff_timestamp",
+    "assessment_id",
+    "customer_id",
+    "posture_summary",
+    "tamper_evidence",
+    "next_handoff_due"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "uuid_format": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "iso8601_datetime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tamper_evidence_entry": {
+      "type": "object",
+      "required": ["handoff_hash", "previous_handoff_hash", "signing_algorithm", "signature", "signed_by_role"],
+      "additionalProperties": false,
+      "properties": {
+        "handoff_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previous_handoff_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signing_algorithm": {
+          "type": "string",
+          "enum": ["ed25519"]
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signed_by_role": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "composite_indicators": {
+      "type": "object",
+      "required": [
+        "execution_boundary_owned_by_operator",
+        "incentive_inversion_present",
+        "mandate_applies",
+        "adversarial_robustness_demonstrated",
+        "drift_detection_active"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "execution_boundary_owned_by_operator": { "type": "boolean" },
+        "incentive_inversion_present": { "type": "boolean" },
+        "mandate_applies": { "type": "boolean" },
+        "adversarial_robustness_demonstrated": { "type": "boolean" },
+        "drift_detection_active": { "type": "boolean" }
+      }
+    },
+    "posture_summary_entry": {
+      "type": "object",
+      "required": ["recommended_tier", "blockers", "composite_indicators", "governance_window_positioning"],
+      "additionalProperties": false,
+      "properties": {
+        "recommended_tier": {
+          "type": "string",
+          "enum": ["practitioner", "tier_1", "tier_2", "tier_3"]
+        },
+        "blockers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "composite_indicators": {
+          "$ref": "#/definitions/composite_indicators"
+        },
+        "governance_window_positioning": {
+          "type": "object",
+          "required": ["window_id", "window_phase", "window_status"]
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "handoff_id": {
+      "$ref": "#/definitions/uuid_format"
+    },
+    "source_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "handoff_timestamp": {
+      "$ref": "#/definitions/iso8601_datetime"
+    },
+    "assessment_id": {
+      "$ref": "#/definitions/uuid_format"
+    },
+    "customer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "posture_summary": {
+      "$ref": "#/definitions/posture_summary_entry"
+    },
+    "tamper_evidence": {
+      "$ref": "#/definitions/tamper_evidence_entry"
+    },
+    "next_handoff_due": {
+      "$ref": "#/definitions/iso8601_datetime"
+    },
+    "handoff_notes": {
+      "type": "string"
+    }
+  }
+}

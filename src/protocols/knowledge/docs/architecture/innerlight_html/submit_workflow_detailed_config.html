@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InnerLight OS - Submit Workflow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#8e9196",
+                    "tertiary-fixed": "#ffdbcf",
+                    "surface-dim": "#11131d",
+                    "surface-container-low": "#191b26",
+                    "secondary-fixed-dim": "#bbc6e2",
+                    "inverse-on-surface": "#2e303b",
+                    "on-primary-container": "#307ff8",
+                    "secondary-fixed": "#d7e2ff",
+                    "on-secondary-fixed-variant": "#3c475d",
+                    "on-tertiary-container": "#e84d00",
+                    "surface-container": "#1d1f2a",
+                    "primary": "#adc6ff",
+                    "surface-tint": "#adc6ff",
+                    "on-tertiary": "#5c1900",
+                    "on-secondary": "#263046",
+                    "on-primary-fixed": "#001a41",
+                    "secondary-container": "#3e4960",
+                    "surface-container-highest": "#32343f",
+                    "primary-container": "#00193f",
+                    "surface-bright": "#373844",
+                    "on-error": "#690005",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed-dim": "#adc6ff",
+                    "outline-variant": "#44474c",
+                    "on-primary": "#002e69",
+                    "tertiary-fixed-dim": "#ffb59c",
+                    "secondary": "#bbc6e2",
+                    "error": "#ffb4ab",
+                    "inverse-primary": "#005ac2",
+                    "on-secondary-container": "#adb8d3",
+                    "on-surface-variant": "#c4c6cc",
+                    "surface-container-high": "#282934",
+                    "on-tertiary-fixed": "#390c00",
+                    "on-tertiary-fixed-variant": "#822800",
+                    "surface": "#11131d",
+                    "primary-fixed": "#d8e2ff",
+                    "on-background": "#e1e1f0",
+                    "on-surface": "#e1e1f0",
+                    "error-container": "#93000a",
+                    "background": "#11131d",
+                    "tertiary": "#ffb59c",
+                    "on-secondary-fixed": "#101b30",
+                    "inverse-surface": "#e1e1f0",
+                    "surface-container-lowest": "#0c0e18",
+                    "tertiary-container": "#360b00",
+                    "surface-variant": "#32343f",
+                    "on-primary-fixed-variant": "#004494"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #11131d;
+            color: #e1e1f0;
+            font-family: 'Manrope', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #11131d;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #373844;
+            border-radius: 10px;
+        }
+        .glass-panel {
+            background: rgba(50, 52, 63, 0.6);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="flex overflow-hidden h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="flex flex-col h-full py-6 bg-[#191b26] h-screen w-64 left-0 top-0 fixed font-['Manrope'] text-sm z-50">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-xl" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<div>
+<h2 class="text-lg font-black text-[#adc6ff] tracking-tighter">InnerLight</h2>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">InnerLight OS v2.4</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-[#373844] transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="fingerprint">fingerprint</span>
+<span>Identity</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#adc6ff] font-bold border-l-4 border-[#adc6ff] bg-[#1d1f2a] transition-colors rounded-r-lg group" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="account_tree">account_tree</span>
+<span>Nodes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-[#373844] transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="verified_user">verified_user</span>
+<span>Verification</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-[#373844] transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="alt_route">alt_route</span>
+<span>Handoff</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-[#373844] transition-colors rounded-lg group" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+<span>Review</span>
+</a>
+</nav>
+<div class="mt-auto px-4 space-y-1 pt-6 border-t border-slate-800/50">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-[#373844] transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="notifications">notifications</span>
+<span>Notifications</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-[#373844] transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="insights">insights</span>
+<span>Analytics</span>
+</a>
+<div class="mt-4 p-4 rounded-xl bg-surface-container border border-outline-variant/10">
+<button class="w-full bg-gradient-to-br from-primary to-on-primary-container text-on-primary py-2 rounded-lg font-bold text-xs tracking-tight shadow-[0_0_20px_rgba(173,198,255,0.15)]">
+                    Live Preview
+                </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 flex flex-col overflow-hidden bg-surface-dim">
+<!-- TopNavBar (Shared Component) -->
+<header class="flex justify-between items-center w-full px-8 h-16 bg-[#11131d] shadow-[0_0_40px_rgba(173,198,255,0.06)] z-40 border-b border-outline-variant/5">
+<div class="flex items-center gap-8">
+<div class="font-['Space_Grotesk'] tracking-tighter text-xl font-bold text-[#adc6ff]">
+                    The Sentinel Interface
+                </div>
+<nav class="hidden md:flex gap-6 font-['Space_Grotesk'] tracking-tight text-sm">
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Governance</a>
+<a class="text-[#adc6ff] border-b-2 border-[#adc6ff] pb-1" href="#">Architectures</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Registry</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Audit</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-9 pr-4 py-1.5 text-xs w-64 focus:ring-1 focus:ring-primary/30 transition-all text-on-surface" placeholder="Search Architectures..." type="text"/>
+</div>
+<button class="flex items-center gap-2 bg-[#191b26] hover:bg-[#373844] transition-all px-4 py-2 rounded text-xs font-bold text-primary">
+<span class="material-symbols-outlined text-sm">rocket_launch</span>
+                    Deploy Workflow
+                </button>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-slate-400 hover:text-white cursor-pointer" data-icon="settings">settings</span>
+<span class="material-symbols-outlined text-slate-400 hover:text-white cursor-pointer" data-icon="help">help</span>
+</div>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-primary/20" data-alt="Close-up portrait of a professional man in a tech office setting with soft blue ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7QOCkC_h2gMY65TTKMd3bEKLtSSlDs9tc6EbUetJGSnfdFS13W9k7wxbnuoaBTDKOlzH0qjzctX9P5tRQCTbtoHhT6qXfoWmEoR-dfbZAVLELbdQdhpDDB0SucnJstwZm6wQr0AOgLJ0o2OnSYLAmTUrGgiXXhk88daoLhPWwiefDiA8S9Rrt8-2WbJfWX_HTLkesw-FMaIRmAaiKQNHNZbHKP5h_6VWP1TPIKuSG_1C19oeBPxJr56xnzeFkbBmpltZi9klTLV-T"/>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Long-form Configuration Canvas -->
+<section class="flex-1 overflow-y-auto custom-scrollbar p-8">
+<div class="max-w-4xl mx-auto space-y-12">
+<!-- Header Section -->
+<header>
+<div class="flex items-center gap-2 text-primary font-label text-[10px] uppercase tracking-[0.2em] mb-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            Active Configuration Mode
+                        </div>
+<h1 class="text-4xl font-headline font-bold text-on-surface tracking-tighter">Architectural Node Definition</h1>
+<p class="text-on-surface-variant max-w-xl mt-4 font-body leading-relaxed">
+                            Configure the structural integrity and logic flow of your AI governance workflow. These parameters define the transition between autonomous and human-mediated states.
+                        </p>
+</header>
+<!-- Workflow Metadata Section -->
+<section class="space-y-6">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-headline font-bold text-primary-fixed-dim">01. Workflow Metadata</h2>
+<div class="h-px flex-1 bg-outline-variant/20"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-widest text-slate-500">Workflow Name</label>
+<input class="w-full bg-surface-container border-none rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary/20 transition-all font-body" type="text" value="Neural Oversight Chain v4"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-widest text-slate-500">Primary Architect</label>
+<div class="w-full bg-surface-container rounded-lg p-4 text-on-surface/60 font-body flex items-center justify-between">
+<span>Global Governance Engine</span>
+<span class="material-symbols-outlined text-sm">lock</span>
+</div>
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="text-xs font-label uppercase tracking-widest text-slate-500">System Description</label>
+<textarea class="w-full bg-surface-container border-none rounded-lg p-4 text-on-surface focus:ring-2 focus:ring-primary/20 transition-all font-body leading-relaxed" rows="3">Automated policy enforcement for multi-modal model outputs across distributed cloud infrastructure. Ensures compliance with global AI alignment standards.</textarea>
+</div>
+</div>
+</section>
+<!-- Step Configuration (Architectural Nodes) -->
+<section class="space-y-8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4 flex-1">
+<h2 class="text-lg font-headline font-bold text-primary-fixed-dim">02. Architectural Node Configuration</h2>
+<div class="h-px flex-1 bg-outline-variant/20"></div>
+</div>
+<button class="ml-4 text-primary font-bold text-xs flex items-center gap-2 hover:bg-primary/10 px-3 py-1.5 rounded transition-all">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+                                Add Node
+                            </button>
+</div>
+<!-- Single Node Card -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-xl border border-outline-variant/5">
+<!-- Node Header -->
+<div class="bg-surface-container-high px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-primary font-bold font-headline">01</span>
+<h3 class="font-headline font-bold text-on-surface">Data Ingestion &amp; Sanitization</h3>
+</div>
+<div class="flex items-center gap-4">
+<span class="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wider">Active State</span>
+<span class="material-symbols-outlined text-slate-500 hover:text-white cursor-pointer">more_vert</span>
+</div>
+</div>
+<!-- Node Fields Grid -->
+<div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
+<!-- Input Source -->
+<div class="space-y-3">
+<label class="text-[10px] font-label uppercase tracking-[0.2em] text-slate-400">Input Source Architecture</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-on-surface focus:ring-2 focus:ring-primary/20 transition-all font-body text-sm">
+<option>S3 Bucket (Encrypted)</option>
+<option>Human Provided Interface</option>
+<option>API Gateway Hook</option>
+<option>Streaming Telemetry</option>
+</select>
+</div>
+<!-- Verification Method -->
+<div class="space-y-3">
+<label class="text-[10px] font-label uppercase tracking-[0.2em] text-slate-400">Verification Protocol</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-on-surface focus:ring-2 focus:ring-primary/20 transition-all font-body text-sm">
+<option>Automated Policy Check (Level 4)</option>
+<option>Manual Human Audit</option>
+<option>Consensus Model Voting</option>
+<option>Zero-Knowledge Proof</option>
+</select>
+</div>
+<!-- Input Fields Tags -->
+<div class="space-y-3">
+<label class="text-[10px] font-label uppercase tracking-[0.2em] text-slate-400">Inbound Data Schema</label>
+<div class="flex flex-wrap gap-2 p-3 bg-surface-container-low rounded-lg min-h-[48px]">
+<span class="bg-primary/10 text-primary px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1">raw_prompt <span class="material-symbols-outlined text-[12px] cursor-pointer">close</span></span>
+<span class="bg-primary/10 text-primary px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1">user_id <span class="material-symbols-outlined text-[12px] cursor-pointer">close</span></span>
+<span class="bg-primary/10 text-primary px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1">timestamp <span class="material-symbols-outlined text-[12px] cursor-pointer">close</span></span>
+<input class="bg-transparent border-none p-0 text-[11px] focus:ring-0 w-16" placeholder="Add..." type="text"/>
+</div>
+</div>
+<!-- Output Fields Tags -->
+<div class="space-y-3">
+<label class="text-[10px] font-label uppercase tracking-[0.2em] text-slate-400">Outbound Transmission Fields</label>
+<div class="flex flex-wrap gap-2 p-3 bg-surface-container-low rounded-lg min-h-[48px]">
+<span class="bg-tertiary/10 text-tertiary px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1">sanitized_input <span class="material-symbols-outlined text-[12px] cursor-pointer">close</span></span>
+<span class="bg-tertiary/10 text-tertiary px-2 py-1 rounded text-[11px] font-medium flex items-center gap-1">risk_score <span class="material-symbols-outlined text-[12px] cursor-pointer">close</span></span>
+<input class="bg-transparent border-none p-0 text-[11px] focus:ring-0 w-16" placeholder="Add..." type="text"/>
+</div>
+</div>
+<!-- Transformation Textarea -->
+<div class="md:col-span-2 space-y-3">
+<label class="text-[10px] font-label uppercase tracking-[0.2em] text-slate-400">Core Logic &amp; Transformation Script (Python/Rust)</label>
+<div class="relative">
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant/10 rounded-lg p-6 font-mono text-sm text-on-surface leading-relaxed focus:ring-1 focus:ring-primary/40 focus:border-primary/40 transition-all" rows="6" spellcheck="false">def sanitization_node(input_stream):
+    # Sanitize tokens for PII and adversarial patterns
+    risk_vector = evaluator.scan(input_stream['raw_prompt'])
+    if risk_vector.score &gt; THRESHOLD:
+        return handle_exception(risk_vector)
+    
+    return {
+        "sanitized_input": input_stream['raw_prompt'].strip(),
+        "risk_score": risk_vector.score
+    }</textarea>
+<div class="absolute bottom-4 right-4 flex gap-2">
+<span class="material-symbols-outlined text-slate-600 hover:text-primary transition-colors cursor-pointer">content_copy</span>
+<span class="material-symbols-outlined text-slate-600 hover:text-primary transition-colors cursor-pointer">fullscreen</span>
+</div>
+</div>
+</div>
+<!-- Handoff & Consumer -->
+<div class="space-y-3">
+<label class="text-[10px] font-label uppercase tracking-[0.2em] text-slate-400">Handoff Type</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-[#373844] text-primary border border-primary/40 py-3 rounded-lg text-xs font-bold transition-all">Documented</button>
+<button class="bg-surface-container-low text-slate-500 py-3 rounded-lg text-xs font-bold hover:bg-surface-bright transition-all">Implicit Flow</button>
+</div>
+</div>
+<div class="space-y-3">
+<label class="text-[10px] font-label uppercase tracking-[0.2em] text-slate-400">Output Consumer Destination</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-on-surface focus:ring-2 focus:ring-primary/20 transition-all font-body text-sm" placeholder="e.g., Inference Engine Cluster-02" type="text"/>
+</div>
+<div class="space-y-3">
+<label class="text-[10px] font-label uppercase tracking-[0.2em] text-slate-400">Authority Binding</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 text-on-surface focus:ring-2 focus:ring-primary/20 transition-all font-body text-sm" placeholder="Sec-Ops Approval Key" type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Submission Actions -->
+<footer class="flex items-center justify-between pt-12 pb-24">
+<button class="px-8 py-3 rounded-lg border border-outline-variant/30 text-on-surface font-bold text-sm hover:bg-surface-bright transition-all">
+                            Save as Draft
+                        </button>
+<div class="flex gap-4">
+<button class="px-8 py-3 rounded-lg text-slate-400 font-bold text-sm hover:text-white transition-all">
+                                Previous Step
+                            </button>
+<button class="px-10 py-3 rounded-lg bg-gradient-to-r from-primary to-on-primary-container text-on-primary font-bold text-sm shadow-[0_0_30px_rgba(48,127,248,0.3)] hover:scale-105 active:scale-95 transition-all">
+                                Validate &amp; Finalize Architecture
+                            </button>
+</div>
+</footer>
+</div>
+</section>
+<!-- Architecture Preview Sidebar (Observable State) -->
+<aside class="w-96 bg-surface-container-low border-l border-outline-variant/10 p-8 flex flex-col gap-8 overflow-y-auto custom-scrollbar">
+<div>
+<h3 class="text-[10px] font-label uppercase tracking-[0.2em] text-slate-500 mb-6">Real-time Architecture Preview</h3>
+<!-- Diagram Mockup -->
+<div class="relative bg-surface-container-lowest rounded-xl aspect-[4/5] p-6 overflow-hidden border border-outline-variant/5">
+<div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#373844 1px, transparent 1px); background-size: 20px 20px;"></div>
+<div class="relative z-10 space-y-12 flex flex-col items-center h-full">
+<!-- Node 1 -->
+<div class="w-full h-24 bg-surface-container border-l-4 border-primary rounded-lg flex flex-col justify-center px-4 shadow-lg group hover:scale-105 transition-transform cursor-pointer">
+<span class="text-[8px] uppercase tracking-tighter text-primary font-bold">Node 01: Active</span>
+<span class="text-xs font-bold text-on-surface truncate">Sanitization Hook</span>
+<div class="flex gap-1 mt-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary/40"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+</div>
+</div>
+<!-- Connector -->
+<div class="relative h-12 w-px bg-gradient-to-b from-primary to-transparent">
+<span class="material-symbols-outlined absolute -bottom-2 -left-[7px] text-primary text-[14px]">arrow_downward</span>
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-[8px] text-slate-500 font-mono rotate-90">TX: SECURE</span>
+</div>
+<!-- Ghost Node -->
+<div class="w-full h-24 bg-surface-container/30 border-l-4 border-slate-700 border-dashed rounded-lg flex flex-col justify-center px-4">
+<span class="text-[8px] uppercase tracking-tighter text-slate-600 font-bold">Node 02: Pending</span>
+<span class="text-xs font-bold text-slate-600">Model Inference Chain</span>
+</div>
+<!-- Legend -->
+<div class="mt-auto w-full pt-4 border-t border-outline-variant/5 flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-[10px] text-slate-400">Autonomous Gate</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-[10px] text-slate-400">Human Checkpoint</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Validation Feed -->
+<div class="space-y-4">
+<h3 class="text-[10px] font-label uppercase tracking-[0.2em] text-slate-500">Constraint Validation</h3>
+<div class="p-4 rounded-lg bg-surface-container-highest/30 border border-outline-variant/10 space-y-3">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<div>
+<p class="text-[11px] font-bold text-on-surface">Source Connectivity Valid</p>
+<p class="text-[10px] text-slate-500">InnerLight OS v2.4</p>
+</div>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm">warning</span>
+<div>
+<p class="text-[11px] font-bold text-on-surface">Efficiency Warning</p>
+<p class="text-[10px] text-slate-500">InnerLight OS v2.4</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Abstract Decorative Visual -->
+<div class="mt-auto">
+<div class="w-full h-32 rounded-xl overflow-hidden relative grayscale opacity-40 hover:opacity-100 transition-opacity">
+<img alt="Digital abstract architecture" class="w-full h-full object-cover" data-alt="Abstract 3D digital wireframe architecture with glowing blue particles and geometric nodes in dark void" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChaw12ylJ0idPhU80KVhjBnnn3WP4vG0J0NqsL5V4JNz1pSFzAq0SSlS8A3hZKqJlJwiCqxanLua6jzZb909DhI0SWUE9X2nzcxsdY98evYPgURrKr8SXa9swy-t7kdikLc4mAySFN1QE8wwDS3Eu9YatqRwmOqDA2rkPBpTS--XBzbosCR1gTJWIr8HSDnxT7WXXcDpStMksdOkJYHoIIymPc3XWZe3GMFroDo4TIdTwgxGIeAVwmGqm2hNE6GahefR-LdjE5PHLU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Floating Tooltips / Glass Overlays (Hidden for now) -->
+<div class="hidden fixed bottom-8 right-8 glass-panel border border-outline-variant/20 px-6 py-4 rounded-xl shadow-2xl flex items-center gap-4 animate-in slide-in-from-bottom-4 duration-500">
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(173,198,255,1)]"></div>
+<p class="text-xs font-bold tracking-tight text-on-surface">Configuration Auto-saved <span class="text-slate-500 font-normal ml-2">2:14 PM</span></p>
+</div>
+</body></html>

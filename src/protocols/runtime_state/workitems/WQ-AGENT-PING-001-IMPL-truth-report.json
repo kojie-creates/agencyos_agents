@@ -1,0 +1,33 @@
+{
+  "record_type": "TRUTH REPORT",
+  "work_item": "WQ-AGENT-PING-001-IMPL",
+  "run_type": "manual run of persona @soren-gate (truth_agent.md; runtime-truth-keeper); not an independent review",
+  "timestamp_utc": "2026-12-05T11:11:12Z",
+  "timestamp_source": "container clock via bash date -u",
+  "input": "QA VERDICT (WQ-AGENT-PING-001-IMPL-qa-verdict-final.json) and the claims behind it",
+  "truth_status": "PASS",
+  "checks": {
+    "execution_honesty": "PASS",
+    "delivery_honesty": "PASS",
+    "status_integrity": "PASS (note)",
+    "artifact_presence_when_claimed": "PASS",
+    "handoff_integrity": "PASS (note)",
+    "governance_alignment": "PASS (note)"
+  },
+  "claims_checked": [
+    {"claim": "TTL amendment applied in topology.py and ping_client.py (Mason)", "evidence": "all four module files present on disk; queue arguments confirmed in the broker; expiry observed", "result": "supported"},
+    {"claim": "Expired pings expire about 10 s after send (QA, Case 2 rerun)", "evidence": "x-death time minus send time: 10:33:02 to 10:33:13; 10:35:27 to 10:35:37; 10:37:47 to 10:37:57", "result": "supported"},
+    {"claim": "Each answered ping has request and reply audit legs sharing one correlation_id (QA, Case 5)", "evidence": "audit contents for aa58dd71, 2903c74e, 74baf05c, f803fbc4", "result": "supported"},
+    {"claim": "agents.unroutable.q holds 1 test message", "evidence": "list_queues shows 1", "result": "supported"},
+    {"claim": "x-reason header verified on qa-004b; not re-read for qa-004c", "evidence": "qa-004b header pasted; qa-004c explicitly marked not re-read", "result": "supported, scope stated honestly"},
+    {"claim": "Item 4 wording change applied (Mason)", "evidence": "change is in WQ-AGENT-PING-001-IMPL.json; Mason disclosed that the routing packet named the spec file, which has no item 4", "result": "supported; target deviation disclosed"}
+  ],
+  "findings": [
+    {"id": "T1", "check": "status_integrity", "severity": "note, not a violation", "finding": "WQ-AGENT-PING-001-IMPL.json status still reads 'intake PASS (INTAKE-002); routed to @athena'. The work has moved to QA PASS and truth. The field is stale, not false."},
+    {"id": "T2", "check": "handoff_integrity", "severity": "note, not a violation", "finding": "Item 4 was changed in the IMPL file, not the spec file the Build routing packet named. Disclosed by Mason. @bob to confirm the target."},
+    {"id": "T3", "check": "governance_alignment", "severity": "open precondition for deploy, not a truth violation", "finding": "@vera intake review is still pending for the TTL and item 4 amendments. Neither record claims it is done."}
+  ],
+  "verdict": "ready_for_central_orchestrator",
+  "handoff": "Build Coordinator (@bob), for Central Orchestrator handoff. @athena must confirm the @vera intake review before routing Mira's deploy.",
+  "not_validated": "Implementation correctness and the non-blocking findings F2, F3, F4, F7. Outside truth scope."
+}

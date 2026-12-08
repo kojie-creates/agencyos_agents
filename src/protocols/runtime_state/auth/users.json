@@ -1,0 +1,150 @@
+{
+  "users": [
+    {
+      "user_id": "c3f0375b-710d-4287-a0ca-473073444d10",
+      "name": "kojie montanez",
+      "email": "felix.montanez@gmail.com",
+      "org_id": "175961da-3f98-482a-ae36-84b0cc135424",
+      "hashed_credential": "pbkdf2sha256$600000$78d3924c38285ec3ea1e6d6fe6c6595e$121ae0e0d52dea292e451e5e84300fdb072868d66105090e06dc1254024023c6",
+      "roles": [
+        "admin"
+      ],
+      "created_at": "2026-05-01T07:21:45.424632+00:00",
+      "is_active": true
+    },
+    {
+      "user_id": "c2562a5d-b03a-4dc1-b283-8ec1e989481d",
+      "name": "Amelie Kingbury Barry",
+      "email": "amelie.k.barry@gmail.com",
+      "org_id": "175961da-3f98-482a-ae36-84b0cc135424",
+      "hashed_credential": "pbkdf2sha256$600000$f4bb7ffebdfe74728d96b9698eb8d951$da9823e4aaf51be232e9b99bc75bddd39c727f2153cd43fa911dfaa28ea086e0",
+      "roles": [
+        "admin"
+      ],
+      "created_at": "2026-05-01T07:24:17.486596+00:00",
+      "is_active": true
+    },
+    {
+      "user_id": "ca3b2096-f217-4783-a189-3512f5b7c85a",
+      "name": "Lisa Pizzoni",
+      "email": "admin@indigenousdataauthority.world",
+      "org_id": "44a4c332-c87f-44ef-a4de-3e4671cbdce3",
+      "hashed_credential": "pbkdf2sha256$600000$ec55280132fb4b78793015ea5e7e964a$e403d259bb3edf4594a7d3e0320b6b8881cb9e125a58ac33dccc9b4d341f0e37",
+      "roles": [
+        "admin"
+      ],
+      "created_at": "2026-05-01T09:16:32.822466+00:00",
+      "is_active": true
+    },
+    {
+      "user_id": "c3b0115c-e263-5f23-bedc-dcf6af3b27b2",
+      "name": "RBAC Viewer",
+      "email": "rbac.viewer@example.test",
+      "org_id": "44a4c332-c87f-44ef-a4de-3e4671cbdce3",
+      "hashed_credential": "pbkdf2sha256$600000$e4dc5102cdbf42519ebeae37a06258fb$1a67b5f282d1edac3d18677eb19b1f8e27dea3911a0e1a4716ceedddaf05912e",
+      "roles": [
+        "viewer"
+      ],
+      "created_at": "2026-05-13T03:22:22.334291+00:00",
+      "is_active": true
+    },
+    {
+      "user_id": "09dbb0ad-5382-5ce6-a4d2-e09959432d9e",
+      "name": "RBAC User",
+      "email": "rbac.user@example.test",
+      "org_id": "44a4c332-c87f-44ef-a4de-3e4671cbdce3",
+      "hashed_credential": "pbkdf2sha256$600000$55d8b2a93a6f2b1eb1237b20c1712fd3$142e94923d8ff70e482f398e428c5e3b1666ea4844a6274b0d035e400c149b6b",
+      "roles": [
+        "user"
+      ],
+      "created_at": "2026-05-13T03:22:22.334291+00:00",
+      "is_active": true
+    },
+    {
+      "user_id": "9f92c6d1-e256-566e-974f-83d65524f021",
+      "name": "RBAC Manager",
+      "email": "rbac.manager@example.test",
+      "org_id": "44a4c332-c87f-44ef-a4de-3e4671cbdce3",
+      "hashed_credential": "pbkdf2sha256$600000$fad2aba56ebbf5e2aabd08a2a69c180f$c789d63841880d924422ccef48f92ccb92af08c81685848b5b5f1473aa967782",
+      "roles": [
+        "manager"
+      ],
+      "created_at": "2026-05-13T03:22:22.334291+00:00",
+      "is_active": true
+    },
+    {
+      "user_id": "99774145-c42e-51ec-adbd-331e267bcd47",
+      "name": "RBAC Admin",
+      "email": "rbac.admin@example.test",
+      "org_id": "44a4c332-c87f-44ef-a4de-3e4671cbdce3",
+      "hashed_credential": "pbkdf2sha256$600000$96e7575f8d0b9e838399c687bfd2d6e8$3577b1d3b9f803c3bb0ceb165b73145b901a425c23b370ce7335694330eede1e",
+      "roles": [
+        "admin"
+      ],
+      "created_at": "2026-05-13T03:22:22.334291+00:00",
+      "is_active": true
+    },
+    {
+      "user_id": "25dda535-683a-553b-af31-d73790bbcfd4",
+      "name": "RBAC Super Admin",
+      "email": "rbac.superadmin@example.test",
+      "org_id": "175961da-3f98-482a-ae36-84b0cc135424",
+      "hashed_credential": "pbkdf2sha256$600000$ee22197cdd4bbbc60132b90c7ffcbc24$04de6136ee537bb39cddfaeb4093eadc3063f0e17fa6846a6d971cd2aa47cd50",
+      "roles": [
+        "admin"
+      ],
+      "created_at": "2026-05-13T03:22:22.334291+00:00",
+      "is_active": true
+    }
+  ],
+  "memberships": {
+    "c2562a5d-b03a-4dc1-b283-8ec1e989481d": [
+      {
+        "org_id": "175961da-3f98-482a-ae36-84b0cc135424",
+        "user_id": "c2562a5d-b03a-4dc1-b283-8ec1e989481d",
+        "role": "admin",
+        "joined_at": "2026-05-01T07:24:17.487517+00:00"
+      }
+    ],
+    "c3b0115c-e263-5f23-bedc-dcf6af3b27b2": [
+      {
+        "org_id": "44a4c332-c87f-44ef-a4de-3e4671cbdce3",
+        "user_id": "c3b0115c-e263-5f23-bedc-dcf6af3b27b2",
+        "role": "viewer",
+        "joined_at": "2026-05-13T03:22:22.334291+00:00"
+      }
+    ],
+    "09dbb0ad-5382-5ce6-a4d2-e09959432d9e": [
+      {
+        "org_id": "44a4c332-c87f-44ef-a4de-3e4671cbdce3",
+        "user_id": "09dbb0ad-5382-5ce6-a4d2-e09959432d9e",
+        "role": "user",
+        "joined_at": "2026-05-13T03:22:22.334291+00:00"
+      }
+    ],
+    "9f92c6d1-e256-566e-974f-83d65524f021": [
+      {
+        "org_id": "44a4c332-c87f-44ef-a4de-3e4671cbdce3",
+        "user_id": "9f92c6d1-e256-566e-974f-83d65524f021",
+        "role": "manager",
+        "joined_at": "2026-05-13T03:22:22.334291+00:00"
+      }
+    ],
+    "99774145-c42e-51ec-adbd-331e267bcd47": [
+      {
+        "org_id": "44a4c332-c87f-44ef-a4de-3e4671cbdce3",
+        "user_id": "99774145-c42e-51ec-adbd-331e267bcd47",
+        "role": "admin",
+        "joined_at": "2026-05-13T03:22:22.334291+00:00"
+      }
+    ],
+    "25dda535-683a-553b-af31-d73790bbcfd4": [
+      {
+        "org_id": "175961da-3f98-482a-ae36-84b0cc135424",
+        "user_id": "25dda535-683a-553b-af31-d73790bbcfd4",
+        "role": "admin",
+        "joined_at": "2026-05-13T03:22:22.334291+00:00"
+      }
+    ]
+  }
+}

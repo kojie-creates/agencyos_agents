@@ -1,0 +1,195 @@
+{
+  "mappings": [
+    {
+      "rule_id": "GOV-R001",
+      "framework": "UK-FCA-FG21-1",
+      "control_id": "UK-FCA-FG21-1-S3",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "UK-PRA-SS1-23",
+      "control_id": "UK-PRA-SS1-23-PARA-3",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "UK-GDPR",
+      "control_id": "UK-GDPR-ART-18",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "UK-AISI",
+      "control_id": "UK-AISI-EVAL",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "EU-AI-ACT",
+      "control_id": "EU-AIA-ART-7",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-11T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "NIST-AI-RMF",
+      "control_id": "NIST-AI-RMF-1.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-11T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R002",
+      "framework": "EU-AI-ACT",
+      "control_id": "EU-AIA-ART-10",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-11T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R002",
+      "framework": "NIST-AI-RMF",
+      "control_id": "NIST-AI-RMF-1.2",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-11T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R003",
+      "framework": "EU-AI-ACT",
+      "control_id": "EU-AIA-ART-11",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-11T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R003",
+      "framework": "NIST-AI-RMF",
+      "control_id": "NIST-AI-RMF-2.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-11T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R004",
+      "framework": "EU-AI-ACT",
+      "control_id": "EU-AIA-ART-9",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-11T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R004",
+      "framework": "NIST-AI-RMF",
+      "control_id": "NIST-AI-RMF-3.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-11T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R005",
+      "framework": "EU-AI-ACT",
+      "control_id": "EU-AIA-ART-12",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-11T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R005",
+      "framework": "NIST-AI-RMF",
+      "control_id": "NIST-AI-RMF-4.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-11T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "EU-AI-ACT",
+      "control_id": "EU-AIA-ART-99",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-11T23:46:40.105229+00:00"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "AU-PRIVACY-ACT",
+      "control_id": "AU-PA-APP-1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-28T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "AU-PRIVACY-ACT",
+      "control_id": "AU-PA-NDB",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-28T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "AU-PRIVACY-ACT",
+      "control_id": "AU-PA-S13G",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-28T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "NZ-PRIVACY-ACT",
+      "control_id": "NZ-PA-IPP-1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-28T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "NZ-PRIVACY-ACT",
+      "control_id": "NZ-PA-NPB",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-28T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "ISO-27001",
+      "control_id": "ISO-27001-ANNEX-A",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-28T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "PCI-DSS",
+      "control_id": "PCI-DSS-REQ-1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-28T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "PCI-DSS",
+      "control_id": "PCI-DSS-CDE-SCOPE",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-28T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "AKU-OKU",
+      "control_id": "AKU-OKU-A-CATEGORY",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-28T00:00:00Z"
+    },
+    {
+      "rule_id": "GOV-R001",
+      "framework": "AKU-OKU",
+      "control_id": "AKU-OKU-O-CATEGORY",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-28T00:00:00Z"
+    }
+  ],
+  "_metadata": {
+    "schema_version": "1.0.0",
+    "last_updated": "2026-04-28T00:00:00Z",
+    "description": "Governance rule to framework mappings. EU AI Act is primary, NIST AI RMF is secondary."
+  },
+  "supported_frameworks": ["EU-AI-ACT", "NIST-AI-RMF", "TSC", "UK-FCA-FG21-1", "UK-PRA-SS1-23", "UK-GDPR", "UK-AISI", "AU-PRIVACY-ACT", "NZ-PRIVACY-ACT", "ISO-27001", "PCI-DSS", "AKU-OKU"],
+  "framework_mappings_files": {
+    "EU-AI-ACT": "context/governance/rule_framework_mappings.json",
+    "NIST-AI-RMF": "context/governance/rule_framework_mappings.json",
+    "TSC": "context/governance/rule_framework_mappings_tsc.json",
+    "AU-PRIVACY-ACT": "context/governance/rule_framework_mappings.json",
+    "NZ-PRIVACY-ACT": "context/governance/rule_framework_mappings.json",
+    "ISO-27001": "context/governance/rule_framework_mappings.json",
+    "PCI-DSS": "context/governance/rule_framework_mappings.json",
+    "AKU-OKU": "context/governance/rule_framework_mappings.json"
+  }
+}

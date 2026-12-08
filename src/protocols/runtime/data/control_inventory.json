@@ -1,0 +1,1338 @@
+{
+  "controls": {
+    "CTRL-GDPR-ART5": {
+      "control_id": "CTRL-GDPR-ART5",
+      "name": "GDPR - Art 5",
+      "framework_refs": [
+        "GDPR"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "GDPR"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-GDPR-ART13-14": {
+      "control_id": "CTRL-GDPR-ART13-14",
+      "name": "GDPR - Art 13\u201314",
+      "framework_refs": [
+        "GDPR"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "GDPR"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-GDPR-ART17": {
+      "control_id": "CTRL-GDPR-ART17",
+      "name": "GDPR - Art 17",
+      "framework_refs": [
+        "GDPR"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "GDPR"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-GDPR-ART20": {
+      "control_id": "CTRL-GDPR-ART20",
+      "name": "GDPR - Art 20",
+      "framework_refs": [
+        "GDPR"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "GDPR"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-GDPR-ART22": {
+      "control_id": "CTRL-GDPR-ART22",
+      "name": "GDPR - Art 22",
+      "framework_refs": [
+        "GDPR"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "GDPR"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-GDPR-ART25": {
+      "control_id": "CTRL-GDPR-ART25",
+      "name": "GDPR - Art 25",
+      "framework_refs": [
+        "GDPR"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "GDPR"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-GDPR-ART32": {
+      "control_id": "CTRL-GDPR-ART32",
+      "name": "GDPR - Art 32",
+      "framework_refs": [
+        "GDPR"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "GDPR"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-GDPR-ART35": {
+      "control_id": "CTRL-GDPR-ART35",
+      "name": "GDPR - Art 35",
+      "framework_refs": [
+        "GDPR"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "GDPR"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-EU-AI-ACT-ART9-16": {
+      "control_id": "CTRL-EU-AI-ACT-ART9-16",
+      "name": "EU AI Act - Art 9\u201316",
+      "framework_refs": [
+        "EU_AI_ACT_ART12",
+        "EU_AI_ACT_ART14"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "EU_AI_ACT_ART12",
+        "EU_AI_ACT_ART14"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-EU-AI-ACT-ART52": {
+      "control_id": "CTRL-EU-AI-ACT-ART52",
+      "name": "EU AI Act - Art 52",
+      "framework_refs": [
+        "EU_AI_ACT_ART12",
+        "EU_AI_ACT_ART14"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "EU_AI_ACT_ART12",
+        "EU_AI_ACT_ART14"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-EU-AI-ACT-ART72": {
+      "control_id": "CTRL-EU-AI-ACT-ART72",
+      "name": "EU AI Act - Art 72",
+      "framework_refs": [
+        "EU_AI_ACT_ART12",
+        "EU_AI_ACT_ART14"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "EU_AI_ACT_ART12",
+        "EU_AI_ACT_ART14"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-EU-AI-ACT-ANNEX3": {
+      "control_id": "CTRL-EU-AI-ACT-ANNEX3",
+      "name": "EU AI Act - Annex III",
+      "framework_refs": [
+        "EU_AI_ACT_ART12",
+        "EU_AI_ACT_ART14"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "EU_AI_ACT_ART12",
+        "EU_AI_ACT_ART14"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-EU-AI-ACT-ART6-8": {
+      "control_id": "CTRL-EU-AI-ACT-ART6-8",
+      "name": "EU AI Act - Art 6-8",
+      "framework_refs": [
+        "EU_AI_ACT_ART12",
+        "EU_AI_ACT_ART14"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "EU_AI_ACT_ART12",
+        "EU_AI_ACT_ART14"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-EU-AI-ACT-ART42-49": {
+      "control_id": "CTRL-EU-AI-ACT-ART42-49",
+      "name": "EU AI Act - Art 42-49",
+      "framework_refs": [
+        "EU_AI_ACT_ART12",
+        "EU_AI_ACT_ART14"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "EU_AI_ACT_ART12",
+        "EU_AI_ACT_ART14"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-EU-AI-ACT-ART55-71": {
+      "control_id": "CTRL-EU-AI-ACT-ART55-71",
+      "name": "EU AI Act - Art 55-71",
+      "framework_refs": [
+        "EU_AI_ACT_ART12",
+        "EU_AI_ACT_ART14"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "EU_AI_ACT_ART12",
+        "EU_AI_ACT_ART14"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-DORA-ICT-RISK": {
+      "control_id": "CTRL-DORA-ICT-RISK",
+      "name": "DORA - ICT Risk",
+      "framework_refs": [
+        "DORA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "DORA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-DORA-INCIDENT": {
+      "control_id": "CTRL-DORA-INCIDENT",
+      "name": "DORA - Incident",
+      "framework_refs": [
+        "DORA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "DORA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-DORA-RESILIENCE": {
+      "control_id": "CTRL-DORA-RESILIENCE",
+      "name": "DORA - Resilience",
+      "framework_refs": [
+        "DORA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "DORA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-DORA-THIRD-PARTY": {
+      "control_id": "CTRL-DORA-THIRD-PARTY",
+      "name": "DORA - Third-Party",
+      "framework_refs": [
+        "DORA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "DORA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-NIS2-RISK-MGMT": {
+      "control_id": "CTRL-NIS2-RISK-MGMT",
+      "name": "NIS2 - Risk Mgmt",
+      "framework_refs": [
+        "NIS2"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "NIS2"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-NIS2-INCIDENT-NIS2": {
+      "control_id": "CTRL-NIS2-INCIDENT-NIS2",
+      "name": "NIS2 - Incident",
+      "framework_refs": [
+        "NIS2"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "NIS2"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-NIS2-BOARD-LIABILITY": {
+      "control_id": "CTRL-NIS2-BOARD-LIABILITY",
+      "name": "NIS2 - Board Liability",
+      "framework_refs": [
+        "NIS2"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "NIS2"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-NIS2-SUPPLY-CHAIN": {
+      "control_id": "CTRL-NIS2-SUPPLY-CHAIN",
+      "name": "NIS2 - Supply Chain",
+      "framework_refs": [
+        "NIS2"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "NIS2"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-EIDAS-DIGITAL-IDENTITY": {
+      "control_id": "CTRL-EIDAS-DIGITAL-IDENTITY",
+      "name": "eIDAS 2.0 - Digital Identity",
+      "framework_refs": [
+        "EIDAS"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "EIDAS"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-EIDAS-QUALIFIED-SIGS": {
+      "control_id": "CTRL-EIDAS-QUALIFIED-SIGS",
+      "name": "eIDAS 2.0 - Qualified Signatures",
+      "framework_refs": [
+        "EIDAS"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "EIDAS"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-GPAI-ART50": {
+      "control_id": "CTRL-GPAI-ART50",
+      "name": "GPAI Arts 50\u201354 - Art 50",
+      "framework_refs": [
+        "GPAI"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "GPAI"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-GPAI-ART51": {
+      "control_id": "CTRL-GPAI-ART51",
+      "name": "GPAI Arts 50\u201354 - Art 51",
+      "framework_refs": [
+        "GPAI"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "GPAI"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-GPAI-ART52": {
+      "control_id": "CTRL-GPAI-ART52",
+      "name": "GPAI Arts 50\u201354 - Art 52",
+      "framework_refs": [
+        "GPAI"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "GPAI"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-GPAI-ART53": {
+      "control_id": "CTRL-GPAI-ART53",
+      "name": "GPAI Arts 50\u201354 - Art 53",
+      "framework_refs": [
+        "GPAI"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "GPAI"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-GPAI-ART54": {
+      "control_id": "CTRL-GPAI-ART54",
+      "name": "GPAI Arts 50\u201354 - Art 54",
+      "framework_refs": [
+        "GPAI"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "GPAI"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-HIPAA-PRIVACY": {
+      "control_id": "CTRL-HIPAA-PRIVACY",
+      "name": "HIPAA - Privacy",
+      "framework_refs": [
+        "HIPAA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "HIPAA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-HIPAA-SECURITY": {
+      "control_id": "CTRL-HIPAA-SECURITY",
+      "name": "HIPAA - Security",
+      "framework_refs": [
+        "HIPAA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "HIPAA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-HIPAA-BREACH": {
+      "control_id": "CTRL-HIPAA-BREACH",
+      "name": "HIPAA - Breach",
+      "framework_refs": [
+        "HIPAA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "HIPAA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-NIST-AI-RMF-GOVERN": {
+      "control_id": "CTRL-NIST-AI-RMF-GOVERN",
+      "name": "NIST AI RMF - Govern",
+      "framework_refs": [
+        "NIST-AI-RMF"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "NIST-AI-RMF"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-NIST-AI-RMF-MAP": {
+      "control_id": "CTRL-NIST-AI-RMF-MAP",
+      "name": "NIST AI RMF - Map",
+      "framework_refs": [
+        "NIST-AI-RMF"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "NIST-AI-RMF"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-NIST-AI-RMF-MEASURE": {
+      "control_id": "CTRL-NIST-AI-RMF-MEASURE",
+      "name": "NIST AI RMF - Measure",
+      "framework_refs": [
+        "NIST-AI-RMF"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "NIST-AI-RMF"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-NIST-AI-RMF-MANAGE": {
+      "control_id": "CTRL-NIST-AI-RMF-MANAGE",
+      "name": "NIST AI RMF - Manage",
+      "framework_refs": [
+        "NIST-AI-RMF"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "NIST-AI-RMF"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-SOC2-SECURITY-CC": {
+      "control_id": "CTRL-SOC2-SECURITY-CC",
+      "name": "SOC 2 - Security CC1\u2013CC9",
+      "framework_refs": [
+        "SOC2_TSC"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "SOC2_TSC"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-SOC2-AVAILABILITY": {
+      "control_id": "CTRL-SOC2-AVAILABILITY",
+      "name": "SOC 2 - Availability",
+      "framework_refs": [
+        "SOC2_TSC"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "SOC2_TSC"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-SOC2-CONFIDENTIALITY": {
+      "control_id": "CTRL-SOC2-CONFIDENTIALITY",
+      "name": "SOC 2 - Confidentiality",
+      "framework_refs": [
+        "SOC2_TSC"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "SOC2_TSC"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-SOC2-PROCESSING-INTEGRITY": {
+      "control_id": "CTRL-SOC2-PROCESSING-INTEGRITY",
+      "name": "SOC 2 - Processing Integrity",
+      "framework_refs": [
+        "SOC2_TSC"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "SOC2_TSC"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-SOC2-PRIVACY-SOC2": {
+      "control_id": "CTRL-SOC2-PRIVACY-SOC2",
+      "name": "SOC 2 - Privacy",
+      "framework_refs": [
+        "SOC2_TSC"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "SOC2_TSC"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-SOC3-SOC3": {
+      "control_id": "CTRL-SOC3-SOC3",
+      "name": "SOC 3 - SOC 3",
+      "framework_refs": [
+        "SOC3"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "SOC3"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-ONC-HTI1-HTI1": {
+      "control_id": "CTRL-ONC-HTI1-HTI1",
+      "name": "ONC HTI-1 - HTI-1",
+      "framework_refs": [
+        "ONC-HTI1"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "ONC-HTI1"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-ONC-IB-INFO-BLOCKING": {
+      "control_id": "CTRL-ONC-IB-INFO-BLOCKING",
+      "name": "ONC Information Blocking - Information Blocking",
+      "framework_refs": [
+        "ONC-IB"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "ONC-IB"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-FDA-SAMD": {
+      "control_id": "CTRL-FDA-SAMD",
+      "name": "FDA - SaMD",
+      "framework_refs": [
+        "FDA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "FDA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-FDA-FDA-IB": {
+      "control_id": "CTRL-FDA-FDA-IB",
+      "name": "FDA - Information Blocking",
+      "framework_refs": [
+        "FDA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "FDA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-FTC-SECTION5": {
+      "control_id": "CTRL-FTC-SECTION5",
+      "name": "FTC - Section 5",
+      "framework_refs": [
+        "FTC"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "FTC"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-FTC-HEALTH-BREACH": {
+      "control_id": "CTRL-FTC-HEALTH-BREACH",
+      "name": "FTC - Health Breach Notification",
+      "framework_refs": [
+        "FTC"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "FTC"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-42CFR-CFR2": {
+      "control_id": "CTRL-42CFR-CFR2",
+      "name": "42 CFR Part 2 - 42 CFR Part 2",
+      "framework_refs": [
+        "42CFR"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "42CFR"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-ISO-27001-ISO27001": {
+      "control_id": "CTRL-ISO-27001-ISO27001",
+      "name": "ISO 27001 - ISO 27001",
+      "framework_refs": [
+        "ISO-27001"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "ISO-27001"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-PCI-DSS-PCI-DSS": {
+      "control_id": "CTRL-PCI-DSS-PCI-DSS",
+      "name": "PCI DSS v4.0 - PCI DSS",
+      "framework_refs": [
+        "PCI-DSS"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "PCI-DSS"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-CCPA-RIGHT-TO-KNOW": {
+      "control_id": "CTRL-CCPA-RIGHT-TO-KNOW",
+      "name": "CCPA/CPRA - Right to Know",
+      "framework_refs": [
+        "CCPA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "CCPA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-CCPA-RIGHT-TO-DELETE": {
+      "control_id": "CTRL-CCPA-RIGHT-TO-DELETE",
+      "name": "CCPA/CPRA - Right to Delete",
+      "framework_refs": [
+        "CCPA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "CCPA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-CCPA-RIGHT-TO-OPT-OUT": {
+      "control_id": "CTRL-CCPA-RIGHT-TO-OPT-OUT",
+      "name": "CCPA/CPRA - Right to Opt-Out",
+      "framework_refs": [
+        "CCPA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "CCPA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-CCPA-RIGHT-TO-CORRECT": {
+      "control_id": "CTRL-CCPA-RIGHT-TO-CORRECT",
+      "name": "CCPA/CPRA - Right to Correct",
+      "framework_refs": [
+        "CCPA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "CCPA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-CCPA-RIGHT-TO-LIMIT": {
+      "control_id": "CTRL-CCPA-RIGHT-TO-LIMIT",
+      "name": "CCPA/CPRA - Limit Sensitive PI",
+      "framework_refs": [
+        "CCPA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "CCPA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-CCPA-NON-DISCRIMINATION": {
+      "control_id": "CTRL-CCPA-NON-DISCRIMINATION",
+      "name": "CCPA/CPRA - Non-Discrimination",
+      "framework_refs": [
+        "CCPA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "CCPA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-LGPD-ART18": {
+      "control_id": "CTRL-LGPD-ART18",
+      "name": "LGPD - Art 18",
+      "framework_refs": [
+        "LGPD"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "LGPD"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-LGPD-ART20": {
+      "control_id": "CTRL-LGPD-ART20",
+      "name": "LGPD - Art 20",
+      "framework_refs": [
+        "LGPD"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "LGPD"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-LGPD-ART33": {
+      "control_id": "CTRL-LGPD-ART33",
+      "name": "LGPD - Art 33",
+      "framework_refs": [
+        "LGPD"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "LGPD"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-LGPD-ART48": {
+      "control_id": "CTRL-LGPD-ART48",
+      "name": "LGPD - Art 48",
+      "framework_refs": [
+        "LGPD"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "LGPD"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-LGPD-DPO": {
+      "control_id": "CTRL-LGPD-DPO",
+      "name": "LGPD - DPO",
+      "framework_refs": [
+        "LGPD"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "LGPD"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-BRAZIL-AI-RISK-CLASS": {
+      "control_id": "CTRL-BRAZIL-AI-RISK-CLASS",
+      "name": "Brazil AI Framework - Risk Classification",
+      "framework_refs": [
+        "BRAZIL-AI"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "BRAZIL-AI"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-BRAZIL-AI-AIA": {
+      "control_id": "CTRL-BRAZIL-AI-AIA",
+      "name": "Brazil AI Framework - AIA",
+      "framework_refs": [
+        "BRAZIL-AI"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "BRAZIL-AI"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-BRAZIL-AI-ANPD": {
+      "control_id": "CTRL-BRAZIL-AI-ANPD",
+      "name": "Brazil AI Framework - ANPD",
+      "framework_refs": [
+        "BRAZIL-AI"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "BRAZIL-AI"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-PL2338-PL2338": {
+      "control_id": "CTRL-PL2338-PL2338",
+      "name": "PL-2338/2023 - PL-2338",
+      "framework_refs": [
+        "PL2338"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "PL2338"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-PIPEDA-PIPEDA": {
+      "control_id": "CTRL-PIPEDA-PIPEDA",
+      "name": "PIPEDA - PIPEDA",
+      "framework_refs": [
+        "PIPEDA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "PIPEDA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-ONTARIO-194-BILL194": {
+      "control_id": "CTRL-ONTARIO-194-BILL194",
+      "name": "Ontario Bill 194 - Bill 194",
+      "framework_refs": [
+        "ONTARIO-194"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "ONTARIO-194"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-AU-PRIVACY-ACT-AU-APP": {
+      "control_id": "CTRL-AU-PRIVACY-ACT-AU-APP",
+      "name": "Privacy Act 1988 (Cth) - APPs",
+      "framework_refs": [
+        "AU-PRIVACY-ACT"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "AU-PRIVACY-ACT"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-AU-PRIVACY-ACT-AU-NDB": {
+      "control_id": "CTRL-AU-PRIVACY-ACT-AU-NDB",
+      "name": "Privacy Act 1988 (Cth) - NDB",
+      "framework_refs": [
+        "AU-PRIVACY-ACT"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "AU-PRIVACY-ACT"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-AU-PRIVACY-ACT-AU-S13G": {
+      "control_id": "CTRL-AU-PRIVACY-ACT-AU-S13G",
+      "name": "Privacy Act 1988 (Cth) - s13G",
+      "framework_refs": [
+        "AU-PRIVACY-ACT"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "AU-PRIVACY-ACT"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-AU-AI-ETHICS-AU-ETHICS": {
+      "control_id": "CTRL-AU-AI-ETHICS-AU-ETHICS",
+      "name": "AI Ethics Framework - AI Ethics",
+      "framework_refs": [
+        "AU-AI-ETHICS"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "AU-AI-ETHICS"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-NZ-PRIVACY-ACT-NZ-IPP": {
+      "control_id": "CTRL-NZ-PRIVACY-ACT-NZ-IPP",
+      "name": "Privacy Act 2020 - IPPs",
+      "framework_refs": [
+        "NZ-PRIVACY-ACT"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "NZ-PRIVACY-ACT"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-NZ-PRIVACY-ACT-NZ-NPB": {
+      "control_id": "CTRL-NZ-PRIVACY-ACT-NZ-NPB",
+      "name": "Privacy Act 2020 - NPB",
+      "framework_refs": [
+        "NZ-PRIVACY-ACT"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "NZ-PRIVACY-ACT"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-NZ-AKU-OKU-AKU-OKU": {
+      "control_id": "CTRL-NZ-AKU-OKU-AKU-OKU",
+      "name": "\u0100ku/\u014cku Maori Data Governance - \u0100ku/\u014cku",
+      "framework_refs": [
+        "NZ-AKU-OKU"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "NZ-AKU-OKU"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-SG-PDPA-SG-PDPA": {
+      "control_id": "CTRL-SG-PDPA-SG-PDPA",
+      "name": "PDPA - PDPA",
+      "framework_refs": [
+        "SG-PDPA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "SG-PDPA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-SG-MAS-AI-SG-MAS": {
+      "control_id": "CTRL-SG-MAS-AI-SG-MAS",
+      "name": "MAS AI Governance - MAS FEAT",
+      "framework_refs": [
+        "SG-MAS-AI"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "SG-MAS-AI"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-SG-AI-VERIFY-SG-VERIFY": {
+      "control_id": "CTRL-SG-AI-VERIFY-SG-VERIFY",
+      "name": "AI Verify - AI Verify",
+      "framework_refs": [
+        "SG-AI-VERIFY"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "SG-AI-VERIFY"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-UK-GDPR-UK-GDPR-DIV": {
+      "control_id": "CTRL-UK-GDPR-UK-GDPR-DIV",
+      "name": "UK GDPR - Divergence",
+      "framework_refs": [
+        "UK-GDPR"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "UK-GDPR"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-UK-GDPR-UK-ICO": {
+      "control_id": "CTRL-UK-GDPR-UK-ICO",
+      "name": "UK GDPR - ICO Complaints",
+      "framework_refs": [
+        "UK-GDPR"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "UK-GDPR"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-UK-FCA-FCA-REG": {
+      "control_id": "CTRL-UK-FCA-FCA-REG",
+      "name": "FCA FG21/1 - AI Registration",
+      "framework_refs": [
+        "UK-FCA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "UK-FCA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-UK-FCA-FCA-DUTY": {
+      "control_id": "CTRL-UK-FCA-FCA-DUTY",
+      "name": "FCA FG21/1 - Consumer Duty",
+      "framework_refs": [
+        "UK-FCA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "UK-FCA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-UK-PRA-PRA-INV": {
+      "control_id": "CTRL-UK-PRA-PRA-INV",
+      "name": "PRA SS1/23 - Model Inventory",
+      "framework_refs": [
+        "UK-PRA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "UK-PRA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-UK-PRA-PRA-VAL": {
+      "control_id": "CTRL-UK-PRA-PRA-VAL",
+      "name": "PRA SS1/23 - Model Validation",
+      "framework_refs": [
+        "UK-PRA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "UK-PRA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-UK-AISI-AISI-ALIGN": {
+      "control_id": "CTRL-UK-AISI-AISI-ALIGN",
+      "name": "UK AISI - Safety Alignment",
+      "framework_refs": [
+        "UK-AISI"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "UK-AISI"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-UK-SMCR-SMCR-SMF": {
+      "control_id": "CTRL-UK-SMCR-SMCR-SMF",
+      "name": "UK SMCR - SMF Designations",
+      "framework_refs": [
+        "UK-SMCR"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "UK-SMCR"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    },
+    "CTRL-UK-DUAA-DUAA-ADM": {
+      "control_id": "CTRL-UK-DUAA-DUAA-ADM",
+      "name": "UK DUAA Section 80 - ADM Assessment",
+      "framework_refs": [
+        "UK-DUAA"
+      ],
+      "last_updated": "2026-05-06T02:15:05Z",
+      "version": "1.0.0",
+      "status": "active",
+      "framework_mappings": [
+        "UK-DUAA"
+      ],
+      "gap_score": 0.0,
+      "excluded": false
+    }
+  }
+}

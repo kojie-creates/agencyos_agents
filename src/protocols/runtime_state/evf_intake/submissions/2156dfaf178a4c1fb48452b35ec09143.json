@@ -1,0 +1,445 @@
+{
+  "submission_id": "2156dfaf178a4c1fb48452b35ec09143",
+  "schema_id": "evf-intake-v2-niti",
+  "submitted_by": "key:e0fbbb67-a864-4207-9472-eb414807be26@175961da-3f98-482a-ae36-84b0cc135424",
+  "data": {
+    "session": {
+      "session_organisation": "Ashwood Lane Surgery (DEMO / SAMPLE)",
+      "session_primary_contact": "Dr. P. Macfarlane, GP Principal; Mrs. J. Whitcombe, Practice Manager",
+      "session_role_title": "GP Principal / Practice Manager",
+      "session_date_of_intake": "(sample, undated)",
+      "session_completed_by": "A. Kingsbury Barry",
+      "practitioner_name": "A. Kingsbury Barry",
+      "practitioner_email": "(sample, not provided in demo cohort)",
+      "session_reference": "ALS-EVF-001 (DEMO)",
+      "instrument_id": "evf-intake-v2-niti",
+      "instrument_version": "1.0",
+      "assessment_type": "initial",
+      "prequal_gate_passed": true,
+      "prequal_id": "PREQUAL-EVF-2026-04-DEMO-ALS"
+    },
+    "domains": [
+      {
+        "domain": "execution_boundary_ownership",
+        "risk_signal": "indicator_present",
+        "session_notes": "Small practice, no governance dept, GP partner doubles as Caldicott Guardian and AI Lead. AI triage was procured via PCN with limited vendor due diligence. Clinical override rate unknown.",
+        "question_answers": {
+          "ebo_system_and_decision_type": "Ashwood Lane Surgery owns the execution boundary across (1) clinical triage and prioritisation supported by an AI symptom-checker tool deployed via the PCN in 2024, (2) prescribing through EMIS, and (3) referral decisions to secondary care. The AI triage tool produces recommendations that the practice routinely follows; clinical override rate has not been measured.",
+          "ebo_governance_auditor_alignment": "Same entity. GP partner conducts annual significant event audit. CQC inspection cycle on 3-5 year cadence is the external check. ICB data quality reviews are notice-based. AI triage tool vendor produces usage statistics but not correctness audit.",
+          "ebo_operator_controls_evidence": "Yes. Significant event reports, complaints log, audit reports, AI triage usage logs (vendor-supplied), patient feedback. Firm-produced or vendor-produced. CQC inspection report is the only externally-produced artefact and it is episodic.",
+          "ebo_independent_inspection_authority": "Limited. CQC has standing inspection powers under HSCA 2008. ICB has contractual access. MHRA has authority over the AI tool as a Class IIa medical device but post-market surveillance is vendor-dependent. None inspect AI triage decision logic in real time."
+        },
+        "priority_action": "Establish independent inspection authority over AI triage tool. ICB or PCN-level review group could provide above-floor inspection. Document AI override rate as ongoing governance metric."
+      },
+      {
+        "domain": "incentive_alignment",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Small practice incentive geometry is structurally cleaner than fee-for-service models but AI triage introduces a workload-displacement incentive the existing governance does not model.",
+        "question_answers": {
+          "ia_operator_benefit_mechanism": "Limited direct mechanism. NHS GMS contract pays per registered patient with QOF additions. AI triage was funded centrally; practice does not bill more for AI-assisted encounters. Indirect incentive: AI tool reduces appointment demand which directly affects GP workload. Practice benefits from AI being 'good enough' to deflect appointments.",
+          "ia_noncompliance_benefit_scenario": "AI triage advising self-care for presentations the GP would have triaged into same-day appointment. Appointment demand reduces, GP workload reduces, adverse outcome may not surface for weeks. No structural mechanism exists to detect this pattern.",
+          "ia_role_incentive_overlap": "Yes. GP partner is clinical lead, business owner, and Caldicott Guardian. No structural insulation. Practice manager reports to partners. No external clinical governance body engaged.",
+          "ia_governance_vs_revenue_conflict": "No formal escalation. Conflicts resolved through partner discussion. No documented instance escalated to LMC or ICB. Significant event audit is post-incident, not concurrent."
+        },
+        "priority_action": "Document the workload-displacement incentive structure explicitly. Add AI override rate as a clinical governance KPI."
+      },
+      {
+        "domain": "adoption_pathway",
+        "risk_signal": "not_present",
+        "session_notes": "Practice operating under comprehensive UK regulatory perimeter. Practice manager handles compliance as part-time function.",
+        "question_answers": {
+          "ap_voluntary_or_mandated": "Mandated. UK regime: HSCA 2008 (CQC), GMS Contract, NHS Standard Contract, GMC Good Medical Practice, UK GDPR/DPA 2018, Caldicott Principles, Mental Capacity Act. AI tool: Medical Devices Regulations 2002 (Class IIa, MHRA). Voluntary: NHS DTAC, NICE Evidence Standards Framework.",
+          "ap_deadlines_passed": "No mandated deadlines currently in breach. CQC registration current. DSPT submission filed. GP appraisal cycle current.",
+          "ap_unroutable_requirement": "Yes. CQC registration, NHS contract DSPT, GMC registration, Care Identity Service compliance for NHS systems access.",
+          "ap_mandate_timeline_position": "On track. Forward calendar items: NHS England AI guidance evolution, MHRA SaMD regulatory update, ICO guidance on AI in healthcare. Practice has not engaged with EU AI Act extraterritorial implications (vendor-led).",
+          "ap_status_change_last_12mo": "Information Standards Notice on prescribing AI. CQC AI inspection guidance. NHS England updated AI guidance for primary care."
+        },
+        "priority_action": "Maintain current cadence. Begin tracking EU AI Act extraterritorial implications via vendor."
+      },
+      {
+        "domain": "system_complexity",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Recent experience with AI triage near-miss has driven workflow change but no formal complexity model exists.",
+        "question_answers": {
+          "sc_linearity_assumption": "Yes. AI triage deployment assumed vendor validation predicts in-practice behaviour. Practice does not currently model how AI recommendations interact with appointment availability or patient demographic mix.",
+          "sc_cross_system_interdependencies": "Yes. AI triage affects appointment scheduling affects GP workload affects clinical decision time. AI triage interacts with EMIS clinical record. Vendor system outage affects practice triage workflow.",
+          "sc_unmodelled_dynamics": "Yes. AI recommendations may shift over vendor model updates without explicit notice. Patient demographic shifts may alter validity of vendor validation data. Seasonal variation in presentations not factored into AI pattern monitoring.",
+          "sc_unexpected_outcome_history": "One reported instance: late 2024, AI triage recommended self-care for a presentation that GP review on patient phone-back identified as warranting urgent assessment. No patient harm. Significant event audit conducted. Vendor not formally notified."
+        },
+        "priority_action": "Document the AI-clinical-workload interaction model. Build a simple monitoring view across appointment availability, AI deflection rate, and significant events."
+      },
+      {
+        "domain": "evidence_quality",
+        "risk_signal": "indicator_present",
+        "session_notes": "Practice operates entirely on activity evidence. AI tool deployment amplifies the activity-versus-correctness gap.",
+        "question_answers": {
+          "eq_current_evidence_class": "Activity evidence almost exclusively. 2025 DSPT submission documents training completion, policies in place, audit conducted. Proves activities ran. Does not prove that any specific clinical or AI-assisted decision was correct.",
+          "eq_outcome_correctness_evidence": "No. No structured mechanism for evidencing correctness of AI triage recommendations beyond reported clinical near-misses. Override rate is not measured.",
+          "eq_falsification_scenarios_specified": "No. No artefact specifies invalidity conditions. AI vendor reports do not specify conditions under which validation data would be considered insufficient.",
+          "eq_pass_criteria_definer": "Mostly externally defined for clinical practice (NICE, GMC). AI triage thresholds are vendor-defined. No external party has ratified practice's interpretation of AI tool outputs.",
+          "eq_invalidated_artefact_history": "Yes, one instance. The 2024 AI triage near-miss invalidated a prior assumption about AI tool reliability for one presentation category. Vendor validation report not amended."
+        },
+        "priority_action": "Begin measuring AI override rate and outcome correlation. Specify falsification conditions for ongoing AI tool acceptability."
+      },
+      {
+        "domain": "adversarial_robustness",
+        "risk_signal": "indicator_present",
+        "session_notes": "Small practice has no infrastructure for adversarial testing. Structural pattern of UK primary care AI adoption.",
+        "question_answers": {
+          "ar_incentive_inverted_test_history": "No. CQC inspection is closest to incentive-inverted but is not adversarial in the technical sense. AI tool vendor has not exposed validation methodology to incentive-inverted review.",
+          "ar_bypass_scenarios_tested": "No. AI triage tool has been deployed without bypass scenario testing. Practice has not commissioned penetration testing of EMIS or any other clinical system in past 3 years.",
+          "ar_audit_trail_tamper_evident": "Limited. EMIS audit logs are vendor-controlled. AI triage logs are vendor-supplied at vendor discretion. No cryptographic chain of custody.",
+          "ar_surprise_evidence_pull_history": "No. CQC inspections come with notice. ICB requests come with notice. Practice estimates that producing comprehensive evidence on 24 hours notice would not be feasible.",
+          "ar_adversarial_test_designer": "Not applicable. No adversarial testing has been designed for the practice's governance architecture."
+        },
+        "priority_action": "Commission first practice-level review that operates under genuinely incentive-inverted conditions (LMC peer review or ICB-commissioned review)."
+      },
+      {
+        "domain": "drift_and_continuous_validity",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Detection latency is consistent with peer practices but AI tool deployment increases the cost of a drift event.",
+        "question_answers": {
+          "dcv_assessment_cadence": "Periodic. Annual: appraisal, DSPT, significant event review. Quarterly: practice meeting. Monthly: clinical governance meeting. Continuous: clinical activity in EMIS, AI tool logging (vendor-side).",
+          "dcv_change_since_last_assessment": "Last full review Q1 2025. Since then: AI vendor model update (April 2025), one nurse practitioner joined, NHS England AI guidance update, ICO updated guidance. None triggered formal re-assessment.",
+          "dcv_realtime_drift_detection": "No. Detection relies on patient complaint, significant event, or clinical observation. No automated monitoring of AI triage recommendation patterns or outcome correlation.",
+          "dcv_regulatory_change_detection_time": "Variable. NHS Bulletins reviewed weekly. CQC and GMC tracked through professional channels. Vendor model updates notified by email and may be missed during busy clinical periods.",
+          "dcv_drift_discovery_history": "Yes. The 2024 AI triage near-miss is one example. Earlier: a prescribing pattern shift identified at annual practice audit, having developed over approximately 8 months without detection."
+        },
+        "priority_action": "Add AI-specific drift indicators (override rate, recommendation pattern, complaints volume) to monthly clinical governance review."
+      },
+      {
+        "domain": "gate_integrity_under_pressure",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Small practice gate integrity is structurally weak: same individual holds clinical, governance, and commercial roles.",
+        "question_answers": {
+          "gip_gate_passed_under_pressure": "Practice declines to confirm a specific instance on the record. GP partner acknowledges, generally, that during high-demand periods clinical decisions are made under time pressure that limits review depth.",
+          "gip_external_escalation_path": "Yes. LMC peer escalation. ICB clinical leadership available. CQC notification routes for patient safety. GMC for individual GP concerns. NHS whistleblowing routes (no FtSUG at this scale).",
+          "gip_gate_reversion_protocol": "No formal protocol. Significant event audit operates as post-hoc gate review. No protocol for revisiting clinical decisions absent identified harm.",
+          "gip_gatekeeper_protection": "Limited. GMC fitness to practise concerns can be raised against individual practitioners. Practice partners exposed both as clinicians and as employers/owners. No structural insulation."
+        },
+        "priority_action": "Document gate-holding protocol for AI tool concerns. Identify route from clinical concern to vendor or to ICB AI governance forum."
+      },
+      {
+        "domain": "legal_and_liability_exposure",
+        "risk_signal": "indicator_present",
+        "session_notes": "Forward exposure: AI tool deployment in primary care is one of the test cases for evolving AI medical device case law.",
+        "question_answers": {
+          "lle_board_documented_knowledge": "Practice has no board. Two GP partners meet weekly with practice manager. Annual partnership meeting. AI triage deployment was documented in partnership minutes; ongoing risk posture not formally reviewed.",
+          "lle_personal_liability_instruments": "Extensive for individual GPs. GMC fitness to practise. CNSGP covers NHS work but not GMC sanctions. Bond Solon medical defence union. Coroner's court exposure. CQC enforcement against registered manager. Common law negligence (Bolam/Bolitho).",
+          "lle_legal_opinion_on_defensibility": "No. Practice carries CNSGP plus MDU membership. Has not commissioned forward-trajectory legal review of AI tool deployment defensibility under emerging case law.",
+          "lle_active_regulatory_actions": "None currently disclosed. Last CQC inspection 'Good' overall. No GMC matters active. No coroner's court matter pending.",
+          "lle_pqc_mandate_exposure": "Limited assessment. Practice uses NHS-managed infrastructure (NHSmail, EMIS hosted). PQC migration is structurally NHS Digital's responsibility. AI vendor PQC posture not separately assessed."
+        },
+        "priority_action": "Commission MDU-led legal review of AI tool deployment defensibility. Begin tracking emerging coroners' court findings on AI in clinical practice."
+      },
+      {
+        "domain": "navigation_architecture",
+        "risk_signal": "partial_unclear",
+        "session_notes": "AI tool deployment in NHS primary care is occurring without navigation infrastructure for patient awareness of AI-specific decisions. Sector-wide rather than practice-specific.",
+        "question_answers": {
+          "na_affected_party_infrastructure": "Mature for clinical concerns; weaker for AI-specific. Patients have complaint rights via PALS, NHS England, PHSO, GMC, CQC. AI triage does not currently disclose to patients that AI is being used in their care pathway; this is vendor-led product decision.",
+          "na_right_vs_capacity_gap": "Substantial gap on AI-specific concerns. Patients receive AI-mediated triage outcomes without knowing AI was involved. Capacity to challenge an AI recommendation specifically is structurally absent.",
+          "na_contest_attempt_visibility": "Reasonable for clinical complaints. Limited for AI-specific. Practice tracks formal complaints, PALS-routed concerns, and significant events. Does not track patient awareness of AI involvement.",
+          "na_navigation_orientation": "Mixed. Clinical complaint architecture is person-oriented. AI tool deployment is structurally system-oriented. EU AI Act Article 50 transparency would address this but is not currently operationalised in UK primary care."
+        },
+        "priority_action": "Operationalise patient-facing notice that AI is used in triage. Document path for patient AI-specific concerns."
+      },
+      {
+        "domain": "tdg",
+        "risk_signal": "indicator_present",
+        "session_notes": "Training data governance is vendor-controlled and only partially disclosed. Segment norm for primary care AI.\nEnter response\nEnter response\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "tdg_provider_data_disclosure": "Vendor disclosed model trained on de-identified UK primary care presentation data. Specific dataset composition, demographic coverage, and consent provenance not disclosed. Practice has not requested further detail.",
+          "tdg_bias_examination": "Vendor states bias testing was conducted. Methodology and results not provided. Practice has not seen evidence of testing for protected characteristic performance differential.",
+          "tdg_special_category_data": "Tool processes health data (Article 9 UK GDPR). DPIA conducted at deployment. Vendor's own data handling has not been independently audited by practice.",
+          "tdg_dataset_documentation_accessible": "Limited. Vendor product documentation accessible; training dataset documentation not. Practice has not requested."
+        },
+        "priority_action": "Request training dataset documentation from vendor. Establish minimum disclosure expectation for ongoing tool use."
+      },
+      {
+        "domain": "tdo",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Use conditions stated but not enforced through system controls. Reliance on clinical judgement for scope adherence.\nEnter response\nEnter response\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "tdo_annex_iv_documentation": "Vendor indicated EU AI Act conformity work in progress. Annex IV documentation not provided to UK deployer.",
+          "tdo_use_conditions_communicated": "Yes, in vendor product brochure. Use conditions: primary care triage, adult patients (16+), within UK NHS context.",
+          "tdo_governance_sign_off": "Practice partnership signed off deployment in 2024. Documented in partnership minutes. No formal governance committee structure for ongoing review."
+        },
+        "priority_action": "Request EU AI Act Annex IV documentation when available. Build practice-side use conditions enforcement into clinical workflow."
+      },
+      {
+        "domain": "lca",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Logging exists but is structurally vendor-held. Practice does not exercise read access as ongoing governance.\nEnter response\nEnter response\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "lca_required_data_elements": "Tool logs each triage interaction with timestamp, patient ID hash, presentation category, recommendation issued, and (where captured) clinician override. Vendor-controlled.",
+          "lca_retention_and_access": "Logs retained by vendor 7 years. Practice read access via vendor portal. Portability arrangements not formally documented.",
+          "lca_review_process": "No formal review process. Logs accessed only on incident investigation."
+        },
+        "priority_action": "Establish quarterly review of AI logs as part of clinical governance cycle."
+      },
+      {
+        "domain": "pdt",
+        "risk_signal": "indicator_present",
+        "session_notes": "Vendor disclosure satisfies basic medical device documentation requirements but does not address automation bias as a discrete risk dimension.\nEnter response\nEnter response\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "pdt_instructions_for_use": "Yes, vendor IFU at deployment. Updated with each major release. Practice retains current copy.",
+          "pdt_failure_mode_disclosure": "Partial. Vendor IFU lists known limitations and contra-indications at high level. Specific failure modes by presentation category and demographic not disclosed.",
+          "pdt_automation_bias_disclosure": "No explicit automation bias warning. Vendor describes tool as 'decision support' without explicit warning that clinician anchoring is a known risk."
+        },
+        "priority_action": "Request demographic performance differential data from vendor. Add explicit automation bias warning to internal AI use guidance."
+      },
+      {
+        "domain": "trc",
+        "risk_signal": "indicator_present",
+        "session_notes": "Testing and robustness disclosure is at marketing-claim level rather than evidence level.\nEnter response\nEnter response\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "trc_accuracy_metrics": "Vendor publishes aggregate sensitivity (95%) and specificity (87%) in marketing materials. Methodology not detailed. Practice has not requested validation study.",
+          "trc_adversarial_robustness_testing": "Not disclosed by vendor. Practice has not enquired. Standard medical device certification does not require AI-specific adversarial testing.",
+          "trc_ai_layer_cybersecurity": "Vendor holds Cyber Essentials Plus, ISO 27001 in progress, NHS DTAC current. Specific AI layer cybersecurity not separately documented.",
+          "trc_performance_floor": "No performance floor specified that would trigger tool withdrawal. Vendor describes ongoing model improvement."
+        },
+        "priority_action": "Request validation study from vendor. Specify performance floor below which tool would be withdrawn."
+      },
+      {
+        "domain": "ail",
+        "risk_signal": "indicator_present",
+        "session_notes": "EU AI Act Article 4 (in force February 2025) applies to providers and deployers and would require documented role-specific AI literacy. UK regulatory equivalent is principles-based (GMC duty to keep practice up to date) and does not specify AI literacy content. Practice posture compliant with current UK requirements but would not meet EU Article 4 standard if applicable.",
+        "question_answers": {
+          "ail_role_specific_training": "Limited. Practice received vendor product training at deployment (single 90-minute session). No ongoing AI literacy programme. Locum staff onboarded by GP partner without formal AI literacy module.",
+          "ail_literacy_baseline_documented": "No. Practice has not documented AI literacy baseline. Annual appraisal does not include AI literacy as discrete competence."
+        },
+        "priority_action": "Document staff AI literacy baseline and refresh annually. Include AI literacy in locum induction."
+      },
+      {
+        "domain": "fria",
+        "risk_signal": "partial_unclear",
+        "session_notes": "EU AI Act Article 27 FRIA obligation does not apply to UK NHS primary care under current UK regulatory regime. The structural assessment a FRIA would surface (discrimination risk, vulnerability assessment, specific rights affected) is absent from current practice governance and would be informative even where not legally required.",
+        "question_answers": {
+          "fria_applicability_confirmed": "not_required",
+          "fria_assessment_status": "not_started",
+          "fria_decision_role": "recommendation",
+          "fria_assessment_conducted": "No formal FRIA conducted. AI triage deployment governed by DPIA (data protection rights only) and NHS DTAC assessment. Neither produced equivalent of EU AI Act Article 27 FRIA. Practice has not assessed: discrimination risk by protected characteristic, vulnerability of population (older adults, non-English speakers, low health-literacy), or specific Charter rights affected.",
+          "fria_affected_parties_informed": "Limited. Patient information leaflet describes practice's use of digital tools generally. Specific notice that AI is involved in triage decisions is not currently provided. Patient consent for AI-mediated triage is not separately captured.",
+          "fria_concern_escalation_path": "Patients can raise concerns via PALS, NHS England, PHSO, ICO. Specific path for AI-related concerns is not signposted. Practice has not received any AI-specific concern in the period.",
+          "fria_residual_risk_accepted": "not_assessed"
+        },
+        "priority_action": "Conduct discretionary FRIA-equivalent assessment even though not legally required. Document discrimination risk by protected characteristic, vulnerability assessment for older adults and low-health-literacy patients, and specific patient rights affected."
+      }
+    ],
+    "diagnostic": {
+      "practitioner_notes": "Practitioner NotesAshwood Lane Surgery is a structurally typical UK primary care practice operating under comprehensive NHS regulatory architecture. AI triage tool deployment is recent (2024) and governance has not fully caught up with the structural implications of having an AI in the clinical pathway.Strongest domain: Adoption Pathway (Domain 3). UK regulatory compliance is current.Weakest cluster: Evidence Quality, Adversarial Robustness, Legal Exposure, AI Literacy, and AI tool sub-domains. Reflects the structural pattern of UK primary care AI adoption: deployment via centrally-procured tools without practice-level depth in vendor due diligence, ongoing monitoring, or AI-specific governance.FRIA is not legally required under current UK regime but the structural assessment gap (discrimination risk, vulnerability assessment, AI-specific patient rights) is real.Engagement disposition: Strong fit for OBEXGATE EVF + Adversarial Sufficiency programme adapted to small-practice scale. Recommend partnership-level briefing as the first paid engagement.\nEnter response",
+      "recommended_next_steps": "Recommended Next Steps1. AI override rate baseline measurement exercise. Domain 5.2. Discretionary FRIA-equivalent assessment for AI triage tool. Domain 17 (FRIA).3. Vendor due diligence refresh: training data, validation study, demographic performance differential. Sub-domains TDG / PDT / TRC.4. AI literacy baseline documentation and locum induction module. Domain 16 (AIL).5. Practice-level AI tool legal review via MDU. Domain 9.6. Patient-facing AI use notice and complaints route. Domain 10.Information contained is not medical advice, legal advice, or a guarantee of success.",
+      "domain_responses": [
+        {
+          "domain": "execution_boundary_ownership",
+          "risk_signal": "indicator_present",
+          "session_notes": "Small practice, no governance dept, GP partner doubles as Caldicott Guardian and AI Lead. AI triage was procured via PCN with limited vendor due diligence. Clinical override rate unknown.",
+          "question_answers": {
+            "ebo_system_and_decision_type": "Ashwood Lane Surgery owns the execution boundary across (1) clinical triage and prioritisation supported by an AI symptom-checker tool deployed via the PCN in 2024, (2) prescribing through EMIS, and (3) referral decisions to secondary care. The AI triage tool produces recommendations that the practice routinely follows; clinical override rate has not been measured.",
+            "ebo_governance_auditor_alignment": "Same entity. GP partner conducts annual significant event audit. CQC inspection cycle on 3-5 year cadence is the external check. ICB data quality reviews are notice-based. AI triage tool vendor produces usage statistics but not correctness audit.",
+            "ebo_operator_controls_evidence": "Yes. Significant event reports, complaints log, audit reports, AI triage usage logs (vendor-supplied), patient feedback. Firm-produced or vendor-produced. CQC inspection report is the only externally-produced artefact and it is episodic.",
+            "ebo_independent_inspection_authority": "Limited. CQC has standing inspection powers under HSCA 2008. ICB has contractual access. MHRA has authority over the AI tool as a Class IIa medical device but post-market surveillance is vendor-dependent. None inspect AI triage decision logic in real time."
+          },
+          "priority_action": "Establish independent inspection authority over AI triage tool. ICB or PCN-level review group could provide above-floor inspection. Document AI override rate as ongoing governance metric."
+        },
+        {
+          "domain": "incentive_alignment",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Small practice incentive geometry is structurally cleaner than fee-for-service models but AI triage introduces a workload-displacement incentive the existing governance does not model.",
+          "question_answers": {
+            "ia_operator_benefit_mechanism": "Limited direct mechanism. NHS GMS contract pays per registered patient with QOF additions. AI triage was funded centrally; practice does not bill more for AI-assisted encounters. Indirect incentive: AI tool reduces appointment demand which directly affects GP workload. Practice benefits from AI being 'good enough' to deflect appointments.",
+            "ia_noncompliance_benefit_scenario": "AI triage advising self-care for presentations the GP would have triaged into same-day appointment. Appointment demand reduces, GP workload reduces, adverse outcome may not surface for weeks. No structural mechanism exists to detect this pattern.",
+            "ia_role_incentive_overlap": "Yes. GP partner is clinical lead, business owner, and Caldicott Guardian. No structural insulation. Practice manager reports to partners. No external clinical governance body engaged.",
+            "ia_governance_vs_revenue_conflict": "No formal escalation. Conflicts resolved through partner discussion. No documented instance escalated to LMC or ICB. Significant event audit is post-incident, not concurrent."
+          },
+          "priority_action": "Document the workload-displacement incentive structure explicitly. Add AI override rate as a clinical governance KPI."
+        },
+        {
+          "domain": "adoption_pathway",
+          "risk_signal": "not_present",
+          "session_notes": "Practice operating under comprehensive UK regulatory perimeter. Practice manager handles compliance as part-time function.",
+          "question_answers": {
+            "ap_voluntary_or_mandated": "Mandated. UK regime: HSCA 2008 (CQC), GMS Contract, NHS Standard Contract, GMC Good Medical Practice, UK GDPR/DPA 2018, Caldicott Principles, Mental Capacity Act. AI tool: Medical Devices Regulations 2002 (Class IIa, MHRA). Voluntary: NHS DTAC, NICE Evidence Standards Framework.",
+            "ap_deadlines_passed": "No mandated deadlines currently in breach. CQC registration current. DSPT submission filed. GP appraisal cycle current.",
+            "ap_unroutable_requirement": "Yes. CQC registration, NHS contract DSPT, GMC registration, Care Identity Service compliance for NHS systems access.",
+            "ap_mandate_timeline_position": "On track. Forward calendar items: NHS England AI guidance evolution, MHRA SaMD regulatory update, ICO guidance on AI in healthcare. Practice has not engaged with EU AI Act extraterritorial implications (vendor-led).",
+            "ap_status_change_last_12mo": "Information Standards Notice on prescribing AI. CQC AI inspection guidance. NHS England updated AI guidance for primary care."
+          },
+          "priority_action": "Maintain current cadence. Begin tracking EU AI Act extraterritorial implications via vendor."
+        },
+        {
+          "domain": "system_complexity",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Recent experience with AI triage near-miss has driven workflow change but no formal complexity model exists.",
+          "question_answers": {
+            "sc_linearity_assumption": "Yes. AI triage deployment assumed vendor validation predicts in-practice behaviour. Practice does not currently model how AI recommendations interact with appointment availability or patient demographic mix.",
+            "sc_cross_system_interdependencies": "Yes. AI triage affects appointment scheduling affects GP workload affects clinical decision time. AI triage interacts with EMIS clinical record. Vendor system outage affects practice triage workflow.",
+            "sc_unmodelled_dynamics": "Yes. AI recommendations may shift over vendor model updates without explicit notice. Patient demographic shifts may alter validity of vendor validation data. Seasonal variation in presentations not factored into AI pattern monitoring.",
+            "sc_unexpected_outcome_history": "One reported instance: late 2024, AI triage recommended self-care for a presentation that GP review on patient phone-back identified as warranting urgent assessment. No patient harm. Significant event audit conducted. Vendor not formally notified."
+          },
+          "priority_action": "Document the AI-clinical-workload interaction model. Build a simple monitoring view across appointment availability, AI deflection rate, and significant events."
+        },
+        {
+          "domain": "evidence_quality",
+          "risk_signal": "indicator_present",
+          "session_notes": "Practice operates entirely on activity evidence. AI tool deployment amplifies the activity-versus-correctness gap.",
+          "question_answers": {
+            "eq_current_evidence_class": "Activity evidence almost exclusively. 2025 DSPT submission documents training completion, policies in place, audit conducted. Proves activities ran. Does not prove that any specific clinical or AI-assisted decision was correct.",
+            "eq_outcome_correctness_evidence": "No. No structured mechanism for evidencing correctness of AI triage recommendations beyond reported clinical near-misses. Override rate is not measured.",
+            "eq_falsification_scenarios_specified": "No. No artefact specifies invalidity conditions. AI vendor reports do not specify conditions under which validation data would be considered insufficient.",
+            "eq_pass_criteria_definer": "Mostly externally defined for clinical practice (NICE, GMC). AI triage thresholds are vendor-defined. No external party has ratified practice's interpretation of AI tool outputs.",
+            "eq_invalidated_artefact_history": "Yes, one instance. The 2024 AI triage near-miss invalidated a prior assumption about AI tool reliability for one presentation category. Vendor validation report not amended."
+          },
+          "priority_action": "Begin measuring AI override rate and outcome correlation. Specify falsification conditions for ongoing AI tool acceptability."
+        },
+        {
+          "domain": "adversarial_robustness",
+          "risk_signal": "indicator_present",
+          "session_notes": "Small practice has no infrastructure for adversarial testing. Structural pattern of UK primary care AI adoption.",
+          "question_answers": {
+            "ar_incentive_inverted_test_history": "No. CQC inspection is closest to incentive-inverted but is not adversarial in the technical sense. AI tool vendor has not exposed validation methodology to incentive-inverted review.",
+            "ar_bypass_scenarios_tested": "No. AI triage tool has been deployed without bypass scenario testing. Practice has not commissioned penetration testing of EMIS or any other clinical system in past 3 years.",
+            "ar_audit_trail_tamper_evident": "Limited. EMIS audit logs are vendor-controlled. AI triage logs are vendor-supplied at vendor discretion. No cryptographic chain of custody.",
+            "ar_surprise_evidence_pull_history": "No. CQC inspections come with notice. ICB requests come with notice. Practice estimates that producing comprehensive evidence on 24 hours notice would not be feasible.",
+            "ar_adversarial_test_designer": "Not applicable. No adversarial testing has been designed for the practice's governance architecture."
+          },
+          "priority_action": "Commission first practice-level review that operates under genuinely incentive-inverted conditions (LMC peer review or ICB-commissioned review)."
+        },
+        {
+          "domain": "drift_and_continuous_validity",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Detection latency is consistent with peer practices but AI tool deployment increases the cost of a drift event.",
+          "question_answers": {
+            "dcv_assessment_cadence": "Periodic. Annual: appraisal, DSPT, significant event review. Quarterly: practice meeting. Monthly: clinical governance meeting. Continuous: clinical activity in EMIS, AI tool logging (vendor-side).",
+            "dcv_change_since_last_assessment": "Last full review Q1 2025. Since then: AI vendor model update (April 2025), one nurse practitioner joined, NHS England AI guidance update, ICO updated guidance. None triggered formal re-assessment.",
+            "dcv_realtime_drift_detection": "No. Detection relies on patient complaint, significant event, or clinical observation. No automated monitoring of AI triage recommendation patterns or outcome correlation.",
+            "dcv_regulatory_change_detection_time": "Variable. NHS Bulletins reviewed weekly. CQC and GMC tracked through professional channels. Vendor model updates notified by email and may be missed during busy clinical periods.",
+            "dcv_drift_discovery_history": "Yes. The 2024 AI triage near-miss is one example. Earlier: a prescribing pattern shift identified at annual practice audit, having developed over approximately 8 months without detection."
+          },
+          "priority_action": "Add AI-specific drift indicators (override rate, recommendation pattern, complaints volume) to monthly clinical governance review."
+        },
+        {
+          "domain": "gate_integrity_under_pressure",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Small practice gate integrity is structurally weak: same individual holds clinical, governance, and commercial roles.",
+          "question_answers": {
+            "gip_gate_passed_under_pressure": "Practice declines to confirm a specific instance on the record. GP partner acknowledges, generally, that during high-demand periods clinical decisions are made under time pressure that limits review depth.",
+            "gip_external_escalation_path": "Yes. LMC peer escalation. ICB clinical leadership available. CQC notification routes for patient safety. GMC for individual GP concerns. NHS whistleblowing routes (no FtSUG at this scale).",
+            "gip_gate_reversion_protocol": "No formal protocol. Significant event audit operates as post-hoc gate review. No protocol for revisiting clinical decisions absent identified harm.",
+            "gip_gatekeeper_protection": "Limited. GMC fitness to practise concerns can be raised against individual practitioners. Practice partners exposed both as clinicians and as employers/owners. No structural insulation."
+          },
+          "priority_action": "Document gate-holding protocol for AI tool concerns. Identify route from clinical concern to vendor or to ICB AI governance forum."
+        },
+        {
+          "domain": "legal_and_liability_exposure",
+          "risk_signal": "indicator_present",
+          "session_notes": "Forward exposure: AI tool deployment in primary care is one of the test cases for evolving AI medical device case law.",
+          "question_answers": {
+            "lle_board_documented_knowledge": "Practice has no board. Two GP partners meet weekly with practice manager. Annual partnership meeting. AI triage deployment was documented in partnership minutes; ongoing risk posture not formally reviewed.",
+            "lle_personal_liability_instruments": "Extensive for individual GPs. GMC fitness to practise. CNSGP covers NHS work but not GMC sanctions. Bond Solon medical defence union. Coroner's court exposure. CQC enforcement against registered manager. Common law negligence (Bolam/Bolitho).",
+            "lle_legal_opinion_on_defensibility": "No. Practice carries CNSGP plus MDU membership. Has not commissioned forward-trajectory legal review of AI tool deployment defensibility under emerging case law.",
+            "lle_active_regulatory_actions": "None currently disclosed. Last CQC inspection 'Good' overall. No GMC matters active. No coroner's court matter pending.",
+            "lle_pqc_mandate_exposure": "Limited assessment. Practice uses NHS-managed infrastructure (NHSmail, EMIS hosted). PQC migration is structurally NHS Digital's responsibility. AI vendor PQC posture not separately assessed."
+          },
+          "priority_action": "Commission MDU-led legal review of AI tool deployment defensibility. Begin tracking emerging coroners' court findings on AI in clinical practice."
+        },
+        {
+          "domain": "navigation_architecture",
+          "risk_signal": "partial_unclear",
+          "session_notes": "AI tool deployment in NHS primary care is occurring without navigation infrastructure for patient awareness of AI-specific decisions. Sector-wide rather than practice-specific.",
+          "question_answers": {
+            "na_affected_party_infrastructure": "Mature for clinical concerns; weaker for AI-specific. Patients have complaint rights via PALS, NHS England, PHSO, GMC, CQC. AI triage does not currently disclose to patients that AI is being used in their care pathway; this is vendor-led product decision.",
+            "na_right_vs_capacity_gap": "Substantial gap on AI-specific concerns. Patients receive AI-mediated triage outcomes without knowing AI was involved. Capacity to challenge an AI recommendation specifically is structurally absent.",
+            "na_contest_attempt_visibility": "Reasonable for clinical complaints. Limited for AI-specific. Practice tracks formal complaints, PALS-routed concerns, and significant events. Does not track patient awareness of AI involvement.",
+            "na_navigation_orientation": "Mixed. Clinical complaint architecture is person-oriented. AI tool deployment is structurally system-oriented. EU AI Act Article 50 transparency would address this but is not currently operationalised in UK primary care."
+          },
+          "priority_action": "Operationalise patient-facing notice that AI is used in triage. Document path for patient AI-specific concerns."
+        },
+        {
+          "domain": "tdg",
+          "risk_signal": "indicator_present",
+          "session_notes": "Training data governance is vendor-controlled and only partially disclosed. Segment norm for primary care AI.\nEnter response\nEnter response\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "tdg_provider_data_disclosure": "Vendor disclosed model trained on de-identified UK primary care presentation data. Specific dataset composition, demographic coverage, and consent provenance not disclosed. Practice has not requested further detail.",
+            "tdg_bias_examination": "Vendor states bias testing was conducted. Methodology and results not provided. Practice has not seen evidence of testing for protected characteristic performance differential.",
+            "tdg_special_category_data": "Tool processes health data (Article 9 UK GDPR). DPIA conducted at deployment. Vendor's own data handling has not been independently audited by practice.",
+            "tdg_dataset_documentation_accessible": "Limited. Vendor product documentation accessible; training dataset documentation not. Practice has not requested."
+          },
+          "priority_action": "Request training dataset documentation from vendor. Establish minimum disclosure expectation for ongoing tool use."
+        },
+        {
+          "domain": "tdo",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Use conditions stated but not enforced through system controls. Reliance on clinical judgement for scope adherence.\nEnter response\nEnter response\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "tdo_annex_iv_documentation": "Vendor indicated EU AI Act conformity work in progress. Annex IV documentation not provided to UK deployer.",
+            "tdo_use_conditions_communicated": "Yes, in vendor product brochure. Use conditions: primary care triage, adult patients (16+), within UK NHS context.",
+            "tdo_governance_sign_off": "Practice partnership signed off deployment in 2024. Documented in partnership minutes. No formal governance committee structure for ongoing review."
+          },
+          "priority_action": "Request EU AI Act Annex IV documentation when available. Build practice-side use conditions enforcement into clinical workflow."
+        },
+        {
+          "domain": "lca",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Logging exists but is structurally vendor-held. Practice does not exercise read access as ongoing governance.\nEnter response\nEnter response\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "lca_required_data_elements": "Tool logs each triage interaction with timestamp, patient ID hash, presentation category, recommendation issued, and (where captured) clinician override. Vendor-controlled.",
+            "lca_retention_and_access": "Logs retained by vendor 7 years. Practice read access via vendor portal. Portability arrangements not formally documented.",
+            "lca_review_process": "No formal review process. Logs accessed only on incident investigation."
+          },
+          "priority_action": "Establish quarterly review of AI logs as part of clinical governance cycle."
+        },
+        {
+          "domain": "pdt",
+          "risk_signal": "indicator_present",
+          "session_notes": "Vendor disclosure satisfies basic medical device documentation requirements but does not address automation bias as a discrete risk dimension.\nEnter response\nEnter response\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "pdt_instructions_for_use": "Yes, vendor IFU at deployment. Updated with each major release. Practice retains current copy.",
+            "pdt_failure_mode_disclosure": "Partial. Vendor IFU lists known limitations and contra-indications at high level. Specific failure modes by presentation category and demographic not disclosed.",
+            "pdt_automation_bias_disclosure": "No explicit automation bias warning. Vendor describes tool as 'decision support' without explicit warning that clinician anchoring is a known risk."
+          },
+          "priority_action": "Request demographic performance differential data from vendor. Add explicit automation bias warning to internal AI use guidance."
+        },
+        {
+          "domain": "trc",
+          "risk_signal": "indicator_present",
+          "session_notes": "Testing and robustness disclosure is at marketing-claim level rather than evidence level.\nEnter response\nEnter response\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "trc_accuracy_metrics": "Vendor publishes aggregate sensitivity (95%) and specificity (87%) in marketing materials. Methodology not detailed. Practice has not requested validation study.",
+            "trc_adversarial_robustness_testing": "Not disclosed by vendor. Practice has not enquired. Standard medical device certification does not require AI-specific adversarial testing.",
+            "trc_ai_layer_cybersecurity": "Vendor holds Cyber Essentials Plus, ISO 27001 in progress, NHS DTAC current. Specific AI layer cybersecurity not separately documented.",
+            "trc_performance_floor": "No performance floor specified that would trigger tool withdrawal. Vendor describes ongoing model improvement."
+          },
+          "priority_action": "Request validation study from vendor. Specify performance floor below which tool would be withdrawn."
+        },
+        {
+          "domain": "ail",
+          "risk_signal": "indicator_present",
+          "session_notes": "EU AI Act Article 4 (in force February 2025) applies to providers and deployers and would require documented role-specific AI literacy. UK regulatory equivalent is principles-based (GMC duty to keep practice up to date) and does not specify AI literacy content. Practice posture compliant with current UK requirements but would not meet EU Article 4 standard if applicable.",
+          "question_answers": {
+            "ail_role_specific_training": "Limited. Practice received vendor product training at deployment (single 90-minute session). No ongoing AI literacy programme. Locum staff onboarded by GP partner without formal AI literacy module.",
+            "ail_literacy_baseline_documented": "No. Practice has not documented AI literacy baseline. Annual appraisal does not include AI literacy as discrete competence."
+          },
+          "priority_action": "Document staff AI literacy baseline and refresh annually. Include AI literacy in locum induction."
+        },
+        {
+          "domain": "fria",
+          "risk_signal": "partial_unclear",
+          "session_notes": "EU AI Act Article 27 FRIA obligation does not apply to UK NHS primary care under current UK regulatory regime. The structural assessment a FRIA would surface (discrimination risk, vulnerability assessment, specific rights affected) is absent from current practice governance and would be informative even where not legally required.",
+          "question_answers": {
+            "fria_applicability_confirmed": "not_required",
+            "fria_assessment_status": "not_started",
+            "fria_decision_role": "recommendation",
+            "fria_assessment_conducted": "No formal FRIA conducted. AI triage deployment governed by DPIA (data protection rights only) and NHS DTAC assessment. Neither produced equivalent of EU AI Act Article 27 FRIA. Practice has not assessed: discrimination risk by protected characteristic, vulnerability of population (older adults, non-English speakers, low health-literacy), or specific Charter rights affected.",
+            "fria_affected_parties_informed": "Limited. Patient information leaflet describes practice's use of digital tools generally. Specific notice that AI is involved in triage decisions is not currently provided. Patient consent for AI-mediated triage is not separately captured.",
+            "fria_concern_escalation_path": "Patients can raise concerns via PALS, NHS England, PHSO, ICO. Specific path for AI-related concerns is not signposted. Practice has not received any AI-specific concern in the period.",
+            "fria_residual_risk_accepted": "not_assessed"
+          },
+          "priority_action": "Conduct discretionary FRIA-equivalent assessment even though not legally required. Document discrimination risk by protected characteristic, vulnerability assessment for older adults and low-health-literacy patients, and specific patient rights affected."
+        }
+      ]
+    }
+  },
+  "submitted_at": "2026-06-19T06:18:58.198462+00:00"
+}

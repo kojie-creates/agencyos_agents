@@ -1,0 +1,8 @@
+{
+  "tenant_id": "eu-only",
+  "jurisdiction": "EU",
+  "enabled_frameworks": ["eu_ai_act_art9", "eu_ai_act_art14", "eu_ai_act_gpai", "gdpr_art22"],
+  "domain_profiles": [],
+  "block_on_engine_error": true,
+  "per_engine_timeout_ms": 200
+}

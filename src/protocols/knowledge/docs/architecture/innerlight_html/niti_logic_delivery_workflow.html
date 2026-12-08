@@ -1,0 +1,678 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBEXGATE Delivery Workflow — Niti Logic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #11131d;
+  --surface-dim: #11131d;
+  --surface-container-lowest: #0d0f17;
+  --surface-container-low: #191b26;
+  --surface-container: #1d1f2a;
+  --surface-container-high: #222430;
+  --surface-container-highest: #2a2c38;
+  --surface-bright: #373844;
+  --surface-variant: rgba(45,47,58,0.6);
+  --primary: #adc6ff;
+  --on-primary-container: #307ff8;
+  --secondary: #b0c6ff;
+  --tertiary: #ffb59c;
+  --error: #ff8a8a;
+  --error-container: rgba(255,138,138,0.15);
+  --on-error-container: #ff8a8a;
+  --outline: rgba(173,198,255,0.15);
+  --outline-variant: rgba(173,198,255,0.08);
+  --on-surface: #e8eaf0;
+  --on-surface-variant: #a0a5b5;
+  --glow-primary: rgba(173,198,255,0.2);
+  --glow-tertiary: rgba(255,181,156,0.2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--on-surface);
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: auto;
+}
+
+/* Header */
+.header {
+  padding: 32px 40px 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: none;
+}
+
+.header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--on-primary-container) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header .subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.header .badge {
+  margin-left: auto;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--surface-container);
+  color: var(--tertiary);
+  border: none;
+  box-shadow: 0 0 12px var(--glow-tertiary);
+}
+
+/* Pipeline container */
+.pipeline {
+  display: flex;
+  gap: 0;
+  padding: 24px 40px 40px;
+  min-width: 1400px;
+}
+
+/* Stage card */
+.stage {
+  flex: 1;
+  min-width: 220px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.stage-card {
+  background: var(--surface-container);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.stage-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+}
+
+/* Accent bar */
+.stage-card::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 0;
+  width: 3px;
+  height: calc(100% - 32px);
+  border-radius: 0 2px 2px 0;
+  background: var(--accent);
+}
+
+.stage[data-status="confirmed"] { --accent: var(--primary); }
+.stage[data-status="partial"] { --accent: var(--tertiary); }
+.stage[data-status="tbc"] { --accent: var(--on-surface-variant); }
+.stage[data-status="blocked"] { --accent: var(--error); }
+
+/* Stage header */
+.stage-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+  padding-left: 12px;
+}
+
+.stage-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--on-surface);
+  margin-bottom: 8px;
+  padding-left: 12px;
+  line-height: 1.2;
+}
+
+.stage-owner {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: var(--on-surface-variant);
+  margin-bottom: 16px;
+  padding-left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stage-owner::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+/* Status pill */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+  margin-left: 12px;
+}
+
+.status-pill.confirmed {
+  background: rgba(173,198,255,0.12);
+  color: var(--primary);
+}
+.status-pill.partial {
+  background: rgba(255,181,156,0.12);
+  color: var(--tertiary);
+}
+.status-pill.tbc {
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+}
+.status-pill.blocked {
+  background: var(--error-container);
+  color: var(--error);
+}
+
+.status-pill .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Steps list */
+.steps {
+  list-style: none;
+  padding-left: 12px;
+  margin-bottom: 16px;
+}
+
+.steps li {
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  padding: 6px 0;
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.5;
+  border-bottom: none;
+}
+
+.steps li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--surface-bright);
+}
+
+.steps li.completed::before {
+  background: var(--primary);
+  box-shadow: 0 0 4px var(--glow-primary);
+}
+
+.steps li.pending::before {
+  background: var(--tertiary);
+  box-shadow: 0 0 4px var(--glow-tertiary);
+}
+
+/* Pricing block */
+.pricing {
+  background: var(--surface-container-low);
+  border-radius: 8px;
+  padding: 12px;
+  margin-left: 12px;
+  margin-bottom: 12px;
+}
+
+.pricing-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+  margin-bottom: 6px;
+}
+
+.pricing-value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.pricing-value.tbc {
+  color: var(--on-surface-variant);
+  font-style: italic;
+}
+
+.pricing-note {
+  font-size: 10px;
+  color: var(--on-surface-variant);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* Gate block */
+.gate {
+  background: var(--surface-container-lowest);
+  border-radius: 8px;
+  padding: 12px;
+  margin-left: 12px;
+  border-left: 2px solid var(--accent);
+}
+
+.gate-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.gate-text {
+  font-size: 11px;
+  color: var(--on-surface-variant);
+  line-height: 1.4;
+}
+
+/* Handoff arrow */
+.handoff {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.handoff-line {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--outline) 0%, var(--accent) 50%, var(--outline) 100%);
+  position: relative;
+}
+
+.handoff-line::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: -3px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid var(--accent);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+
+.handoff-badge {
+  position: absolute;
+  top: -22px;
+  white-space: nowrap;
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--surface-container);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  gap: 24px;
+  padding: 16px 40px;
+  border-top: none;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: var(--on-surface-variant);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-dot.confirmed { background: var(--primary); box-shadow: 0 0 6px var(--glow-primary); }
+.legend-dot.partial { background: var(--tertiary); box-shadow: 0 0 6px var(--glow-tertiary); }
+.legend-dot.tbc { background: var(--surface-bright); }
+.legend-dot.blocked { background: var(--error); box-shadow: 0 0 6px rgba(255,138,138,0.2); }
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  background: var(--surface-variant);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 11px;
+  color: var(--on-surface-variant);
+  max-width: 220px;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+
+.stage-card:hover .tooltip {
+  opacity: 1;
+}
+
+/* Agenda panel */
+.agenda {
+  background: var(--surface-container-low);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 0 40px 40px;
+  max-width: 600px;
+}
+
+.agenda h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--on-surface);
+  margin-bottom: 12px;
+}
+
+.agenda ol {
+  padding-left: 20px;
+}
+
+.agenda li {
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  padding: 4px 0;
+  line-height: 1.5;
+}
+
+.agenda li strong {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .pipeline { flex-wrap: wrap; gap: 20px; }
+  .handoff { display: none; }
+  .stage { max-width: 100%; flex: 1 1 300px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>OBEXGATE Delivery Workflow</h1>
+  <span class="subtitle">Niti Logic / InnerLight</span>
+  <span class="badge">Draft v1.0 — 2026-05-03</span>
+</div>
+
+<div class="pipeline">
+
+  <!-- STAGE 1: SALES -->
+  <div class="stage" data-status="partial">
+    <div class="stage-card">
+      <div class="stage-number">Stage 01</div>
+      <div class="stage-title">Sales</div>
+      <div class="stage-owner">Referral partner or Niti Logic direct</div>
+      <div class="status-pill partial"><span class="dot"></span>Structure confirmed</div>
+      <ul class="steps">
+        <li class="completed">Inbound contact or referral</li>
+        <li class="completed">Prequal conversation</li>
+        <li class="completed">Prequal gate issued</li>
+        <li class="pending">Pricing conversation</li>
+        <li class="pending">Payment received</li>
+      </ul>
+      <div class="pricing">
+        <div class="pricing-label">Pricing</div>
+        <div class="pricing-value">£2,500 — £6,500</div>
+        <div class="pricing-note">Intake fee credited against T1/T2/T3 tier. Standard vs EU AI Act Edition.</div>
+      </div>
+      <div class="gate">
+        <div class="gate-label">Gate to EVF</div>
+        <div class="gate-text">Prequal gate passed + payment confirmed</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="handoff">
+    <div class="handoff-line"></div>
+    <div class="handoff-badge">Prequal + Payment</div>
+  </div>
+
+  <!-- STAGE 2: EVF INTAKE -->
+  <div class="stage" data-status="confirmed">
+    <div class="stage-card">
+      <div class="stage-number">Stage 02</div>
+      <div class="stage-title">EVF Intake</div>
+      <div class="stage-owner">Niti Logic — practitioner-led</div>
+      <div class="status-pill confirmed"><span class="dot"></span>Implemented</div>
+      <ul class="steps">
+        <li class="completed">Intake session scheduled</li>
+        <li class="completed">Practitioner-guided EVF completion</li>
+        <li class="completed">System inventory captured</li>
+        <li class="completed">Domain 1–10 + 11–17 responses</li>
+        <li class="completed">Diagnostic report generated</li>
+        <li class="completed">Recommended tier confirmed</li>
+      </ul>
+      <div class="pricing">
+        <div class="pricing-label">Pricing</div>
+        <div class="pricing-value">Covered by Stage 1</div>
+        <div class="pricing-note">No additional charge at this stage. Report delivered to client.</div>
+      </div>
+      <div class="gate">
+        <div class="gate-label">Gate to Tech Assessment</div>
+        <div class="gate-text">sys_count > 0 AND high-risk classified AND client proceeds</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="handoff">
+    <div class="handoff-line"></div>
+    <div class="handoff-badge">sys_count + High-risk + Proceed</div>
+  </div>
+
+  <!-- STAGE 3: TECH ASSESSMENT -->
+  <div class="stage" data-status="partial">
+    <div class="stage-card">
+      <div class="stage-number">Stage 03</div>
+      <div class="stage-title">Tech Assessment</div>
+      <div class="stage-owner">Niti Logic — technical specialist</div>
+      <div class="status-pill partial"><span class="dot"></span>Structure confirmed</div>
+      <ul class="steps">
+        <li class="completed">Scope per system</li>
+        <li class="completed">Framework mapping</li>
+        <li class="completed">Gap identification</li>
+        <li class="completed">Control coverage analysis</li>
+        <li class="pending">Remediation priority ranking</li>
+        <li class="pending">Tech assessment report</li>
+        <li class="pending">Tier recommendation confirmed</li>
+      </ul>
+      <div class="pricing">
+        <div class="pricing-label">Pricing</div>
+        <div class="pricing-value tbc">TBC</div>
+        <div class="pricing-note">Covered by Stage 1 intake fee. May be bundled into T2/T3 or separate line item.</div>
+      </div>
+      <div class="gate">
+        <div class="gate-label">Gate to Systems</div>
+        <div class="gate-text">Report signed off + deployment contract executed</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="handoff">
+    <div class="handoff-line"></div>
+    <div class="handoff-badge">Report + Contract</div>
+  </div>
+
+  <!-- STAGE 4: SYSTEMS -->
+  <div class="stage" data-status="blocked">
+    <div class="stage-card">
+      <div class="stage-number">Stage 04</div>
+      <div class="stage-title">Systems</div>
+      <div class="stage-owner">OBEXGATE — InnerLight</div>
+      <div class="status-pill blocked"><span class="dot"></span>Blocked — TBC pricing</div>
+      <ul class="steps">
+        <li class="pending">Tenant provisioned</li>
+        <li class="pending">Frameworks configured</li>
+        <li class="pending">AI systems registered</li>
+        <li class="pending">Gates configured</li>
+        <li class="pending">Shadow AI scanner deployed</li>
+        <li class="pending">EventLog initialised</li>
+        <li class="pending">Signing key provisioned</li>
+        <li class="pending">Integration testing</li>
+        <li class="pending">Go/no-go sign-off</li>
+      </ul>
+      <div class="pricing">
+        <div class="pricing-label">Pricing</div>
+        <div class="pricing-value tbc">T1 / T2 / T3 — TBC</div>
+        <div class="pricing-note">Intake fee credited in full. Annual subscription or per-decision model TBC. WQ-UNI-3189 stalled.</div>
+      </div>
+      <div class="gate">
+        <div class="gate-label">Gate to Implementation</div>
+        <div class="gate-text">Deployed + integration passed + client acceptance</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="handoff">
+    <div class="handoff-line"></div>
+    <div class="handoff-badge">Deploy + Accept</div>
+  </div>
+
+  <!-- STAGE 5: IMPLEMENTATION -->
+  <div class="stage" data-status="tbc">
+    <div class="stage-card">
+      <div class="stage-number">Stage 05</div>
+      <div class="stage-title">Implementation</div>
+      <div class="stage-owner">Niti Logic + OBEXGATE</div>
+      <div class="status-pill tbc"><span class="dot"></span>Pending Stage 4</div>
+      <ul class="steps">
+        <li class="pending">Governance onboarding session</li>
+        <li class="pending">Priority actions assigned</li>
+        <li class="pending">Vendor contract amendments</li>
+        <li class="pending">FRIA process initiated</li>
+        <li class="pending">Evidence binding configured</li>
+        <li class="pending">90-day calendar established</li>
+        <li class="pending">Drift detection cadence</li>
+      </ul>
+      <div class="pricing">
+        <div class="pricing-label">Pricing</div>
+        <div class="pricing-value tbc">TBC</div>
+        <div class="pricing-note">May be bundled into tier or separate onboarding fee.</div>
+      </div>
+      <div class="gate">
+        <div class="gate-label">Gate to Training</div>
+        <div class="gate-text">Priority actions assigned + 90-day calendar live + first evidence binding</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="handoff">
+    <div class="handoff-line"></div>
+    <div class="handoff-badge">Calendar + Binding</div>
+  </div>
+
+  <!-- STAGE 6: TRAINING -->
+  <div class="stage" data-status="tbc">
+    <div class="stage-card">
+      <div class="stage-number">Stage 06</div>
+      <div class="stage-title">Training</div>
+      <div class="stage-owner">Niti Logic</div>
+      <div class="status-pill tbc"><span class="dot"></span>Trigger: Domain 16</div>
+      <ul class="steps">
+        <li class="pending">Role-specific training design</li>
+        <li class="pending">Capabilities + limitations + failure modes</li>
+        <li class="pending">Delivery: workshop or e-learning</li>
+        <li class="pending">Literacy baseline assessment</li>
+        <li class="pending">Baseline documented in OBEXGATE</li>
+        <li class="pending">Trigger: version change or new context</li>
+      </ul>
+      <div class="pricing">
+        <div class="pricing-label">Pricing</div>
+        <div class="pricing-value tbc">TBC</div>
+        <div class="pricing-note">Per session, per role, or bundled. Triggered by Domain 16 risk signal.</div>
+      </div>
+      <div class="gate">
+        <div class="gate-label">Gate to Ongoing</div>
+        <div class="gate-text">Baseline documented for all roles + ail_literacy_baseline_documented = true</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot confirmed"></div> Confirmed / Implemented</div>
+  <div class="legend-item"><div class="legend-dot partial"></div> Structure confirmed, detail pending</div>
+  <div class="legend-item"><div class="legend-dot tbc"></div> To be confirmed in session</div>
+  <div class="legend-item"><div class="legend-dot blocked"></div> Blocked — upstream dependency</div>
+</div>
+
+<div class="agenda">
+  <h3>Session Agenda — 8 Items to Confirm</h3>
+  <ol>
+    <li><strong>T1/T2/T3 tier pricing</strong> — fill in TBC items for Systems stage</li>
+    <li><strong>Tech Assessment pricing</strong> — bundled into T2/T3 or separate line item?</li>
+    <li><strong>Implementation onboarding fee</strong> — bundled or separate?</li>
+    <li><strong>Training delivery model</strong> — workshop vs e-learning, pricing per session vs per role</li>
+    <li><strong>Referral partner commission</strong> — across all stages, not just intake</li>
+    <li><strong>Tech Assessment trigger</strong> — auto on sys_count > 0 or client opt-in?</li>
+    <li><strong>FRIA initiation</strong> — Niti Logic scopes it or refers to legal partner?</li>
+    <li><strong>Vendor contract amendment</strong> — Niti Logic produces spec only or manages process?</li>
+  </ol>
+</div>
+
+</body>
+</html>

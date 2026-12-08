@@ -1,0 +1,69 @@
+WQ-UNI-289 §4.5 engineering attestation (Lane B) — 2026-04-20
+
+ticket: WQ-UNI-289
+stage_in: engineering
+stage_out: qa_tester
+role: engineering (Lane B)
+
+Three deltas from note 2711:
+
+1. artifact_move:
+   from: team/handoffs/WQ-UNI-288_architect_design.md
+   to:   context/governance/deployment_admission_contract.md
+   method: git mv (history preserved)
+   grep_sweep: CLEAN — zero dangling references to old path
+
+2. prism_header_deferral_comment:
+   location: runtime/compliance/invariant/enforcement_gate.py:387-405
+   note: documents PRISM-header fallback (design §2.1 source 2) is
+   intentionally NOT wired in v1; EVF-supplied topology via
+   ConditionContext.topology is sufficient; absent topology falls
+   through to P5-1 fail-closed. Cites Kojie 2026-04-20 + note 2711.
+
+3. coverage_backfill:
+   - topology.py:            100%
+   - topology_registry.py:   100%
+   - enforcement_gate.py Pillar 5 block (387-491): 100% (no misses)
+   - condition_evaluator.py WQ-UNI-288 additions (112-114): field
+     declarations only; covered by existing test_condition_context_topology_field.
+
+tests_added_for_289 (8 new; 36 total pass; 0.36s):
+  - test_p5_1_emits_blocked_hard_when_topology_missing
+  - test_p5_1_emits_blocked_hard_when_jurisdiction_unregistered
+  - test_p5_2_restricted_phase_blocks
+  - test_p5_3_deadline_not_passed_blocks
+  - test_p5_4_registry_exception_fails_closed
+  - test_p5_7_version_mismatch_blocks_end_to_end
+  - test_p5_gate_skipped_when_topology_resolved_true
+  - test_p5_version_match_falls_through_to_downstream_gate
+  - test_immutable_event_log_rejects_empty_region_jurisdiction  (audit-write regression; pins
+    keyword-only region/jurisdiction params at ImmutableEventLog.append_event — defense-in-depth
+    on line 785+ fail-closed guard)
+
+coverage_waivers:
+  P5-5 (lines 464-472) and P5-6 (lines 475-480) carry
+  "# pragma: no cover - schema-gated v1" because the current
+  ExecutionTopology frozen dataclass does not define algorithm_ids_in_use
+  or key_length_in_use fields. Extending the schema is explicit
+  out-of-scope per 289 brief. Truly unreachable in v1.
+
+hard_out_of_scope_honored:
+  - host_router.py:        not touched (161 owns dispatch placement)
+  - pqc_deadline shortcut: not touched
+  - new enum values:       none added
+  - DeploymentContract schema: not modified
+
+§4.5 fields:
+  clean_env_verified: true
+  clean_env_scope: "pytest runtime/compliance/invariant/tests/test_wq_uni_288_pillar5_gate.py
+                    run from a clean working tree; no env vars; only MagicMock for
+                    algorithm_registry; 36 passed in 0.36s with --no-cov"
+  no_waivers_requested: true (pragmas are unreachable-branch only)
+  behavioral_regression: none — prior 28 tests still pass unchanged
+
+files_changed (absolute):
+  - C:\Users\felix\Desktop\Orin\context\governance\deployment_admission_contract.md (moved in)
+  - C:\Users\felix\Desktop\Orin\runtime\compliance\invariant\enforcement_gate.py
+  - C:\Users\felix\Desktop\Orin\runtime\compliance\invariant\tests\test_wq_uni_288_pillar5_gate.py
+
+routing: handoff_to qa_tester (Lane D)

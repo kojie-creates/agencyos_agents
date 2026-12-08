@@ -1,0 +1,9 @@
+{
+  "tenant_id": "ida-nz",
+  "jurisdiction": "NZ",
+  "enabled_frameworks": ["nz_ipps", "gdpr_art22"],
+  "domain_profiles": ["healthcare"],
+  "block_on_engine_error": true,
+  "per_engine_timeout_ms": 200,
+  "indigenous_data_scope": true
+}

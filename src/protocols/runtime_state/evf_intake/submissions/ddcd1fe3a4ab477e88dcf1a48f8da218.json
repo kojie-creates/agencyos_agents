@@ -1,0 +1,445 @@
+{
+  "submission_id": "ddcd1fe3a4ab477e88dcf1a48f8da218",
+  "schema_id": "evf-intake-v2-niti",
+  "submitted_by": "key:e0fbbb67-a864-4207-9472-eb414807be26@175961da-3f98-482a-ae36-84b0cc135424",
+  "data": {
+    "session": {
+      "session_organisation": "Vanderbosch & Beulen Advocaten BV (DEMO / SAMPLE)",
+      "session_primary_contact": "Mr. T. Vanderbosch, Founding Partner; Ms. E. Beulen, Founding Partner; Mr. H. de Vries, Operations Manager",
+      "session_role_title": "Founding Partner / Founding Partner / Operations Manager",
+      "session_date_of_intake": "(sample, undated)",
+      "session_completed_by": "A. Kingsbury Barry",
+      "practitioner_name": "A. Kingsbury Barry",
+      "practitioner_email": "(sample, not provided in demo cohort)",
+      "session_reference": "VBA-EVF-001 (DEMO)",
+      "instrument_id": "evf-intake-v2-niti",
+      "instrument_version": "1.0",
+      "assessment_type": "initial",
+      "prequal_gate_passed": true,
+      "prequal_id": "PREQUAL-EVF-2026-04-DEMO-VBA"
+    },
+    "domains": [
+      {
+        "domain": "execution_boundary_ownership",
+        "risk_signal": "indicator_present",
+        "session_notes": "Boutique law firm with stronger external supervision than peer professions. AI tool deployment in employment context intersects with EU AI Act Article 6 / Annex III(4)(b) (employment-related AI is high-risk).",
+        "question_answers": {
+          "ebo_system_and_decision_type": "Vanderbosch & Beulen owns the execution boundary across (1) legal advisory decisions under partner sign-off, (2) employment litigation strategy decisions, (3) AI-assisted CV screening for the firm's own recruitment (deployed 2024), and (4) AI-assisted document review used in employment dispute matters (deployed 2025). The screening tool is internal; the document review tool affects clients' matters.",
+          "ebo_governance_auditor_alignment": "Mixed. Internal: managing partner reviews professional standards. External: NOvA supervisory framework; Dean of the Bar conducts periodic supervision. Statutory auditor reviews financial reporting. AP (Autoriteit Persoonsgegevens) has standing investigation authority under AVG.",
+          "ebo_operator_controls_evidence": "Yes, almost entirely. Engagement files, advice memoranda, time records, AI tool usage logs, professional standards documentation. All firm-produced. AP supervision and NOvA artefacts are external but post-hoc.",
+          "ebo_independent_inspection_authority": "Multiple. NOvA Dean has standing supervision authority. AP has GDPR investigation authority. Future EU AI Act competent authority will have authority over the AI document review tool if classified as high-risk. Enforcement infrastructure not yet fully operational."
+        },
+        "priority_action": "Map supplier-side execution boundary for both AI tools. Use NOvA supervision and AP authority as the floor; design above-floor inspection."
+      },
+      {
+        "domain": "incentive_alignment",
+        "risk_signal": "indicator_present",
+        "session_notes": "Boutique law firm incentive geometry shows segment-typical fee-based inversion. Employment law context heightens stakes because clients (employers) and affected parties (employees) frequently have opposing interests.",
+        "question_answers": {
+          "ia_operator_benefit_mechanism": "Yes. Hourly fees plus success fees in some matters. AI document review reduces hours billable on review tasks but increases hours available for higher-rate strategic work. Net commercial effect is positive. AI screening tool reduces internal recruitment cost. Compliance architecture (NOvA, AVG, EU AI Act) is designed to constrain AI use that would harm clients or affected parties; firm benefits from AI use that increases throughput.",
+          "ia_noncompliance_benefit_scenario": "Most material in employment law context: AI document review on discrimination matters where AI screens documents for relevance and may inadvertently de-prioritise material relevant to discrimination claim (e.g. pattern evidence). Firm's commercial interest in throughput could systematically disadvantage employee claimants in disputes with employer-clients. Not currently audited.",
+          "ia_role_incentive_overlap": "Yes. Both founding partners hold equity, professional standards responsibility, and operational decision-making. Operations Manager reports to partners. No structural insulation.",
+          "ia_governance_vs_revenue_conflict": "Resolution is informal. Partners discuss conflicts as they arise. Dutch Bar professional rules provide individual partner-level liability that creates structural counter-pressure."
+        },
+        "priority_action": "Document throughput-versus-correctness incentive structure explicitly. Add discrimination-context audit to AI document review usage."
+      },
+      {
+        "domain": "adoption_pathway",
+        "risk_signal": "partial_unclear",
+        "session_notes": "EU regulatory perimeter is materially more demanding than UK or US equivalents. EU AI Act high-risk classification work for firm's own AI tools is the most pressing forward action.",
+        "question_answers": {
+          "ap_voluntary_or_mandated": "Mandated comprehensively. EU regime: GDPR, EU AI Act (Reg 2024/1689) Art 5 in force Feb 2025, GPAI obligations Aug 2025, high-risk obligations Aug 2026, NIS2, DORA (where applicable). NL regime: AVG/UAVG, NOvA Verordening op de advocatuur, Wwft, Mededingingswet. Voluntary: ISO 27001 (in progress), NEN 7510.",
+          "ap_deadlines_passed": "No mandated deadlines currently in breach. Art 5 prohibited practices review completed (Feb 2025). NIS2 transposition: firm below significant entity threshold. AVG annual review current. NOvA registration current.",
+          "ap_unroutable_requirement": "Yes. NOvA registration to practise. AVG/UAVG compliance to operate. Wwft compliance for client-facing work. EU AI Act Art 6 high-risk classification analysis required for AI document review tool; firm has not completed this analysis.",
+          "ap_mandate_timeline_position": "On track for current; slipping on EU AI Act Art 6 high-risk classification analysis for document review tool. Art 27 FRIA obligation may attach depending on classification outcome.",
+          "ap_status_change_last_12mo": "EU AI Act Art 5 commencement (Feb 2025). NIS2 transposition in NL completed Oct 2024. AP issued updated guidance on AI in employment context (consultation closed Q1 2026). NOvA preliminary AI guidance."
+        },
+        "priority_action": "Complete EU AI Act Art 6 high-risk classification analysis for both AI tools. Build forward calendar including Art 27 FRIA, Art 4 AI Literacy, Art 50 transparency operational delivery."
+      },
+      {
+        "domain": "system_complexity",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Complexity awareness exists at partner level but is not operationalised in governance architecture.",
+        "question_answers": {
+          "sc_linearity_assumption": "Yes, structurally. Firm assumes AI document review accuracy claims summarise actual review behaviour. Assumes AI screening decisions are independent across candidates. Neither has been formally tested.",
+          "sc_cross_system_interdependencies": "Yes. AI document review feeds litigation strategy feeds client advice feeds settlement positions. AI screening affects firm composition affects client matter handling. AI vendor model updates affect document review behaviour without notice.",
+          "sc_unmodelled_dynamics": "Yes. Multilingual client base (Dutch, English, German) means AI tool performance varies by language; not currently modelled. Model updates from vendor on vendor schedule, not aligned with firm matter cycles.",
+          "sc_unexpected_outcome_history": "One known instance in 2025: AI document review tool flagged a set of documents as low-relevance that, on partner review, contained material relevant to the matter. Issue identified during partner quality review prior to client deliverable. Vendor notified informally. No formal post-incident analysis."
+        },
+        "priority_action": "Build dynamic interdependency model covering AI tools, vendor release cycles, matter cycles. Specifically address language-based performance differential."
+      },
+      {
+        "domain": "evidence_quality",
+        "risk_signal": "indicator_present",
+        "session_notes": "Activity evidence pattern with AI tool deployment introducing new dimensions (AI output correctness) that the existing evidence architecture does not address.",
+        "question_answers": {
+          "eq_current_evidence_class": "Activity evidence dominates. Engagement files document advice issued, time records document hours billed, AI tool logs document tool use. None document correctness of advice or AI output. NOvA professional standards compliance is process compliance.",
+          "eq_outcome_correctness_evidence": "Limited. Litigation outcomes provide some correctness signal (judgement obtained, settlement reached at expected position) but with multi-year lag and confounding factors. AI document review correctness has not been measured.",
+          "eq_falsification_scenarios_specified": "No. No engagement deliverable specifies the conditions under which it would be considered invalid. AI tool reports do not specify conditions under which their outputs would be invalidated.",
+          "eq_pass_criteria_definer": "Mixed. NOvA professional standards externally defined. Firm engagement quality criteria firm-defined. AI tool pass criteria vendor-defined.",
+          "eq_invalidated_artefact_history": "Yes. The 2025 AI document review near-miss (Domain 4) means the prior assumption about AI tool reliability for that category was, in retrospect, incomplete. No formal artefact retraction."
+        },
+        "priority_action": "Specify falsification conditions for AI tool acceptability. Have AI tool pass criteria reviewed by external party."
+      },
+      {
+        "domain": "adversarial_robustness",
+        "risk_signal": "indicator_present",
+        "session_notes": "EU AI Act Art 72 post-market monitoring will introduce more demanding evidence regime when fully operational. Firm not yet prepared.",
+        "question_answers": {
+          "ar_incentive_inverted_test_history": "No. NOvA peer supervision operates under cooperative norms. AP investigations are post-hoc and complaint-triggered. AI tools have not been tested under conditions where the testing party had a concrete incentive to surface failure modes.",
+          "ar_bypass_scenarios_tested": "No. AI document review tool has not been tested for bypass (adversarial prompts, document poisoning, prompt injection). AI screening tool not tested for demographic bypass. External pen testing on firm infrastructure is annual.",
+          "ar_audit_trail_tamper_evident": "Limited. Document management system has audit log retained by firm. AI tool audit log is vendor-controlled with firm read access. No cryptographic chain of custody.",
+          "ar_surprise_evidence_pull_history": "No. NOvA supervision comes with notice. AP investigations would have notice unless triggered by enforcement action.",
+          "ar_adversarial_test_designer": "Not applicable. No adversarial scenarios designed by external party against firm's AI tool deployment."
+        },
+        "priority_action": "Commission first incentive-inverted adversarial test of AI tools. Frame within EU AI Act Art 72 readiness."
+      },
+      {
+        "domain": "drift_and_continuous_validity",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Detection latency acceptable for periodic regulatory change but inadequate for AI tool behaviour drift between vendor releases.",
+        "question_answers": {
+          "dcv_assessment_cadence": "Periodic. Daily: matter handling. Weekly: partner meeting. Monthly: financial and risk review. Quarterly: NOvA professional standards review, AI tool vendor review. Annually: AVG DPIA refresh, partnership review, professional standards self-assessment.",
+          "dcv_change_since_last_assessment": "Last full annual cycle Q4 2025. Since then: AP guidance on AI in employment consultation, EU AI Act technical standards, AI document review tool vendor model update, two staff transitions, one new institutional client. No formal re-assessment triggered.",
+          "dcv_realtime_drift_detection": "Limited. AI tool vendor publishes change logs but firm review is monthly. Drift in AI tool output behaviour or in regulatory interpretation is not detected in real time.",
+          "dcv_regulatory_change_detection_time": "For headline EU/NL changes: 1-14 days. For NOvA guidance: same-day. For technical standards detail: 30-90 days. Vendor model updates: notified within product release notes.",
+          "dcv_drift_discovery_history": "Yes. The 2025 AI document review near-miss is one instance. Earlier: a UAVG provision update in 2023 was identified at the next quarterly review approximately 6 weeks after entry into force."
+        },
+        "priority_action": "Reduce drift detection latency for AI tool behaviour. Build monthly review of AI tool override rate and outcome correlation."
+      },
+      {
+        "domain": "gate_integrity_under_pressure",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Gate integrity stronger than UK GP comparator because of NOvA professional architecture. AI tool gate integrity specifically is weaker because gates are vendor-defined.",
+        "question_answers": {
+          "gip_gate_passed_under_pressure": "Firm declines to confirm a specific instance on the record. Operations Manager acknowledges, generally, that client deadline pressure produces conditions under which AI tool outputs are accepted with limited partner review.",
+          "gip_external_escalation_path": "Yes. NOvA Dean of the Bar provides individual professional escalation. AP whistleblowing routes for data protection concerns. Wet bescherming klokkenluiders provides protection. Court-supervised disciplinary process.",
+          "gip_gate_reversion_protocol": "Limited. Engagement deliverables can be amended. Once AI tool output incorporated into client deliverable and accepted by client, no formal protocol for revisiting.",
+          "gip_gatekeeper_protection": "NOvA professional rules and Dutch Bar discipline provide individual liability that creates counter-pressure. Operations Manager has no equivalent professional protection."
+        },
+        "priority_action": "Document gate-holding protocol for AI tool concerns. Add structural insulation for Operations Manager role."
+      },
+      {
+        "domain": "legal_and_liability_exposure",
+        "risk_signal": "indicator_present",
+        "session_notes": "Forward exposure: EU AI Act fine structure is disproportionate to current firm scale. Activity-evidence posture would not survive enforcement contact under the trajectory.",
+        "question_answers": {
+          "lle_board_documented_knowledge": "Firm has no formal board. Founding partners meet weekly with Operations Manager. Partnership decisions documented in minutes. AI tool deployments were partnership decisions; ongoing risk posture not formally reviewed.",
+          "lle_personal_liability_instruments": "Yes, extensive. NOvA professional discipline (suspension, removal from roll). AVG/UAVG GDPR fines and individual officer exposure. Wwft AML compliance failures. EU AI Act exposure: fines up to 7% global turnover (Art 5), 3% (high-risk), 1.5% (information failures); national implementation may attach personal liability. Dutch civil professional liability under Boek 7 BW. Bribery exposure under Wetboek van Strafrecht for international engagements.",
+          "lle_legal_opinion_on_defensibility": "No. Firm has not commissioned forward-trajectory legal review on AI tool deployment defensibility. EU AI Act compliance trajectory discussed informally in partnership but not externally reviewed.",
+          "lle_active_regulatory_actions": "None currently disclosed. No NOvA disciplinary matter active. No AP investigation. No EU AI Act competent authority enquiry (infrastructure not yet operational). One client matter involving AI evidence ongoing but firm acting for respondent.",
+          "lle_pqc_mandate_exposure": "Partially assessed. Firm uses managed cloud services with vendor-managed encryption. NIST FIPS 203/204/205 tracked at vendor level. EU and NL PQC migration timelines on horizon-scanning. Discrete PQC exposure assessment not conducted."
+        },
+        "priority_action": "Commission forward-trajectory legal review against EU AI Act, AVG, NOvA professional liability evolution. Build PQC migration plan."
+      },
+      {
+        "domain": "navigation_architecture",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Navigation gap for affected parties at remove is the structural feature of legal services AI deployment.",
+        "question_answers": {
+          "na_affected_party_infrastructure": "Mature for direct clients. Clients have rights of professional complaint via NOvA, civil action, ADR. EU AI Act Art 50 transparency obligations require disclosure when interacting with AI; firm's AI screening of own recruits requires this. Affected parties at one remove (client-employees, screened-out candidates) have limited direct route to firm.",
+          "na_right_vs_capacity_gap": "Substantial gap for affected parties at remove. Recruitment candidates screened out by AI have limited capacity to challenge the AI decision specifically. Their capacity to challenge the firm's hiring decision generally is supported by NL employment law but the AI dimension is structurally absent.",
+          "na_contest_attempt_visibility": "Limited. Firm tracks formal complaints via NOvA, civil actions, AP complaints. Recruitment candidate concerns rarely escalate to formal complaint. Affected employees in client matters are adverse to firm's clients and have no relationship with firm.",
+          "na_navigation_orientation": "System-oriented. Firm navigation architecture is built around client relationship. EU AI Act Art 50 disclosure pushes toward person-orientation but operationalisation is incomplete. Art 27 FRIA would push further but applicability is under analysis."
+        },
+        "priority_action": "Operationalise EU AI Act Art 50 disclosure across all AI tool surfaces. Build affected-party route for recruitment candidates."
+      },
+      {
+        "domain": "tdg",
+        "risk_signal": "indicator_present",
+        "session_notes": "Recruitment AI is EU AI Act Annex III(4)(a) high-risk. Training data governance disclosure materially below EU AI Act Art 10 requirements.\nDocument review tool may fall within EU AI Act Art 6 high-risk depending on classification. Firm has not confirmed.\nEnter response\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "tdg_provider_data_disclosure": "Vendor disclosed product trained on EU and US professional employment data. Specific dataset composition, demographic coverage, and provenance not fully disclosed.",
+          "tdg_bias_examination": "Vendor reports completed bias testing per EEOC four-fifths rule (US framework). Firm has not received methodology or results documentation. EU equivalent (gender, age, ethnicity) testing not separately documented.",
+          "tdg_special_category_data": "Tool processes professional and contact information; firm's DPIA assessed it does not process special category data. However, names and language patterns may correlate with protected characteristics in ways DPIA did not model.",
+          "tdg_dataset_documentation_accessible": "No. Training dataset documentation not provided. Vendor considers dataset as commercially confidential."
+        },
+        "priority_action": "Request training dataset documentation from vendor. Establish EU AI Act Art 10 disclosure standard as minimum."
+      },
+      {
+        "domain": "tdo",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Documentation gap is segment-typical but EU AI Act high-risk classification means it will become binding obligation when Art 11/12 obligations apply (Aug 2026).\nSign-off documented but ongoing governance not yet operationalised.\nEnter response\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "tdo_annex_iv_documentation": "Vendor states EU AI Act Annex IV documentation in preparation. Not yet provided to firm.",
+          "tdo_use_conditions_communicated": "Yes, in vendor product documentation. Use conditions: EU recruitment context, professional/skilled roles, EU language CVs.",
+          "tdo_governance_sign_off": "Yes. Partnership signed off deployment 2024. Documented but not subject to ongoing governance review."
+        },
+        "priority_action": "Request EU AI Act Annex IV documentation. Build firm-side use conditions enforcement."
+      },
+      {
+        "domain": "lca",
+        "risk_signal": "partial_unclear",
+        "session_notes": "Logging cadence more rigorous than peer firms but still dependent on vendor disclosure of log content.\nLogging matter-specific. Cross-matter pattern monitoring absent.\nEnter response\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "lca_required_data_elements": "Tool logs application screening events with timestamp, application ID, recommendation issued, partner override. Vendor-controlled.",
+          "lca_retention_and_access": "Logs retained by vendor 7 years. Firm read access via portal. Portability arrangements in DPA.",
+          "lca_review_process": "Quarterly review of override rate at partner meeting. Annual review of demographic outcome distribution."
+        },
+        "priority_action": "Continue quarterly override rate review. Add annual demographic outcome distribution review."
+      },
+      {
+        "domain": "pdt",
+        "risk_signal": "indicator_present",
+        "session_notes": "Disclosure quality segment-typical but inadequate for EU AI Act Art 13 transparency requirements.\nDisclosure quality is best-in-class for the segment. Discrimination-context gap is the residual risk.\nEnter response\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "pdt_instructions_for_use": "Yes, vendor IFU. Updated with major releases.",
+          "pdt_failure_mode_disclosure": "Partial. IFU lists known limitations at high level. Demographic performance differential not disclosed.",
+          "pdt_automation_bias_disclosure": "Vendor IFU includes general statement that human review is required. No explicit automation bias risk disclosure."
+        },
+        "priority_action": "Request demographic performance differential data. Add explicit automation bias warning to firm AI use guidance."
+      },
+      {
+        "domain": "trc",
+        "risk_signal": "indicator_present",
+        "session_notes": "Robustness disclosure inadequate for high-risk AI per EU AI Act Art 15.\nStrongest disclosure quality of the firm's AI tools. Still below EU AI Act Art 15 high-risk requirement if classification confirms.\nEnter response\nEnter response\nEnter response\nEnter response",
+        "question_answers": {
+          "trc_accuracy_metrics": "Vendor publishes match-quality scores. EU AI Act Art 15 robustness metrics not separately published.",
+          "trc_adversarial_robustness_testing": "Not disclosed by vendor. Firm has not enquired.",
+          "trc_ai_layer_cybersecurity": "Vendor holds ISO 27001. Specific AI layer cybersecurity not separately documented.",
+          "trc_performance_floor": "No performance floor specified."
+        },
+        "priority_action": "Request validation study and adversarial testing results from vendor. Specify performance floor for tool withdrawal."
+      },
+      {
+        "domain": "ail",
+        "risk_signal": "indicator_present",
+        "session_notes": "EU AI Act Art 4 (in force February 2025) requires deployers of AI systems to ensure staff have sufficient AI literacy. Firm posture meets this at partner level but is below standard for non-partner staff. Documenting literacy baseline is a discrete exposed obligation.",
+        "question_answers": {
+          "ail_role_specific_training": "Limited but present. Partners completed vendor product training at deployment. Junior advocaten have informal exposure but no formal AI literacy training. Operations Manager has no AI training. NOvA CPD includes AI as optional topic; partners attended in 2025.",
+          "ail_literacy_baseline_documented": "No. Firm has not documented AI literacy baseline. CPD records are individual, not aggregated."
+        },
+        "priority_action": "Document staff AI literacy baseline. Operationalise Art 4 compliance across all roles, not just partners."
+      },
+      {
+        "domain": "fria",
+        "risk_signal": "indicator_present",
+        "session_notes": "EU AI Act Art 27 FRIA obligation applies to recruitment AI screening tool. Firm has begun preparation but has not completed FRIA. Document review tool classification under review. Partial-not-resolved status.",
+        "question_answers": {
+          "fria_applicability_confirmed": "required",
+          "fria_assessment_status": "draft",
+          "fria_decision_role": "recommendation",
+          "fria_assessment_conducted": "Partial. DPIA conducted for both AI tools at deployment. EU AI Act Art 27 FRIA has not been formally conducted. Firm has noted that the AI screening tool falls within Annex III(4)(a) (employment-related AI) and that FRIA is therefore required when Art 27 applies (Aug 2026 for high-risk obligations).",
+          "fria_affected_parties_informed": "Recruitment candidates: Art 50 notice provided in application process (statement that AI is used in initial screening). EU AI Act Art 27(5) post-FRIA notification not yet operationalised. Affected employees in client matters: not informed (and would require disclosure that may compromise litigation strategy).",
+          "fria_concern_escalation_path": "Recruitment candidates: firm contact email plus AP route. Art 27 specific escalation path not yet documented.",
+          "fria_residual_risk_accepted": "not_assessed"
+        },
+        "priority_action": "Complete EU AI Act Art 27 FRIA for recruitment screening tool. Confirm classification and FRIA applicability for document review tool."
+      }
+    ],
+    "diagnostic": {
+      "practitioner_notes": "Practitioner NotesVanderbosch & Beulen Advocaten BV is a structurally typical EU boutique law firm operating under comprehensive regulatory perimeter (NOvA + AVG/UAVG + EU AI Act + NIS2 + Wwft).Strongest cluster: Adoption Pathway and Gate Integrity. Both reflect the maturity of the EU regulatory perimeter and the NOvA professional architecture.Weakest cluster: Evidence Quality, Adversarial Robustness, Legal Exposure, AI Literacy, FRIA, and AI tool sub-domains. EU AI Act Art 27 FRIA is a binding obligation for the recruitment tool and is not yet complete.FRIA gap is the most urgent forward-trajectory item. EU AI Act high-risk obligations apply from August 2026; firm currently slipping on readiness trajectory.Engagement disposition: Strong fit for OBEXGATE EVF + Adversarial Sufficiency programme with EU AI Act focus. Recommend partnership-level briefing as the first paid engagement, with FRIA completion as natural second-stage deliverable.\nEnter response",
+      "recommended_next_steps": "Recommended Next Steps1. Complete EU AI Act Art 27 FRIA for recruitment screening tool. Domain 17. Time-critical.2. EU AI Act Art 6 high-risk classification analysis for document review tool. Domain 3.3. Art 4 AI Literacy baseline documentation across all roles. Domain 16.4. Vendor due diligence refresh on training data, validation, demographic differential, EU AI Act conformity.5. Forward-trajectory legal review against EU AI Act enforcement trajectory. Domain 9.6. Affected-party route operationalisation including Art 50 disclosure. Domain 10.Information contained is not legal advice or a guarantee of success.",
+      "domain_responses": [
+        {
+          "domain": "execution_boundary_ownership",
+          "risk_signal": "indicator_present",
+          "session_notes": "Boutique law firm with stronger external supervision than peer professions. AI tool deployment in employment context intersects with EU AI Act Article 6 / Annex III(4)(b) (employment-related AI is high-risk).",
+          "question_answers": {
+            "ebo_system_and_decision_type": "Vanderbosch & Beulen owns the execution boundary across (1) legal advisory decisions under partner sign-off, (2) employment litigation strategy decisions, (3) AI-assisted CV screening for the firm's own recruitment (deployed 2024), and (4) AI-assisted document review used in employment dispute matters (deployed 2025). The screening tool is internal; the document review tool affects clients' matters.",
+            "ebo_governance_auditor_alignment": "Mixed. Internal: managing partner reviews professional standards. External: NOvA supervisory framework; Dean of the Bar conducts periodic supervision. Statutory auditor reviews financial reporting. AP (Autoriteit Persoonsgegevens) has standing investigation authority under AVG.",
+            "ebo_operator_controls_evidence": "Yes, almost entirely. Engagement files, advice memoranda, time records, AI tool usage logs, professional standards documentation. All firm-produced. AP supervision and NOvA artefacts are external but post-hoc.",
+            "ebo_independent_inspection_authority": "Multiple. NOvA Dean has standing supervision authority. AP has GDPR investigation authority. Future EU AI Act competent authority will have authority over the AI document review tool if classified as high-risk. Enforcement infrastructure not yet fully operational."
+          },
+          "priority_action": "Map supplier-side execution boundary for both AI tools. Use NOvA supervision and AP authority as the floor; design above-floor inspection."
+        },
+        {
+          "domain": "incentive_alignment",
+          "risk_signal": "indicator_present",
+          "session_notes": "Boutique law firm incentive geometry shows segment-typical fee-based inversion. Employment law context heightens stakes because clients (employers) and affected parties (employees) frequently have opposing interests.",
+          "question_answers": {
+            "ia_operator_benefit_mechanism": "Yes. Hourly fees plus success fees in some matters. AI document review reduces hours billable on review tasks but increases hours available for higher-rate strategic work. Net commercial effect is positive. AI screening tool reduces internal recruitment cost. Compliance architecture (NOvA, AVG, EU AI Act) is designed to constrain AI use that would harm clients or affected parties; firm benefits from AI use that increases throughput.",
+            "ia_noncompliance_benefit_scenario": "Most material in employment law context: AI document review on discrimination matters where AI screens documents for relevance and may inadvertently de-prioritise material relevant to discrimination claim (e.g. pattern evidence). Firm's commercial interest in throughput could systematically disadvantage employee claimants in disputes with employer-clients. Not currently audited.",
+            "ia_role_incentive_overlap": "Yes. Both founding partners hold equity, professional standards responsibility, and operational decision-making. Operations Manager reports to partners. No structural insulation.",
+            "ia_governance_vs_revenue_conflict": "Resolution is informal. Partners discuss conflicts as they arise. Dutch Bar professional rules provide individual partner-level liability that creates structural counter-pressure."
+          },
+          "priority_action": "Document throughput-versus-correctness incentive structure explicitly. Add discrimination-context audit to AI document review usage."
+        },
+        {
+          "domain": "adoption_pathway",
+          "risk_signal": "partial_unclear",
+          "session_notes": "EU regulatory perimeter is materially more demanding than UK or US equivalents. EU AI Act high-risk classification work for firm's own AI tools is the most pressing forward action.",
+          "question_answers": {
+            "ap_voluntary_or_mandated": "Mandated comprehensively. EU regime: GDPR, EU AI Act (Reg 2024/1689) Art 5 in force Feb 2025, GPAI obligations Aug 2025, high-risk obligations Aug 2026, NIS2, DORA (where applicable). NL regime: AVG/UAVG, NOvA Verordening op de advocatuur, Wwft, Mededingingswet. Voluntary: ISO 27001 (in progress), NEN 7510.",
+            "ap_deadlines_passed": "No mandated deadlines currently in breach. Art 5 prohibited practices review completed (Feb 2025). NIS2 transposition: firm below significant entity threshold. AVG annual review current. NOvA registration current.",
+            "ap_unroutable_requirement": "Yes. NOvA registration to practise. AVG/UAVG compliance to operate. Wwft compliance for client-facing work. EU AI Act Art 6 high-risk classification analysis required for AI document review tool; firm has not completed this analysis.",
+            "ap_mandate_timeline_position": "On track for current; slipping on EU AI Act Art 6 high-risk classification analysis for document review tool. Art 27 FRIA obligation may attach depending on classification outcome.",
+            "ap_status_change_last_12mo": "EU AI Act Art 5 commencement (Feb 2025). NIS2 transposition in NL completed Oct 2024. AP issued updated guidance on AI in employment context (consultation closed Q1 2026). NOvA preliminary AI guidance."
+          },
+          "priority_action": "Complete EU AI Act Art 6 high-risk classification analysis for both AI tools. Build forward calendar including Art 27 FRIA, Art 4 AI Literacy, Art 50 transparency operational delivery."
+        },
+        {
+          "domain": "system_complexity",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Complexity awareness exists at partner level but is not operationalised in governance architecture.",
+          "question_answers": {
+            "sc_linearity_assumption": "Yes, structurally. Firm assumes AI document review accuracy claims summarise actual review behaviour. Assumes AI screening decisions are independent across candidates. Neither has been formally tested.",
+            "sc_cross_system_interdependencies": "Yes. AI document review feeds litigation strategy feeds client advice feeds settlement positions. AI screening affects firm composition affects client matter handling. AI vendor model updates affect document review behaviour without notice.",
+            "sc_unmodelled_dynamics": "Yes. Multilingual client base (Dutch, English, German) means AI tool performance varies by language; not currently modelled. Model updates from vendor on vendor schedule, not aligned with firm matter cycles.",
+            "sc_unexpected_outcome_history": "One known instance in 2025: AI document review tool flagged a set of documents as low-relevance that, on partner review, contained material relevant to the matter. Issue identified during partner quality review prior to client deliverable. Vendor notified informally. No formal post-incident analysis."
+          },
+          "priority_action": "Build dynamic interdependency model covering AI tools, vendor release cycles, matter cycles. Specifically address language-based performance differential."
+        },
+        {
+          "domain": "evidence_quality",
+          "risk_signal": "indicator_present",
+          "session_notes": "Activity evidence pattern with AI tool deployment introducing new dimensions (AI output correctness) that the existing evidence architecture does not address.",
+          "question_answers": {
+            "eq_current_evidence_class": "Activity evidence dominates. Engagement files document advice issued, time records document hours billed, AI tool logs document tool use. None document correctness of advice or AI output. NOvA professional standards compliance is process compliance.",
+            "eq_outcome_correctness_evidence": "Limited. Litigation outcomes provide some correctness signal (judgement obtained, settlement reached at expected position) but with multi-year lag and confounding factors. AI document review correctness has not been measured.",
+            "eq_falsification_scenarios_specified": "No. No engagement deliverable specifies the conditions under which it would be considered invalid. AI tool reports do not specify conditions under which their outputs would be invalidated.",
+            "eq_pass_criteria_definer": "Mixed. NOvA professional standards externally defined. Firm engagement quality criteria firm-defined. AI tool pass criteria vendor-defined.",
+            "eq_invalidated_artefact_history": "Yes. The 2025 AI document review near-miss (Domain 4) means the prior assumption about AI tool reliability for that category was, in retrospect, incomplete. No formal artefact retraction."
+          },
+          "priority_action": "Specify falsification conditions for AI tool acceptability. Have AI tool pass criteria reviewed by external party."
+        },
+        {
+          "domain": "adversarial_robustness",
+          "risk_signal": "indicator_present",
+          "session_notes": "EU AI Act Art 72 post-market monitoring will introduce more demanding evidence regime when fully operational. Firm not yet prepared.",
+          "question_answers": {
+            "ar_incentive_inverted_test_history": "No. NOvA peer supervision operates under cooperative norms. AP investigations are post-hoc and complaint-triggered. AI tools have not been tested under conditions where the testing party had a concrete incentive to surface failure modes.",
+            "ar_bypass_scenarios_tested": "No. AI document review tool has not been tested for bypass (adversarial prompts, document poisoning, prompt injection). AI screening tool not tested for demographic bypass. External pen testing on firm infrastructure is annual.",
+            "ar_audit_trail_tamper_evident": "Limited. Document management system has audit log retained by firm. AI tool audit log is vendor-controlled with firm read access. No cryptographic chain of custody.",
+            "ar_surprise_evidence_pull_history": "No. NOvA supervision comes with notice. AP investigations would have notice unless triggered by enforcement action.",
+            "ar_adversarial_test_designer": "Not applicable. No adversarial scenarios designed by external party against firm's AI tool deployment."
+          },
+          "priority_action": "Commission first incentive-inverted adversarial test of AI tools. Frame within EU AI Act Art 72 readiness."
+        },
+        {
+          "domain": "drift_and_continuous_validity",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Detection latency acceptable for periodic regulatory change but inadequate for AI tool behaviour drift between vendor releases.",
+          "question_answers": {
+            "dcv_assessment_cadence": "Periodic. Daily: matter handling. Weekly: partner meeting. Monthly: financial and risk review. Quarterly: NOvA professional standards review, AI tool vendor review. Annually: AVG DPIA refresh, partnership review, professional standards self-assessment.",
+            "dcv_change_since_last_assessment": "Last full annual cycle Q4 2025. Since then: AP guidance on AI in employment consultation, EU AI Act technical standards, AI document review tool vendor model update, two staff transitions, one new institutional client. No formal re-assessment triggered.",
+            "dcv_realtime_drift_detection": "Limited. AI tool vendor publishes change logs but firm review is monthly. Drift in AI tool output behaviour or in regulatory interpretation is not detected in real time.",
+            "dcv_regulatory_change_detection_time": "For headline EU/NL changes: 1-14 days. For NOvA guidance: same-day. For technical standards detail: 30-90 days. Vendor model updates: notified within product release notes.",
+            "dcv_drift_discovery_history": "Yes. The 2025 AI document review near-miss is one instance. Earlier: a UAVG provision update in 2023 was identified at the next quarterly review approximately 6 weeks after entry into force."
+          },
+          "priority_action": "Reduce drift detection latency for AI tool behaviour. Build monthly review of AI tool override rate and outcome correlation."
+        },
+        {
+          "domain": "gate_integrity_under_pressure",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Gate integrity stronger than UK GP comparator because of NOvA professional architecture. AI tool gate integrity specifically is weaker because gates are vendor-defined.",
+          "question_answers": {
+            "gip_gate_passed_under_pressure": "Firm declines to confirm a specific instance on the record. Operations Manager acknowledges, generally, that client deadline pressure produces conditions under which AI tool outputs are accepted with limited partner review.",
+            "gip_external_escalation_path": "Yes. NOvA Dean of the Bar provides individual professional escalation. AP whistleblowing routes for data protection concerns. Wet bescherming klokkenluiders provides protection. Court-supervised disciplinary process.",
+            "gip_gate_reversion_protocol": "Limited. Engagement deliverables can be amended. Once AI tool output incorporated into client deliverable and accepted by client, no formal protocol for revisiting.",
+            "gip_gatekeeper_protection": "NOvA professional rules and Dutch Bar discipline provide individual liability that creates counter-pressure. Operations Manager has no equivalent professional protection."
+          },
+          "priority_action": "Document gate-holding protocol for AI tool concerns. Add structural insulation for Operations Manager role."
+        },
+        {
+          "domain": "legal_and_liability_exposure",
+          "risk_signal": "indicator_present",
+          "session_notes": "Forward exposure: EU AI Act fine structure is disproportionate to current firm scale. Activity-evidence posture would not survive enforcement contact under the trajectory.",
+          "question_answers": {
+            "lle_board_documented_knowledge": "Firm has no formal board. Founding partners meet weekly with Operations Manager. Partnership decisions documented in minutes. AI tool deployments were partnership decisions; ongoing risk posture not formally reviewed.",
+            "lle_personal_liability_instruments": "Yes, extensive. NOvA professional discipline (suspension, removal from roll). AVG/UAVG GDPR fines and individual officer exposure. Wwft AML compliance failures. EU AI Act exposure: fines up to 7% global turnover (Art 5), 3% (high-risk), 1.5% (information failures); national implementation may attach personal liability. Dutch civil professional liability under Boek 7 BW. Bribery exposure under Wetboek van Strafrecht for international engagements.",
+            "lle_legal_opinion_on_defensibility": "No. Firm has not commissioned forward-trajectory legal review on AI tool deployment defensibility. EU AI Act compliance trajectory discussed informally in partnership but not externally reviewed.",
+            "lle_active_regulatory_actions": "None currently disclosed. No NOvA disciplinary matter active. No AP investigation. No EU AI Act competent authority enquiry (infrastructure not yet operational). One client matter involving AI evidence ongoing but firm acting for respondent.",
+            "lle_pqc_mandate_exposure": "Partially assessed. Firm uses managed cloud services with vendor-managed encryption. NIST FIPS 203/204/205 tracked at vendor level. EU and NL PQC migration timelines on horizon-scanning. Discrete PQC exposure assessment not conducted."
+          },
+          "priority_action": "Commission forward-trajectory legal review against EU AI Act, AVG, NOvA professional liability evolution. Build PQC migration plan."
+        },
+        {
+          "domain": "navigation_architecture",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Navigation gap for affected parties at remove is the structural feature of legal services AI deployment.",
+          "question_answers": {
+            "na_affected_party_infrastructure": "Mature for direct clients. Clients have rights of professional complaint via NOvA, civil action, ADR. EU AI Act Art 50 transparency obligations require disclosure when interacting with AI; firm's AI screening of own recruits requires this. Affected parties at one remove (client-employees, screened-out candidates) have limited direct route to firm.",
+            "na_right_vs_capacity_gap": "Substantial gap for affected parties at remove. Recruitment candidates screened out by AI have limited capacity to challenge the AI decision specifically. Their capacity to challenge the firm's hiring decision generally is supported by NL employment law but the AI dimension is structurally absent.",
+            "na_contest_attempt_visibility": "Limited. Firm tracks formal complaints via NOvA, civil actions, AP complaints. Recruitment candidate concerns rarely escalate to formal complaint. Affected employees in client matters are adverse to firm's clients and have no relationship with firm.",
+            "na_navigation_orientation": "System-oriented. Firm navigation architecture is built around client relationship. EU AI Act Art 50 disclosure pushes toward person-orientation but operationalisation is incomplete. Art 27 FRIA would push further but applicability is under analysis."
+          },
+          "priority_action": "Operationalise EU AI Act Art 50 disclosure across all AI tool surfaces. Build affected-party route for recruitment candidates."
+        },
+        {
+          "domain": "tdg",
+          "risk_signal": "indicator_present",
+          "session_notes": "Recruitment AI is EU AI Act Annex III(4)(a) high-risk. Training data governance disclosure materially below EU AI Act Art 10 requirements.\nDocument review tool may fall within EU AI Act Art 6 high-risk depending on classification. Firm has not confirmed.\nEnter response\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "tdg_provider_data_disclosure": "Vendor disclosed product trained on EU and US professional employment data. Specific dataset composition, demographic coverage, and provenance not fully disclosed.",
+            "tdg_bias_examination": "Vendor reports completed bias testing per EEOC four-fifths rule (US framework). Firm has not received methodology or results documentation. EU equivalent (gender, age, ethnicity) testing not separately documented.",
+            "tdg_special_category_data": "Tool processes professional and contact information; firm's DPIA assessed it does not process special category data. However, names and language patterns may correlate with protected characteristics in ways DPIA did not model.",
+            "tdg_dataset_documentation_accessible": "No. Training dataset documentation not provided. Vendor considers dataset as commercially confidential."
+          },
+          "priority_action": "Request training dataset documentation from vendor. Establish EU AI Act Art 10 disclosure standard as minimum."
+        },
+        {
+          "domain": "tdo",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Documentation gap is segment-typical but EU AI Act high-risk classification means it will become binding obligation when Art 11/12 obligations apply (Aug 2026).\nSign-off documented but ongoing governance not yet operationalised.\nEnter response\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "tdo_annex_iv_documentation": "Vendor states EU AI Act Annex IV documentation in preparation. Not yet provided to firm.",
+            "tdo_use_conditions_communicated": "Yes, in vendor product documentation. Use conditions: EU recruitment context, professional/skilled roles, EU language CVs.",
+            "tdo_governance_sign_off": "Yes. Partnership signed off deployment 2024. Documented but not subject to ongoing governance review."
+          },
+          "priority_action": "Request EU AI Act Annex IV documentation. Build firm-side use conditions enforcement."
+        },
+        {
+          "domain": "lca",
+          "risk_signal": "partial_unclear",
+          "session_notes": "Logging cadence more rigorous than peer firms but still dependent on vendor disclosure of log content.\nLogging matter-specific. Cross-matter pattern monitoring absent.\nEnter response\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "lca_required_data_elements": "Tool logs application screening events with timestamp, application ID, recommendation issued, partner override. Vendor-controlled.",
+            "lca_retention_and_access": "Logs retained by vendor 7 years. Firm read access via portal. Portability arrangements in DPA.",
+            "lca_review_process": "Quarterly review of override rate at partner meeting. Annual review of demographic outcome distribution."
+          },
+          "priority_action": "Continue quarterly override rate review. Add annual demographic outcome distribution review."
+        },
+        {
+          "domain": "pdt",
+          "risk_signal": "indicator_present",
+          "session_notes": "Disclosure quality segment-typical but inadequate for EU AI Act Art 13 transparency requirements.\nDisclosure quality is best-in-class for the segment. Discrimination-context gap is the residual risk.\nEnter response\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "pdt_instructions_for_use": "Yes, vendor IFU. Updated with major releases.",
+            "pdt_failure_mode_disclosure": "Partial. IFU lists known limitations at high level. Demographic performance differential not disclosed.",
+            "pdt_automation_bias_disclosure": "Vendor IFU includes general statement that human review is required. No explicit automation bias risk disclosure."
+          },
+          "priority_action": "Request demographic performance differential data. Add explicit automation bias warning to firm AI use guidance."
+        },
+        {
+          "domain": "trc",
+          "risk_signal": "indicator_present",
+          "session_notes": "Robustness disclosure inadequate for high-risk AI per EU AI Act Art 15.\nStrongest disclosure quality of the firm's AI tools. Still below EU AI Act Art 15 high-risk requirement if classification confirms.\nEnter response\nEnter response\nEnter response\nEnter response",
+          "question_answers": {
+            "trc_accuracy_metrics": "Vendor publishes match-quality scores. EU AI Act Art 15 robustness metrics not separately published.",
+            "trc_adversarial_robustness_testing": "Not disclosed by vendor. Firm has not enquired.",
+            "trc_ai_layer_cybersecurity": "Vendor holds ISO 27001. Specific AI layer cybersecurity not separately documented.",
+            "trc_performance_floor": "No performance floor specified."
+          },
+          "priority_action": "Request validation study and adversarial testing results from vendor. Specify performance floor for tool withdrawal."
+        },
+        {
+          "domain": "ail",
+          "risk_signal": "indicator_present",
+          "session_notes": "EU AI Act Art 4 (in force February 2025) requires deployers of AI systems to ensure staff have sufficient AI literacy. Firm posture meets this at partner level but is below standard for non-partner staff. Documenting literacy baseline is a discrete exposed obligation.",
+          "question_answers": {
+            "ail_role_specific_training": "Limited but present. Partners completed vendor product training at deployment. Junior advocaten have informal exposure but no formal AI literacy training. Operations Manager has no AI training. NOvA CPD includes AI as optional topic; partners attended in 2025.",
+            "ail_literacy_baseline_documented": "No. Firm has not documented AI literacy baseline. CPD records are individual, not aggregated."
+          },
+          "priority_action": "Document staff AI literacy baseline. Operationalise Art 4 compliance across all roles, not just partners."
+        },
+        {
+          "domain": "fria",
+          "risk_signal": "indicator_present",
+          "session_notes": "EU AI Act Art 27 FRIA obligation applies to recruitment AI screening tool. Firm has begun preparation but has not completed FRIA. Document review tool classification under review. Partial-not-resolved status.",
+          "question_answers": {
+            "fria_applicability_confirmed": "required",
+            "fria_assessment_status": "draft",
+            "fria_decision_role": "recommendation",
+            "fria_assessment_conducted": "Partial. DPIA conducted for both AI tools at deployment. EU AI Act Art 27 FRIA has not been formally conducted. Firm has noted that the AI screening tool falls within Annex III(4)(a) (employment-related AI) and that FRIA is therefore required when Art 27 applies (Aug 2026 for high-risk obligations).",
+            "fria_affected_parties_informed": "Recruitment candidates: Art 50 notice provided in application process (statement that AI is used in initial screening). EU AI Act Art 27(5) post-FRIA notification not yet operationalised. Affected employees in client matters: not informed (and would require disclosure that may compromise litigation strategy).",
+            "fria_concern_escalation_path": "Recruitment candidates: firm contact email plus AP route. Art 27 specific escalation path not yet documented.",
+            "fria_residual_risk_accepted": "not_assessed"
+          },
+          "priority_action": "Complete EU AI Act Art 27 FRIA for recruitment screening tool. Confirm classification and FRIA applicability for document review tool."
+        }
+      ]
+    }
+  },
+  "submitted_at": "2026-05-13T01:43:27.335821+00:00"
+}

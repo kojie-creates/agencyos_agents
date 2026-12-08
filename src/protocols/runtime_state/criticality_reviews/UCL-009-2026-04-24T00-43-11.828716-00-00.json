@@ -1,0 +1,16 @@
+{
+  "record_id": "3d891621dba4a8aa3e30ca928165d394",
+  "request_id": "890d2ea47efa26d1572c1d745994cc6c",
+  "control_id": "UCL-009",
+  "old_tier": "T3",
+  "new_tier": "T2",
+  "basis": [
+    "Q2"
+  ],
+  "derivation": "Scope bypass detected",
+  "consequence_owner": "engineering",
+  "accountable_role": "architect",
+  "ownership_basis": "Architect has policy authority",
+  "authorized_by": "Architect",
+  "decided_at": "2026-04-24T00:43:11.828716+00:00"
+}

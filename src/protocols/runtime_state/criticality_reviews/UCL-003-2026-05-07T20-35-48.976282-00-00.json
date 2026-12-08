@@ -1,0 +1,16 @@
+{
+  "record_id": "6573e15844a8301c4a5cd8267af8d67f",
+  "request_id": "7f49082c18d161a87f1cdb7c7088f559",
+  "control_id": "UCL-003",
+  "old_tier": "T2",
+  "new_tier": "T1",
+  "basis": [
+    "Q3"
+  ],
+  "derivation": "Repeated exceptions indicate systematic bypass",
+  "consequence_owner": "engineering",
+  "accountable_role": "architect",
+  "ownership_basis": "Architect has policy authority over tier assignments",
+  "authorized_by": "Architect",
+  "decided_at": "2026-05-07T20:35:48.976282+00:00"
+}

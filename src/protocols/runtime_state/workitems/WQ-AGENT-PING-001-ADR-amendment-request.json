@@ -1,0 +1,44 @@
+{
+  "record_type": "ADR_AMENDMENT_REQUEST",
+  "amends": "WQ-AGENT-PING-001-ADR.json",
+  "work_item": "WQ-AGENT-PING-001-IMPL",
+  "timestamp_utc": "2026-12-05T10:28:51Z",
+  "timestamp_source": "container clock via bash date -u",
+  "requested_by": "Kojie (decision: take TTL)",
+  "to": "@cassian-forge (Architect)",
+  "status": "open: amendment not yet decided",
+  "trigger": {
+    "qa_case": "Case 2 FAIL as written (QA-runtime record)",
+    "findings": [
+      "F5: a pong for a timed-out ping reached agents.reply.@bob after the sender gave up. Orphan message, no reader.",
+      "done_when item 4 cannot be met by the current design, because the binding persists after the consumer stops."
+    ]
+  },
+  "proposed_amendment": {
+    "agents.atlas": {
+      "arguments": {
+        "x-message-ttl": 30000,
+        "x-dead-letter-exchange": "",
+        "x-dead-letter-routing-key": "agents.atlas.dlq"
+      },
+      "rationale": "Pings older than the sender's 10 s timeout expire to the DLQ instead of being answered late. Expired messages keep the x-death header; the DLQ owner (@mira-stone) sees them."
+    },
+    "reply_queues (agents.reply.<handle>)": {
+      "arguments": {"x-message-ttl": 60000},
+      "rationale": "Any orphan pong expires instead of accumulating. Declared by the sender, so the same TTL is set in ping_client.py."
+    }
+  },
+  "consequences": [
+    "Topology change. Existing agents.atlas and agents.reply.@bob were declared without these arguments. A redeclare with new arguments fails with a precondition error. Delete each queue once, then let the declarations recreate it. Deploy step for @mira-stone.",
+    "Deleting agents.reply.@bob also removes the orphan pong from F5. Record its contents before deletion if the evidence is needed.",
+    "If the responder is down longer than 30 s, every ping expires to the DLQ. This is intended, but the DLQ owner must act on it.",
+    "Both services must declare identical arguments on agents.atlas, same rule as the alternate exchange."
+  ],
+  "done_when_change": "None. Item 4 stays as written. Rerun Case 2 after deploy: no orphan message in agents.reply.@bob; the timed-out ping lands in agents.atlas.dlq with reason expired, or the sender's reply is not produced.",
+  "governance": "Architecture change: needs a new ADR decision per the architect boundary. Human acceptance by Kojie. @vera review at intake.",
+  "open_for_architect": [
+    "Confirm the 30 s and 60 s values against the 10 s sender timeout.",
+    "Confirm the DLQ receives expired pings, or name a separate expiry queue.",
+    "Confirm reply-queue TTL is the right control, or whether the sender should delete its own queue after the timeout."
+  ]
+}

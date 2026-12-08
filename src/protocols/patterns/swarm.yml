@@ -1,0 +1,36 @@
+# SWARM: one deadline, parallel work. Competing consumers on one queue. No container_name.
+# Run: docker compose -f base.yml -f patterns/swarm.yml up -d --scale worker=20
+x-rabbit: &rabbit
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: ${RABBITMQ_DEFAULT_USER}
+  RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+  RABBITMQ_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+
+x-agent: &agent
+  build: { context: ., dockerfile: Dockerfile }
+  restart: unless-stopped
+  networks: [mesh]
+  depends_on:
+    rabbitmq: { condition: service_healthy }
+
+services:
+  coordinator:
+    <<: *agent
+    environment:
+      <<: *rabbit
+      AGENT_ID: coordinator
+      QUEUE_OUT: swarm.tasks
+      QUEUE_IN: swarm.results
+
+  worker:
+    <<: *agent
+    deploy:
+      replicas: ${SWARM_SIZE:-5}
+    stop_grace_period: 30s           # finish in-flight task
+    environment:
+      <<: *rabbit
+      AGENT_ID: worker
+      QUEUE_IN: swarm.tasks
+      QUEUE_OUT: swarm.results
+      PREFETCH: "1"                  # fair dispatch

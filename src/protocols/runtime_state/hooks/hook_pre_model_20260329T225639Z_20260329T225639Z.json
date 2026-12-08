@@ -1,0 +1,15 @@
+{
+  "lifecycle": "pre_model",
+  "turn_id": "20260329T225639Z",
+  "timestamp_utc": "20260329T225639Z",
+  "input_summary": "/help",
+  "router_state": {
+    "command_name": "",
+    "execution_status": "",
+    "mode": "",
+    "blocked_stage": "",
+    "target_slug": ""
+  },
+  "verifier_called": false,
+  "verdict": null
+}
