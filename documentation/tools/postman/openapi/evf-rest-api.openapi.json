@@ -1,0 +1,729 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "event REST API",
+    "description": "Evaluation Form (event) intake sessions, PRISM reports, authority rules, contestations, and dynamic regulatory frameworks. Port 8001.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8001",
+      "description": "Local development"
+    }
+  ],
+  "tags": [
+    {
+      "name": "event Sessions",
+      "description": "event intake session lifecycle"
+    },
+    {
+      "name": "PRISM Reports",
+      "description": "PRISM compliance report generation and management"
+    },
+    {
+      "name": "Authority Rules",
+      "description": "Signed rule authority injection"
+    },
+    {
+      "name": "Contestations",
+      "description": "Decision contestation lifecycle"
+    },
+    {
+      "name": "Dynamic Frameworks",
+      "description": "Regulatory framework CRUD and article versioning"
+    },
+    { "name": "DSI", "description": "Decision Signal Index derivation" }
+  ],
+  "paths": {
+    "/api/event/sessions": {
+      "post": {
+        "tags": ["event Sessions"],
+        "summary": "Open new intake session",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "session_id": { "type": "string", "nullable": true },
+                  "domains": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "nullable": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Session created" },
+          "401": { "description": "Unauthorized" }
+        }
+      },
+      "get": {
+        "tags": ["event Sessions"],
+        "summary": "List sessions scoped to caller org",
+        "security": [{ "ApiKeyAuth": [] }],
+        "responses": {
+          "200": { "description": "Session list" }
+        }
+      }
+    },
+    "/api/event/sessions/{session_id}": {
+      "get": {
+        "tags": ["event Sessions"],
+        "summary": "Retrieve session by ID",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Session detail" },
+          "404": { "description": "Not found" }
+        }
+      },
+      "delete": {
+        "tags": ["event Sessions"],
+        "summary": "Delete session (204)",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "Deleted" }
+        }
+      }
+    },
+    "/api/event/sessions/{session_id}/form-context": {
+      "get": {
+        "tags": ["event Sessions"],
+        "summary": "Get form rendering context with field validation rules",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Form context with field validation" }
+        }
+      }
+    },
+    "/api/event/sessions/{session_id}/validate-partial": {
+      "post": {
+        "tags": ["event Sessions"],
+        "summary": "Validate field values without submitting",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "field_values": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                },
+                "required": ["field_values"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Validation results" }
+        }
+      }
+    },
+    "/api/event/sessions/{session_id}/submit": {
+      "post": {
+        "tags": ["event Sessions"],
+        "summary": "Finalize and submit intake session",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "field_values": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                },
+                "required": ["field_values"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Submit response with PrismReportModel" }
+        }
+      }
+    },
+    "/api/event/dsi": {
+      "post": {
+        "tags": ["DSI"],
+        "summary": "Derive DSI from PSSI signal vector",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "signal_vector": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "trace_id": { "type": "string" }
+                },
+                "required": ["signal_vector", "trace_id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "DSI signal assess response" }
+        }
+      }
+    },
+    "/api/prism/reports": {
+      "post": {
+        "tags": ["PRISM Reports"],
+        "summary": "Generate PRISM report for event submission",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "submission_id": { "type": "string" },
+                  "prism_mode": { "type": "string", "nullable": true }
+                },
+                "required": ["submission_id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Report generated" }
+        }
+      }
+    },
+    "/api/prism/reports/{report_id}": {
+      "get": {
+        "tags": ["PRISM Reports"],
+        "summary": "Fetch PRISM report by ID",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Report detail" }
+        }
+      }
+    },
+    "/api/prism/reports/{report_id}/export": {
+      "post": {
+        "tags": ["PRISM Reports"],
+        "summary": "Export report as PDF/UA",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "schema": { "type": "string", "default": "pdf_ua" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Exported file" }
+        }
+      }
+    },
+    "/api/prism/reports/{report_id}/sign-off": {
+      "put": {
+        "tags": ["PRISM Reports"],
+        "summary": "Submit auditor sign-off",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "auditor_name": { "type": "string" },
+                  "auditor_org": { "type": "string" },
+                  "signature_blob": { "type": "string", "nullable": true }
+                },
+                "required": ["auditor_name", "auditor_org"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Sign-off recorded" }
+        }
+      },
+      "get": {
+        "tags": ["PRISM Reports"],
+        "summary": "Get auditor sign-off for report",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Sign-off detail" }
+        }
+      }
+    },
+    "/api/prism/reports/by-session/{session_id}": {
+      "get": {
+        "tags": ["PRISM Reports"],
+        "summary": "Fetch latest PRISM report for event session",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Latest report" }
+        }
+      }
+    },
+    "/api/prism/reports/{report_id}/gaps/{gap_id}": {
+      "patch": {
+        "tags": ["PRISM Reports"],
+        "summary": "Mark gap resolved/unresolved",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "gap_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": ["resolved", "unresolved"]
+                  },
+                  "note": { "type": "string", "nullable": true }
+                },
+                "required": ["status"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Gap updated" }
+        }
+      }
+    },
+    "/api/prism/reports/{report_id}/history": {
+      "get": {
+        "tags": ["PRISM Reports"],
+        "summary": "Get score history for report",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Score history" }
+        }
+      }
+    },
+    "/api/prism/cross-mapping": {
+      "get": {
+        "tags": ["PRISM Reports"],
+        "summary": "Return cross-framework control mappings",
+        "parameters": [
+          {
+            "name": "framework",
+            "in": "query",
+            "schema": { "type": "string" },
+            "nullable": true
+          },
+          {
+            "name": "control_id",
+            "in": "query",
+            "schema": { "type": "string" },
+            "nullable": true
+          }
+        ],
+        "responses": {
+          "200": { "description": "Cross-mapping data" }
+        }
+      }
+    },
+    "/api/prism/reports/export-by-subject": {
+      "post": {
+        "tags": ["PRISM Reports"],
+        "summary": "Export all PRISM reports for data subject",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data_subject_id": { "type": "string" },
+                  "format": { "type": "string" },
+                  "org_id": { "type": "string", "nullable": true }
+                },
+                "required": ["data_subject_id", "format"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Export bundle" }
+        }
+      }
+    },
+    "/api/v1/authority/rules": {
+      "post": {
+        "tags": ["Authority Rules"],
+        "summary": "Inject a signed rule authority",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rule_id": { "type": "string" },
+                  "authority_id": { "type": "string" },
+                  "authority_document": { "type": "string" },
+                  "jurisdiction": { "type": "string" },
+                  "signature": { "type": "string" },
+                  "module_name": { "type": "string" }
+                },
+                "required": [
+                  "rule_id",
+                  "authority_id",
+                  "authority_document",
+                  "jurisdiction",
+                  "signature",
+                  "module_name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Rule injected" }
+        }
+      }
+    },
+    "/api/v1/contestations": {
+      "post": {
+        "tags": ["Contestations"],
+        "summary": "File a new contestation",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "trace_id": { "type": "string" },
+                  "decision_id": { "type": "string" },
+                  "filed_by": { "type": "string" },
+                  "evidence": { "type": "string" },
+                  "summary": { "type": "string" },
+                  "key_factors": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  }
+                },
+                "required": [
+                  "trace_id",
+                  "decision_id",
+                  "filed_by",
+                  "evidence",
+                  "summary",
+                  "key_factors"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Contestation filed" }
+        }
+      }
+    },
+    "/api/v1/contestations/{contestation_id}": {
+      "get": {
+        "tags": ["Contestations"],
+        "summary": "Get contestation status",
+        "parameters": [
+          {
+            "name": "contestation_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Contestation detail" }
+        }
+      }
+    },
+    "/api/v1/frameworks": {
+      "get": {
+        "tags": ["Dynamic Frameworks"],
+        "summary": "List regulatory frameworks",
+        "parameters": [
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "schema": { "type": "string" },
+            "nullable": true
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": { "type": "string", "default": "default" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Framework list" }
+        }
+      },
+      "post": {
+        "tags": ["Dynamic Frameworks"],
+        "summary": "Create a regulatory framework",
+        "parameters": [
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": { "type": "string", "default": "default" }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "framework_id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "jurisdiction": { "type": "string" },
+                  "version": { "type": "string" },
+                  "description": { "type": "string" },
+                  "category": { "type": "string" }
+                },
+                "required": [
+                  "framework_id",
+                  "name",
+                  "jurisdiction",
+                  "version",
+                  "category"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Framework created" }
+        }
+      }
+    },
+    "/api/v1/frameworks/{framework_id}": {
+      "get": {
+        "tags": ["Dynamic Frameworks"],
+        "summary": "Get framework by ID",
+        "parameters": [
+          {
+            "name": "framework_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": { "type": "string", "default": "default" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Framework detail" }
+        }
+      },
+      "put": {
+        "tags": ["Dynamic Frameworks"],
+        "summary": "Update framework",
+        "parameters": [
+          {
+            "name": "framework_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": { "type": "string", "default": "default" }
+          }
+        ],
+        "requestBody": {
+          "content": { "application/json": { "schema": { "type": "object" } } }
+        },
+        "responses": {
+          "200": { "description": "Framework updated" }
+        }
+      }
+    },
+    "/api/v1/frameworks/{framework_id}/articles": {
+      "get": {
+        "tags": ["Dynamic Frameworks"],
+        "summary": "List articles for framework",
+        "parameters": [
+          {
+            "name": "framework_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": { "type": "string", "default": "default" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Article list" }
+        }
+      }
+    },
+    "/api/v1/frameworks/{framework_id}/articles/{article_ref}": {
+      "put": {
+        "tags": ["Dynamic Frameworks"],
+        "summary": "Update article (creates new version)",
+        "parameters": [
+          {
+            "name": "framework_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "article_ref",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": { "type": "string", "default": "default" }
+          }
+        ],
+        "requestBody": {
+          "content": { "application/json": { "schema": { "type": "object" } } }
+        },
+        "responses": {
+          "200": { "description": "Article updated" }
+        }
+      }
+    },
+    "/api/v1/frameworks/{framework_id}/articles/{article_ref}/versions": {
+      "get": {
+        "tags": ["Dynamic Frameworks"],
+        "summary": "Get version history for article",
+        "parameters": [
+          {
+            "name": "framework_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "article_ref",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "X-Org-Id",
+            "in": "header",
+            "schema": { "type": "string", "default": "default" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Version history" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  }
+}

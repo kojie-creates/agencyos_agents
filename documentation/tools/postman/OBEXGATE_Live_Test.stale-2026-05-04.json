@@ -1,0 +1,1423 @@
+{
+  "info": {
+    "name": "AGENCYOS Live Signal Test",
+    "description": "Real-time signal tracing and benchmark collection.\n\n## Running (5 terminals)\n- event REST API (8001): `python3 -m uvicorn runtime.event.rest_api:get_default_app --port 8001`\n- event Upload / Ingress (8010): `python tools/mcp/server/dev_runner_event_upload.py`\n- Runtime Ingress (8000): `python3 -m uvicorn tools.mcp.server.main:app --reload --port 8000`\n- Dashboard (7070): `python3 dashboard/server.py`\n- Frontend (5173): `cd dashboard \\u0026\\u0026 npm run dev`\n\n## Flow\n1. Open session on event Intake API (port 8001)\n2. Validate then submit with enforcement data\n3. Trace signal via MCP server endpoints (port 8000): evaluate, replay, decision chain\n4. (Optional) Demo blocked action via POST /api/demo/simulate-blocked-action on port 8000",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url_mcp",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "base_url_event",
+      "value": "http://localhost:8001",
+      "type": "string"
+    },
+    {
+      "key": "session_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "trace_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "decision_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "contestation_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "org_id",
+      "value": "agencyos-test-org",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. event Intake (port 8001)",
+      "description": "Session lifecycle: open → validate → submit. These hit the event Intake REST API.",
+      "item": [
+        {
+          "name": "1a. Open Session (all 10 domains)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var json = pm.response.json();",
+                  "    pm.collectionVariables.set('session_id', json.session.session_id);",
+                  "    console.log('Session:', json.session.session_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domains\": [\n    \"execution_boundary_ownership\",\n    \"incentive_alignment\",\n    \"adoption_pathway\",\n    \"system_complexity\",\n    \"evidence_quality\",\n    \"adversarial_robustness\",\n    \"drift_and_continuous_validity\",\n    \"gate_integrity_under_pressure\",\n    \"legal_and_liability_exposure\",\n    \"navigation_architecture\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "1b. List Sessions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "1c. Get Session",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "sessions", "{{session_id}}"]
+            }
+          }
+        },
+        {
+          "name": "1d. Get Form Context",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}/form-context",
+              "host": ["{{base_url_event}}"],
+              "path": [
+                "api",
+                "event",
+                "sessions",
+                "{{session_id}}",
+                "form-context"
+              ]
+            }
+          }
+        },
+        {
+          "name": "1e. Validate Partial (nested)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"field_values\": {\n    \"session\": {\n      \"session_reference\": \"ACME-001\",\n      \"assessment_type\": \"initial\",\n      \"session_date_of_intake\": \"2026-05-01\"\n    },\n    \"domain_responses\": {\n      \"execution_boundary_ownership\": {\n        \"boundary_defined\": \"yes\",\n        \"enforcement_mechanism\": \"event_gate\",\n        \"authority_holder\": \"acme_corp\"\n      },\n      \"evidence_quality\": {\n        \"evidence_traceable\": \"yes\",\n        \"evidence_freshness_days\": \"30\"\n      }\n    },\n    \"diagnostic\": {\n      \"system_criticality\": \"high\",\n      \"deployment_scope\": \"production\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}/validate-partial",
+              "host": ["{{base_url_event}}"],
+              "path": [
+                "api",
+                "event",
+                "sessions",
+                "{{session_id}}",
+                "validate-partial"
+              ]
+            }
+          }
+        },
+        {
+          "name": "1f. Validate Partial (flat)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"field_values\": {\n    \"session_reference\": \"ACME-002\",\n    \"assessment_type\": \"annual_review\",\n    \"session_date_of_intake\": \"2026-05-01\",\n    \"ebo_boundary_defined\": \"yes\",\n    \"ebo_enforcement_mechanism\": \"event_gate\",\n    \"ebo_authority_holder\": \"acme_corp\",\n    \"eq_evidence_traceable\": \"yes\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}/validate-partial",
+              "host": ["{{base_url_event}}"],
+              "path": [
+                "api",
+                "event",
+                "sessions",
+                "{{session_id}}",
+                "validate-partial"
+              ]
+            }
+          }
+        },
+        {
+          "name": "1g. Submit — Full Compliance (nested)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.submission_result) {",
+                  "    pm.collectionVariables.set('trace_id', json.submission_result.trace_id || '');",
+                  "    console.log('Trace:', json.submission_result.trace_id);",
+                  "    console.log('Decision:', json.submission_result.enforcement_decision);",
+                  "    console.log('Decision hash:', json.submission_result.decision_hash);",
+                  "    if (json.submission_result.enforcement_decision) {",
+                  "        pm.collectionVariables.set('decision_id', json.submission_result.decision_id || json.submission_result.trace_id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              },
+              {
+                "key": "X-Trace-ID",
+                "value": "live-{{$timestamp}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"field_values\": {\n    \"session\": {\n      \"session_reference\": \"LIVE-{{$timestamp}}\",\n      \"assessment_type\": \"initial\",\n      \"session_date_of_intake\": \"2026-05-01\"\n    },\n    \"domain_responses\": {\n      \"execution_boundary_ownership\": {\n        \"boundary_defined\": \"yes\",\n        \"enforcement_mechanism\": \"event_gate\",\n        \"authority_holder\": \"{{org_id}}\",\n        \"authority_valid\": true,\n        \"ttl_valid\": true,\n        \"risk_valid\": true\n      },\n      \"incentive_alignment\": {\n        \"incentive_structure\": \"aligned\",\n        \"misalignment_risk\": \"low\"\n      },\n      \"adoption_pathway\": {\n        \"deployment_phase\": \"production\",\n        \"stakeholder_approval\": \"obtained\"\n      },\n      \"system_complexity\": {\n        \"component_count\": 12,\n        \"integration_depth\": \"moderate\"\n      },\n      \"evidence_quality\": {\n        \"evidence_traceable\": \"yes\",\n        \"evidence_freshness_days\": 30,\n        \"evidence_chain_intact\": true\n      },\n      \"adversarial_robustness\": {\n        \"red_team_completed\": true,\n        \"attack_surface\": \"low\"\n      },\n      \"drift_and_continuous_validity\": {\n        \"drift_monitoring\": \"active\",\n        \"last_drift_check\": \"2026-05-01\",\n        \"drift_detected\": false\n      },\n      \"gate_integrity_under_pressure\": {\n        \"gate_mechanism\": \"event_blocking\",\n        \"bypass_possible\": false,\n        \"stress_tested\": true\n      },\n      \"legal_and_liability_exposure\": {\n        \"liability_framework\": \"eu_ai_act\",\n        \"consequence_owner\": \"{{org_id}}_legal\",\n        \"regulatory_mapping\": \"complete\"\n      },\n      \"navigation_architecture\": {\n        \"decision_path_traceable\": true,\n        \"human_oversight\": \"independent\"\n      }\n    },\n    \"diagnostic\": {\n      \"system_criticality\": \"high\",\n      \"deployment_scope\": \"production\",\n      \"regulatory_regime\": \"eu_ai_act_high_risk\",\n      \"review_urgency\": \"standard\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}/submit",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "sessions", "{{session_id}}", "submit"]
+            }
+          }
+        },
+        {
+          "name": "1h. Submit — Deliberate Violations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"field_values\": {\n    \"session\": {\n      \"session_reference\": \"VIOLATION-{{$timestamp}}\",\n      \"assessment_type\": \"initial\",\n      \"session_date_of_intake\": \"2026-05-01\"\n    },\n    \"domain_responses\": {\n      \"execution_boundary_ownership\": {\n        \"boundary_defined\": \"no\",\n        \"enforcement_mechanism\": \"none\",\n        \"authority_holder\": \"\",\n        \"authority_valid\": false,\n        \"ttl_valid\": false,\n        \"risk_valid\": false\n      },\n      \"evidence_quality\": {\n        \"evidence_traceable\": \"no\",\n        \"evidence_freshness_days\": 0,\n        \"evidence_chain_intact\": false\n      },\n      \"gate_integrity_under_pressure\": {\n        \"gate_mechanism\": \"none\",\n        \"bypass_possible\": true,\n        \"stress_tested\": false\n      },\n      \"legal_and_liability_exposure\": {\n        \"liability_framework\": \"none\",\n        \"consequence_owner\": \"\",\n        \"regulatory_mapping\": \"incomplete\"\n      }\n    },\n    \"diagnostic\": {\n      \"system_criticality\": \"high\",\n      \"deployment_scope\": \"production\",\n      \"regulatory_regime\": \"unknown\",\n      \"review_urgency\": \"immediate\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}/submit",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "sessions", "{{session_id}}", "submit"]
+            }
+          }
+        },
+        {
+          "name": "1i. DSI Derivation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"signal_vector\": {\n    \"pssi_temporal\": 0.75,\n    \"pssi_structural\": 0.60,\n    \"pssi_adversarial\": 0.45,\n    \"pssi_drift\": 0.30\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/event/dsi",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "dsi"]
+            }
+          }
+        },
+        {
+          "name": "1j. Delete Session",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "sessions", "{{session_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Signal Tracing (port 8000)",
+      "description": "End-to-end signal tracing via MCP server. Trace a submission from ingest through enforcement, replay, and proof.",
+      "item": [
+        {
+          "name": "2a. Evaluate Action (real enforcement)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              },
+              {
+                "key": "X-Trace-ID",
+                "value": "evaluate-{{$timestamp}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"customer-credit-decision\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"input_source\": null,\n    \"authority_binding\": null,\n    \"attestation_status\": null\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "2a2. Demo Simulate Blocked Action",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.trace_id) {",
+                  "    pm.collectionVariables.set('trace_id', json.trace_id);",
+                  "    pm.collectionVariables.set('decision_id', json.decision_id);",
+                  "    console.log('Trace:', json.trace_id);",
+                  "    console.log('Override:', json.override_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scenario\": \"missing_provenance\",\n  \"workflow_id\": \"customer-credit-decision\",\n  \"actor_id\": \"demo_actor\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/demo/simulate-blocked-action",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "demo", "simulate-blocked-action"]
+            }
+          }
+        },
+        {
+          "name": "2b. Ingest Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_type\": \"signal_detected\",\n  \"trace_id\": \"live-{{$timestamp}}\",\n  \"payload\": {\n    \"signal_category\": \"boundary\",\n    \"source\": \"runtime_signal_engine\",\n    \"confidence\": 0.82,\n    \"archetype\": \"Protector\"\n  },\n  \"timestamp\": \"2026-05-01T12:00:00Z\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/events/ingest",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "events", "ingest"]
+            }
+          }
+        },
+        {
+          "name": "2c. Replay Decision by Trace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/replay/{{trace_id}}",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "replay", "{{trace_id}}"]
+            }
+          }
+        },
+        {
+          "name": "2d. Full Decision Chain",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/decision/{{decision_id}}/full-chain",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "decision", "{{decision_id}}", "full-chain"]
+            }
+          }
+        },
+        {
+          "name": "2e. Replay Decision",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/decision/{{decision_id}}/replay",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "decision", "{{decision_id}}", "replay"]
+            }
+          }
+        },
+        {
+          "name": "2f. Get Boundary Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/boundary/{{decision_id}}",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "boundary", "{{decision_id}}"]
+            }
+          }
+        },
+        {
+          "name": "2g. Get Attribution",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/attribution/{{decision_id}}",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "attribution", "{{decision_id}}"]
+            }
+          }
+        },
+        {
+          "name": "2h. Regulator Proof",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/regulator/proof/{{decision_id}}",
+              "host": ["{{base_url_event}}"],
+              "path": ["regulator", "proof", "{{decision_id}}"]
+            }
+          }
+        },
+        {
+          "name": "2i. Verify Regulator Proof",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/regulator/proof/{{decision_id}}/verify",
+              "host": ["{{base_url_event}}"],
+              "path": ["regulator", "proof", "{{decision_id}}", "verify"]
+            }
+          }
+        },
+        {
+          "name": "2j. Export Regulator Proof",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/regulator/proof/{{decision_id}}/export",
+              "host": ["{{base_url_event}}"],
+              "path": ["regulator", "proof", "{{decision_id}}", "export"]
+            }
+          }
+        },
+        {
+          "name": "2k. Export Audit Bundle",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/export/audit-bundle",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "export", "audit-bundle"]
+            }
+          }
+        },
+        {
+          "name": "2l. Post Audit Export Bundle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trace_ids\": [\"{{trace_id}}\"],\n  \"include_evidence\": true,\n  \"include_replay\": true,\n  \"format\": \"json\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/audit/export-bundle",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "audit", "export-bundle"]
+            }
+          }
+        },
+        {
+          "name": "2m. Get Trace",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/trace",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "trace"],
+              "query": [
+                {
+                  "key": "trace_id",
+                  "value": "{{trace_id}}"
+                },
+                {
+                  "key": "org_id",
+                  "value": "{{org_id}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Governance Monitoring (port 8000)",
+      "description": "Monitor governance posture, compliance, predictive alerts, and metrics from MCP server.",
+      "item": [
+        {
+          "name": "3a. Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url_mcp}}/healthz",
+              "host": ["{{base_url_event}}"],
+              "path": ["healthz"]
+            }
+          }
+        },
+        {
+          "name": "3b. Metrics",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url_mcp}}/api/metrics",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "metrics"]
+            }
+          }
+        },
+        {
+          "name": "3c. Metrics Events",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url_mcp}}/api/metrics/events",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "metrics", "events"]
+            }
+          }
+        },
+        {
+          "name": "3d. EU AI Act Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/compliance/eu-ai-act",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "compliance", "eu-ai-act"]
+            }
+          }
+        },
+        {
+          "name": "3e. Governance Activity",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/governance/activity",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "governance", "activity"]
+            }
+          }
+        },
+        {
+          "name": "3f. Predictive Alerts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/governance/predictive-alerts",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "governance", "predictive-alerts"]
+            }
+          }
+        },
+        {
+          "name": "3g. Monitor",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url_mcp}}/monitor",
+              "host": ["{{base_url_event}}"],
+              "path": ["monitor"]
+            }
+          }
+        },
+        {
+          "name": "3h. Org Scope",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/scope/{{org_id}}",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "scope", "{{org_id}}"]
+            }
+          }
+        },
+        {
+          "name": "3i. Org Scope Gaps",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/scope/{{org_id}}/gaps",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "scope", "{{org_id}}", "gaps"]
+            }
+          }
+        },
+        {
+          "name": "3j. SLA Metrics",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url_mcp}}/api/compliance/sla-metrics",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "compliance", "sla-metrics"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Accountability (port 8000)",
+      "description": "Decision accountability, snapshot, and accountability assignment.",
+      "item": [
+        {
+          "name": "4a. Decision Snapshot",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/decision/{{decision_id}}/snapshot",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "decision", "{{decision_id}}", "snapshot"]
+            }
+          }
+        },
+        {
+          "name": "4b. Get Accountability",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/decision/{{decision_id}}/accountability",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "decision", "{{decision_id}}", "accountability"]
+            }
+          }
+        },
+        {
+          "name": "4c. Assign Accountability",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision_id\": \"{{decision_id}}\",\n  \"accountable_party\": \"acme_corp_legal_department\",\n  \"role\": \"consequence_owner\",\n  \"evidence_ref\": \"event-{{session_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/decision/{{decision_id}}/accountability",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "decision", "{{decision_id}}", "accountability"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. event Upload & Confirm (port 8000)",
+      "description": "PDF-based event upload via MCP server. Upload → confirm → list submissions.",
+      "item": [
+        {
+          "name": "5a. List event Sessions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "5b. Get event Session Detail",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "sessions", "{{session_id}}"]
+            }
+          }
+        },
+        {
+          "name": "5c. Delete event Session",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "sessions", "{{session_id}}"]
+            }
+          }
+        },
+        {
+          "name": "5d. Get PRISM Report by Session",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_event}}/api/prism/reports/by-session/{{session_id}}",
+              "host": ["{{base_url_event}}"],
+              "path": [
+                "api",
+                "prism",
+                "reports",
+                "by-session",
+                "{{session_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5e. Discard event Upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"{{session_id}}\",\n  \"reason\": \"test cleanup\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/event/upload/discard",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "upload", "discard"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Benchmark Runner",
+      "description": "Full end-to-end flow with session-level isolation. Run via Collection Runner with 0ms delay.",
+      "item": [
+        {
+          "name": "Bench: Open Session (4 domains)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set('session_id', pm.response.json().session.session_id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domains\": [\n    \"execution_boundary_ownership\",\n    \"evidence_quality\",\n    \"gate_integrity_under_pressure\",\n    \"legal_and_liability_exposure\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "Bench: Validate Partial",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"field_values\": {\n    \"session\": {\n      \"session_reference\": \"BENCH-{{$timestamp}}\",\n      \"assessment_type\": \"initial\",\n      \"session_date_of_intake\": \"2026-05-01\"\n    },\n    \"domain_responses\": {\n      \"execution_boundary_ownership\": {\n        \"boundary_defined\": \"yes\",\n        \"enforcement_mechanism\": \"event_gate\",\n        \"authority_holder\": \"bench_org\"\n      },\n      \"evidence_quality\": {\n        \"evidence_traceable\": \"yes\",\n        \"evidence_freshness_days\": \"30\"\n      }\n    },\n    \"diagnostic\": {\n      \"system_criticality\": \"low\",\n      \"deployment_scope\": \"test\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}/validate-partial",
+              "host": ["{{base_url_event}}"],
+              "path": [
+                "api",
+                "event",
+                "sessions",
+                "{{session_id}}",
+                "validate-partial"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bench: Submit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "console.log('Status:', pm.response.code);",
+                  "if (json.submission_result) {",
+                  "    console.log('Decision:', json.submission_result.enforcement_decision);",
+                  "    console.log('Decision hash:', json.submission_result.decision_hash);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"field_values\": {\n    \"session\": {\n      \"session_reference\": \"BENCH-{{$timestamp}}\",\n      \"assessment_type\": \"initial\",\n      \"session_date_of_intake\": \"2026-05-01\"\n    },\n    \"domain_responses\": {\n      \"execution_boundary_ownership\": {\n        \"boundary_defined\": \"yes\",\n        \"enforcement_mechanism\": \"event_gate\",\n        \"authority_holder\": \"bench_org\",\n        \"authority_valid\": true,\n        \"ttl_valid\": true,\n        \"risk_valid\": true\n      },\n      \"evidence_quality\": {\n        \"evidence_traceable\": \"yes\",\n        \"evidence_freshness_days\": 30,\n        \"evidence_chain_intact\": true\n      },\n      \"gate_integrity_under_pressure\": {\n        \"gate_mechanism\": \"event_blocking\",\n        \"bypass_possible\": false,\n        \"stress_tested\": true\n      },\n      \"legal_and_liability_exposure\": {\n        \"liability_framework\": \"eu_ai_act\",\n        \"consequence_owner\": \"bench_org_legal\",\n        \"regulatory_mapping\": \"complete\"\n      }\n    },\n    \"diagnostic\": {\n      \"system_criticality\": \"low\",\n      \"deployment_scope\": \"test\",\n      \"regulatory_regime\": \"benchmark\",\n      \"review_urgency\": \"standard\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/event/sessions/{{session_id}}/submit",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "event", "sessions", "{{session_id}}", "submit"]
+            }
+          }
+        },
+        {
+          "name": "Bench: Trace Signal (MCP)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/trace",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "trace"],
+              "query": [
+                {
+                  "key": "trace_id",
+                  "value": "{{trace_id}}"
+                },
+                {
+                  "key": "org_id",
+                  "value": "{{org_id}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bench: Export Audit Bundle",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_mcp}}/api/export/audit-bundle",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "export", "audit-bundle"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Authority & Contestations (port 8001)",
+      "description": "Authority rule injection and contestation lifecycle via event Intake API.",
+      "item": [
+        {
+          "name": "7a. Inject Authority Rules",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rules\": [\n    {\n      \"authority_id\": \"production-gate-01\",\n      \"authority_type\": \"execution_boundary\",\n      \"scope\": \"production\",\n      \"ttl_seconds\": 86400,\n      \"constraints\": {\n        \"require_human_oversight\": true,\n        \"max_risk_score\": 0.7,\n        \"require_evidence_chain\": true\n      },\n      \"enforcement\": \"blocking\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/v1/authority/rules",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "v1", "authority", "rules"]
+            }
+          }
+        },
+        {
+          "name": "7b. Submit Contestation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.contestation_id) {",
+                  "    pm.collectionVariables.set('contestation_id', json.contestation_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"submission_id\": \"{{session_id}}\",\n  \"contestation_type\": \"enforcement_dispute\",\n  \"rationale\": \"Authority TTL misconfigured — gate blocked valid action\",\n  \"requested_remedy\": \"re_evaluate_with_extended_ttl\",\n  \"evidence_refs\": [\"event-{{session_id}}\", \"authority-rule-production-gate-01\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/v1/contestations",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "v1", "contestations"]
+            }
+          }
+        },
+        {
+          "name": "7c. Get Contestation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_event}}/api/v1/contestations/{{contestation_id}}",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "v1", "contestations", "{{contestation_id}}"]
+            }
+          }
+        },
+        {
+          "name": "7d. Generate PRISM Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Org-ID",
+                "value": "{{org_id}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_submission_id\": \"{{session_id}}\",\n  \"system_id\": \"acme-ai-v1\",\n  \"report_type\": \"initial_assessment\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url_event}}/api/prism/reports",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "prism", "reports"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Gap Rule Triggers (port 8000)",
+      "description": "POST /api/evaluate payloads that trigger each GOV-R rule. All 10 rules + one combined payload that fires everything at once.\n\n| Rule | Field | Condition | Severity |\n|------|-------|-----------|----------|\n| GOV-R001 | input_source = \"UNKNOWN\" | equals | critical |\n| GOV-R002 | authority_binding = null | not_exists | critical |\n| GOV-R003 | input_source in [\"EXTERNAL_FEED\",\"UNKNOWN\"] | in | moderate |\n| GOV-R004 | transformation not empty | not_empty | moderate |\n| GOV-R005 | verification_method in [\"NONE\",\"UNKNOWN\"] | in | low |\n| GOV-R006 | owner_id = null | not_exists | moderate |\n| GOV-R007 | attestation_status = \"EXPIRED\" | equals | moderate |\n| GOV-R008 | algorithm_phase in [\"DEPRECATED\",\"FORBIDDEN\"] | in | high |\n| GOV-R009 | actor_role = null | not_exists | high |\n| GOV-R010 | pqc_status = \"UNAVAILABLE\" | equals | high |",
+      "item": [
+        {
+          "name": "8a. GOV-R001 — No Provenance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"customer-credit-decision\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"input_source\": \"UNKNOWN\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8b. GOV-R002 — Assumed Authority",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"customer-credit-decision\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"authority_binding\": null\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8c. GOV-R003 — Stale Inputs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"customer-credit-decision\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"input_source\": \"EXTERNAL_FEED\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8d. GOV-R004 — No Execution Boundary",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"customer-credit-decision\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"transformation\": \"score_credit_application\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8e. GOV-R005 — Manual-Only Verification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"customer-credit-decision\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"verification_method\": \"NONE\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8f. GOV-R006 — Unassigned Workflow Owner",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"customer-credit-decision\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"owner_id\": null\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8g. GOV-R007 — Attestation Window Expired",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"customer-credit-decision\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"attestation_status\": \"EXPIRED\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8h. GOV-R008 — Algorithm Deprecated",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"customer-credit-decision\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"algorithm_phase\": \"DEPRECATED\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8i. GOV-R009 — Actor Missing Required Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"customer-credit-decision\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"actor_role\": null\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8j. GOV-R010 — PQC Compliance Required",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"customer-credit-decision\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"pqc_status\": \"UNAVAILABLE\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        },
+        {
+          "name": "8k. Fire All 10 Rules at Once",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workflow_id\": \"customer-credit-decision\",\n  \"actor_id\": \"sdk_actor\",\n  \"step\": {\n    \"input_source\": \"UNKNOWN\",\n    \"authority_binding\": null,\n    \"transformation\": \"score_credit_application\",\n    \"verification_method\": \"NONE\",\n    \"owner_id\": null,\n    \"attestation_status\": \"EXPIRED\",\n    \"algorithm_phase\": \"DEPRECATED\",\n    \"actor_role\": null,\n    \"pqc_status\": \"UNAVAILABLE\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url_mcp}}/api/evaluate",
+              "host": ["{{base_url_event}}"],
+              "path": ["api", "evaluate"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

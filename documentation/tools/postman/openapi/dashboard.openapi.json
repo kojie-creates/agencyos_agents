@@ -1,0 +1,1140 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Dashboard API",
+    "description": "Dashboard Python HTTP server. Port 7070. Serves SPA + REST data endpoints for governance UI, billing, metering, compliance, and event/PRISM proxying.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:7070",
+      "description": "Local development"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Auth & Setup",
+      "description": "Authentication, session management, initial setup"
+    },
+    {
+      "name": "Monitor",
+      "description": "Real-time governance monitoring and control plane"
+    },
+    {
+      "name": "Billing",
+      "description": "Stripe billing, subscriptions, invoices, add-ons"
+    },
+    {
+      "name": "Policy",
+      "description": "Policy map, register, equivalence, rule suggestions"
+    },
+    {
+      "name": "Organizations",
+      "description": "Org CRUD, API key rotation, demo/enforcement mode"
+    },
+    {
+      "name": "Users & Roles",
+      "description": "User management, role assignment, credentials"
+    },
+    {
+      "name": "Exceptions",
+      "description": "Exception authorization, resolution, analytics"
+    },
+    {
+      "name": "Kill Switch",
+      "description": "Kill switch activation/deactivation"
+    },
+    { "name": "Workflows", "description": "Workflow upload and assignment" },
+    {
+      "name": "event",
+      "description": "event upload, evaluate, pipeline, session management"
+    },
+    {
+      "name": "PRISM",
+      "description": "PRISM report generation, export, cross-mapping"
+    },
+    {
+      "name": "Compliance",
+      "description": "Framework catalog, decisions, enforcement, shadow mode, appeals"
+    },
+    {
+      "name": "Admissibility",
+      "description": "Admissibility status, denial aggregation, adversarial inputs"
+    },
+    {
+      "name": "Metering & Discovery",
+      "description": "Usage metering and discovery scanning"
+    },
+    { "name": "SSE", "description": "Server-sent events stream" },
+    {
+      "name": "Proxied",
+      "description": "Routes that proxy to backend services"
+    },
+    { "name": "SPA", "description": "Single-page application fallback" }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": ["SPA"],
+        "summary": "Serve index.html (SPA entry point)",
+        "responses": { "200": { "description": "HTML page" } }
+      }
+    },
+    "/api/setup/status": {
+      "get": {
+        "tags": ["Auth & Setup"],
+        "summary": "Check if system is set up",
+        "responses": { "200": { "description": "Setup status" } }
+      }
+    },
+    "/api/setup": {
+      "post": {
+        "tags": ["Auth & Setup"],
+        "summary": "Perform initial system setup",
+        "responses": { "200": { "description": "Setup complete" } }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": ["Auth & Setup"],
+        "summary": "Get current authenticated user",
+        "responses": { "200": { "description": "Current user" } }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": ["Auth & Setup"],
+        "summary": "Log in",
+        "responses": { "200": { "description": "Login success" } }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": ["Auth & Setup"],
+        "summary": "Log out",
+        "responses": { "200": { "description": "Logged out" } }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": ["Auth & Setup"],
+        "summary": "Refresh session token",
+        "responses": { "200": { "description": "Token refreshed" } }
+      }
+    },
+    "/api/monitor": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "Get monitor state",
+        "parameters": [
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Monitor state" } }
+      }
+    },
+    "/api/control-plane": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "Get control plane state",
+        "responses": { "200": { "description": "Control plane state" } }
+      }
+    },
+    "/api/submit": {
+      "post": {
+        "tags": ["Monitor"],
+        "summary": "Monitor submission",
+        "responses": { "200": { "description": "Submitted" } }
+      }
+    },
+    "/api/export": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "Export data",
+        "responses": { "200": { "description": "Exported data" } }
+      }
+    },
+    "/api/scope/status": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "Get scope status",
+        "responses": { "200": { "description": "Scope status" } }
+      }
+    },
+    "/api/override/audit": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "Get override audit log",
+        "responses": { "200": { "description": "Audit log" } }
+      }
+    },
+    "/api/rules/conflicts": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "Get rule conflicts",
+        "responses": { "200": { "description": "Rule conflicts" } }
+      }
+    },
+    "/api/plan": {
+      "post": {
+        "tags": ["Billing"],
+        "summary": "Set org plan tier (localhost-only)",
+        "responses": { "200": { "description": "Plan set" } }
+      }
+    },
+    "/api/checkout": {
+      "post": {
+        "tags": ["Billing"],
+        "summary": "Create Stripe checkout session",
+        "responses": { "200": { "description": "Checkout URL" } }
+      }
+    },
+    "/api/upgrade": {
+      "post": {
+        "tags": ["Billing"],
+        "summary": "Upgrade plan",
+        "responses": { "200": { "description": "Upgrade initiated" } }
+      }
+    },
+    "/api/billing-portal": {
+      "post": {
+        "tags": ["Billing"],
+        "summary": "Redirect to Stripe billing portal",
+        "responses": { "200": { "description": "Portal URL" } }
+      }
+    },
+    "/api/stripe-webhook": {
+      "post": {
+        "tags": ["Billing"],
+        "summary": "Stripe webhook receiver",
+        "responses": { "200": { "description": "Webhook acknowledged" } }
+      }
+    },
+    "/api/billing/subscription": {
+      "get": {
+        "tags": ["Billing"],
+        "summary": "Get billing subscription details",
+        "responses": { "200": { "description": "Subscription" } }
+      }
+    },
+    "/api/billing/invoices": {
+      "get": {
+        "tags": ["Billing"],
+        "summary": "List billing invoices",
+        "responses": { "200": { "description": "Invoice list" } }
+      }
+    },
+    "/api/billing/usage": {
+      "get": {
+        "tags": ["Billing"],
+        "summary": "Get billing usage data",
+        "responses": { "200": { "description": "Usage data" } }
+      }
+    },
+    "/api/billing/addon": {
+      "post": {
+        "tags": ["Billing"],
+        "summary": "Purchase add-on",
+        "responses": { "200": { "description": "Add-on purchased" } }
+      }
+    },
+    "/api/policy/map": {
+      "get": {
+        "tags": ["Policy"],
+        "summary": "Get policy map",
+        "responses": { "200": { "description": "Policy map" } }
+      },
+      "post": {
+        "tags": ["Policy"],
+        "summary": "Create policy binding",
+        "responses": { "200": { "description": "Binding created" } }
+      }
+    },
+    "/api/policy/map/{id}/supersede": {
+      "post": {
+        "tags": ["Policy"],
+        "summary": "Supersede policy binding",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Superseded" } }
+      }
+    },
+    "/api/policy/map/{id}/retire": {
+      "post": {
+        "tags": ["Policy"],
+        "summary": "Retire policy binding",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Retired" } }
+      }
+    },
+    "/api/policy/suggest-rule": {
+      "post": {
+        "tags": ["Policy"],
+        "summary": "Suggest a rule",
+        "responses": { "200": { "description": "Rule suggested" } }
+      }
+    },
+    "/api/policy/register": {
+      "get": {
+        "tags": ["Policy"],
+        "summary": "Get policy register",
+        "responses": { "200": { "description": "Policy register" } }
+      },
+      "post": {
+        "tags": ["Policy"],
+        "summary": "Register a rule",
+        "responses": { "200": { "description": "Rule registered" } }
+      }
+    },
+    "/api/policy/equivalence": {
+      "get": {
+        "tags": ["Policy"],
+        "summary": "Get policy equivalence mappings",
+        "responses": { "200": { "description": "Equivalence mappings" } }
+      }
+    },
+    "/api/organizations": {
+      "get": {
+        "tags": ["Organizations"],
+        "summary": "List organizations",
+        "responses": { "200": { "description": "Organization list" } }
+      },
+      "post": {
+        "tags": ["Organizations"],
+        "summary": "Create organization",
+        "responses": { "201": { "description": "Organization created" } }
+      }
+    },
+    "/api/organizations/{id}/rotate-key": {
+      "post": {
+        "tags": ["Organizations"],
+        "summary": "Rotate API key for organization",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Key rotated" } }
+      }
+    },
+    "/api/organizations/{id}/demo-mode": {
+      "post": {
+        "tags": ["Organizations"],
+        "summary": "Set demo mode for organization",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Demo mode toggled" } }
+      }
+    },
+    "/api/organizations/{id}/enforcement-mode": {
+      "post": {
+        "tags": ["Organizations"],
+        "summary": "Set enforcement mode for organization",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Enforcement mode toggled" } }
+      }
+    },
+    "/api/users": {
+      "get": {
+        "tags": ["Users & Roles"],
+        "summary": "List users",
+        "responses": { "200": { "description": "User list" } }
+      },
+      "post": {
+        "tags": ["Users & Roles"],
+        "summary": "Create user",
+        "responses": { "201": { "description": "User created" } }
+      }
+    },
+    "/api/users/{uid}": {
+      "delete": {
+        "tags": ["Users & Roles"],
+        "summary": "Hard-delete user",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "User deleted" } }
+      }
+    },
+    "/api/users/{id}/reset-credential": {
+      "post": {
+        "tags": ["Users & Roles"],
+        "summary": "Reset user credential",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Credential reset" } }
+      }
+    },
+    "/api/users/{id}/deactivate": {
+      "post": {
+        "tags": ["Users & Roles"],
+        "summary": "Deactivate user",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "User deactivated" } }
+      }
+    },
+    "/api/roles": {
+      "get": {
+        "tags": ["Users & Roles"],
+        "summary": "List roles",
+        "responses": { "200": { "description": "Role list" } }
+      }
+    },
+    "/api/roles/assign": {
+      "post": {
+        "tags": ["Users & Roles"],
+        "summary": "Assign role to user",
+        "responses": { "200": { "description": "Role assigned" } }
+      }
+    },
+    "/api/roles/unassign": {
+      "post": {
+        "tags": ["Users & Roles"],
+        "summary": "Unassign role from user",
+        "responses": { "200": { "description": "Role unassigned" } }
+      }
+    },
+    "/api/exceptions/active": {
+      "get": {
+        "tags": ["Exceptions"],
+        "summary": "Get active exceptions",
+        "responses": { "200": { "description": "Active exceptions" } }
+      }
+    },
+    "/api/exceptions/analytics": {
+      "get": {
+        "tags": ["Exceptions"],
+        "summary": "Get exception analytics",
+        "responses": { "200": { "description": "Exception analytics" } }
+      }
+    },
+    "/api/exceptions/authorize": {
+      "post": {
+        "tags": ["Exceptions"],
+        "summary": "Authorize exception",
+        "responses": { "200": { "description": "Exception authorized" } }
+      }
+    },
+    "/api/exceptions/resolve": {
+      "post": {
+        "tags": ["Exceptions"],
+        "summary": "Resolve exception",
+        "responses": { "200": { "description": "Exception resolved" } }
+      }
+    },
+    "/api/exceptions/revaluate": {
+      "post": {
+        "tags": ["Exceptions"],
+        "summary": "Re-evaluate exception",
+        "responses": { "200": { "description": "Exception re-evaluated" } }
+      }
+    },
+    "/api/kill-switch/status": {
+      "get": {
+        "tags": ["Kill Switch"],
+        "summary": "Kill switch status",
+        "responses": { "200": { "description": "Kill switch status" } }
+      }
+    },
+    "/api/kill-switch/events": {
+      "get": {
+        "tags": ["Kill Switch"],
+        "summary": "Kill switch event history",
+        "responses": { "200": { "description": "Kill switch events" } }
+      }
+    },
+    "/api/kill-switch/activate": {
+      "post": {
+        "tags": ["Kill Switch"],
+        "summary": "Activate kill switch",
+        "responses": { "200": { "description": "Kill switch activated" } }
+      }
+    },
+    "/api/kill-switch/deactivate": {
+      "post": {
+        "tags": ["Kill Switch"],
+        "summary": "Deactivate kill switch",
+        "responses": { "200": { "description": "Kill switch deactivated" } }
+      }
+    },
+    "/api/workflows/{name}/assign": {
+      "post": {
+        "tags": ["Workflows"],
+        "summary": "Assign workflow",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Workflow assigned" } }
+      }
+    },
+    "/api/workflows/{name}": {
+      "delete": {
+        "tags": ["Workflows"],
+        "summary": "Delete workflow baseline and subscription",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Workflow deleted" } }
+      }
+    },
+    "/api/workflow/upload": {
+      "post": {
+        "tags": ["Workflows"],
+        "summary": "Upload workflow",
+        "responses": { "200": { "description": "Workflow uploaded" } }
+      }
+    },
+    "/api/engagement/list": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "List engagements",
+        "responses": { "200": { "description": "Engagement list" } }
+      }
+    },
+    "/api/procedures": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "Get procedures",
+        "responses": { "200": { "description": "Procedures" } }
+      }
+    },
+    "/api/framework/validation": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "Get framework validation",
+        "responses": { "200": { "description": "Framework validation" } }
+      },
+      "post": {
+        "tags": ["Monitor"],
+        "summary": "Validate framework",
+        "responses": { "200": { "description": "Framework validated" } }
+      }
+    },
+    "/api/framework/validation/{id}/state": {
+      "post": {
+        "tags": ["Monitor"],
+        "summary": "Update framework validation state",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Validation state updated" } }
+      }
+    },
+    "/api/contracts": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "Get contracts",
+        "responses": { "200": { "description": "Contracts" } }
+      }
+    },
+    "/api/interpretations": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "Get interpretations",
+        "responses": { "200": { "description": "Interpretations" } }
+      }
+    },
+    "/api/interpretations/disputes": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "Get interpretation disputes",
+        "responses": { "200": { "description": "Disputes" } }
+      }
+    },
+    "/api/engagements": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "Get engagements",
+        "responses": { "200": { "description": "Engagements" } }
+      }
+    },
+    "/api/shadow/decisions": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "Get shadow AI decisions",
+        "responses": { "200": { "description": "Shadow decisions" } }
+      }
+    },
+    "/api/pipeline/event-to-prism/status/{job_id}": {
+      "get": {
+        "tags": ["event"],
+        "summary": "Get event-to-PRISM pipeline job status",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Pipeline status" } }
+      }
+    },
+    "/api/pipeline/event-to-prism/submit": {
+      "post": {
+        "tags": ["event"],
+        "summary": "Submit event-to-PRISM pipeline job",
+        "responses": { "200": { "description": "Pipeline submitted" } }
+      }
+    },
+    "/api/event/evaluate": {
+      "post": {
+        "tags": ["event"],
+        "summary": "Evaluate event",
+        "responses": { "200": { "description": "event evaluated" } }
+      }
+    },
+    "/api/event/sessions": {
+      "get": {
+        "tags": ["event"],
+        "summary": "List event sessions (proxied to FastAPI)",
+        "responses": { "200": { "description": "event sessions" } }
+      }
+    },
+    "/api/event/sessions/{session_id}": {
+      "get": {
+        "tags": ["Proxied"],
+        "summary": "Proxy event session detail to FastAPI :8001",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Session detail (proxied)" } }
+      },
+      "delete": {
+        "tags": ["Proxied"],
+        "summary": "Proxy event session delete to FastAPI",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "204": { "description": "Deleted (proxied)" } }
+      }
+    },
+    "/api/event/sessions/{id}/submit": {
+      "post": {
+        "tags": ["event"],
+        "summary": "Auth-gate and proxy session submit to runtime",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Submitted (proxied)" } }
+      }
+    },
+    "/api/event/upload": {
+      "post": {
+        "tags": ["Proxied"],
+        "summary": "Proxy event upload to FastAPI :8010",
+        "responses": { "200": { "description": "Upload proxied" } }
+      },
+      "get": {
+        "tags": ["Proxied"],
+        "summary": "Proxy event sessions list to FastAPI",
+        "responses": { "200": { "description": "Sessions list (proxied)" } }
+      }
+    },
+    "/api/event/upload/confirm": {
+      "post": {
+        "tags": ["Proxied"],
+        "summary": "Proxy event upload confirm to FastAPI :8010",
+        "responses": { "200": { "description": "Confirm proxied" } }
+      }
+    },
+    "/api/event/upload/discard": {
+      "post": {
+        "tags": ["Proxied"],
+        "summary": "Proxy event upload discard to FastAPI :8010",
+        "responses": { "200": { "description": "Discard proxied" } }
+      }
+    },
+    "/api/event/dsi": {
+      "post": {
+        "tags": ["Proxied"],
+        "summary": "Proxy DSI request to event API :8001",
+        "responses": { "200": { "description": "DSI proxied" } }
+      }
+    },
+    "/api/prism/report": {
+      "get": {
+        "tags": ["PRISM"],
+        "summary": "List PRISM reports",
+        "responses": { "200": { "description": "PRISM report list" } }
+      }
+    },
+    "/api/prism/report/{system_id}/history": {
+      "get": {
+        "tags": ["PRISM"],
+        "summary": "Get PRISM report history for system",
+        "parameters": [
+          {
+            "name": "system_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Report history" } }
+      }
+    },
+    "/api/prism/report/{assessment_id}": {
+      "get": {
+        "tags": ["PRISM"],
+        "summary": "Get PRISM report detail",
+        "parameters": [
+          {
+            "name": "assessment_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Report detail" } }
+      }
+    },
+    "/api/prism/cross-mapping": {
+      "get": {
+        "tags": ["PRISM"],
+        "summary": "Get cross-framework mappings",
+        "responses": { "200": { "description": "Cross-mappings" } }
+      }
+    },
+    "/api/prism/reports": {
+      "post": {
+        "tags": ["Proxied"],
+        "summary": "Proxy PRISM report creation to :8000",
+        "responses": { "201": { "description": "Report created (proxied)" } }
+      }
+    },
+    "/api/prism/reports/...": {
+      "get": {
+        "tags": ["Proxied"],
+        "summary": "Proxy PRISM v2 GET to backend",
+        "responses": { "200": { "description": "PRISM v2 data (proxied)" } }
+      }
+    },
+    "/api/prism/reports/{id}/narrative": {
+      "post": {
+        "tags": ["PRISM"],
+        "summary": "Generate narrative for PRISM report",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Narrative generated" } }
+      }
+    },
+    "/api/prism/reports/{id}/export": {
+      "post": {
+        "tags": ["Proxied"],
+        "summary": "Proxy PRISM report export to :8000",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Export proxied" } }
+      }
+    },
+    "/api/v1/authority/rules": {
+      "post": {
+        "tags": ["Proxied"],
+        "summary": "Proxy authority rule injection to :8000",
+        "responses": { "201": { "description": "Rule injected (proxied)" } }
+      }
+    },
+    "/api/v1/contestations": {
+      "post": {
+        "tags": ["Proxied"],
+        "summary": "Proxy contestation filing to :8000",
+        "responses": {
+          "201": { "description": "Contestation filed (proxied)" }
+        }
+      }
+    },
+    "/api/v1/contestations/{id}": {
+      "get": {
+        "tags": ["Proxied"],
+        "summary": "Proxy contestation detail to :8000",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Contestation detail (proxied)" }
+        }
+      }
+    },
+    "/api/prequal/sessions": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "List prequal sessions",
+        "responses": { "200": { "description": "Prequal sessions" } }
+      },
+      "post": {
+        "tags": ["Proxied"],
+        "summary": "Proxy create prequal session to :8010",
+        "responses": {
+          "201": { "description": "Prequal session created (proxied)" }
+        }
+      }
+    },
+    "/api/prequal/sessions/{ref}": {
+      "get": {
+        "tags": ["Proxied"],
+        "summary": "Proxy prequal session detail to :8010",
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Session detail (proxied)" } }
+      }
+    },
+    "/api/access-log": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "Get access log",
+        "responses": { "200": { "description": "Access log" } }
+      }
+    },
+    "/api/compliance/frameworks": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Get compliance frameworks",
+        "responses": { "200": { "description": "Compliance frameworks" } }
+      }
+    },
+    "/api/compliance/decisions/{id}": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Get compliance decision detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Decision detail" } }
+      }
+    },
+    "/api/compliance/decisions": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "List compliance decisions",
+        "responses": { "200": { "description": "Decision list" } }
+      }
+    },
+    "/api/compliance/tenants": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Get compliance tenants",
+        "responses": { "200": { "description": "Tenants" } }
+      }
+    },
+    "/api/compliance/live/{tenant_id}": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Get live compliance for tenant",
+        "parameters": [
+          {
+            "name": "tenant_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Live compliance" } }
+      }
+    },
+    "/api/compliance/enforcement/status": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Get enforcement status",
+        "responses": { "200": { "description": "Enforcement status" } }
+      }
+    },
+    "/api/compliance/enforcement/decisions": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Get enforcement decisions",
+        "responses": { "200": { "description": "Enforcement decisions" } }
+      }
+    },
+    "/api/compliance/shadow-mode": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Get shadow mode status",
+        "responses": { "200": { "description": "Shadow mode" } }
+      }
+    },
+    "/api/compliance/exceptions": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Get exception registry",
+        "responses": { "200": { "description": "Exception registry" } }
+      }
+    },
+    "/api/compliance/appeals": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Get appeal registry",
+        "responses": { "200": { "description": "Appeal registry" } }
+      }
+    },
+    "/api/compliance/criticality-queue": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Get criticality queue",
+        "responses": { "200": { "description": "Criticality queue" } }
+      }
+    },
+    "/api/compliance/waves": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Get wave orchestrator state",
+        "responses": { "200": { "description": "Wave orchestrator" } }
+      }
+    },
+    "/api/compliance/escalations": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Get escalation contracts",
+        "responses": { "200": { "description": "Escalation contracts" } }
+      }
+    },
+    "/api/compliance/violation-map": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Get violation map",
+        "responses": { "200": { "description": "Violation map" } }
+      }
+    },
+    "/api/admissibility/status": {
+      "get": {
+        "tags": ["Admissibility"],
+        "summary": "Get admissibility status",
+        "responses": { "200": { "description": "Admissibility status" } }
+      }
+    },
+    "/api/admissibility/denials/aggregated": {
+      "get": {
+        "tags": ["Admissibility"],
+        "summary": "Get denial aggregation",
+        "responses": { "200": { "description": "Denial aggregation" } }
+      }
+    },
+    "/api/admissibility/adversarial": {
+      "get": {
+        "tags": ["Admissibility"],
+        "summary": "Get adversarial inputs",
+        "responses": { "200": { "description": "Adversarial inputs" } }
+      }
+    },
+    "/api/admissibility/external-actions": {
+      "get": {
+        "tags": ["Admissibility"],
+        "summary": "Get external actions",
+        "responses": { "200": { "description": "External actions" } }
+      }
+    },
+    "/api/admissibility/external-actions/holds": {
+      "get": {
+        "tags": ["Admissibility"],
+        "summary": "Get external action holds",
+        "responses": { "200": { "description": "Holds" } }
+      }
+    },
+    "/api/admissibility/queue": {
+      "get": {
+        "tags": ["Admissibility"],
+        "summary": "Get admissibility queue",
+        "responses": { "200": { "description": "Queue" } }
+      }
+    },
+    "/api/admissibility/proofs": {
+      "get": {
+        "tags": ["Admissibility"],
+        "summary": "Get proof emitter",
+        "responses": { "200": { "description": "Proofs" } }
+      }
+    },
+    "/api/admissibility/caps": {
+      "get": {
+        "tags": ["Admissibility"],
+        "summary": "Get cap enforcement",
+        "responses": { "200": { "description": "Caps" } }
+      }
+    },
+    "/api/admissibility/execution-boundary": {
+      "get": {
+        "tags": ["Admissibility"],
+        "summary": "Get execution boundary",
+        "responses": { "200": { "description": "Execution boundary" } }
+      }
+    },
+    "/api/metering/usage": {
+      "get": {
+        "tags": ["Metering & Discovery"],
+        "summary": "Get usage metering data",
+        "responses": { "200": { "description": "Usage data" } }
+      }
+    },
+    "/api/metering/usage/trends": {
+      "get": {
+        "tags": ["Metering & Discovery"],
+        "summary": "Get usage trends",
+        "responses": { "200": { "description": "Usage trends" } }
+      }
+    },
+    "/api/metering/usage/orgs": {
+      "get": {
+        "tags": ["Metering & Discovery"],
+        "summary": "Get usage by organization",
+        "responses": { "200": { "description": "Usage by org" } }
+      }
+    },
+    "/api/discovery/last": {
+      "get": {
+        "tags": ["Metering & Discovery"],
+        "summary": "Last discovery scan",
+        "responses": { "200": { "description": "Last scan" } }
+      }
+    },
+    "/api/discovery/scan": {
+      "post": {
+        "tags": ["Metering & Discovery"],
+        "summary": "Trigger discovery scan",
+        "responses": { "200": { "description": "Scan triggered" } }
+      }
+    },
+    "/api/events/sse": {
+      "get": {
+        "tags": ["SSE"],
+        "summary": "SSE event stream (Server-Sent Events)",
+        "responses": {
+          "200": {
+            "description": "SSE stream",
+            "content": {
+              "text/event-stream": { "schema": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cbom": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Export Compliance Bill of Materials (CBOM)",
+        "responses": { "200": { "description": "CBOM export" } }
+      }
+    },
+    "/api/v1/compliance/catalog": {
+      "get": {
+        "tags": ["Compliance"],
+        "summary": "Get compliance framework catalog",
+        "responses": { "200": { "description": "Framework catalog" } }
+      }
+    },
+    "/api/rules": {
+      "get": {
+        "tags": ["Monitor"],
+        "summary": "List rules",
+        "responses": { "200": { "description": "Rule list" } }
+      }
+    }
+  }
+}

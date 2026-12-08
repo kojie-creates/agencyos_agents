@@ -1,0 +1,3082 @@
+{
+  "info": {
+    "name": "AGENCYOS Dashboard (7070)",
+    "description": "Auto-extracted from dashboard/server.py BaseHTTPRequestHandler dispatch chain. Paths served directly by port 7070. Auth: Authorization: Bearer {{session_token}} for routes behind /api/auth/*. Auto-generated -- bodies marked TODO where not obvious.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Access Log",
+      "item": [
+        {
+          "name": "Api Access Log",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/access-log",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "access-log"]
+            },
+            "description": "Route: GET /api/access-log"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admissibility",
+      "item": [
+        {
+          "name": "Api Admissibility Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/admissibility/status",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "admissibility", "status"]
+            },
+            "description": "Route: GET /api/admissibility/status"
+          }
+        },
+        {
+          "name": "Api Admissibility Denials Aggregated",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/admissibility/denials/aggregated",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "admissibility", "denials", "aggregated"]
+            },
+            "description": "Route: GET /api/admissibility/denials/aggregated"
+          }
+        },
+        {
+          "name": "Api Admissibility Adversarial",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/admissibility/adversarial",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "admissibility", "adversarial"]
+            },
+            "description": "Route: GET /api/admissibility/adversarial"
+          }
+        },
+        {
+          "name": "Api Admissibility External Actions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/admissibility/external-actions",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "admissibility", "external-actions"]
+            },
+            "description": "Route: GET /api/admissibility/external-actions"
+          }
+        },
+        {
+          "name": "Api Admissibility External Actions Holds",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/admissibility/external-actions/holds",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "admissibility", "external-actions", "holds"]
+            },
+            "description": "Route: GET /api/admissibility/external-actions/holds"
+          }
+        },
+        {
+          "name": "Api Admissibility Queue",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/admissibility/queue",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "admissibility", "queue"]
+            },
+            "description": "Route: GET /api/admissibility/queue"
+          }
+        },
+        {
+          "name": "Api Admissibility Proofs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/admissibility/proofs",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "admissibility", "proofs"]
+            },
+            "description": "Route: GET /api/admissibility/proofs"
+          }
+        },
+        {
+          "name": "Api Admissibility Caps",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/admissibility/caps",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "admissibility", "caps"]
+            },
+            "description": "Route: GET /api/admissibility/caps"
+          }
+        },
+        {
+          "name": "Api Admissibility Execution Boundary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/admissibility/execution-boundary",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "admissibility", "execution-boundary"]
+            },
+            "description": "Route: GET /api/admissibility/execution-boundary"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Api Auth Me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/auth/me",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "auth", "me"]
+            },
+            "description": "Route: GET /api/auth/me"
+          }
+        },
+        {
+          "name": "Api Auth Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/auth/login",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Route: POST /api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Auth Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/auth/logout",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "auth", "logout"]
+            },
+            "description": "Route: POST /api/auth/logout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Auth Refresh",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/auth/refresh",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "auth", "refresh"]
+            },
+            "description": "Route: POST /api/auth/refresh",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Billing",
+      "item": [
+        {
+          "name": "Api Billing Subscription",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/billing/subscription",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "billing", "subscription"]
+            },
+            "description": "Route: GET /api/billing/subscription"
+          }
+        },
+        {
+          "name": "Api Billing Invoices",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/billing/invoices",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "billing", "invoices"]
+            },
+            "description": "Route: GET /api/billing/invoices"
+          }
+        },
+        {
+          "name": "Api Billing Usage",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/billing/usage",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "billing", "usage"]
+            },
+            "description": "Route: GET /api/billing/usage"
+          }
+        },
+        {
+          "name": "Api Billing Addon",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/billing/addon",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "billing", "addon"]
+            },
+            "description": "Route: POST /api/billing/addon",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Billing Portal",
+      "item": [
+        {
+          "name": "Api Billing Portal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/billing-portal",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "billing-portal"]
+            },
+            "description": "Route: POST /api/billing-portal",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Checkout",
+      "item": [
+        {
+          "name": "Api Checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/checkout",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "checkout"]
+            },
+            "description": "Route: POST /api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Compliance",
+      "item": [
+        {
+          "name": "Api Compliance Frameworks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/compliance/frameworks",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "compliance", "frameworks"]
+            },
+            "description": "Route: GET /api/compliance/frameworks"
+          }
+        },
+        {
+          "name": "Api Compliance Decisions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/compliance/decisions/{{id}}",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "compliance", "decisions", "{{id}}"]
+            },
+            "description": "Route: GET /api/compliance/decisions/{{id}}"
+          }
+        },
+        {
+          "name": "Api Compliance Decisions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/compliance/decisions",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "compliance", "decisions"]
+            },
+            "description": "Route: GET /api/compliance/decisions"
+          }
+        },
+        {
+          "name": "Api Compliance Tenants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/compliance/tenants",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "compliance", "tenants"]
+            },
+            "description": "Route: GET /api/compliance/tenants"
+          }
+        },
+        {
+          "name": "Api Compliance Live",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/compliance/live/{{tenant_id}}",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "compliance", "live", "{{tenant_id}}"]
+            },
+            "description": "Route: GET /api/compliance/live/{{tenant_id}}"
+          }
+        },
+        {
+          "name": "Api Compliance Enforcement Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/compliance/enforcement/status",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "compliance", "enforcement", "status"]
+            },
+            "description": "Route: GET /api/compliance/enforcement/status"
+          }
+        },
+        {
+          "name": "Api Compliance Enforcement Decisions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/compliance/enforcement/decisions",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "compliance", "enforcement", "decisions"]
+            },
+            "description": "Route: GET /api/compliance/enforcement/decisions"
+          }
+        },
+        {
+          "name": "Api Compliance Shadow Mode",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/compliance/shadow-mode",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "compliance", "shadow-mode"]
+            },
+            "description": "Route: GET /api/compliance/shadow-mode"
+          }
+        },
+        {
+          "name": "Api Compliance Exceptions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/compliance/exceptions",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "compliance", "exceptions"]
+            },
+            "description": "Route: GET /api/compliance/exceptions"
+          }
+        },
+        {
+          "name": "Api Compliance Appeals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/compliance/appeals",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "compliance", "appeals"]
+            },
+            "description": "Route: GET /api/compliance/appeals"
+          }
+        },
+        {
+          "name": "Api Compliance Criticality Queue",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/compliance/criticality-queue",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "compliance", "criticality-queue"]
+            },
+            "description": "Route: GET /api/compliance/criticality-queue"
+          }
+        },
+        {
+          "name": "Api Compliance Waves",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/compliance/waves",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "compliance", "waves"]
+            },
+            "description": "Route: GET /api/compliance/waves"
+          }
+        },
+        {
+          "name": "Api Compliance Escalations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/compliance/escalations",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "compliance", "escalations"]
+            },
+            "description": "Route: GET /api/compliance/escalations"
+          }
+        },
+        {
+          "name": "Api Compliance Violation Map",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/compliance/violation-map",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "compliance", "violation-map"]
+            },
+            "description": "Route: GET /api/compliance/violation-map"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contracts",
+      "item": [
+        {
+          "name": "Api Contracts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/contracts",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "contracts"]
+            },
+            "description": "Route: GET /api/contracts"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Control Plane",
+      "item": [
+        {
+          "name": "Api Control Plane",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/control-plane",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "control-plane"]
+            },
+            "description": "Route: GET /api/control-plane"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Discovery",
+      "item": [
+        {
+          "name": "Api Discovery Last",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/discovery/last",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "discovery", "last"]
+            },
+            "description": "Route: GET /api/discovery/last"
+          }
+        },
+        {
+          "name": "Api Discovery Scan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/discovery/scan",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "discovery", "scan"]
+            },
+            "description": "Route: POST /api/discovery/scan",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Engagement",
+      "item": [
+        {
+          "name": "Api Engagement List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/engagement/list",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "engagement", "list"]
+            },
+            "description": "Route: GET /api/engagement/list"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Engagements",
+      "item": [
+        {
+          "name": "Api Engagements",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/engagements",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "engagements"]
+            },
+            "description": "Route: GET /api/engagements"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Api Events Sse",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/events/sse",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "events", "sse"]
+            },
+            "description": "Route: GET /api/events/sse"
+          }
+        }
+      ]
+    },
+    {
+      "name": "event",
+      "item": [
+        {
+          "name": "Api event Sessions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/event/sessions",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "event", "sessions"]
+            },
+            "description": "Route: GET /api/event/sessions"
+          }
+        },
+        {
+          "name": "Api event Sessions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/event/sessions/{{session_id}}",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "event", "sessions", "{{session_id}}"]
+            },
+            "description": "Route: GET /api/event/sessions/{{session_id}}"
+          }
+        },
+        {
+          "name": "Api event Sessions",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/event/sessions/{{session_id}}",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "event", "sessions", "{{session_id}}"]
+            },
+            "description": "Route: DELETE /api/event/sessions/{{session_id}}"
+          }
+        },
+        {
+          "name": "Api event Evaluate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/event/evaluate",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "event", "evaluate"]
+            },
+            "description": "Route: POST /api/event/evaluate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api event Upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/event/upload",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "event", "upload"]
+            },
+            "description": "Route: POST /api/event/upload",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api event Upload Confirm",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/event/upload/confirm",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "event", "upload", "confirm"]
+            },
+            "description": "Route: POST /api/event/upload/confirm",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api event Upload Discard",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/event/upload/discard",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "event", "upload", "discard"]
+            },
+            "description": "Route: POST /api/event/upload/discard",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api event Dsi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/event/dsi",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "event", "dsi"]
+            },
+            "description": "Route: POST /api/event/dsi",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api event Sessions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/event/sessions/{{session_id}}",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "event", "sessions", "{{session_id}}"]
+            },
+            "description": "Route: POST /api/event/sessions/{{session_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exceptions",
+      "item": [
+        {
+          "name": "Api Exceptions Active",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/exceptions/active",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "exceptions", "active"]
+            },
+            "description": "Route: GET /api/exceptions/active"
+          }
+        },
+        {
+          "name": "Api Exceptions Analytics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/exceptions/analytics",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "exceptions", "analytics"]
+            },
+            "description": "Route: GET /api/exceptions/analytics"
+          }
+        },
+        {
+          "name": "Api Exceptions Authorize",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/exceptions/authorize",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "exceptions", "authorize"]
+            },
+            "description": "Route: POST /api/exceptions/authorize",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Exceptions Resolve",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/exceptions/resolve",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "exceptions", "resolve"]
+            },
+            "description": "Route: POST /api/exceptions/resolve",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Exceptions Revaluate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/exceptions/revaluate",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "exceptions", "revaluate"]
+            },
+            "description": "Route: POST /api/exceptions/revaluate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Export",
+      "item": [
+        {
+          "name": "Api Export",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/export",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "export"]
+            },
+            "description": "Route: GET /api/export"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Framework",
+      "item": [
+        {
+          "name": "Api Framework Validation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/framework/validation",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "framework", "validation"]
+            },
+            "description": "Route: GET /api/framework/validation"
+          }
+        },
+        {
+          "name": "Api Framework Validation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/framework/validation",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "framework", "validation"]
+            },
+            "description": "Route: POST /api/framework/validation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Framework Validation State",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/framework/validation/{{validation_id}}/state",
+              "host": ["{{base_url_dashboard}}"],
+              "path": [
+                "api",
+                "framework",
+                "validation",
+                "{{validation_id}}",
+                "state"
+              ]
+            },
+            "description": "Route: POST /api/framework/validation/{{validation_id}}/state",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Interpretations",
+      "item": [
+        {
+          "name": "Api Interpretations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/interpretations",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "interpretations"]
+            },
+            "description": "Route: GET /api/interpretations"
+          }
+        },
+        {
+          "name": "Api Interpretations Disputes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/interpretations/disputes",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "interpretations", "disputes"]
+            },
+            "description": "Route: GET /api/interpretations/disputes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kill Switch",
+      "item": [
+        {
+          "name": "Api Kill Switch Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/kill-switch/status",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "kill-switch", "status"]
+            },
+            "description": "Route: GET /api/kill-switch/status"
+          }
+        },
+        {
+          "name": "Api Kill Switch Events",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/kill-switch/events",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "kill-switch", "events"]
+            },
+            "description": "Route: GET /api/kill-switch/events"
+          }
+        },
+        {
+          "name": "Api Kill Switch Activate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/kill-switch/activate",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "kill-switch", "activate"]
+            },
+            "description": "Route: POST /api/kill-switch/activate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Kill Switch Deactivate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/kill-switch/deactivate",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "kill-switch", "deactivate"]
+            },
+            "description": "Route: POST /api/kill-switch/deactivate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Metering",
+      "item": [
+        {
+          "name": "Api Metering Usage",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/metering/usage",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "metering", "usage"]
+            },
+            "description": "Route: GET /api/metering/usage"
+          }
+        },
+        {
+          "name": "Api Metering Usage Trends",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/metering/usage/trends",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "metering", "usage", "trends"]
+            },
+            "description": "Route: GET /api/metering/usage/trends"
+          }
+        },
+        {
+          "name": "Api Metering Usage Orgs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/metering/usage/orgs",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "metering", "usage", "orgs"]
+            },
+            "description": "Route: GET /api/metering/usage/orgs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Monitor",
+      "item": [
+        {
+          "name": "Api Monitor",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/monitor",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "monitor"]
+            },
+            "description": "Route: GET /api/monitor"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Organizations",
+      "item": [
+        {
+          "name": "Api Organizations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/organizations",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "organizations"]
+            },
+            "description": "Route: GET /api/organizations"
+          }
+        },
+        {
+          "name": "Api Organizations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/organizations",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "organizations"]
+            },
+            "description": "Route: POST /api/organizations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Organizations Rotate Key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/organizations/{{org_id}}/rotate-key",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "organizations", "{{org_id}}", "rotate-key"]
+            },
+            "description": "Route: POST /api/organizations/{{org_id}}/rotate-key",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Organizations Demo Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/organizations/{{org_id}}/demo-mode",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "organizations", "{{org_id}}", "demo-mode"]
+            },
+            "description": "Route: POST /api/organizations/{{org_id}}/demo-mode",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Organizations Enforcement Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/organizations/{{org_id}}/enforcement-mode",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "organizations", "{{org_id}}", "enforcement-mode"]
+            },
+            "description": "Route: POST /api/organizations/{{org_id}}/enforcement-mode",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Override",
+      "item": [
+        {
+          "name": "Api Override Audit",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/override/audit",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "override", "audit"]
+            },
+            "description": "Route: GET /api/override/audit"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pipeline",
+      "item": [
+        {
+          "name": "Api Pipeline event To Prism Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/pipeline/event-to-prism/status/{{job_id}}",
+              "host": ["{{base_url_dashboard}}"],
+              "path": [
+                "api",
+                "pipeline",
+                "event-to-prism",
+                "status",
+                "{{job_id}}"
+              ]
+            },
+            "description": "Route: GET /api/pipeline/event-to-prism/status/{{job_id}}"
+          }
+        },
+        {
+          "name": "Api Pipeline event To Prism Submit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/pipeline/event-to-prism/submit",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "pipeline", "event-to-prism", "submit"]
+            },
+            "description": "Route: POST /api/pipeline/event-to-prism/submit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Plan",
+      "item": [
+        {
+          "name": "Api Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/plan",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "plan"]
+            },
+            "description": "Route: POST /api/plan",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Policy",
+      "item": [
+        {
+          "name": "Api Policy Map",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/policy/map",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "policy", "map"]
+            },
+            "description": "Route: GET /api/policy/map"
+          }
+        },
+        {
+          "name": "Api Policy Register",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/policy/register",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "policy", "register"]
+            },
+            "description": "Route: GET /api/policy/register"
+          }
+        },
+        {
+          "name": "Api Policy Equivalence",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/policy/equivalence",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "policy", "equivalence"]
+            },
+            "description": "Route: GET /api/policy/equivalence"
+          }
+        },
+        {
+          "name": "Api Policy Map",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/policy/map",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "policy", "map"]
+            },
+            "description": "Route: POST /api/policy/map",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Policy Suggest Rule",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/policy/suggest-rule",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "policy", "suggest-rule"]
+            },
+            "description": "Route: POST /api/policy/suggest-rule",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Policy Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/policy/register",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "policy", "register"]
+            },
+            "description": "Route: POST /api/policy/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Policy Map Supersede",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/policy/map/{{binding_id}}/supersede",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "policy", "map", "{{binding_id}}", "supersede"]
+            },
+            "description": "Route: POST /api/policy/map/{{binding_id}}/supersede",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Policy Map Retire",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/policy/map/{{binding_id}}/retire",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "policy", "map", "{{binding_id}}", "retire"]
+            },
+            "description": "Route: POST /api/policy/map/{{binding_id}}/retire",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prequal",
+      "item": [
+        {
+          "name": "Api Prequal Sessions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/prequal/sessions",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "prequal", "sessions"]
+            },
+            "description": "Route: GET /api/prequal/sessions"
+          }
+        },
+        {
+          "name": "Api Prequal Sessions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/prequal/sessions/{{ref}}",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "prequal", "sessions", "{{ref}}"]
+            },
+            "description": "Route: GET /api/prequal/sessions/{{ref}}"
+          }
+        },
+        {
+          "name": "Api Prequal Sessions",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/prequal/sessions/{{ref}}",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "prequal", "sessions", "{{ref}}"]
+            },
+            "description": "Route: PATCH /api/prequal/sessions/{{ref}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Prequal Sessions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/prequal/sessions",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "prequal", "sessions"]
+            },
+            "description": "Route: POST /api/prequal/sessions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prism",
+      "item": [
+        {
+          "name": "Api Prism Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/prism/report",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "prism", "report"]
+            },
+            "description": "Route: GET /api/prism/report"
+          }
+        },
+        {
+          "name": "Api Prism Report History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/prism/report/{{assessment_id}}/history",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "prism", "report", "{{assessment_id}}", "history"]
+            },
+            "description": "Route: GET /api/prism/report/{{assessment_id}}/history"
+          }
+        },
+        {
+          "name": "Api Prism Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/prism/report/{{assessment_id}}",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "prism", "report", "{{assessment_id}}"]
+            },
+            "description": "Route: GET /api/prism/report/{{assessment_id}}"
+          }
+        },
+        {
+          "name": "Api Prism Cross Mapping",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/prism/cross-mapping",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "prism", "cross-mapping"]
+            },
+            "description": "Route: GET /api/prism/cross-mapping"
+          }
+        },
+        {
+          "name": "Api Prism Reports",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/prism/reports/{{id}}",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "prism", "reports", "{{id}}"]
+            },
+            "description": "Route: GET /api/prism/reports/{{id}}"
+          }
+        },
+        {
+          "name": "Api Prism Reports",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/prism/reports",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "prism", "reports"]
+            },
+            "description": "Route: POST /api/prism/reports",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Prism Reports Narrative",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/prism/reports/{{id}}/narrative",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "prism", "reports", "{{id}}", "narrative"]
+            },
+            "description": "Route: POST /api/prism/reports/{{id}}/narrative",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Prism Reports Export",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/prism/reports/{{id}}/export",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "prism", "reports", "{{id}}", "export"]
+            },
+            "description": "Route: POST /api/prism/reports/{{id}}/export",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Procedures",
+      "item": [
+        {
+          "name": "Api Procedures",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/procedures",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "procedures"]
+            },
+            "description": "Route: GET /api/procedures"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Roles",
+      "item": [
+        {
+          "name": "Api Roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/roles",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "roles"]
+            },
+            "description": "Route: GET /api/roles"
+          }
+        },
+        {
+          "name": "Api Roles Assign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/roles/assign",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "roles", "assign"]
+            },
+            "description": "Route: POST /api/roles/assign",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Roles Unassign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/roles/unassign",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "roles", "unassign"]
+            },
+            "description": "Route: POST /api/roles/unassign",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rules",
+      "item": [
+        {
+          "name": "Api Rules Conflicts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/rules/conflicts",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "rules", "conflicts"]
+            },
+            "description": "Route: GET /api/rules/conflicts"
+          }
+        },
+        {
+          "name": "Api Rules",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/rules",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "rules"]
+            },
+            "description": "Route: GET /api/rules"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scope",
+      "item": [
+        {
+          "name": "Api Scope Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/scope/status",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "scope", "status"]
+            },
+            "description": "Route: GET /api/scope/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Setup",
+      "item": [
+        {
+          "name": "Api Setup Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/setup/status",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "setup", "status"]
+            },
+            "description": "Route: GET /api/setup/status"
+          }
+        },
+        {
+          "name": "Api Setup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/setup",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "setup"]
+            },
+            "description": "Route: POST /api/setup",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shadow",
+      "item": [
+        {
+          "name": "Api Shadow Decisions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/shadow/decisions",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "shadow", "decisions"]
+            },
+            "description": "Route: GET /api/shadow/decisions"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stripe Webhook",
+      "item": [
+        {
+          "name": "Api Stripe Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/stripe-webhook",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "stripe-webhook"]
+            },
+            "description": "Route: POST /api/stripe-webhook",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Submit",
+      "item": [
+        {
+          "name": "Api Submit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/submit",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "submit"]
+            },
+            "description": "Route: POST /api/submit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Upgrade",
+      "item": [
+        {
+          "name": "Api Upgrade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/upgrade",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "upgrade"]
+            },
+            "description": "Route: POST /api/upgrade",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Api Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/users",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "users"]
+            },
+            "description": "Route: GET /api/users"
+          }
+        },
+        {
+          "name": "Api Users",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/users/{{uid}}",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "users", "{{uid}}"]
+            },
+            "description": "Route: PATCH /api/users/{{uid}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Users",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/users/{{uid}}",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "users", "{{uid}}"]
+            },
+            "description": "Route: DELETE /api/users/{{uid}}"
+          }
+        },
+        {
+          "name": "Api Users",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/users",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "users"]
+            },
+            "description": "Route: POST /api/users",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Users Reset Credential",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/users/{{uid}}/reset-credential",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "users", "{{uid}}", "reset-credential"]
+            },
+            "description": "Route: POST /api/users/{{uid}}/reset-credential",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api Users Deactivate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/users/{{uid}}/deactivate",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "users", "{{uid}}", "deactivate"]
+            },
+            "description": "Route: POST /api/users/{{uid}}/deactivate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "V1",
+      "item": [
+        {
+          "name": "Api V1 Cbom",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/v1/cbom",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "v1", "cbom"]
+            },
+            "description": "Route: GET /api/v1/cbom"
+          }
+        },
+        {
+          "name": "Api V1 Compliance Catalog",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/v1/compliance/catalog",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "v1", "compliance", "catalog"]
+            },
+            "description": "Route: GET /api/v1/compliance/catalog"
+          }
+        },
+        {
+          "name": "Api V1 Contestations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/v1/contestations/{{id}}",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "v1", "contestations", "{{id}}"]
+            },
+            "description": "Route: GET /api/v1/contestations/{{id}}"
+          }
+        },
+        {
+          "name": "Api V1 Authority Rules",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/v1/authority/rules",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "v1", "authority", "rules"]
+            },
+            "description": "Route: POST /api/v1/authority/rules",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Api V1 Contestations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/v1/contestations",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "v1", "contestations"]
+            },
+            "description": "Route: POST /api/v1/contestations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Workflow",
+      "item": [
+        {
+          "name": "Api Workflow Upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/workflow/upload",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "workflow", "upload"]
+            },
+            "description": "Route: POST /api/workflow/upload",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Workflows",
+      "item": [
+        {
+          "name": "Api Workflows",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/workflows/{{name}}",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "workflows", "{{name}}"]
+            },
+            "description": "Route: DELETE /api/workflows/{{name}}"
+          }
+        },
+        {
+          "name": "Api Workflows Assign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{session_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url_dashboard}}/api/workflows/{{name}}/assign",
+              "host": ["{{base_url_dashboard}}"],
+              "path": ["api", "workflows", "{{name}}", "assign"]
+            },
+            "description": "Route: POST /api/workflows/{{name}}/assign",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  // TODO: fill request body\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Root",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{session_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url_dashboard}}/",
+          "host": ["{{base_url_dashboard}}"],
+          "path": []
+        },
+        "description": "Route: GET /"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url_dashboard",
+      "value": "http://localhost:7070",
+      "type": "string"
+    },
+    {
+      "key": "session_token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

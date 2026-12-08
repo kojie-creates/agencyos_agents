@@ -1,0 +1,240 @@
+{
+  "main": {
+    "id": "c8911df309cb580e",
+    "type": "split",
+    "children": [
+      {
+        "id": "bcf9a8d0c5384adb",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "32e5c1466a33975e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "gemma_model_assessment_run11302026_620PM"
+            }
+          }
+        ],
+        "stacked": true
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "8f06d0aa3f51c0a4",
+    "type": "split",
+    "children": [
+      {
+        "id": "313b4dc3026826d4",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4f1ffbc195ba0ca2",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "8fd5e7948c872b8c",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "75fab01bd3f61ec3",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 241.5
+  },
+  "right": {
+    "id": "fbf927b26a71506e",
+    "type": "split",
+    "children": [
+      {
+        "id": "7782f2e564ab8083",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d781fe937f893b21",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
+                "collapseAll": true,
+                "extraContext": true,
+                "sortOrder": "alphabetical",
+                "showSearch": true,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "9505496ba234aae0",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "b91b6bc5de35da0a",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "955a26592898c28b",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "2d8b8e86c17f175e",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 398.5,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "32e5c1466a33975e",
+  "lastOpenFiles": [
+    "memory/MISC/README_TESTS.md",
+    "memory/MISC/QUICK_FIX_SUMMARY_2026-12-03.md",
+    "memory/MISC/TEST_RESULTS_SUMMARY_2026-12-03T15-47.md",
+    "memory/MISC/TEST_FIXES_SUMMARY_2026-12-03.md",
+    "memory/MISC/SUMMARY_CLOSEOUT_SPRINT_2B_2026-12-03.md",
+    "memory/MISC/STATUS_UPDATE_QUICK_FIXES_APPLIED_2026-12-03.md",
+    "memory/MISC/STATUS_REPORT_STATESERVICE_2026-12-03.md",
+    "memory/MISC/STATUS_REPORT_MQ_TESTS_PASSING_2026-12-03.md",
+    "memory/MISC/STATUS_REPORT_FOR_GEMMA-4-E4B_2026-12-03.md",
+    "memory/MISC/STATUS_REPORT_FINAL_2026-12-03.md",
+    "memory/MISC/STATUS_REPORT_CSMM_RULES_SEEDING_2026-12-03.md",
+    "memory/MISC/STATUS_DEPLOYMENT_2026-12-04.md",
+    "memory/MISC/STARTUP_INSTRUCTIONS.md",
+    "memory/MISC/STARTUP_CHECKLIST.md",
+    "memory/MISC/start_direct_services.sh",
+    "memory/MISC/SPRINT_2C_PREPARATION_COMPLETE.md",
+    "memory/MISC/SPRINT_2B_FINAL_SUMMARY.md",
+    "memory/MISC/SPRINT_2B_FINAL_DEPLOYMENT_STATUS.md",
+    "memory/MISC/SPRINT_2B_DEPLOYMENT_STATUS.md",
+    "memory/MISC/SPRINT_2B_DEPLOYMENT_COMPLETE.md",
+    "memory/MISC/SPRINT_2B_COMPLETE_FINAL_STATUS.md",
+    "memory/MISC/setup_rabbitmq_user.py",
+    "memory/MISC/RUN_DIRECTLY.md",
+    "memory/MISC/MERGED_STATUS_REPORT_2026-12-03.md",
+    "memory/MISC/MATH_ADMISSIBILITY_COMPARISON.md",
+    "memory/MISC/Jaavis_Sentinel_Shield_Cinematic_Card.png",
+    "memory/MISC/Gemma_pi_gemma_baseball_card.png",
+    "memory/MISC/FINAL_STATUS_SPRINT_2B.md",
+    "memory/MISC/FINAL_PLAN_COMMITMENT_2026-12-03.md",
+    "memory/MISC/FINAL_CLOSEOUT_SPRINT_2B_COMPLETE.md",
+    "memory/MISC/evidence_store_service.py",
+    "memory/MISC/create_tables.py",
+    "memory/MISC/connectivity_test.py",
+    "memory/MISC/Axiomatic_Protocol_Gate_Breach_State.png",
+    "memory/MISC/Athena_Chess_Knight_Illustrated_Vintage_Card.png",
+    "memory/MISC/Athena_Chess_Knight_Fantasy_Tech_Card.png",
+    "memory/MISC/Athena_Chess_Knight_Baseball_Card.png",
+    "memory/MISC/Aria_Bloom_Fantasy_Tech_Card.png",
+    "memory/MISC/AgencyOS_Individual_Portrait_Cards.png",
+    "memory/MISC/AgencyOS_Individual_ID_Cards.png",
+    "agencyos_base.base",
+    "memory/MISC/onboarding_scratchboard.txt",
+    "memory/MISC",
+    "memory/COMPACTION",
+    "memory/COMMUNICATION"
+  ]
+}

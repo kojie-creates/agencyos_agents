@@ -1,0 +1,36 @@
+[
+  {"id": "gdpr_art5", "line": "GDPR Art 5 — Principles", "module": "runtime/compliance/gdpr/art5/engine.py", "import": "runtime.compliance.gdpr.art5.engine", "test_path": "runtime/compliance/gdpr/art5", "factory_field": "gdpr_art5"},
+  {"id": "gdpr_art13", "line": "GDPR Art 13–14 — Transparency", "module": "runtime/compliance/gdpr/art13/engine.py", "import": "runtime.compliance.gdpr.art13.engine", "test_path": "runtime/compliance/gdpr/art13", "factory_field": "gdpr_art13"},
+  {"id": "gdpr_art17", "line": "GDPR Art 17 — Right to Erasure", "module": "runtime/compliance/gdpr/art17/engine.py", "import": "runtime.compliance.gdpr.art17.engine", "test_path": "runtime/compliance/gdpr/art17", "factory_field": "gdpr_art17"},
+  {"id": "gdpr_art20", "line": "GDPR Art 20 — Data Portability", "module": "runtime/compliance/gdpr/art20/engine.py", "import": "runtime.compliance.gdpr.art20.engine", "test_path": "runtime/compliance/gdpr/art20", "factory_field": "gdpr_art20"},
+  {"id": "gdpr_art22", "line": "GDPR Art 22 — Automated Decisions", "module": "runtime/compliance/gdpr/art22/engine.py", "import": "runtime.compliance.gdpr.art22.engine", "test_path": "runtime/compliance/gdpr/art22", "factory_field": "gdpr_art22"},
+  {"id": "gdpr_art35", "line": "GDPR Art 35 — DPIA", "module": "runtime/compliance/gdpr/art35/engine.py", "import": "runtime.compliance.gdpr.art35.engine", "test_path": "runtime/compliance/gdpr/art35", "factory_field": "gdpr_art35"},
+
+  {"id": "eu_art9_risk", "line": "AI Act Art 9 — Risk Mgmt", "module": "runtime/compliance/eu_ai_act/art9_risk_management.py", "import": "runtime.compliance.eu_ai_act.art9_risk_management", "test_path": "runtime/compliance/eu_ai_act/tests/test_wq_uni_416_art9_control_violation.py", "factory_field": "eu_art9"},
+  {"id": "eu_art12", "line": "AI Act Art 12 — Record Keeping", "module": "runtime/compliance/eu_ai_act/art12_transparency_engine.py", "import": "runtime.compliance.eu_ai_act.art12_transparency_engine", "test_path": "runtime/compliance/eu_ai_act/tests/test_wq_uni_417_art12_control_violation.py", "factory_field": "eu_art12"},
+  {"id": "eu_art14", "line": "AI Act Art 14 — Human Oversight", "module": "runtime/compliance/eu_ai_act/art14_human_oversight.py", "import": "runtime.compliance.eu_ai_act.art14_human_oversight", "test_path": "runtime/compliance/eu_ai_act/test_wq_uni_175_art14_control_violation.py", "factory_field": "eu_art14"},
+
+  {"id": "dora_371_ict", "line": "DORA ICT Risk Mgmt", "module": "runtime/compliance/dora/_371_ict_risk.py", "import": "runtime.compliance.dora._371_ict_risk", "test_path": "runtime/compliance/dora/test_371_ict_risk.py", "factory_field": "dora_ict_risk"},
+  {"id": "dora_372_incident", "line": "DORA Incident Classification", "module": "runtime/compliance/dora/_372_incident.py", "import": "runtime.compliance.dora._372_incident", "test_path": "runtime/compliance/dora/test_372_incident.py", "factory_field": "dora_incident"},
+  {"id": "dora_373_resilience", "line": "DORA Resilience Testing", "module": "runtime/compliance/dora/_373_resilience.py", "import": "runtime.compliance.dora._373_resilience", "test_path": "runtime/compliance/dora/test_373_resilience.py", "factory_field": "dora_resilience"},
+  {"id": "dora_374_third_party", "line": "DORA Third-Party Risk", "module": "runtime/compliance/dora/_374_third_party.py", "import": "runtime.compliance.dora._374_third_party", "test_path": "runtime/compliance/dora/test_374_third_party.py", "factory_field": "dora_third_party"},
+
+  {"id": "nist_govern", "line": "NIST AI RMF Govern", "module": "runtime/compliance/nist/ai_rmf_govern.py", "import": "runtime.compliance.nist.ai_rmf_govern", "test_path": "runtime/compliance/nist/test_wq_uni_435_ai_rmf_govern.py", "factory_field": "nist_govern"},
+  {"id": "nist_map", "line": "NIST AI RMF Map", "module": "runtime/compliance/nist/ai_rmf_map.py", "import": "runtime.compliance.nist.ai_rmf_map", "test_path": "runtime/compliance/nist/test_wq_uni_436_ai_rmf_map.py", "factory_field": "nist_map"},
+  {"id": "nist_measure", "line": "NIST AI RMF Measure", "module": "runtime/compliance/nist/ai_rmf_measure.py", "import": "runtime.compliance.nist.ai_rmf_measure", "test_path": "runtime/compliance/nist/test_wq_uni_437_ai_rmf_measure.py", "factory_field": "nist_measure"},
+  {"id": "nist_manage", "line": "NIST AI RMF Manage", "module": "runtime/compliance/nist/ai_rmf_manage.py", "import": "runtime.compliance.nist.ai_rmf_manage", "test_path": "runtime/compliance/nist/test_wq_uni_438_ai_rmf_manage.py", "factory_field": "nist_manage"},
+
+  {"id": "hipaa_npp", "line": "HIPAA Privacy Rule", "module": "runtime/compliance/hipaa_npp.py", "import": "runtime.compliance.hipaa_npp", "test_path": "runtime/compliance/tests/test_hipaa_npp.py", "factory_field": "hipaa_npp"},
+  {"id": "hipaa_security", "line": "HIPAA Security Rule", "module": "runtime/compliance/hipaa_security_rule.py", "import": "runtime.compliance.hipaa_security_rule", "test_path": "runtime/compliance/tests/test_hipaa_security_rule.py", "factory_field": "hipaa_security"},
+  {"id": "hipaa_breach", "line": "HIPAA Breach Notification", "module": "runtime/compliance/hipaa_disclosure_accounting.py", "import": "runtime.compliance.hipaa_disclosure_accounting", "test_path": "runtime/compliance/tests/test_wq_uni_091_hipaa_disclosure.py", "factory_field": "hipaa_disclosure"},
+
+  {"id": "lgpd_art20", "line": "LGPD Art 20 — Right to Explanation", "module": "runtime/compliance/lgpd/article_20_workflow.py", "import": "runtime.compliance.lgpd.article_20_workflow", "test_path": "runtime/compliance/lgpd/test_wq_uni_409_article20.py", "factory_field": "lgpd_art20"},
+  {"id": "lgpd_art33", "line": "LGPD Art 33 — Cross-Border Transfer", "module": "runtime/compliance/lgpd/article_33_cross_border.py", "import": "runtime.compliance.lgpd.article_33_cross_border", "test_path": "runtime/compliance/lgpd/test_wq_uni_410_article33.py", "factory_field": "lgpd_art33"},
+  {"id": "lgpd_art48", "line": "LGPD Art 48 — Breach Notification", "module": "runtime/compliance/lgpd/breach_notification.py", "import": "runtime.compliance.lgpd.breach_notification", "test_path": "runtime/compliance/lgpd/test_wq_uni_411_breach_notification.py", "factory_field": "lgpd_breach"},
+  {"id": "lgpd_dpo", "line": "DPO Registration", "module": "runtime/compliance/lgpd/dpo_contact.py", "import": "runtime.compliance.lgpd.dpo_contact", "test_path": "runtime/compliance/lgpd/test_wq_uni_412_dpo_contact.py", "factory_field": "lgpd_dpo"},
+
+  {"id": "brazil_pl2338", "line": "PL-2338/2023", "module": "runtime/compliance/brazil/pl_2338_2023.py", "import": "runtime.compliance.brazil.pl_2338_2023", "test_path": "runtime/compliance/brazil", "factory_field": "brazil_pl2338"},
+  {"id": "pipeda", "line": "PIPEDA Principles", "module": "runtime/compliance/canada/pipeda/consent_framework.py", "import": "runtime.compliance.canada.pipeda.consent_framework", "test_path": "runtime/compliance/canada/pipeda", "factory_field": "pipeda"},
+
+  {"id": "nis2_supply_chain", "line": "NIS2 Supply Chain", "module": "runtime/compliance/nis2/risk_management/engine.py", "import": "runtime.compliance.nis2.risk_management.engine", "test_path": "runtime/compliance/nis2", "factory_field": "nis2_risk"}
+]
