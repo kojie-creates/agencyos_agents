@@ -1,0 +1,29 @@
+{
+  "name": "agencyos_agents",
+  "version": "1.0.0",
+  "description": "The Axiomatic Engine UI Prototype.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "dependencies": {
+    "@howaboua/pi-better-skills-tool": "^0.0.16",
+    "@nicknisi/pi-ask-user-question": "^0.2.0",
+    "@plannotator/pi-extension": "^0.29.21",
+    "billion-context": "^0.1.197",
+    "context-mode": "^2.2.7",
+    "pi-deltabox": "^0.1.7",
+    "pi-lens": "^4.5.3",
+    "pi-llm-wiki": "^0.1.0",
+    "pi-simplify": "^0.2.3",
+    "pi-subagents": "^0.90.0",
+    "pi-web-access": "^0.48.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "^0.0.0"
+  },
+  "proxy": "http://localhost:5000"
+}

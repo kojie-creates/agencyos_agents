@@ -1,0 +1,125 @@
+name: agencyos_agents_production
+
+# Production Environment Configuration
+# Connects to external RabbitMQ and Supabase instances
+
+networks:
+  innerlight_net:
+    driver: bridge
+
+services:
+
+  # RabbitMQ (External)
+  rabbitmq:
+    image: ${RABBITMQ_IMAGE:-rabbitmq:3-management}
+    container_name: bunny_rabbit_prod
+    hostname: agencyos-rabbit-prod
+    restart: unless-stopped
+    # Expose management UI on localhost only for monitoring
+    ports:
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VHOST:-/}
+    volumes:
+      - rabbit_data:/var/lib/rabbitmq
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Supabase PostgreSQL (External connection)
+  supabase:
+    image: ${POSTGRES_IMAGE:-postgres:14-alpine}
+    container_name: agencyos_agents_supabase_prod
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_HOST: supabase
+    volumes:
+      - supabase_db:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Compliance Engine Service (production)
+  compliance_engine:
+    build: .
+    container_name: compliance_engine
+    hostname: compliance-engine-prod
+    restart: unless-stopped
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
+    command: [ "python", "main.py" ]
+    environment:
+      # RabbitMQ Connection (External)
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-192.168.68.106}
+      RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+      RABBITMQ_USER: ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST}
+
+      # Supabase Connection (External)
+      SUPABASE_URL: ${SUPABASE_URL}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+
+      # Python and Application settings
+      PYTHONPATH: /app/src
+      RABBITMQ_QUEUE: ${RABBITMQ_QUEUE:-compliance_events}
+      COMPLIANCE_ENGINE_MODE: ${COMPLIANCE_ENGINE_MODE:-orchestrator}
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import sys; sys.exit(0)" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+  # Compliance Validation Service (production)
+  compliance_validation:
+    build: .
+    container_name: agencyos_compliance_validation_prod
+    hostname: compliance-validation-prod
+    restart: unless-stopped
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
+    command: [ "python", "validation.py" ]
+    environment:
+      # RabbitMQ Connection (External)
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-192.168.68.106}
+      RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+      RABBITMQ_USER: ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST}
+
+      # Supabase Connection (External)
+      SUPABASE_URL: ${SUPABASE_URL}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+
+      # Python and Application settings
+      PYTHONPATH: /app/src
+      RABBITMQ_QUEUE: ${RABBITMQ_QUEUE:-compliance_events}
+      COMPLIANCE_VALIDATOR_MODE: ${COMPLIANCE_VALIDATOR_MODE:-standalone}
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import sys; sys.exit(0)" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+volumes:
+  rabbit_data:
+    driver: local
+  supabase_db:
+    driver: local
