@@ -43,6 +43,7 @@ deployment-scripts
 db
 src/protocols*
 
+*/runtime_state/
 # Credential rotation logs (sensitive, DO NOT COMMIT)
 CREDENTIAL_ROTATION_LOG.md
 ROTATION_COMPLETE.md
