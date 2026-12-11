@@ -3,7 +3,7 @@ TestDataGuard — WQ-366: Environment Separation.
 
 Prevents test-flagged data from being written or processed in a
 prod-tier deployment.  This is a pure-logic guard — no I/O, no network,
-no imports from runtime.snapshot or runtime.state.
+no imports from src.protocols.runtime.snapshot or runtime.state.
 
 Usage::
 

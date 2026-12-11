@@ -5,7 +5,7 @@ Tests for runtime/upload/sanitizer.py
 import io
 import pytest
 
-from runtime.upload.sanitizer import (
+from src.protocols.runtime.upload.sanitizer import (
     PDFSanitizer,
     SanitizerConfig,
     SanitizerError,

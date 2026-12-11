@@ -35,20 +35,20 @@ from typing import List, Optional
 
 import pytest
 
-from runtime.governance.signature_engine import QualifiedSignatureEngine
-from runtime.governance.signature_schema import (
+from src.protocols.runtime.governance.signature_engine import QualifiedSignatureEngine
+from src.protocols.runtime.governance.signature_schema import (
     HashAlgorithm,
     KeyType,
     SignatureType,
     TimestampToken,
 )
-from runtime.governance.signature_store import SignatureStore
-from runtime.governance.signature_validation_service import (
+from src.protocols.runtime.governance.signature_store import SignatureStore
+from src.protocols.runtime.governance.signature_validation_service import (
     QualifiedValidationReport,
     QualifiedValidationService,
     _canonical_report_body,
 )
-from runtime.governance.signature_validator import (
+from src.protocols.runtime.governance.signature_validator import (
     CertificateChainValidator,
     ChainValidationResult,
     ChainValidationStatus,

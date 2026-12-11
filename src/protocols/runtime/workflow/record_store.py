@@ -11,13 +11,13 @@ import os
 from pathlib import Path
 from typing import Any
 
-from runtime.audit.schema import (
+from src.protocols.runtime.audit.schema import (
     HandoffType,
     InputSource,
     VerificationMethod,
     WorkflowStep,
 )
-from runtime.workflow.record import (
+from src.protocols.runtime.workflow.record import (
     WorkflowEvaluation,
     WorkflowRecord,
     WorkflowRecordStore,

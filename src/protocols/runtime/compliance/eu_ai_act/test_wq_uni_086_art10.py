@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art10_data_governance import (
+from src.protocols.runtime.compliance.eu_ai_act.art10_data_governance import (
     ART10DataGovernanceEngine,
     DataGovernanceControl,
     DataGovernancePractice,

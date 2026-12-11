@@ -16,12 +16,12 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.enforcement.outcome_store import OutcomeStore
-from runtime.enforcement.verification_schema import (
+from src.protocols.runtime.enforcement.outcome_store import OutcomeStore
+from src.protocols.runtime.enforcement.verification_schema import (
     ExecutionOutcomeRecord,
     VerificationStatus,
 )
-from runtime.outcome_monitor import (
+from src.protocols.runtime.outcome_monitor import (
     DiscrepancyRecord,
     HarmOutcomeMonitor,
     HarmSeverity,

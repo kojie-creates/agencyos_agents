@@ -7,14 +7,14 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.discovery.pilot_export import (
+from src.protocols.runtime.discovery.pilot_export import (
     PilotExportBundle,
     PilotExportBuilder,
     PilotJSONExporter,
     PilotMarkdownExporter,
 )
-from runtime.discovery.preflight import PreflightReport, ProbeResult
-from runtime.discovery.schema import (
+from src.protocols.runtime.discovery.preflight import PreflightReport, ProbeResult
+from src.protocols.runtime.discovery.schema import (
     AgentRiskLevel,
     DiscoveredAgent,
     DiscoverySourceLabel,

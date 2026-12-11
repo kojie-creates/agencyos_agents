@@ -25,7 +25,7 @@ from unittest.mock import patch, MagicMock
 import pytest
 from fastapi.testclient import TestClient
 
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     ProvabilityBelowThresholdError,
     ProvabilityInput,
     ProvabilityReport,
@@ -33,8 +33,8 @@ from runtime.compliance.invariant.ucl_criticality_registry import (
     PROVABILITY_THRESHOLD_DEFAULT,
     PROVABILITY_FRESHNESS_WINDOW_SECONDS_DEFAULT,
 )
-from runtime.compliance.invariant.enforcement_gate import EnforcementGate
-from runtime.compliance.invariant.provability_api import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import EnforcementGate
+from src.protocols.runtime.compliance.invariant.provability_api import (
     create_provability_app,
     ProvabilityReportResponse,
 )
@@ -686,7 +686,7 @@ def test_provability_report_response_from_report():
 
 def test_all_registry_controls_return_reports():
     """Smoke test: all 28+ UCL controls return a valid ProvabilityReport."""
-    from runtime.compliance.invariant.ucl_criticality_registry import UCL_CRITICALITY_REGISTRY
+    from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import UCL_CRITICALITY_REGISTRY
     scorer = make_scorer(threshold=0.6)
     for entry in UCL_CRITICALITY_REGISTRY:
         report = scorer.get_provability_score(entry.control_id, ProvabilityInput())

@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from runtime.evf.reviewer_calibration.schema import (
+from src.protocols.runtime.evf.reviewer_calibration.schema import (
     CalibrationState,
     EvidenceKind,
     ReviewerCalibrationEntry,
 )
-from runtime.evf.reviewer_calibration.store import ReviewerCalibrationStore
+from src.protocols.runtime.evf.reviewer_calibration.store import ReviewerCalibrationStore
 
 
 def _entry(

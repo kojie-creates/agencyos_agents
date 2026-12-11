@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 @pytest.fixture
 def client():
     """TestClient with partner_applications router."""
-    from runtime.dashboard_api.partner_applications import router
+    from src.protocols.runtime.dashboard_api.partner_applications import router
     from fastapi import FastAPI
 
     app = FastAPI()

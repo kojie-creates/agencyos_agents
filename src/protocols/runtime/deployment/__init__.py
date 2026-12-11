@@ -16,9 +16,9 @@ Design constraints (must not be violated):
     - All checks are advisory-by-default; callers decide whether to halt
 """
 
-from runtime.deployment.contract import DeploymentContract, DeploymentMode
-from runtime.deployment.metadata import EnvironmentMetadata, collect_environment_metadata
-from runtime.deployment.validator import DeploymentValidationResult, validate_deployment
+from src.protocols.runtime.deployment.contract import DeploymentContract, DeploymentMode
+from src.protocols.runtime.deployment.metadata import EnvironmentMetadata, collect_environment_metadata
+from src.protocols.runtime.deployment.validator import DeploymentValidationResult, validate_deployment
 
 __all__ = [
     "DeploymentContract",

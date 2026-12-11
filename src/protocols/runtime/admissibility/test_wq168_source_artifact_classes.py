@@ -7,7 +7,7 @@ in CandidateConstructionGate, per candidate_state_schema.md (WQ-117) sections 2,
 
 import pytest
 
-from runtime.admissibility.construction_gates import (
+from src.protocols.runtime.admissibility.construction_gates import (
     CandidateConstructionGate,
     MISSING_GROUNDING_MAP,
     UNMAPPED_SOURCE_ARTIFACT,

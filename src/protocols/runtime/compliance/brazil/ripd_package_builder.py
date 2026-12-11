@@ -39,7 +39,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from runtime.compliance.brazil.ripd_schema import (
+from src.protocols.runtime.compliance.brazil.ripd_schema import (
     RIPDReport,
     RIPDPackage,
 )
@@ -67,8 +67,8 @@ class RIPDPackageBuilder:
 
     Usage::
 
-        from runtime.compliance.brazil.ripd_package_builder import RIPDPackageBuilder
-        from runtime.compliance.brazil.ripd_engine import RIPDWorkflowEngine
+        from src.protocols.runtime.compliance.brazil.ripd_package_builder import RIPDPackageBuilder
+        from src.protocols.runtime.compliance.brazil.ripd_engine import RIPDWorkflowEngine
 
         engine = RIPDWorkflowEngine(
             system_id="hr-system-001",

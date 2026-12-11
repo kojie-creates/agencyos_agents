@@ -6,7 +6,7 @@ Per Invariant 5 (No Parallel Resolution Logic): all code paths that need
 org_id MUST call TenantResolver, not a parallel resolver.
 
 Usage:
-    >>> from runtime.tenants.resolver import TenantResolver
+    >>> from src.protocols.runtime.tenants.resolver import TenantResolver
     >>> resolver = TenantResolver.get_instance()
     >>> ctx = resolver.resolve_org_id(context={"session_id": "sess_abc123"})
     >>> ctx.org_id
@@ -22,8 +22,8 @@ from __future__ import annotations
 import threading
 from typing import Optional
 
-from runtime.tenants.context import ContextType, TenantContext
-from runtime.tenants.violations import TenantResolutionError
+from src.protocols.runtime.tenants.context import ContextType, TenantContext
+from src.protocols.runtime.tenants.violations import TenantResolutionError
 
 
 # ---------------------------------------------------------------------------

@@ -14,8 +14,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.state.immutable_event_log import ImmutableEventLog
-from runtime.storage.uploads import audit as audit_mod
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.storage.uploads import audit as audit_mod
 
 
 def _intake_form() -> dict:
@@ -70,7 +70,7 @@ def app_client(monkeypatch, tmp_path: Path):
     srv.app.state.evf_r2_bucket = "test-bucket"
 
     # Inject scratch EVFSubmissionStore.
-    from runtime.evf.persistence import EVFSubmissionStore
+    from src.protocols.runtime.evf.persistence import EVFSubmissionStore
     srv.app.state.evf_intake_store = EVFSubmissionStore(tmp_path / "evf_store")
 
     # Wire the immutable event log to a tmp file so we can assert on it.

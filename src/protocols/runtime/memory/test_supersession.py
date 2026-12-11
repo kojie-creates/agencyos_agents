@@ -20,7 +20,7 @@ _tmpdir = tempfile.mkdtemp()
 os.environ["INNERLIGHT_ROOT"] = _tmpdir
 
 # Now import — module-level path resolution will use the env var.
-from runtime.memory.persistent_context import (
+from src.protocols.runtime.memory.persistent_context import (
     write_fact,
     read_facts,
     _parse_blocks,

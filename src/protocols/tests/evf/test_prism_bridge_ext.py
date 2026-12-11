@@ -12,23 +12,23 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.evf.prism_bridge import (
+from src.protocols.runtime.evf.prism_bridge import (
     EVFPRISMBridge,
     _EU_AI_ACT_TO_PRISM_DOMAIN_MAP,
     _CRITERIA_BY_DOMAIN,
     _derive_criteria,
     _article_to_domain_key,
 )
-from runtime.prism.schema import PRISMDomain
+from src.protocols.runtime.prism.schema import PRISMDomain
 
 try:
-    from runtime.evf.normalized.schema import (
+    from src.protocols.runtime.evf.normalized.schema import (
         ArticleAssessment,
         AISystemAssessment,
         EUAIActAssessment,
         NormalizedEVFRecord,
     )
-    from runtime.evf.prism_stubs_domains_11_17 import (
+    from src.protocols.runtime.evf.prism_stubs_domains_11_17 import (
         PRISM_STUBS_DOMAINS_11_17,
         lookup_domain_stub,
     )
@@ -226,7 +226,7 @@ class TestExistingMethodsUnchanged:
 
     def test_evaluate_domains_still_works(self):
         """Existing evaluate_domains() method is unchanged and callable."""
-        from runtime.evf.submission_validator import EVFSubmission, EVFSubmissionResult
+        from src.protocols.runtime.evf.submission_validator import EVFSubmission, EVFSubmissionResult
 
         bridge = EVFPRISMBridge()
         # Create minimal valid objects for test
@@ -248,8 +248,8 @@ class TestExistingMethodsUnchanged:
 
     def test_detect_gaps_still_works(self):
         """Existing detect_gaps() method is unchanged and callable."""
-        from runtime.evf.submission_validator import EVFSubmission
-        from runtime.evf.diagnostic_report import EVFDiagnosticSummary
+        from src.protocols.runtime.evf.submission_validator import EVFSubmission
+        from src.protocols.runtime.evf.diagnostic_report import EVFDiagnosticSummary
 
         bridge = EVFPRISMBridge()
         submission = MagicMock(spec=EVFSubmission)
@@ -262,7 +262,7 @@ class TestExistingMethodsUnchanged:
 
     def test_prioritize_still_works(self):
         """Existing prioritize() method is unchanged and callable."""
-        from runtime.evf.submission_validator import EVFSubmission
+        from src.protocols.runtime.evf.submission_validator import EVFSubmission
 
         bridge = EVFPRISMBridge()
         submission = MagicMock(spec=EVFSubmission)

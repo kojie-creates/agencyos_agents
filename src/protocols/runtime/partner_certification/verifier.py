@@ -14,10 +14,10 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from runtime.partner_certification.exceptions import NotFoundError, VerificationError
-from runtime.partner_certification.schema import Credential, VerificationResult
-from runtime.partner_certification.signing import PartnerCredentialSigner
-from runtime.partner_certification.store import CertificationStore
+from src.protocols.runtime.partner_certification.exceptions import NotFoundError, VerificationError
+from src.protocols.runtime.partner_certification.schema import Credential, VerificationResult
+from src.protocols.runtime.partner_certification.signing import PartnerCredentialSigner
+from src.protocols.runtime.partner_certification.store import CertificationStore
 
 
 class CredentialVerifier:

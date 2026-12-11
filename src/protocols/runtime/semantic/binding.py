@@ -12,19 +12,19 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.semantic.consistency import CrossFieldConsistencyChecker
-from runtime.semantic.semantic_register import (
+from src.protocols.runtime.semantic.consistency import CrossFieldConsistencyChecker
+from src.protocols.runtime.semantic.semantic_register import (
     SemanticRegister,
     SemanticRegisterEntry,
     SemanticRegisterStore,
 )
-from runtime.semantic.types import SemanticTypeRegistry
+from src.protocols.runtime.semantic.types import SemanticTypeRegistry
 
 # Reuse gate verdict from L1
-from runtime.substrate.schema import GateVerdict, StageResult
+from src.protocols.runtime.substrate.schema import GateVerdict, StageResult
 
 # Rejection log for semantic failures
-from runtime.semantic.rejection_log import SemanticRejectionLog
+from src.protocols.runtime.semantic.rejection_log import SemanticRejectionLog
 
 
 @dataclass(frozen=True)

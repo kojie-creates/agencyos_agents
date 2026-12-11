@@ -242,7 +242,7 @@ class JurisdictionApplicabilityEngine:
 
     Usage::
 
-        from runtime.compliance.jurisdiction_applicability import (
+        from src.protocols.runtime.compliance.jurisdiction_applicability import (
             JurisdictionApplicabilityEngine,
             JurisdictionTrigger,
             JurisdictionTriggerType,

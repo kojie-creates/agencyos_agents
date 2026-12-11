@@ -31,7 +31,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from runtime.reporting.schemas import (
+from src.protocols.runtime.reporting.schemas import (
     CompliancePostureScheduledReport,
     ViolationSummaryScheduledReport,
     ExceptionActivityScheduledReport,

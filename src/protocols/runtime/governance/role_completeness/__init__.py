@@ -7,7 +7,7 @@ Ensures all governance roles are explicitly defined and assigned
 across proposers, targets, enforcers, and monitors.
 """
 
-from runtime.governance.role_completeness.validator import (
+from src.protocols.runtime.governance.role_completeness.validator import (
     GovernanceRole,
     RoleDefinition,
     RoleCompletenessRecord,

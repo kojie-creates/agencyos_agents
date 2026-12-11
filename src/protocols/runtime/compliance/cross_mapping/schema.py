@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Tuple
 
-from runtime.compliance.frameworks.schema import ComplianceFramework
+from src.protocols.runtime.compliance.frameworks.schema import ComplianceFramework
 
 
 @dataclass(frozen=True)

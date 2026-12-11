@@ -15,7 +15,7 @@ from typing import Any
 import pytest
 import requests
 
-from runtime.witness.evf_emitter import (
+from src.protocols.runtime.witness.evf_emitter import (
     EVFSubmitTestimony,
     InMemoryWitnessPersistence,
     WITNESS_GENESIS_HASH,
@@ -366,7 +366,7 @@ def test_real_factory_path_constructs_supabase_adapter(monkeypatch):
             return []
 
         def verify_chain(self, *_a, **_k):
-            from runtime.witness.evf_emitter import ChainVerificationResult
+            from src.protocols.runtime.witness.evf_emitter import ChainVerificationResult
 
             return ChainVerificationResult(
                 chain_id="evf:x",

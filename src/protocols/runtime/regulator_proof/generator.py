@@ -36,7 +36,7 @@ from .schema import (
     generate_admissibility_id,
     generate_timestamp,
 )
-from runtime.decision_artifact.schema import CanonicalDecisionArtifact
+from src.protocols.runtime.decision_artifact.schema import CanonicalDecisionArtifact
 
 
 # ---------------------------------------------------------------------------
@@ -119,12 +119,12 @@ def _build_replay_evidence(
     # Lazy import to avoid hard dependency on admissibility.decision_packet
     # at module load time (since admissibility packet may not be fully wired yet)
     try:
-        from runtime.admissibility.decision_packet import (
+        from src.protocols.runtime.admissibility.decision_packet import (
             AdmissibilityDecision,
             ReplayResult,
             replay_decision,
         )
-        from runtime.state.causal_trace_log import get_trace_events
+        from src.protocols.runtime.state.causal_trace_log import get_trace_events
     except Exception:
         return ReplayEvidence(replay_available=False)
 
@@ -141,7 +141,7 @@ def _build_replay_evidence(
             stored_hash = output_state.get("packet_hash", "")
             if stored_hash == packet_hash:
                 # Reconstruct packet from trace record
-                from runtime.admissibility.decision_packet import (
+                from src.protocols.runtime.admissibility.decision_packet import (
                     AdmissibilityDecisionPacket,
                     FreshnessToken,
                 )

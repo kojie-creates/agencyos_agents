@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from runtime.compliance.dora._372_incident import (
+from src.protocols.runtime.compliance.dora._372_incident import (
     classify_incident,
     requires_dpia,
     IncidentClassification,

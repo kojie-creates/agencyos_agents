@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.dispatch.ledger import replay as replay_mod
+from src.protocols.runtime.dispatch.ledger import replay as replay_mod
 
 
 # ---------------------------------------------------------------------------
@@ -83,8 +83,8 @@ class TestReplayTicketPassPath:
         populated_genesis: Path,
         audit_log_factory,
     ):
-        from runtime.dispatch.gate import Brief
-        from runtime.dispatch.gate.ledger_reader import LedgerReader
+        from src.protocols.runtime.dispatch.gate import Brief
+        from src.protocols.runtime.dispatch.gate.ledger_reader import LedgerReader
         from tests.dispatch.gate.conftest import COMPLIANT_BRIEF_MARKDOWN
 
         _, public_dir = isolated_key_dirs
@@ -147,8 +147,8 @@ class TestReplayTicketRejectPath:
         populated_genesis: Path,
         audit_log_factory,
     ):
-        from runtime.dispatch.gate import Brief
-        from runtime.dispatch.gate.ledger_reader import LedgerReader
+        from src.protocols.runtime.dispatch.gate import Brief
+        from src.protocols.runtime.dispatch.gate.ledger_reader import LedgerReader
 
         _, public_dir = isolated_key_dirs
         reader = LedgerReader(
@@ -208,8 +208,8 @@ class TestAuditEmissionShape:
         populated_genesis: Path,
         audit_log_factory,
     ):
-        from runtime.dispatch.gate import Brief
-        from runtime.dispatch.gate.ledger_reader import LedgerReader
+        from src.protocols.runtime.dispatch.gate import Brief
+        from src.protocols.runtime.dispatch.gate.ledger_reader import LedgerReader
         from tests.dispatch.gate.conftest import COMPLIANT_BRIEF_MARKDOWN
 
         _, public_dir = isolated_key_dirs

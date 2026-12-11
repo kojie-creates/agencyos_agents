@@ -10,7 +10,7 @@ import unittest
 from dataclasses import FrozenInstanceError
 from datetime import datetime, timezone
 
-from runtime.compliance.nist.ai_rmf_ai_actors import (
+from src.protocols.runtime.compliance.nist.ai_rmf_ai_actors import (
     AIActorAssignment,
     AIActorRole,
     VIOLATION_MISSING_DEPLOYER_OPERATOR,

@@ -1,6 +1,6 @@
 """Uncertainty UX canonical state vocabulary (WQ-UNI-3369)."""
 
-from runtime.governance.uncertainty.states import (
+from src.protocols.runtime.governance.uncertainty.states import (
     EPISTEMIC_STATE_LABELS,
     EpistemicState,
 )

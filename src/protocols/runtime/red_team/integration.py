@@ -30,15 +30,15 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Callable, List, Optional
 
-from runtime.red_team.exercise_runner import (
+from src.protocols.runtime.red_team.exercise_runner import (
     ExerciseResult,
     RedTeamExerciseRunner,
 )
-from runtime.red_team.vulnerability_log import (
+from src.protocols.runtime.red_team.vulnerability_log import (
     VulnerabilityLog,
     VulnerabilitySeverity,
 )
-from runtime.witness.emitter import emit_red_team_finding
+from src.protocols.runtime.witness.emitter import emit_red_team_finding
 
 
 def _default_severity(_result: ExerciseResult) -> VulnerabilitySeverity:

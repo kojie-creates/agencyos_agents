@@ -10,15 +10,15 @@ import uuid
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.decommission.ceremony_record import PhaseName, PhaseResult
-from runtime.governance.identity_schema import (
+from src.protocols.runtime.decommission.ceremony_record import PhaseName, PhaseResult
+from src.protocols.runtime.governance.identity_schema import (
     BindingType,
     IdentityBindingRecord,
     IdentityType,
     TrustLevel,
     VerificationState,
 )
-from runtime.governance.identity_store import get_identity_store
+from src.protocols.runtime.governance.identity_store import get_identity_store
 
 
 def decommission_identity(

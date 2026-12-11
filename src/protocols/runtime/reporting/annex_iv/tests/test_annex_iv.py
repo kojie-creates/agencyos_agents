@@ -5,8 +5,8 @@ from unittest.mock import ANY, patch
 
 import pytest
 
-from runtime.reporting.annex_iv import AnnexIVRenderer
-from runtime.reporting.chrome import DocType
+from src.protocols.runtime.reporting.annex_iv import AnnexIVRenderer
+from src.protocols.runtime.reporting.chrome import DocType
 
 
 class TestAnnexIVRenderer:
@@ -107,7 +107,7 @@ class TestAnnexIVRenderer:
     @patch("runtime.reporting.evf_matrix._base.build_pdf")
     def test_html_escaping(self, mock_build_pdf, annex_iv_chrome_context):
         """XSS vectors in input are HTML-escaped."""
-        from runtime.evf.engine._result import (
+        from src.protocols.runtime.evf.engine._result import (
             DomainResult,
             EVFResult,
             RiskSignal,
@@ -156,7 +156,7 @@ class TestAnnexIVRenderer:
     @patch("runtime.reporting.evf_matrix._base.build_pdf")
     def test_render_evidence_truncated(self, mock_build_pdf, annex_iv_chrome_context):
         """Evidence ref truncated at 80 chars."""
-        from runtime.evf.engine._result import (
+        from src.protocols.runtime.evf.engine._result import (
             DomainResult,
             EVFResult,
             RiskSignal,
@@ -205,7 +205,7 @@ class TestAnnexIVRenderer:
     @patch("runtime.reporting.evf_matrix._base.build_pdf")
     def test_render_article_sort_order(self, mock_build_pdf, annex_iv_chrome_context):
         """Rows sorted by article_ref with natural sort."""
-        from runtime.evf.engine._result import (
+        from src.protocols.runtime.evf.engine._result import (
             DomainResult,
             EVFResult,
             RiskSignal,

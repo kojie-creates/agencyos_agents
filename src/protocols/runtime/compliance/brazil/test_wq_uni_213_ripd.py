@@ -30,7 +30,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.brazil.ripd_schema import (
+from src.protocols.runtime.compliance.brazil.ripd_schema import (
     RIPDReport,
     RIPDStatus,
     RIPDReportType,
@@ -44,9 +44,9 @@ from runtime.compliance.brazil.ripd_schema import (
     RIPDPackage,
     RIPDSchemaValidator,
 )
-from runtime.compliance.brazil.ripd_engine import RIPDWorkflowEngine
-from runtime.compliance.brazil.ripd_package_builder import RIPDPackageBuilder
-from runtime.compliance.invariant.data_classification_registry import DataClass
+from src.protocols.runtime.compliance.brazil.ripd_engine import RIPDWorkflowEngine
+from src.protocols.runtime.compliance.brazil.ripd_package_builder import RIPDPackageBuilder
+from src.protocols.runtime.compliance.invariant.data_classification_registry import DataClass
 
 
 # ---------------------------------------------------------------------------

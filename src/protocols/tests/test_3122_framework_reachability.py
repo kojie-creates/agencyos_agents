@@ -8,8 +8,8 @@ This test asserts /api/v1/frameworks is reachable on create_app() output.
 import pytest
 from fastapi.testclient import TestClient
 
-from runtime.evf.intake_instrument import EVFIntakeInstrument
-from runtime.evf.rest_api import create_app
+from src.protocols.runtime.evf.intake_instrument import EVFIntakeInstrument
+from src.protocols.runtime.evf.rest_api import create_app
 
 
 @pytest.fixture

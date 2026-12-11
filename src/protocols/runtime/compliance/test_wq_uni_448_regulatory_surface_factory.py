@@ -18,7 +18,7 @@ from typing import Optional
 
 import pytest
 
-from runtime.compliance.regulatory_surface_factory import (
+from src.protocols.runtime.compliance.regulatory_surface_factory import (
     build_regulatory_surface,
     RegulatorySurface,
 )
@@ -319,7 +319,7 @@ def test_fda_samd_violation_on_missing_evidence(
 def test_fda_samd_compliant_design_stage(
     surface: RegulatorySurface, event_log: MockImmutableEventLog
 ) -> None:
-    from runtime.compliance.fda.samd_validation import LIFECYCLE_STAGES
+    from src.protocols.runtime.compliance.fda.samd_validation import LIFECYCLE_STAGES
     evidence = {k: "present" for k in LIFECYCLE_STAGES["design"]}
     result = surface.fda_samd.validate_lifecycle_stage(
         device_id="dev-001",

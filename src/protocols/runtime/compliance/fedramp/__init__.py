@@ -5,7 +5,7 @@ Provides a FedRAMP assessment engine for NIST SP 800-53 rev5 control compliance
 with Low/Moderate/High baseline selection, cross-references to SOC 2,
 ISO 27001, and NIST CSF, and ControlViolationWriter integration.
 
-This module is distinct from runtime.compliance.frameworks.fedramp which
+This module is distinct from src.protocols.runtime.compliance.frameworks.fedramp which
 was the Phase 2 stub (WQ-UNI-351). The stub now delegates to this engine.
 
 Exports:
@@ -21,19 +21,19 @@ Exports:
     FedRAMPControlFamily         — Enum of NIST control families
 """
 
-from runtime.compliance.fedramp.controls import (
+from src.protocols.runtime.compliance.fedramp.controls import (
     CONTROLS_BY_ID,
     FEDRAMP_ENHANCEMENTS,
     get_control,
     get_control_families,
     get_controls_for_baseline,
 )
-from runtime.compliance.fedramp.cross_reference import (
+from src.protocols.runtime.compliance.fedramp.cross_reference import (
     ALL_CROSS_REFERENCES,
     FedRAMPCrossReferenceEngine,
 )
-from runtime.compliance.fedramp.engine import FedRAMPAssessmentEngine
-from runtime.compliance.fedramp.schema import (
+from src.protocols.runtime.compliance.fedramp.engine import FedRAMPAssessmentEngine
+from src.protocols.runtime.compliance.fedramp.schema import (
     FedRAMPAssessmentResult,
     FedRAMPBaseline,
     FedRAMPBaselineProfile,

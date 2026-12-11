@@ -19,7 +19,7 @@ Design constraints:
 
 from __future__ import annotations
 
-from runtime.compliance.lgpd.article_18_workflow import (
+from src.protocols.runtime.compliance.lgpd.article_18_workflow import (
     RIGHT_ID,
     RIGHT_ID_values,
     Article18IntakeRequest,
@@ -40,7 +40,7 @@ from runtime.compliance.lgpd.article_18_workflow import (
     record_transfer_prohibited,
 )
 
-from runtime.compliance.lgpd.dpo_contact import (
+from src.protocols.runtime.compliance.lgpd.dpo_contact import (
     DpoRecord,
     DpoRecordConstructionError,
     DpoUnreachableError,
@@ -54,7 +54,7 @@ from runtime.compliance.lgpd.dpo_contact import (
     _derive_dpo_event_class,
 )
 
-from runtime.compliance.lgpd.breach_notification import (
+from src.protocols.runtime.compliance.lgpd.breach_notification import (
     # Enums
     BreachCategory,
     BreachSeverity,

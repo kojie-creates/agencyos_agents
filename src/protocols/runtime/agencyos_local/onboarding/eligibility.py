@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Iterable
 
-from runtime.agencyos_local.onboarding.modes import (
+from src.protocols.runtime.agencyos_local.onboarding.modes import (
     MODE_BINDINGS,
     AuthorityLayer,
     Mode,

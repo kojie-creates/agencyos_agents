@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from runtime.reporting.chrome._assembler import assemble_html
-from runtime.reporting.chrome._context import ChromeContext, DocType
+from src.protocols.runtime.reporting.chrome._assembler import assemble_html
+from src.protocols.runtime.reporting.chrome._context import ChromeContext, DocType
 
 _HERE = Path(__file__).parent
 _PARTIALS = _HERE.parent / "_partials"

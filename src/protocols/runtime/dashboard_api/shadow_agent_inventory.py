@@ -16,7 +16,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Query
 
-from runtime.discovery.persistence import (
+from src.protocols.runtime.discovery.persistence import (
     TenantIsolationError,
     read_latest_diff,
     tenant_dir,

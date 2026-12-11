@@ -25,11 +25,11 @@ from pathlib import Path
 
 import pytest
 
-from runtime.scope.coverage import BlindSpot, CoverageReport, GovernanceCoverageChecker
-from runtime.scope.gap_detector import NullDiscoverySource, ScopeGapDetector
-from runtime.scope.registry import ScopeRegistry
-from runtime.scope.schema import ScopeDeclaration, ScopeEntry, ScopeEntryType
-from runtime.scope.tracker import WorkflowScopeTracker
+from src.protocols.runtime.scope.coverage import BlindSpot, CoverageReport, GovernanceCoverageChecker
+from src.protocols.runtime.scope.gap_detector import NullDiscoverySource, ScopeGapDetector
+from src.protocols.runtime.scope.registry import ScopeRegistry
+from src.protocols.runtime.scope.schema import ScopeDeclaration, ScopeEntry, ScopeEntryType
+from src.protocols.runtime.scope.tracker import WorkflowScopeTracker
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -77,7 +77,7 @@ def _make_checker(
             return list(self._assets)
 
     if discovery_assets is not None:
-        from runtime.scope.gap_detector import DiscoverySource
+        from src.protocols.runtime.scope.gap_detector import DiscoverySource
 
         class StaticSource(DiscoverySource):
             def list_asset_names(self, _: str) -> list[str]:
@@ -177,7 +177,7 @@ class TestUngoverned:
         trk_path = tmp_path / "trk.json"
         registry = ScopeRegistry(reg_path)
         registry.declare(_declaration("org-2", [_entry("no-reason-entry", included=False, exclusion_reason=None)]))
-        from runtime.scope.gap_detector import DiscoverySource
+        from src.protocols.runtime.scope.gap_detector import DiscoverySource
         class EmptySource(DiscoverySource):
             def list_asset_names(self, _: str) -> list[str]:
                 return []
@@ -197,7 +197,7 @@ class TestUngoverned:
         tracker = WorkflowScopeTracker(trk_path)
         tracker.register("wf-1", "org-3", "asset-X", registered_by="test")
 
-        from runtime.scope.gap_detector import DiscoverySource
+        from src.protocols.runtime.scope.gap_detector import DiscoverySource
         class EmptySource(DiscoverySource):
             def list_asset_names(self, _: str) -> list[str]:
                 return []  # no undeclared assets — the declared one is fine

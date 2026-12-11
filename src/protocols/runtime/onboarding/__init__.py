@@ -30,36 +30,36 @@ __all__ = [
     "ThresholdViolationKind",
 ]
 
-from runtime.onboarding.tier_access import (
+from src.protocols.runtime.onboarding.tier_access import (
     AccessTier,
     TierEntitlement,
     TierAccessEngine,
 )
 
-from runtime.onboarding.escalation_trigger import (
+from src.protocols.runtime.onboarding.escalation_trigger import (
     EscalationSeverity,
     EscalationTrigger,
     HumanEscalationEngine,
 )
 
-from runtime.onboarding.gap_clustering import (
+from src.protocols.runtime.onboarding.gap_clustering import (
     GapClusteringEngine,
     GapCluster,
     GapSeverity,
 )
 
-from runtime.onboarding.session_persistence import (
+from src.protocols.runtime.onboarding.session_persistence import (
     EVFSessionPersistenceEngine,
     SessionPersistenceStore,
     SessionSnapshot,
 )
 
-from runtime.onboarding.support_escalation import (
+from src.protocols.runtime.onboarding.support_escalation import (
     EscalationEvent,
     SupportEscalationEngine,
 )
 
-from runtime.onboarding.support_usage import (
+from src.protocols.runtime.onboarding.support_usage import (
     SupportUsageRecord,
     SupportUsageTracker,
     SupportUsageStore,

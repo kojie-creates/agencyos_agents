@@ -9,7 +9,7 @@ from typing import Optional
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import dashboard.server as ds
-from runtime.discovery.harness.internal_run import find_latest_harness_report
+from src.protocols.runtime.discovery.harness.internal_run import find_latest_harness_report
 
 
 class _FakeHeaders(dict):

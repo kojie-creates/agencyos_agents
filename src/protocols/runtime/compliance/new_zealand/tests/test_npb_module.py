@@ -9,7 +9,7 @@ import pytest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.new_zealand.npb_module import (
+from src.protocols.runtime.compliance.new_zealand.npb_module import (
     NPBAssessmentEngine,
     NPBBreachRecord,
     NPBComplianceError,

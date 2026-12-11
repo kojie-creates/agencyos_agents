@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Protocol
 
-from runtime.substrate.schema import (
+from src.protocols.runtime.substrate.schema import (
     EpistemicContext,
     SourceVerificationResult,
     StageResult,

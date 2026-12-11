@@ -14,13 +14,13 @@ from pathlib import Path
 
 import pytest
 
-from runtime.decision_artifact.storage.local_receipt import (
+from src.protocols.runtime.decision_artifact.storage.local_receipt import (
     LocalReceipt,
     ReceiptDecision,
 )
-from runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
-from runtime.decision_artifact.storage import verdict_followup as vf
-from runtime.governance.resilience.learning_receipt import AuthorityConflictError
+from src.protocols.runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
+from src.protocols.runtime.decision_artifact.storage import verdict_followup as vf
+from src.protocols.runtime.governance.resilience.learning_receipt import AuthorityConflictError
 
 
 @pytest.fixture

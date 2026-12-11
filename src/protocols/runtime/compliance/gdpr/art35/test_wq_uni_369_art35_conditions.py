@@ -10,7 +10,7 @@ import os
 import json
 from datetime import datetime, timezone
 
-from runtime.compliance.gdpr.art35.conditions import (
+from src.protocols.runtime.compliance.gdpr.art35.conditions import (
     art35_dpia_complete_condition,
     get_art35_attestation,
     AttestationNotFoundError,
@@ -28,7 +28,7 @@ class TestArt35DPIACompleteCondition:
         assert condition.condition_id.startswith("art35_dpia_complete_")
 
     def test_condition_type_attestation_exists(self):
-        from runtime.compliance.invariant.condition_evaluator import ConditionType
+        from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionType
         condition = art35_dpia_complete_condition(
             processing_activity_id="act_001",
         )

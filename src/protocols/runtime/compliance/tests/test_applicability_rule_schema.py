@@ -14,13 +14,13 @@ Covers all eight admissibility criteria:
 
 import pytest
 
-from runtime.compliance.applicability_rule_schema import (
+from src.protocols.runtime.compliance.applicability_rule_schema import (
     RuleSchemaEnforcementError,
     RuleSchemaViolation,
     normalize_ruleset,
     validate_ruleset,
 )
-from runtime.compliance.framework_applicability_rules import (
+from src.protocols.runtime.compliance.framework_applicability_rules import (
     ApplicabilityCondition,
     ApplicabilityRule,
     ApplicabilityRuleSet,

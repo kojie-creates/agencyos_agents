@@ -23,8 +23,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable, Dict, Optional
 
-from runtime.admissibility.construction_gates import UNCONSTRUCTABLE_UNOWNED_ACTION
-from runtime.admissibility.speculative_language import SPECULATIVE_PATTERNS as _SPECULATIVE_PATTERNS
+from src.protocols.runtime.admissibility.construction_gates import UNCONSTRUCTABLE_UNOWNED_ACTION
+from src.protocols.runtime.admissibility.speculative_language import SPECULATIVE_PATTERNS as _SPECULATIVE_PATTERNS
 
 logger = logging.getLogger(__name__)
 

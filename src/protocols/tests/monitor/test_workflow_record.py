@@ -19,8 +19,8 @@ from audit.schema import (
     VerificationMethod,
     WorkflowStep,
 )
-from runtime.workflow.record import WorkflowEvaluation, WorkflowRecord
-from runtime.workflow.record_store import JSONFileWorkflowRecordStore
+from src.protocols.runtime.workflow.record import WorkflowEvaluation, WorkflowRecord
+from src.protocols.runtime.workflow.record_store import JSONFileWorkflowRecordStore
 
 
 class TestJSONFileWorkflowRecordStore(unittest.TestCase):

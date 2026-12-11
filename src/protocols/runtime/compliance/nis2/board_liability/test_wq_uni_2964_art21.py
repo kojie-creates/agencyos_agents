@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.nis2.supply_chain.engine import NIS2SupplyChainEngine
-from runtime.compliance.nis2.board_liability._412_art21_security import (
+from src.protocols.runtime.compliance.nis2.supply_chain.engine import NIS2SupplyChainEngine
+from src.protocols.runtime.compliance.nis2.board_liability._412_art21_security import (
     Art21SecurityExtension,
     Art21SecurityReport,
     NotificationComplianceStatus,
 )
-from runtime.compliance.nis2.board_liability._410_umbrella import (
+from src.protocols.runtime.compliance.nis2.board_liability._410_umbrella import (
     BoardLiabilityCoordinator,
     BoardLiabilityCoordinationState,
 )

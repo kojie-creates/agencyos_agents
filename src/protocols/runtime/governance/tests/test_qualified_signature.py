@@ -15,7 +15,7 @@ import pytest
 from unittest.mock import Mock
 from datetime import datetime, timezone
 
-from runtime.governance.signature_schema import (
+from src.protocols.runtime.governance.signature_schema import (
     SignatureType,
     KeyType,
     HashAlgorithm,
@@ -29,18 +29,18 @@ from runtime.governance.signature_schema import (
     HASH_ALGORITHMS,
     SIGNATURE_VERIFICATION_STATES,
 )
-from runtime.governance.signature_store import (
+from src.protocols.runtime.governance.signature_store import (
     SignatureStore,
     get_signature_store,
 )
-from runtime.governance.signature_engine import (
+from src.protocols.runtime.governance.signature_engine import (
     QualifiedSignatureEngine,
     get_qualified_signature_engine,
     _SIGNATURE_REQUIREMENT_MATRIX,
     _KEY_STRENGTH_ORDER,
 )
-from runtime.governance.identity_store import IdentityStore
-from runtime.governance.signature_schema import TimestampToken
+from src.protocols.runtime.governance.identity_store import IdentityStore
+from src.protocols.runtime.governance.signature_schema import TimestampToken
 from dataclasses import dataclass as _dc_for_tsa
 
 
@@ -65,7 +65,7 @@ class _BindingStubTSA:
 
     def verify(self, token, payload_hash):
         return True
-from runtime.governance.identity_schema import (
+from src.protocols.runtime.governance.identity_schema import (
     IdentityBindingRecord,
     IdentityType,
     TrustLevel,

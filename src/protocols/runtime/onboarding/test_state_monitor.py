@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.onboarding.state_monitor import (
+from src.protocols.runtime.onboarding.state_monitor import (
     ContinuousStateMonitor,
     RegisteredCondition,
     StateAlert,

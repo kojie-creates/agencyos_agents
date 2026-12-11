@@ -10,7 +10,7 @@ Validates that:
 """
 
 import pytest
-from runtime.availability.sla import (
+from src.protocols.runtime.availability.sla import (
     SLATier,
     DegradedMode,
     SystemStatus,

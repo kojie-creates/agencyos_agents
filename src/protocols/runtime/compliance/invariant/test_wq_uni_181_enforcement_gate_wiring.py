@@ -15,7 +15,7 @@ import uuid
 from datetime import datetime, timezone, timedelta
 from unittest.mock import MagicMock
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementState,
     ResolutionType,
@@ -24,18 +24,18 @@ from runtime.compliance.invariant.enforcement_gate import (
     UnknownControlError,
     ViolationTier,
 )
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionEvaluator,
     ConditionContext,
     ConditionEvaluationResult,
 )
-from runtime.compliance.security_training import (
+from src.protocols.runtime.compliance.security_training import (
     CompletionStatus,
     PersonnelCategory,
     SecurityTrainingEngine,
 )
-from runtime.compliance.security_training.schema import TrainingRecord
-from runtime.state.immutable_event_log import ImmutableEventLog, EventType
+from src.protocols.runtime.compliance.security_training.schema import TrainingRecord
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventType
 
 
 class _MockControlViolationWriter:

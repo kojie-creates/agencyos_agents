@@ -15,7 +15,7 @@ from typing import Any, Optional
 
 import pytest
 
-from runtime.admissibility.delivery_artifact_gate import (
+from src.protocols.runtime.admissibility.delivery_artifact_gate import (
     _wrap_profile_resolver,
     install_delivery_gate,
 )

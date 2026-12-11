@@ -15,12 +15,12 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from runtime.determinism import (
+from src.protocols.runtime.determinism import (
     ConsistencyComparator,
     DeterminismEventWriter,
     ExecutionHasher,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

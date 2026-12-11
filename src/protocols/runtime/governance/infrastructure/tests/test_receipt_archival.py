@@ -11,13 +11,13 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.governance.infrastructure import receipt_archival as ra
-from runtime.governance.infrastructure.archive_manifest import (
+from src.protocols.runtime.governance.infrastructure import receipt_archival as ra
+from src.protocols.runtime.governance.infrastructure.archive_manifest import (
     SCHEMA_VERSION,
     ArchiveIndexEntry,
     ArchiveManifest,
 )
-from runtime.governance.infrastructure.receipt_archival import (
+from src.protocols.runtime.governance.infrastructure.receipt_archival import (
     RestoreReceipt,
     RestoreResult,
     archive_window,
@@ -28,7 +28,7 @@ from runtime.governance.infrastructure.receipt_archival import (
     receipt_to_payload,
     restore_from_archive,
 )
-from runtime.governance.infrastructure.retention_policy import (
+from src.protocols.runtime.governance.infrastructure.retention_policy import (
     ArchiveNotFoundError,
     ArchiveTamperError,
     ReceiptArchivalError,
@@ -36,7 +36,7 @@ from runtime.governance.infrastructure.retention_policy import (
     RetentionRegressionError,
     UnsyncedReceiptError,
 )
-from runtime.governance.infrastructure.store import InfrastructureStore
+from src.protocols.runtime.governance.infrastructure.store import InfrastructureStore
 
 
 # ---------------------------------------------------------------------------

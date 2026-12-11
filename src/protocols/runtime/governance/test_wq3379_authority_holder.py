@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.governance.authority_holder import (
+from src.protocols.runtime.governance.authority_holder import (
     AuthorityStatus, ActionScope, AuthorityHolder,
     AuthorityHolderRegistry, OverrideEvent, AuthorityAuditExport,
 )

@@ -13,16 +13,16 @@ from typing import Any
 
 import pytest
 
-from runtime.state.witness_bandwidth import DEFAULT_LATENCY_BOUNDS
-from runtime.substrate.schema import GateVerdict
-from runtime.substrate.tests.conftest import MockDaemon
-from runtime.substrate.witness_client import (
+from src.protocols.runtime.state.witness_bandwidth import DEFAULT_LATENCY_BOUNDS
+from src.protocols.runtime.substrate.schema import GateVerdict
+from src.protocols.runtime.substrate.tests.conftest import MockDaemon
+from src.protocols.runtime.substrate.witness_client import (
     ClientBlockReason,
     WitnessClient,
     WitnessClientConfig,
     resolve_timeout_ms,
 )
-from runtime.witness.protocol import (
+from src.protocols.runtime.witness.protocol import (
     ObservationResponse,
     parse_observation_request,
     validate_protocol_version,
@@ -250,7 +250,7 @@ class TestInternalUnits:
         self, monkeypatch: pytest.MonkeyPatch, mock_daemon
     ) -> None:
         # Force write_frame to raise OSError after a successful connect.
-        from runtime.substrate import witness_client as wc_mod
+        from src.protocols.runtime.substrate import witness_client as wc_mod
 
         def boom(sock, payload):  # noqa: ANN001
             raise OSError("send broke")
@@ -265,7 +265,7 @@ class TestInternalUnits:
     def test_send_socket_timeout_returns_request_timeout(
         self, monkeypatch: pytest.MonkeyPatch, mock_daemon
     ) -> None:
-        from runtime.substrate import witness_client as wc_mod
+        from src.protocols.runtime.substrate import witness_client as wc_mod
 
         def boom(sock, payload):  # noqa: ANN001
             raise socket.timeout("send took too long")
@@ -280,8 +280,8 @@ class TestInternalUnits:
     def test_send_frame_too_large_returns_block(
         self, monkeypatch: pytest.MonkeyPatch, mock_daemon
     ) -> None:
-        from runtime.substrate import witness_client as wc_mod
-        from runtime.witness.protocol import FrameTooLargeError
+        from src.protocols.runtime.substrate import witness_client as wc_mod
+        from src.protocols.runtime.witness.protocol import FrameTooLargeError
 
         def boom(sock, payload):  # noqa: ANN001
             raise FrameTooLargeError("outbound too big")
@@ -296,7 +296,7 @@ class TestInternalUnits:
     def test_read_oserror_returns_daemon_unreachable(
         self, monkeypatch: pytest.MonkeyPatch, mock_daemon
     ) -> None:
-        from runtime.substrate import witness_client as wc_mod
+        from src.protocols.runtime.substrate import witness_client as wc_mod
 
         def real_write(sock, payload):  # noqa: ANN001
             return wc_mod.write_frame.__wrapped__(sock, payload)  # pragma: no cover
@@ -341,7 +341,7 @@ class TestInternalUnits:
         assert obs.reasons[0] == ClientBlockReason.DAEMON_UNREACHABLE
 
     def test_deserialize_empty_observed_at_raises(self) -> None:
-        from runtime.substrate.witness_client import _deserialize_observation
+        from src.protocols.runtime.substrate.witness_client import _deserialize_observation
 
         with pytest.raises(ValueError):
             _deserialize_observation(
@@ -349,7 +349,7 @@ class TestInternalUnits:
             )
 
     def test_deserialize_skips_malformed_check_pairs(self) -> None:
-        from runtime.substrate.witness_client import _deserialize_observation
+        from src.protocols.runtime.substrate.witness_client import _deserialize_observation
 
         obs = _deserialize_observation(
             {

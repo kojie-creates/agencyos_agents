@@ -11,8 +11,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.dashboard_api.pipeline import DashboardPipeline
-from runtime.risk import (
+from src.protocols.runtime.dashboard_api.pipeline import DashboardPipeline
+from src.protocols.runtime.risk import (
     DriftAlert,
     DriftType,
     LandscapeChangeEvent,

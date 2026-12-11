@@ -15,7 +15,7 @@ Covers:
 import time
 import pytest
 
-from runtime.rate_limit import (
+from src.protocols.runtime.rate_limit import (
     RateLimiter,
     RateLimitDecision,
     RateLimitLog,

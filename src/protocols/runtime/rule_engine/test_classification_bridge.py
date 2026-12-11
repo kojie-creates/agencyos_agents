@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 import pytest
-from runtime.governance.data_classification import DataClassification
-from runtime.governance.data_lineage import DataLineageRecord
-from runtime.rule_engine.classification_bridge import (
+from src.protocols.runtime.governance.data_classification import DataClassification
+from src.protocols.runtime.governance.data_lineage import DataLineageRecord
+from src.protocols.runtime.rule_engine.classification_bridge import (
     evaluate_classification_usage,
     UsageValidationResult,
 )

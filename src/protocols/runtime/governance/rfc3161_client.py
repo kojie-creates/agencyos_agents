@@ -39,7 +39,7 @@ from rfc3161ng.types import (
     TimeStampResp,
 )
 
-from runtime.governance.rfc3161_transport import (
+from src.protocols.runtime.governance.rfc3161_transport import (
     HttpResponse,
     HttpTransport,
     RequestsTransport,
@@ -48,7 +48,7 @@ from runtime.governance.rfc3161_transport import (
 # signature_schema imports RFC3161Provider from this module; this module
 # needs TimestampProviderError and TimestampToken from signature_schema.
 # Resolution: import lazily inside functions / at first use via _lazy_schema().
-from runtime.governance.signature_validator import (
+from src.protocols.runtime.governance.signature_validator import (
     CertificateChainValidator,
     NullValidator,
     OCSPRequest,
@@ -63,7 +63,7 @@ def _lazy_schema():
     Deferred to break the circular import:
     ``signature_schema`` -> ``rfc3161_client`` -> ``signature_schema``.
     """
-    from runtime.governance.signature_schema import TimestampProviderError, TimestampToken  # noqa: PLC0415
+    from src.protocols.runtime.governance.signature_schema import TimestampProviderError, TimestampToken  # noqa: PLC0415
     return TimestampProviderError, TimestampToken
 
 

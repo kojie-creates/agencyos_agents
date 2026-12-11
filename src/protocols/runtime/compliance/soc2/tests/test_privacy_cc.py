@@ -8,7 +8,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.soc2.privacy_cc import (
+from src.protocols.runtime.compliance.soc2.privacy_cc import (
     PrivacyCCEngine,
     PrivacyCriterion,
     PrivacyCriterionRecord,

@@ -12,8 +12,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.evidence.envelope_validator import validate_envelope
-from runtime.evidence.idempotency import EnterpriseIdempotencyLayer
+from src.protocols.runtime.evidence.envelope_validator import validate_envelope
+from src.protocols.runtime.evidence.idempotency import EnterpriseIdempotencyLayer
 
 
 # ---------------------------------------------------------------------------

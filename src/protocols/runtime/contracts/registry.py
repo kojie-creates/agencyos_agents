@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from runtime.contracts.errors import ContractViolation, NotRegistered
+from src.protocols.runtime.contracts.errors import ContractViolation, NotRegistered
 
 
 class ContractRegistry:

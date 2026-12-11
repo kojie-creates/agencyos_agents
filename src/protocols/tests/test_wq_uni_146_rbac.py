@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pytest
 
 # ── imports after path setup ────────────────────────────────────────────────
-from runtime.compliance.rbac import (
+from src.protocols.runtime.compliance.rbac import (
     ActorContext,
     RuntimeAction,
     InvalidRoleError,
@@ -758,7 +758,7 @@ class TestUsageVisibilityAPIIntegration:
 
 class TestPublicAPIExports:
     def test_all_public_exports_present(self):
-        from runtime.compliance.rbac import (
+        from src.protocols.runtime.compliance.rbac import (
             ActorContext,
             RuntimeAction,
             InvalidRoleError,

@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from runtime.dispatch.gate.brief import Brief
-from runtime.dispatch.gate.gate import evaluate_brief
-from runtime.dispatch.gate.ledger_reader import LedgerReader
+from src.protocols.runtime.dispatch.gate.brief import Brief
+from src.protocols.runtime.dispatch.gate.gate import evaluate_brief
+from src.protocols.runtime.dispatch.gate.ledger_reader import LedgerReader
 
 from tests.dispatch.gate.conftest import COMPLIANT_BRIEF_MARKDOWN
 

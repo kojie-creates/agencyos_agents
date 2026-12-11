@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from runtime.state.immutable_event_log import ImmutableEventLog
-from runtime.storage.uploads import audit as audit_mod
-from runtime.storage.uploads import rate_limit as rl_mod
-from runtime.storage.uploads import retention as retention_mod
-from runtime.storage.uploads.client import R2Client
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.storage.uploads import audit as audit_mod
+from src.protocols.runtime.storage.uploads import rate_limit as rl_mod
+from src.protocols.runtime.storage.uploads import retention as retention_mod
+from src.protocols.runtime.storage.uploads.client import R2Client
 from tests.runtime.storage.uploads._fakes import FakeBoto3Module, FakeS3Client
 
 

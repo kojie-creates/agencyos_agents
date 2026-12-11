@@ -16,7 +16,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.compliance.fda.information_blocking import (
+from src.protocols.runtime.compliance.fda.information_blocking import (
     VALID_EXCEPTIONS,
     ComplianceResult,
     InformationBlockingEngine,

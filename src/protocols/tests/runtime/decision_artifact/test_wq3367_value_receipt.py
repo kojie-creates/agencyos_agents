@@ -8,12 +8,12 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.decision_artifact.receipt_index import ReceiptIndex
-from runtime.decision_artifact.receipt_posture import (
+from src.protocols.runtime.decision_artifact.receipt_index import ReceiptIndex
+from src.protocols.runtime.decision_artifact.receipt_posture import (
     CAVEAT_LIBRARY,
     get_caveat_phrase,
 )
-from runtime.decision_artifact.value_receipt import (
+from src.protocols.runtime.decision_artifact.value_receipt import (
     ClaimKind,
     ComparativeClaimNotAllowedError,
     Confidence,

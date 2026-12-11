@@ -14,7 +14,7 @@ import unittest
 from datetime import datetime, timezone, timedelta
 from unittest.mock import MagicMock
 
-from runtime.compliance.lgpd.breach_notification import (
+from src.protocols.runtime.compliance.lgpd.breach_notification import (
     check_anpd_notification_deadline,
     ANPD_NOTIFICATION_WINDOW_HOURS,
     UCL021_CONTROL_ID,
@@ -270,7 +270,7 @@ class TestCheckAnpdNotificationDeadline(unittest.TestCase):
 # Real behavior: severity mapping, intake construction/validation, deadline + to_dict.
 # ---------------------------------------------------------------------------
 
-from runtime.compliance.lgpd.breach_notification import (  # noqa: E402
+from src.protocols.runtime.compliance.lgpd.breach_notification import (  # noqa: E402
     compute_severity, BreachSeverity, BreachCategory, BreachIncidentIntake,
     BreachClassificationError, BreachIncidentConstructionError,
 )
@@ -356,7 +356,7 @@ class TestBreachEmitFunctions(unittest.TestCase):
     """WQ-ATTEST-15: event-emitting breach functions (record/obligations/followup/dpo/filed)."""
 
     def test_emit_breach_obligations_appends_event(self):
-        from runtime.compliance.lgpd.breach_notification import emit_breach_obligations
+        from src.protocols.runtime.compliance.lgpd.breach_notification import emit_breach_obligations
         log = _MockEventLog()
         eid = emit_breach_obligations(
             incident_id="inc-1", severity=BreachSeverity.HIGH,
@@ -370,7 +370,7 @@ class TestBreachEmitFunctions(unittest.TestCase):
                             for e in log.events))
 
     def test_schedule_and_complete_followup(self):
-        from runtime.compliance.lgpd.breach_notification import schedule_followup, complete_followup
+        from src.protocols.runtime.compliance.lgpd.breach_notification import schedule_followup, complete_followup
         log = _MockEventLog()
         sid = schedule_followup(
             incident_id="inc-1", followup_type="anpd_filing",
@@ -389,14 +389,14 @@ class TestBreachEmitFunctions(unittest.TestCase):
     # in dpo_contact's own suite (WQ-ATTEST-15 dpo engine), not re-mocked here.
 
     def test_record_breach_incident_appends_event(self):
-        from runtime.compliance.lgpd.breach_notification import record_breach_incident
+        from src.protocols.runtime.compliance.lgpd.breach_notification import record_breach_incident
         log = _MockEventLog()
         eid = record_breach_incident(intake=_valid_intake(), event_log=log)
         self.assertTrue(eid)
         self.assertTrue(log.events)
 
     def test_emit_data_subject_notification_delivered(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             emit_data_subject_notification_delivered)
         log = _MockEventLog()
         eid = emit_data_subject_notification_delivered(
@@ -408,7 +408,7 @@ class TestBreachEmitFunctions(unittest.TestCase):
         self.assertTrue(log.events)
 
     def test_emit_breach_evidence_redacted(self):
-        from runtime.compliance.lgpd.breach_notification import emit_breach_evidence_redacted
+        from src.protocols.runtime.compliance.lgpd.breach_notification import emit_breach_evidence_redacted
         log = _MockEventLog()
         eid = emit_breach_evidence_redacted(
             incident_id="inc-1", item_id="ev-1", redaction_basis="pii",
@@ -418,13 +418,13 @@ class TestBreachEmitFunctions(unittest.TestCase):
         self.assertTrue(log.events)
 
     def test_check_overdue_followups_no_events_returns_empty(self):
-        from runtime.compliance.lgpd.breach_notification import check_overdue_followups
+        from src.protocols.runtime.compliance.lgpd.breach_notification import check_overdue_followups
         log = _MockEventLog()
         overdue = check_overdue_followups(event_log=log)
         self.assertEqual(overdue, [])
 
     def test_record_anpd_filed_appends_event(self):
-        from runtime.compliance.lgpd.breach_notification import record_anpd_filed
+        from src.protocols.runtime.compliance.lgpd.breach_notification import record_anpd_filed
         log = _MockEventLog()
         eid = record_anpd_filed(
             incident_id="inc-1", package_id="pkg-1", anpd_protocol_number="ANPD-2026-001",
@@ -435,7 +435,7 @@ class TestBreachEmitFunctions(unittest.TestCase):
         self.assertTrue(log.events)
 
     def test_emit_breach_obligations_for_intake(self):
-        from runtime.compliance.lgpd.breach_notification import emit_breach_obligations_for_intake
+        from src.protocols.runtime.compliance.lgpd.breach_notification import emit_breach_obligations_for_intake
         log = _MockEventLog()
         eid = emit_breach_obligations_for_intake(
             intake=_valid_intake(), event_log=log,
@@ -446,7 +446,7 @@ class TestBreachEmitFunctions(unittest.TestCase):
                             for e in log.events))
 
     def test_record_classification_review_requested(self):
-        from runtime.compliance.lgpd.breach_notification import record_classification_review_requested
+        from src.protocols.runtime.compliance.lgpd.breach_notification import record_classification_review_requested
         log = _MockEventLog()
         eid = record_classification_review_requested(
             incident_id="inc-1", original_severity="HIGH", requested_severity="CRITICAL",
@@ -462,7 +462,7 @@ class TestBreachEmitFunctions(unittest.TestCase):
 # (covers 519-672 package post_init/to_dict, 817-866 assemble, 1867+ engine)
 # ---------------------------------------------------------------------------
 
-from runtime.compliance.lgpd.breach_notification import (  # noqa: E402
+from src.protocols.runtime.compliance.lgpd.breach_notification import (  # noqa: E402
     assemble_breach_evidence_pack, BreachEvidenceItem, BreachEvidenceType,
     BreachEvidenceAssemblyError, ANPDBreachPackage, LGPDArt48BreachEngine,
     emit_anpd_package_assembled,
@@ -613,7 +613,7 @@ class _AttrEventLog:
 
 class TestCheckOverdueFollowups(unittest.TestCase):
     def test_overdue_followup_emits_and_returns_error(self):
-        from runtime.compliance.lgpd.breach_notification import check_overdue_followups
+        from src.protocols.runtime.compliance.lgpd.breach_notification import check_overdue_followups
         # scheduled 48h before "now", never completed -> overdue (>=24h)
         scheduled = _Event("breach_followup_scheduled", {
             "incident_id": "inc-1", "followup_type": "anpd_filing",
@@ -630,7 +630,7 @@ class TestCheckOverdueFollowups(unittest.TestCase):
                             for kw in log.appended))
 
     def test_completed_followup_not_overdue(self):
-        from runtime.compliance.lgpd.breach_notification import check_overdue_followups
+        from src.protocols.runtime.compliance.lgpd.breach_notification import check_overdue_followups
         scheduled = _Event("breach_followup_scheduled", {
             "incident_id": "inc-1", "followup_type": "anpd_filing",
             "due_at": "2026-06-13T00:00:00+00:00",
@@ -645,7 +645,7 @@ class TestCheckOverdueFollowups(unittest.TestCase):
         self.assertEqual(errors, [])
 
     def test_within_window_not_overdue(self):
-        from runtime.compliance.lgpd.breach_notification import check_overdue_followups
+        from src.protocols.runtime.compliance.lgpd.breach_notification import check_overdue_followups
         # due 10h before now -> under 24h, not overdue
         scheduled = _Event("breach_followup_scheduled", {
             "incident_id": "inc-1", "followup_type": "anpd_filing",

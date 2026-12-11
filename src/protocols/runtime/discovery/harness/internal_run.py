@@ -37,11 +37,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Mapping
 
-from runtime.discovery.action_classifier import classify_agents
-from runtime.discovery.agent_contracts import HarnessAgentKind
-from runtime.discovery.harness.orchestrator import HarnessResult, run_harness
-from runtime.discovery.schema import ScanResult, ScanSummary
-from runtime.discovery.verification import EvidenceRef, Finding
+from src.protocols.runtime.discovery.action_classifier import classify_agents
+from src.protocols.runtime.discovery.agent_contracts import HarnessAgentKind
+from src.protocols.runtime.discovery.harness.orchestrator import HarnessResult, run_harness
+from src.protocols.runtime.discovery.schema import ScanResult, ScanSummary
+from src.protocols.runtime.discovery.verification import EvidenceRef, Finding
 
 
 _NOT_RUN_PROVIDERS = (
@@ -53,8 +53,8 @@ _NOT_RUN_PROVIDERS = (
 def live_host_scan() -> ScanResult:
     """Run the real credential-free HostProcessScanner; mark every other
     provider not_scanned (capability honesty)."""
-    from runtime.discovery.redaction import redact_agent
-    from runtime.discovery.scanners.host_process import HostProcessScanner
+    from src.protocols.runtime.discovery.redaction import redact_agent
+    from src.protocols.runtime.discovery.scanners.host_process import HostProcessScanner
 
     environment_id = f"internal:{socket.gethostname()}"
     # Redaction gate at capture time (WQ-UNI-3562): parity with

@@ -18,7 +18,7 @@ import pytest
 from dataclasses import dataclass
 from typing import List, Optional
 
-from runtime.compliance.gdpr.art35.triggers import (
+from src.protocols.runtime.compliance.gdpr.art35.triggers import (
     DPIARequirementResult,
     DPIARequirementStatus,
     TriggerCriterion,

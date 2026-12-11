@@ -10,7 +10,7 @@ import pytest
 from dataclasses import dataclass
 from typing import Optional
 
-from runtime.replay import ReplayEngine, ReplayResult, ReplayNotFound, ReplayBlocker
+from src.protocols.runtime.replay import ReplayEngine, ReplayResult, ReplayNotFound, ReplayBlocker
 
 
 # ---------------------------------------------------------------------------

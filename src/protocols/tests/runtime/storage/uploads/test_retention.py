@@ -6,8 +6,8 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.storage.uploads.primitives import put_object
-from runtime.storage.uploads.retention import (
+from src.protocols.runtime.storage.uploads.primitives import put_object
+from src.protocols.runtime.storage.uploads.retention import (
     RetentionPolicy,
     register_retention_policy,
     sweep_expired,
@@ -108,7 +108,7 @@ def test_sweep_without_paginator_attribute(fake_client, event_log):
             if name == "get_paginator":
                 raise AttributeError(name)
             return getattr(self._inner, name)
-    from runtime.storage.uploads.client import R2Client
+    from src.protocols.runtime.storage.uploads.client import R2Client
     stripped = R2Client(bucket=fake_client.bucket, region=fake_client.region, s3=_NoPaginator(real_s3))
     out = sweep_expired(client=stripped)
     assert len(out) == 1

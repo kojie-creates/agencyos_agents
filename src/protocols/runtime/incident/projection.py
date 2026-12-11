@@ -17,12 +17,12 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from runtime.compliance.incident_response.schema import (
+from src.protocols.runtime.compliance.incident_response.schema import (
     IncidentPhase,
     IncidentRecord as CanonicalIncidentRecord,
     IncidentSeverity as CanonicalSeverity,
 )
-from runtime.incident.schema import (
+from src.protocols.runtime.incident.schema import (
     EscalationAction,
     IncidentRecord as V275IncidentRecord,
     IncidentSeverity as V275Severity,

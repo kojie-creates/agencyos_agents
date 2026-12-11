@@ -28,7 +28,7 @@ import logging
 import time
 from typing import Any, Optional
 
-from runtime.rate_limit.schema import RateLimitOutcome
+from src.protocols.runtime.rate_limit.schema import RateLimitOutcome
 
 logger = logging.getLogger(__name__)
 

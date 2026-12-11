@@ -22,14 +22,14 @@ from typing import Any
 
 import pytest
 
-from runtime.evidence.audit_export import AuditExportAssembler
-from runtime.evidence.conflict_detector import (
+from src.protocols.runtime.evidence.audit_export import AuditExportAssembler
+from src.protocols.runtime.evidence.conflict_detector import (
     ConflictDetector,
     ConflictDimension,
 )
-from runtime.evidence.gap_detector import GapDetector, GapCategory, GapSeverity
-from runtime.evidence.idempotency import EnterpriseIdempotencyLayer
-from runtime.evidence.regulatory_propagator import (
+from src.protocols.runtime.evidence.gap_detector import GapDetector, GapCategory, GapSeverity
+from src.protocols.runtime.evidence.idempotency import EnterpriseIdempotencyLayer
+from src.protocols.runtime.evidence.regulatory_propagator import (
     DiscoveryAdvisory,
     RegulatoryAttentionPropagator,
 )

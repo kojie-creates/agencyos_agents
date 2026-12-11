@@ -15,8 +15,8 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.eu_ai_act.gpai_governance import GPAIGovernanceEngine
-from runtime.compliance.eu_ai_act.art52_transparency import ComplianceResult
+from src.protocols.runtime.compliance.eu_ai_act.gpai_governance import GPAIGovernanceEngine
+from src.protocols.runtime.compliance.eu_ai_act.art52_transparency import ComplianceResult
 
 _FULL_MODEL_CARD = {
     "model_name": "TestModel-v1",

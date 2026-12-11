@@ -25,18 +25,18 @@ from dataclasses import dataclass
 
 import pytest
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementState,
     ResolutionType,
     ViolationTier,
 )
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionType,
     UnblockingCondition,
 )
 import runtime.proof.route_completeness as rc
-from runtime.proof.route_completeness import (
+from src.protocols.runtime.proof.route_completeness import (
     CANONICAL_GATE_SEQUENCE,
     CANONICAL_GATE_COUNT,
     CONDITION_DENOMINATOR_KIND,

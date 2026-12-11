@@ -27,31 +27,31 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.gdpr.art22.schema import (
+from src.protocols.runtime.compliance.gdpr.art22.schema import (
     Art22Attestation,
     GateVerdict,
     ExceptionResult,
     ExceptionType,
     Art22Schema,
 )
-from runtime.compliance.gdpr.art22.scope import is_art22_in_scope
-from runtime.compliance.gdpr.art22.exceptions import (
+from src.protocols.runtime.compliance.gdpr.art22.scope import is_art22_in_scope
+from src.protocols.runtime.compliance.gdpr.art22.exceptions import (
     ConsentExceptionEvaluator,
     ContractPerformanceExceptionEvaluator,
     LegalAuthorityExceptionEvaluator,
     VitalInterestsExceptionEvaluator,
 )
-from runtime.compliance.gdpr.art22.conditions import (
+from src.protocols.runtime.compliance.gdpr.art22.conditions import (
     Art22ScopeUnblockedCondition,
     get_art22_attestation,
 )
-from runtime.compliance.gdpr.art22.gate import Art22Gate
-from runtime.compliance.gdpr.art22.human_review import (
+from src.protocols.runtime.compliance.gdpr.art22.gate import Art22Gate
+from src.protocols.runtime.compliance.gdpr.art22.human_review import (
     HumanReviewRequired,
     HumanReviewSubmission,
     human_review_required_event,
 )
-from runtime.compliance.gdpr.art22.engine import (
+from src.protocols.runtime.compliance.gdpr.art22.engine import (
     Art22Engine,
     Art22AssessmentResult,
 )
@@ -969,7 +969,7 @@ class TestArt22Attestation:
     """Test Art22Attestation serialization."""
 
     def test_to_dict_includes_all_required_fields(self, tmp_path):
-        from runtime.compliance.gdpr.art22.engine import Art22Engine
+        from src.protocols.runtime.compliance.gdpr.art22.engine import Art22Engine
 
         engine = Art22Engine(attestation_store_path=str(tmp_path))
         pa_id = "pa_001"
@@ -1018,7 +1018,7 @@ class TestArt22ConditionIntegration:
 
     def test_attestation_exists_for_art22_scope(self, tmp_path):
         """ConditionEvaluator.ATTESTATION_EXISTS finds valid Art 22 attestation."""
-        from runtime.compliance.invariant.condition_evaluator import (
+        from src.protocols.runtime.compliance.invariant.condition_evaluator import (
             ConditionEvaluator,
             ConditionContext,
         )
@@ -1103,7 +1103,7 @@ class TestArt22EngineAttest:
 
     def test_persist_window_parse_fallback(self, tmp_path):
         """_persist_attestation uses 'unknown' date suffix when window_end unparseable."""
-        from runtime.compliance.gdpr.art22.gate import GateVerdict
+        from src.protocols.runtime.compliance.gdpr.art22.gate import GateVerdict
         engine = Art22Engine(attestation_store_path=str(tmp_path), persist=True)
         att = Art22Attestation(
             attestation_id="att-x", decision_id="dec-x", processing_activity_id="pa-x",

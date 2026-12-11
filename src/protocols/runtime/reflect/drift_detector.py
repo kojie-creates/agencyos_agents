@@ -10,17 +10,17 @@ import logging
 from datetime import datetime
 from typing import Any
 
-from runtime.reflect.config import DRIFT_DIMENSIONS, DRIFT_SEVERITY_THRESHOLD
-from runtime.reflect.models import DriftSignal
-from runtime.reflect.reader import WitnessStreamReader
+from src.protocols.runtime.reflect.config import DRIFT_DIMENSIONS, DRIFT_SEVERITY_THRESHOLD
+from src.protocols.runtime.reflect.models import DriftSignal
+from src.protocols.runtime.reflect.reader import WitnessStreamReader
 
 # Private dimension modules — each exposes a ``detect(events, baseline)``
 # function that returns ``DriftSignal | None``.
-from runtime.reflect import _action_drift
-from runtime.reflect import _target_drift
-from runtime.reflect import _temporal_drift
-from runtime.reflect import _outcome_drift
-from runtime.reflect import _semantic_drift
+from src.protocols.runtime.reflect import _action_drift
+from src.protocols.runtime.reflect import _target_drift
+from src.protocols.runtime.reflect import _temporal_drift
+from src.protocols.runtime.reflect import _outcome_drift
+from src.protocols.runtime.reflect import _semantic_drift
 
 logger = logging.getLogger(__name__)
 

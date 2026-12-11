@@ -13,15 +13,15 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.state.immutable_event_log import ImmutableEventLog
-from runtime.storage.uploads import (
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.storage.uploads import (
     R2Client,
     RetentionPolicy,
     audit as audit_mod,
     register_retention_policy,
     sweep_expired,
 )
-from runtime.storage.uploads import retention as retention_mod
+from src.protocols.runtime.storage.uploads import retention as retention_mod
 from tests.evf._synthetic_niti_fixture import (
     build_full_niti_field_values,
     build_synthetic_niti_pdf,
@@ -76,7 +76,7 @@ def e2e_client(monkeypatch, tmp_path: Path):
     srv.app.state.evf_r2_client = fake_s3
     srv.app.state.evf_r2_bucket = "bucket"
 
-    from runtime.evf.persistence import EVFSubmissionStore
+    from src.protocols.runtime.evf.persistence import EVFSubmissionStore
     srv.app.state.evf_intake_store = EVFSubmissionStore(tmp_path / "store")
 
     log = ImmutableEventLog(str(tmp_path / "ev.jsonl"), enable_crypto=False)

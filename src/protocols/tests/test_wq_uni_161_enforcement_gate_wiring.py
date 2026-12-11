@@ -20,25 +20,25 @@ import pytest
 from unittest.mock import MagicMock, patch, call
 from datetime import datetime, timezone
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementState,
     EnforcementDecision,
     ResolutionType,
     ViolationTier,
 )
-from runtime.compliance.invariant.exception_registry import ExceptionRegistry
-from runtime.compliance.invariant.violation_control_map import (
+from src.protocols.runtime.compliance.invariant.exception_registry import ExceptionRegistry
+from src.protocols.runtime.compliance.invariant.violation_control_map import (
     UnmappedRuleError,
     ViolationControlEntry,
     VIOLATION_CONTROL_MAP,
     get_mapping,
 )
-from runtime.compliance.control_violation_writer import (
+from src.protocols.runtime.compliance.control_violation_writer import (
     ControlViolationRecord,
     ControlViolationWriter,
 )
-from runtime.compliance.invariant.shadow_mode import ShadowMode, ShadowModeConfig
+from src.protocols.runtime.compliance.invariant.shadow_mode import ShadowMode, ShadowModeConfig
 
 
 # ---------------------------------------------------------------------------
@@ -71,7 +71,7 @@ def _make_router(
 ):
     """Construct a HostRouter with mocked dependencies."""
     from pathlib import Path
-    from runtime.router.host_router import HostRouter
+    from src.protocols.runtime.router.host_router import HostRouter
 
     runtime_root = Path(__file__).resolve().parents[1] / "runtime"
     return HostRouter(
@@ -89,7 +89,7 @@ def _make_router(
 class TestViolationControlMap:
     def test_all_gov_rules_mapped(self):
         """All six GOV-R rules in the registry must be mapped."""
-        from runtime.rule_engine.registry import GAP_TAXONOMY_RULES
+        from src.protocols.runtime.rule_engine.registry import GAP_TAXONOMY_RULES
         for rule_id in GAP_TAXONOMY_RULES:
             entry = get_mapping(rule_id)
             assert entry.control_id.startswith("UCL-"), (
@@ -131,7 +131,7 @@ class TestViolationControlMap:
 
     def test_control_ids_are_registered_in_ucl_registry(self):
         """All mapped control IDs must be registered in the UCL criticality registry."""
-        from runtime.compliance.invariant.ucl_criticality_registry import get_tier
+        from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import get_tier
         for rule_id, entry in VIOLATION_CONTROL_MAP.items():
             tier = get_tier(entry.control_id)
             assert tier is not None, (
@@ -571,12 +571,12 @@ class TestConstructorInjection:
 class TestAdmissibilityGateUnchanged:
     def test_admissibility_gate_instance_is_present(self):
         """AdmissibilityGate must still be instantiated on the router."""
-        from runtime.admissibility.admissibility_gate import AdmissibilityGate
+        from src.protocols.runtime.admissibility.admissibility_gate import AdmissibilityGate
         router = _make_router()
         assert isinstance(router._admissibility_gate, AdmissibilityGate)
 
     def test_admissibility_closure_guard_instance_is_present(self):
         """AdmissibilityClosureGuard must still be instantiated on the router."""
-        from runtime.admissibility.admissibility_closure import AdmissibilityClosureGuard
+        from src.protocols.runtime.admissibility.admissibility_closure import AdmissibilityClosureGuard
         router = _make_router()
         assert isinstance(router._closure_guard, AdmissibilityClosureGuard)

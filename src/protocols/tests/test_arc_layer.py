@@ -14,7 +14,7 @@ import sys
 import unittest
 
 sys.path.insert(0, ".")
-from runtime.signal.signal_engine import (
+from src.protocols.runtime.signal.signal_engine import (
     SignalEngine,
     V1_ARC_NAMES,
     ArcResolutionContext,

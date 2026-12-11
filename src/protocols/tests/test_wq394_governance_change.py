@@ -19,13 +19,13 @@ import os
 
 import pytest
 
-from runtime.governance_change import (
+from src.protocols.runtime.governance_change import (
     InMemoryChangeStore,
     ChangeApprovalWorkflow,
     ChangeKind,
     ApprovalStatus,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

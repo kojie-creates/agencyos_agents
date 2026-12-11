@@ -43,7 +43,7 @@ their per-family engineering tickets (WQ-UNI-3418..3425).
 """
 from __future__ import annotations
 
-from runtime.continuity import (  # noqa: F401  (subpackage re-export surface)
+from src.protocols.runtime.continuity import (  # noqa: F401  (subpackage re-export surface)
     action_memory,
     audit,
     consequence,

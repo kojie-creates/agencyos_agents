@@ -13,17 +13,17 @@ import pytest
 from unittest.mock import MagicMock
 from datetime import datetime, timezone
 
-from runtime.compliance.gdpr.art35.engine import DPIAWorkflowEngine
-from runtime.compliance.gdpr.art35.schema import (
+from src.protocols.runtime.compliance.gdpr.art35.engine import DPIAWorkflowEngine
+from src.protocols.runtime.compliance.gdpr.art35.schema import (
     DPIAStage,
     StageStatus,
 )
-from runtime.compliance.gdpr.art35.triggers import (
+from src.protocols.runtime.compliance.gdpr.art35.triggers import (
     DPIARequirementResult,
     DPIARequirementStatus,
     TriggerCriterion,
 )
-from runtime.compliance.gdpr.art35.stages import (
+from src.protocols.runtime.compliance.gdpr.art35.stages import (
     Stage1Input,
     Stage2Input,
 )

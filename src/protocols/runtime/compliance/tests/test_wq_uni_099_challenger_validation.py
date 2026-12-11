@@ -37,7 +37,7 @@ import pytest
 import uuid
 from datetime import datetime, timezone
 
-from runtime.compliance.sr_11_7.challenger_validation import (
+from src.protocols.runtime.compliance.sr_11_7.challenger_validation import (
     ChallengerType,
     ValidationStatus,
     FindingSeverity,

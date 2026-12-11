@@ -8,7 +8,7 @@ assessments with remediation suggestions and Witness registration flags.
 
 from __future__ import annotations
 
-from runtime.discovery.schema import (
+from src.protocols.runtime.discovery.schema import (
     AgentRiskLevel,
     DiscoveredAgent,
     RiskClassification,

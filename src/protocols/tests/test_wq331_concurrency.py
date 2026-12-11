@@ -20,18 +20,18 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import pytest
 
-from runtime.concurrency import (
+from src.protocols.runtime.concurrency import (
     LockRegistry,
     VersionedRecord,
     ConcurrencyConflictError,
     ConcurrencyExhaustedError,
 )
-from runtime.concurrency.versioned import atomic_write
-from runtime.snapshot.snapshot_store import InMemorySnapshotStore
-from runtime.snapshot.schema import SnapshotKind, SystemStateSnapshot, RuleVersionEntry
-from runtime.governance_change.change_store import InMemoryChangeStore
-from runtime.governance_change.approval_workflow import ChangeApprovalWorkflow
-from runtime.governance_change.schema import ChangeKind, ChangeProposal
+from src.protocols.runtime.concurrency.versioned import atomic_write
+from src.protocols.runtime.snapshot.snapshot_store import InMemorySnapshotStore
+from src.protocols.runtime.snapshot.schema import SnapshotKind, SystemStateSnapshot, RuleVersionEntry
+from src.protocols.runtime.governance_change.change_store import InMemoryChangeStore
+from src.protocols.runtime.governance_change.approval_workflow import ChangeApprovalWorkflow
+from src.protocols.runtime.governance_change.schema import ChangeKind, ChangeProposal
 
 
 # ---------------------------------------------------------------------------

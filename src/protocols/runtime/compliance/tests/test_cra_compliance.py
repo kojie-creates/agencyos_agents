@@ -7,7 +7,7 @@ Tests for CRAComplianceEngine: Cyber Resilience Act compliance assessment.
 from datetime import datetime, timezone
 import pytest
 
-from runtime.compliance.cra_compliance import (
+from src.protocols.runtime.compliance.cra_compliance import (
     CRAComplianceEngine,
     CRAComplianceReport,
     SecurityControl,

@@ -20,7 +20,7 @@ LegalHoldRegistry   — legal hold placement and release
 DeletionEngine      — policy-governed deletion and expiry purge
 """
 
-from runtime.retention.schema import (
+from src.protocols.runtime.retention.schema import (
     DataCategory,
     DeletionRecord,
     LegalHold,
@@ -28,9 +28,9 @@ from runtime.retention.schema import (
     RetentionPolicy,
     RetentionUnit,
 )
-from runtime.retention.policy_store import RetentionPolicyStore
-from runtime.retention.hold_registry import LegalHoldRegistry
-from runtime.retention.deletion_engine import DeletionEngine
+from src.protocols.runtime.retention.policy_store import RetentionPolicyStore
+from src.protocols.runtime.retention.hold_registry import LegalHoldRegistry
+from src.protocols.runtime.retention.deletion_engine import DeletionEngine
 
 __all__ = [
     "DataCategory",

@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from runtime.compliance.dora._371_ict_risk import (
+from src.protocols.runtime.compliance.dora._371_ict_risk import (
     THREAT_CATALOG_MVP,
     THREAT_CATALOG_VERSION,
     ICTRiskEngine,

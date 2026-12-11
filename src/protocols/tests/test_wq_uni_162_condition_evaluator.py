@@ -23,11 +23,11 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     ConditionType,
     UnblockingCondition,
 )
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionContext,
     ConditionEvaluationError,
     ConditionEvaluationResult,
@@ -533,7 +533,7 @@ class TestFrameworkRegistered(unittest.TestCase):
 class TestAlgorithmCompliant(unittest.TestCase):
 
     def _make_registry(self, algorithm_id: str, phase_value: str):
-        from runtime.secrets_management.crypto_timeline import AlgorithmPhase
+        from src.protocols.runtime.secrets_management.crypto_timeline import AlgorithmPhase
         record = MagicMock()
         record.phase_at.return_value = AlgorithmPhase(phase_value)
         registry = MagicMock()

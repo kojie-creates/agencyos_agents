@@ -9,19 +9,19 @@ from __future__ import annotations
 import logging
 from typing import Optional
 
-from runtime.decommission.ceremony_record import (
+from src.protocols.runtime.decommission.ceremony_record import (
     PHASE_ORDER,
     CeremonyRecord,
     CeremonyStatus,
     PhaseName,
     PhaseResult,
 )
-from runtime.decommission.ceremony_store import CeremonyStore
-from runtime.decommission.phase_access import remove_agent_access
-from runtime.decommission.phase_audit import close_audit_trail
-from runtime.decommission.phase_credentials import revoke_agent_credentials
-from runtime.decommission.phase_identity import decommission_identity
-from runtime.decommission.phase_memory import purge_agent_data
+from src.protocols.runtime.decommission.ceremony_store import CeremonyStore
+from src.protocols.runtime.decommission.phase_access import remove_agent_access
+from src.protocols.runtime.decommission.phase_audit import close_audit_trail
+from src.protocols.runtime.decommission.phase_credentials import revoke_agent_credentials
+from src.protocols.runtime.decommission.phase_identity import decommission_identity
+from src.protocols.runtime.decommission.phase_memory import purge_agent_data
 
 logger = logging.getLogger(__name__)
 

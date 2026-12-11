@@ -28,12 +28,12 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.invariant.feature_registry import (
+from src.protocols.runtime.compliance.invariant.feature_registry import (
     FeatureRegistry,
     FeatureRegistryEntry,
     get_default_registry,
 )
-from runtime.compliance.invariant.tier_enforcement import (
+from src.protocols.runtime.compliance.invariant.tier_enforcement import (
     ClaimsToken,
     evaluate_tier_access,
     admission_tier_gate,

@@ -16,12 +16,12 @@ from pathlib import Path
 
 import pytest
 
-from runtime.metrics.collector import (
+from src.protocols.runtime.metrics.collector import (
     RequestMetricsCollector,
     OperationMetrics,
     get_metrics_summary,
 )
-from runtime.metrics.event_logger import CriticalEventLogger, CriticalEventKind
+from src.protocols.runtime.metrics.event_logger import CriticalEventLogger, CriticalEventKind
 
 
 # ---------------------------------------------------------------------------

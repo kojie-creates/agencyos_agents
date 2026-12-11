@@ -22,13 +22,13 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional, TYPE_CHECKING
 
-from runtime.compliance.eu_ai_act.art52_transparency import ComplianceResult
+from src.protocols.runtime.compliance.eu_ai_act.art52_transparency import ComplianceResult
 
 if TYPE_CHECKING:
-    from runtime.compliance.control_violation_writer import ControlViolationWriter, canonical_incident_emit
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationWriter, canonical_incident_emit
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 
@@ -162,7 +162,7 @@ class GPAIGovernanceEngine:
             return
 
         try:
-            from runtime.compliance.control_violation_writer import ControlViolationRecord, canonical_incident_emit
+            from src.protocols.runtime.compliance.control_violation_writer import ControlViolationRecord, canonical_incident_emit
         except ImportError:
             return
 

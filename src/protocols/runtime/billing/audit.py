@@ -14,7 +14,7 @@ import random
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from runtime.billing.partner import Partner, PartnerRepository
+from src.protocols.runtime.billing.partner import Partner, PartnerRepository
 
 AUDIT_SAMPLE_FRACTION = 0.10
 QA_FAILURE_THRESHOLD = 3

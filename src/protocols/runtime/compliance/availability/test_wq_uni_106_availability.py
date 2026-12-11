@@ -25,7 +25,7 @@ from datetime import datetime, timezone, timedelta
 
 import pytest
 
-from runtime.compliance.availability.schema import (
+from src.protocols.runtime.compliance.availability.schema import (
     AvailabilitySLA,
     AvailabilityTier,
     RecoveryTarget,
@@ -34,7 +34,7 @@ from runtime.compliance.availability.schema import (
     SLAReport,
     TestResult,
 )
-from runtime.compliance.availability.engine import AvailabilityEngine
+from src.protocols.runtime.compliance.availability.engine import AvailabilityEngine
 
 
 # ---------------------------------------------------------------------------

@@ -24,10 +24,10 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Optional, Union
 
-from runtime.compliance.incident_response.engine import IncidentResponseEngine
+from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,

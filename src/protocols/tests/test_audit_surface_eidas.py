@@ -1,5 +1,5 @@
 """Tests for EidasAdmissionGate audit surface registration — WQ-UNI-NEW-A."""
-from runtime.compliance.audit_surface_registry import (
+from src.protocols.runtime.compliance.audit_surface_registry import (
     is_registered,
     get_active_surfaces,
     MUST_LOG_SURFACES,

@@ -11,7 +11,7 @@ Covers:
 from __future__ import annotations
 
 import pytest
-from runtime.onboarding.training_capture import (
+from src.protocols.runtime.onboarding.training_capture import (
     TrainingModule,
     TrainingAcknowledgment,
     TrainingStore,

@@ -10,7 +10,7 @@ Tests verify:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.eu_ai_act.art15_accuracy_robustness import (
+from src.protocols.runtime.compliance.eu_ai_act.art15_accuracy_robustness import (
     ART15Engine,
     ART15Control,
     ControlDomain,

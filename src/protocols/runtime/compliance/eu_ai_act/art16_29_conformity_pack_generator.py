@@ -44,7 +44,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
     Art1629ConformityPack,
     ConformityPackSection,
     ConformitySection,
@@ -64,11 +64,11 @@ from runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
     PackNotFoundError,
     _ALL_REQUIRED_SECTIONS,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 # Import control violation writer from WQ-UNI-169
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -80,7 +80,7 @@ except ImportError:
     ControlViolationRecord = None  # type: ignore
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 

@@ -41,28 +41,28 @@ from typing import Optional
 
 import pytest
 
-from runtime.admissibility.admission_pipeline import AdmissionPipeline
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.admissibility.admission_pipeline import AdmissionPipeline
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementState,
     ResolutionType,
     ViolationTier,
 )
-from runtime.compliance.invariant.tier_enforcement import (
+from src.protocols.runtime.compliance.invariant.tier_enforcement import (
     ClaimsToken,
     FeatureFlag,
     GovernanceScope,
     SubscriptionLevel,
     admission_tier_gate,
 )
-from runtime.compliance.invariant.feature_registry import FeatureRegistry, FeatureRegistryEntry
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.feature_registry import FeatureRegistry, FeatureRegistryEntry
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionContext,
     UnblockingCondition,
     ConditionType,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog, EventType
-from runtime.state.causal_trace_log import CausalTraceRecord, append_trace_events
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventType
+from src.protocols.runtime.state.causal_trace_log import CausalTraceRecord, append_trace_events
 
 
 # ---------------------------------------------------------------------------
@@ -224,7 +224,7 @@ class TestScenarioA_PassChain:
 
         # --- 3. Trace record: write and verify CausalTraceRecord ---
         # Clear any pre-existing trace records for this trace_id to get a clean count
-        from runtime.state.causal_trace_log import _trace_by_id
+        from src.protocols.runtime.state.causal_trace_log import _trace_by_id
         _trace_by_id.pop(TRACE_ID, None)
 
         trace_record = CausalTraceRecord(
@@ -373,7 +373,7 @@ class TestScenarioB_RejectChain:
         assert len(execution_events) == 0
 
         # --- Assert 3: No trace record for the blocked execution ---
-        from runtime.state.causal_trace_log import _trace_by_id
+        from src.protocols.runtime.state.causal_trace_log import _trace_by_id
         trace_records = _trace_by_id.get(REJECT_TRACE_ID, [])
         assert len(trace_records) == 0
 
@@ -465,7 +465,7 @@ class TestScenarioB_RejectChain:
             event_log=reject_event_log,
         )
 
-        from runtime.state.causal_trace_log import _trace_by_id
+        from src.protocols.runtime.state.causal_trace_log import _trace_by_id
         trace_records = _trace_by_id.get(REJECT_TRACE_ID, [])
         assert len(trace_records) == 0
 

@@ -13,8 +13,8 @@ from typing import Callable
 
 import pytest
 
-from runtime.state import role_keys as role_keys_mod
-from runtime.state.role_keys import bootstrap_role_keys
+from src.protocols.runtime.state import role_keys as role_keys_mod
+from src.protocols.runtime.state.role_keys import bootstrap_role_keys
 
 
 @pytest.fixture
@@ -57,7 +57,7 @@ def populated_genesis(
 @pytest.fixture
 def audit_log_factory(tmp_path: Path) -> Callable:
     """Construct an ImmutableEventLog rooted under tmp_path."""
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     counter = {"n": 0}
 
@@ -116,7 +116,7 @@ See structured fields.
 
 @pytest.fixture
 def compliant_brief(compliant_brief_fields):
-    from runtime.dispatch.gate.brief import Brief
+    from src.protocols.runtime.dispatch.gate.brief import Brief
 
     return Brief(
         brief_id="brief-001",

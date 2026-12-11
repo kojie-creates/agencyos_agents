@@ -22,7 +22,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Callable, Optional
 
-from runtime.signal.signal_engine import SignalContext, SignalEngine
+from src.protocols.runtime.signal.signal_engine import SignalContext, SignalEngine
 
 JSONDict = dict[str, Any]
 

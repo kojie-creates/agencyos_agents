@@ -18,10 +18,10 @@ from pathlib import Path
 
 import pytest
 
-from runtime.scope.discovery import RuntimeRegistryDiscoverySource
-from runtime.scope.gap_detector import NullDiscoverySource, ScopeGapDetector
-from runtime.scope.registry import ScopeRegistry
-from runtime.scope.schema import ScopeDeclaration, ScopeEntry, ScopeEntryType
+from src.protocols.runtime.scope.discovery import RuntimeRegistryDiscoverySource
+from src.protocols.runtime.scope.gap_detector import NullDiscoverySource, ScopeGapDetector
+from src.protocols.runtime.scope.registry import ScopeRegistry
+from src.protocols.runtime.scope.schema import ScopeDeclaration, ScopeEntry, ScopeEntryType
 
 
 # ---------------------------------------------------------------------------
@@ -160,7 +160,7 @@ def test_detect_with_no_declaration_for_org_all_assets_are_gaps():
 def test_default_discovery_source_is_runtime_registry():
     """ScopeGapDetector without explicit source uses RuntimeRegistryDiscoverySource."""
     import os
-    from runtime.scope.discovery import RuntimeRegistryDiscoverySource as RRDS
+    from src.protocols.runtime.scope.discovery import RuntimeRegistryDiscoverySource as RRDS
 
     tmp = tempfile.NamedTemporaryFile(suffix=".json", delete=False)
     tmp.close()

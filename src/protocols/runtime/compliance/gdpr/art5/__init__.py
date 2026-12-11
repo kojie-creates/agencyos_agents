@@ -25,15 +25,15 @@ EVF instrument: gdpr-art5-v1
 Regulatory basis: GDPR Regulation (EU) 2016/679, Art 5
 """
 
-from runtime.compliance.gdpr.art5.schema import (
+from src.protocols.runtime.compliance.gdpr.art5.schema import (
     PrincipleStatus,
     RiskSignal,
     PrincipleResult,
     Art5Attestation,
     Art5PrinciplesSchema,
 )
-from runtime.compliance.gdpr.art5.events import StorageLimitationBreach
-from runtime.compliance.gdpr.art5.validators import (
+from src.protocols.runtime.compliance.gdpr.art5.events import StorageLimitationBreach
+from src.protocols.runtime.compliance.gdpr.art5.validators import (
     LawfulnessValidator,
     PurposeLimitationValidator,
     DataMinimisationValidator,
@@ -42,9 +42,9 @@ from runtime.compliance.gdpr.art5.validators import (
     IntegrityValidator,
     AccountabilityValidator,
 )
-from runtime.compliance.gdpr.art5.aggregator import Art5PrinciplesAggregator
-from runtime.compliance.gdpr.art5.engine import Art5PrinciplesEngine, Art5AssessmentResult
-from runtime.compliance.gdpr.art5.conditions import Art5LegitimacyBasisCondition
+from src.protocols.runtime.compliance.gdpr.art5.aggregator import Art5PrinciplesAggregator
+from src.protocols.runtime.compliance.gdpr.art5.engine import Art5PrinciplesEngine, Art5AssessmentResult
+from src.protocols.runtime.compliance.gdpr.art5.conditions import Art5LegitimacyBasisCondition
 
 __all__ = [
     # Schema

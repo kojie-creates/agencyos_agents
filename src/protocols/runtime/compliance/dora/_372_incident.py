@@ -20,7 +20,7 @@ from typing import Any, Optional
 
 # Import control violation writer from WQ-UNI-169
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,

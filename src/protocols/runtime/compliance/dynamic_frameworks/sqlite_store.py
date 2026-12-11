@@ -5,10 +5,10 @@ works with SQLite, PostgreSQL, or any SQLAlchemy-compatible backend.
 """
 from datetime import datetime, timezone
 
-from runtime.compliance.dynamic_frameworks.interfaces import (
+from src.protocols.runtime.compliance.dynamic_frameworks.interfaces import (
     FrameworkStore, DynamicFramework, DynamicArticle, ArticleVersion,
 )
-from runtime.compliance.dynamic_frameworks.models import (
+from src.protocols.runtime.compliance.dynamic_frameworks.models import (
     RegulatoryFrameworkModel, FrameworkArticleModel, ArticleVersionModel,
 )
 

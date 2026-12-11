@@ -35,7 +35,7 @@ import pytest
 # ---------------------------------------------------------------------------
 # Schema
 # ---------------------------------------------------------------------------
-from runtime.certification.schema import (
+from src.protocols.runtime.certification.schema import (
     GENESIS_HASH,
     CertificationError,
     CertifiedRecord,
@@ -101,7 +101,7 @@ def _make_record_dict(i: int = 0) -> dict:
 # ---------------------------------------------------------------------------
 # HashChain
 # ---------------------------------------------------------------------------
-from runtime.certification.hash_chain import HashChain
+from src.protocols.runtime.certification.hash_chain import HashChain
 
 
 class TestHashChain:
@@ -218,7 +218,7 @@ class TestHashChain:
 # ---------------------------------------------------------------------------
 # EvidenceCertifier
 # ---------------------------------------------------------------------------
-from runtime.certification.certifier import EvidenceCertifier
+from src.protocols.runtime.certification.certifier import EvidenceCertifier
 
 
 class TestEvidenceCertifier:
@@ -285,7 +285,7 @@ try:
 except ImportError:
     _cryptography_available = False
 
-from runtime.certification.signer import ExportSigner
+from src.protocols.runtime.certification.signer import ExportSigner
 
 _skip_crypto = pytest.mark.skipif(
     not _cryptography_available,
@@ -366,8 +366,8 @@ class TestExportSigner:
 # ---------------------------------------------------------------------------
 # NormalizedEventStore integration
 # ---------------------------------------------------------------------------
-from runtime.evidence.store import NormalizedEventStore
-from runtime.evidence.schema import NormalizedEvent
+from src.protocols.runtime.evidence.store import NormalizedEventStore
+from src.protocols.runtime.evidence.schema import NormalizedEvent
 
 
 def _make_event() -> NormalizedEvent:

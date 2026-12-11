@@ -11,7 +11,7 @@ from __future__ import annotations
 from collections import deque
 from typing import Callable
 
-from runtime.versioning.registry import version_field
+from src.protocols.runtime.versioning.registry import version_field
 
 
 MigrationFn = Callable[[dict], dict]

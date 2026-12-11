@@ -16,9 +16,9 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from runtime.discovery.agent_registry import AgentRegistry, RegisteredAgent
-from runtime.discovery.schema import DiscoveredAgent, ScanResult
-from runtime.discovery.schema_extensions import ReconciliationDiff
+from src.protocols.runtime.discovery.agent_registry import AgentRegistry, RegisteredAgent
+from src.protocols.runtime.discovery.schema import DiscoveredAgent, ScanResult
+from src.protocols.runtime.discovery.schema_extensions import ReconciliationDiff
 
 
 # Fields that participate in drift detection. Every discovered-vs-registered

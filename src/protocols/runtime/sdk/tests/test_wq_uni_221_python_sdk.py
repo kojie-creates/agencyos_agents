@@ -18,16 +18,16 @@ import pytest
 from typing import Any, Dict, List, Optional
 from unittest.mock import MagicMock
 
-from runtime.sdk.python import errors as sdk_errors
-from runtime.sdk.python import models as sdk_models
-from runtime.sdk.python.transport import (
+from src.protocols.runtime.sdk.python import errors as sdk_errors
+from src.protocols.runtime.sdk.python import models as sdk_models
+from src.protocols.runtime.sdk.python.transport import (
     RetryConfig,
     Transport,
     _HttpAdapter,
     _HttpResponse,
     _is_retryable_status,
 )
-from runtime.sdk.python.client import OBEXGATEClient, OBEXGATEClientConfig
+from src.protocols.runtime.sdk.python.client import OBEXGATEClient, OBEXGATEClientConfig
 
 
 # ---------------------------------------------------------------------------

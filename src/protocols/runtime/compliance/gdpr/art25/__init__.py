@@ -15,7 +15,7 @@ Modules:
 Instrument: gdpr-art25-v1
 """
 
-from runtime.compliance.gdpr.art25.schema import (
+from src.protocols.runtime.compliance.gdpr.art25.schema import (
     Art25CheckpointAttestation,
     Art25DesignAttestation,
     CheckpointOutcome,
@@ -28,7 +28,7 @@ from runtime.compliance.gdpr.art25.schema import (
     TechnicalMeasure,
     TOMVerificationResult,
 )
-from runtime.compliance.gdpr.art25.conditions import (
+from src.protocols.runtime.compliance.gdpr.art25.conditions import (
     Art25Cp2UnblockedCondition,
     Art25Cp3UnblockedCondition,
     art25_cp2_unblocked,
@@ -37,7 +37,7 @@ from runtime.compliance.gdpr.art25.conditions import (
     AttestationNotFoundError,
     MalformedAttestationError,
 )
-from runtime.compliance.gdpr.art25.checkpoints import (
+from src.protocols.runtime.compliance.gdpr.art25.checkpoints import (
     Cp1Validator,
     Cp2Validator,
     Cp3Validator,
@@ -46,19 +46,19 @@ from runtime.compliance.gdpr.art25.checkpoints import (
     Cp2Input,
     Cp3Input,
 )
-from runtime.compliance.gdpr.art25.default_settings import (
+from src.protocols.runtime.compliance.gdpr.art25.default_settings import (
     DefaultSettingsVerifier,
     DefaultSettingsComparison,
     DefaultSettingsMismatch,
     PrivacyByDesignSchedule,
 )
-from runtime.compliance.gdpr.art25.measures import (
+from src.protocols.runtime.compliance.gdpr.art25.measures import (
     TOMVerifier,
     TOMVerificationResult,
     TechnicalMeasureValidator,
     OrganisationalMeasureValidator,
 )
-from runtime.compliance.gdpr.art25.engine import (
+from src.protocols.runtime.compliance.gdpr.art25.engine import (
     Art25DesignEngine,
     Art25AssessmentResult,
     GDPRArt25Engine,

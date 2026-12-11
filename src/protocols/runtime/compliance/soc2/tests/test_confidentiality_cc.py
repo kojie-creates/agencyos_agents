@@ -10,11 +10,11 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.soc2.confidentiality_c1 import (
+from src.protocols.runtime.compliance.soc2.confidentiality_c1 import (
     ComplianceResult,
     ConfidentialityC1Engine,
 )
-from runtime.compliance.soc2.confidentiality_cc import (
+from src.protocols.runtime.compliance.soc2.confidentiality_cc import (
     ConfidentialityCC,
     ConfidentialityCCReport,
 )

@@ -13,7 +13,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.discovery.activation.schema import (
+from src.protocols.runtime.discovery.activation.schema import (
     AIRuntimeInventory,
     DeploymentContext,
     DiscoveryActivationConfig,
@@ -23,8 +23,8 @@ from runtime.discovery.activation.schema import (
     LogSources,
     ScanAuthorization,
 )
-from runtime.discovery.schema import DiscoveredAgent, ScanResult, ScanSummary
-from runtime.discovery.scanner import (
+from src.protocols.runtime.discovery.schema import DiscoveredAgent, ScanResult, ScanSummary
+from src.protocols.runtime.discovery.scanner import (
     CloudAPIScanner,
     ConfigAuditScanner,
     LogAuditScanner,
@@ -32,10 +32,10 @@ from runtime.discovery.scanner import (
     ScannerEngine,
     ScannerProvider,
 )
-from runtime.discovery.risk_classifier import RiskClassifier
-from runtime.discovery.scanners.host_process import HostProcessScanner
-from runtime.discovery.risk_classifier import RiskClassifier
-from runtime.reflect.reader import WitnessStreamReader
+from src.protocols.runtime.discovery.risk_classifier import RiskClassifier
+from src.protocols.runtime.discovery.scanners.host_process import HostProcessScanner
+from src.protocols.runtime.discovery.risk_classifier import RiskClassifier
+from src.protocols.runtime.reflect.reader import WitnessStreamReader
 
 
 # ---------------------------------------------------------------------------
@@ -502,7 +502,7 @@ class TestScannerEngineActivationConfig:
     def test_risk_classifier_excludes_known_governed_agents(self):
         """RiskClassifier with known_governed_ids treats them as governed (low risk)."""
         from datetime import datetime, timezone
-        from runtime.discovery.schema import ScanResult, ScanSummary
+        from src.protocols.runtime.discovery.schema import ScanResult, ScanSummary
 
         governed_id = "governed-agent-1"
         rc = RiskClassifier(known_governed_ids=frozenset({governed_id}))
@@ -532,7 +532,7 @@ class TestScannerEngineActivationConfig:
         )
         classified = rc.classify_scan(scan)
         classification = classified.risk_classifications[0]
-        from runtime.discovery.schema import AgentRiskLevel
+        from src.protocols.runtime.discovery.schema import AgentRiskLevel
         assert classification.risk_level == AgentRiskLevel.LOW
         assert "already_registered" in classification.risk_factors
 
@@ -691,7 +691,7 @@ class TestSourceLabelScanners:
 
     def test_cloud_api_scanner_no_credentials_returns_empty(self):
         """CloudAPIScanner with empty credentials returns no agents."""
-        from runtime.discovery.scanner import CloudAPIScanner
+        from src.protocols.runtime.discovery.scanner import CloudAPIScanner
         scanner = CloudAPIScanner(credentials="")
         agents = scanner.scan("env-test")
         assert agents == []
@@ -742,8 +742,8 @@ class TestSourceLabelRiskClassifier:
 
     def test_classify_scan_preserves_source_label(self):
         """RiskClassifier.classify_scan() passes source_label through."""
-        from runtime.discovery.risk_classifier import RiskClassifier
-        from runtime.discovery.schema import ScanResult, ScanSummary
+        from src.protocols.runtime.discovery.risk_classifier import RiskClassifier
+        from src.protocols.runtime.discovery.schema import ScanResult, ScanSummary
         sr = ScanResult(
             scan_id="s1", environment_id="e1",
             scanned_at="2026-01-01T00:00:00Z",
@@ -781,7 +781,7 @@ class TestCloudAPIScannerCredentialState:
     def test_credentials_but_all_providers_fail_sets_not_authorized(self):
         """credential_state='not_authorized' when creds present but all providers fail."""
         from unittest.mock import MagicMock
-        from runtime.discovery.scanner import DiscoveryQuotaError
+        from src.protocols.runtime.discovery.scanner import DiscoveryQuotaError
         provider = MagicMock()
         provider.provider_name = "aws"
         provider.discover_regions.side_effect = DiscoveryQuotaError()

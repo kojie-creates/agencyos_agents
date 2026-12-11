@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import time
 
-from runtime.compliance.invariant.pssi.capture import (
+from src.protocols.runtime.compliance.invariant.pssi.capture import (
     HesitationTracker,
     RevisionTracker,
     ConfidenceCapture,

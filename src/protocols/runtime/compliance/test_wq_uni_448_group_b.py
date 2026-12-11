@@ -15,7 +15,7 @@ from typing import Optional
 
 import pytest
 
-from runtime.compliance.regulatory_surface_factory import (
+from src.protocols.runtime.compliance.regulatory_surface_factory import (
     build_regulatory_surface,
     RegulatorySurface,
 )
@@ -192,7 +192,7 @@ def test_art14_compliant_on_mode_match(
 # ---------------------------------------------------------------------------
 
 def test_soc2_pcc_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.soc2.privacy_cc import PrivacyCCEngine
+    from src.protocols.runtime.compliance.soc2.privacy_cc import PrivacyCCEngine
     assert isinstance(surface.soc2_pcc, PrivacyCCEngine)
 
 
@@ -201,7 +201,7 @@ def test_soc2_pcc_engine_type(surface: RegulatorySurface) -> None:
 # ---------------------------------------------------------------------------
 
 def test_soc2_avail_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.availability.engine import AvailabilityEngine
+    from src.protocols.runtime.compliance.availability.engine import AvailabilityEngine
     assert isinstance(surface.soc2_avail, AvailabilityEngine)
 
 
@@ -210,7 +210,7 @@ def test_soc2_avail_engine_type(surface: RegulatorySurface) -> None:
 # ---------------------------------------------------------------------------
 
 def _make_assessment(all_pass: bool) -> object:
-    from runtime.compliance.hipaa_security_rule import (
+    from src.protocols.runtime.compliance.hipaa_security_rule import (
         SecurityRuleAssessment,
         AdministrativeSafeguardAssessment,
         PhysicalSafeguardAssessment,
@@ -277,7 +277,7 @@ def test_hipaa_sec_ready_on_passing_assessment(surface: RegulatorySurface) -> No
 # ---------------------------------------------------------------------------
 
 def test_hipaa_disc_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.hipaa_disclosure_accounting import HIPAADisclosureAccountingEngine
+    from src.protocols.runtime.compliance.hipaa_disclosure_accounting import HIPAADisclosureAccountingEngine
     assert isinstance(surface.hipaa_disc, HIPAADisclosureAccountingEngine)
 
 
@@ -286,7 +286,7 @@ def test_hipaa_disc_engine_type(surface: RegulatorySurface) -> None:
 # ---------------------------------------------------------------------------
 
 def test_dora_tp_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.dora._374_third_party import ThirdPartyRiskEngine
+    from src.protocols.runtime.compliance.dora._374_third_party import ThirdPartyRiskEngine
     assert isinstance(surface.dora_tp, ThirdPartyRiskEngine)
 
 
@@ -297,7 +297,7 @@ def test_dora_tp_engine_type(surface: RegulatorySurface) -> None:
 def test_nis2_sc_violation_on_incomplete(
     surface: RegulatorySurface, event_log: MockImmutableEventLog
 ) -> None:
-    from runtime.compliance.nis2.supply_chain.engine import SupplyChainElement
+    from src.protocols.runtime.compliance.nis2.supply_chain.engine import SupplyChainElement
     incomplete = {e: False for e in SupplyChainElement}
     report = surface.nis2_sc.generate_report(
         system_id="sys-001",
@@ -310,7 +310,7 @@ def test_nis2_sc_violation_on_incomplete(
 def test_nis2_sc_compliant_on_complete(
     surface: RegulatorySurface, event_log: MockImmutableEventLog
 ) -> None:
-    from runtime.compliance.nis2.supply_chain.engine import SupplyChainElement
+    from src.protocols.runtime.compliance.nis2.supply_chain.engine import SupplyChainElement
     complete_assessments = {e: True for e in SupplyChainElement}
     report = surface.nis2_sc.generate_report(
         system_id="sys-001",
@@ -325,15 +325,15 @@ def test_nis2_sc_compliant_on_complete(
 # ---------------------------------------------------------------------------
 
 def test_art9_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.eu_ai_act.art9_risk_management import ART9RiskManagementEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art9_risk_management import ART9RiskManagementEngine
     assert isinstance(surface.art9, ART9RiskManagementEngine)
 
 
 def test_art72_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.eu_ai_act.art72_post_market_monitoring import ART72PostMarketMonitoringEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_monitoring import ART72PostMarketMonitoringEngine
     assert isinstance(surface.art72, ART72PostMarketMonitoringEngine)
 
 
 def test_art16_29_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.eu_ai_act.art16_29_conformity_pack_generator import Art1629ConformityPackGenerator
+    from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack_generator import Art1629ConformityPackGenerator
     assert isinstance(surface.art16_29, Art1629ConformityPackGenerator)

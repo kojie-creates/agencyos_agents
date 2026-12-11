@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.governance.infrastructure.action_memory import (
+from src.protocols.runtime.governance.infrastructure.action_memory import (
     ActionMemory,
     AlertReceipt,
     MemoryEntry,
@@ -25,13 +25,13 @@ from runtime.governance.infrastructure.action_memory import (
     persist_entry,
     recommend_from_alert,
 )
-from runtime.governance.infrastructure.alert_threshold import (
+from src.protocols.runtime.governance.infrastructure.alert_threshold import (
     DEFAULT_THRESHOLDS,
     AlertThreshold,
     AlertThresholdPolicy,
     confidence_rank,
 )
-from runtime.governance.infrastructure.pattern_signature import (
+from src.protocols.runtime.governance.infrastructure.pattern_signature import (
     ActionMemoryError,
     MemoryRoutingError,
     PatternKind,
@@ -40,7 +40,7 @@ from runtime.governance.infrastructure.pattern_signature import (
     ThresholdConfigError,
     compute_dimension_key,
 )
-from runtime.governance.infrastructure.store import (
+from src.protocols.runtime.governance.infrastructure.store import (
     InfrastructureStore,
     get_default_store,
 )

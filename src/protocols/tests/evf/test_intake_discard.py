@@ -8,10 +8,10 @@ from pathlib import Path
 
 import pytest
 
-from runtime.evf.intake_discard import discard_uploaded_evf
-from runtime.state.immutable_event_log import ImmutableEventLog
-from runtime.storage.uploads import IsolationViolation, R2Client
-from runtime.storage.uploads import audit as audit_mod
+from src.protocols.runtime.evf.intake_discard import discard_uploaded_evf
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.storage.uploads import IsolationViolation, R2Client
+from src.protocols.runtime.storage.uploads import audit as audit_mod
 from tests.runtime.storage.uploads._fakes import FakeS3Client
 
 

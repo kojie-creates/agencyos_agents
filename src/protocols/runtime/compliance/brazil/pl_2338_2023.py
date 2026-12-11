@@ -33,12 +33,12 @@ from typing import Dict, Optional
 
 # Import control violation writer from WQ-UNI-073
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
     )
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _CONTROL_VIOLATION_AVAILABLE = True
 except ImportError:
     _CONTROL_VIOLATION_AVAILABLE = False
@@ -46,7 +46,7 @@ except ImportError:
     ControlViolationRecord = None  # type: ignore
     IncidentResponseEngine = None  # type: ignore
 
-from runtime.compliance.brazil.schema import BrazilRiskLevel
+from src.protocols.runtime.compliance.brazil.schema import BrazilRiskLevel
 
 
 # ---------------------------------------------------------------------------

@@ -25,7 +25,7 @@ import pytest
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from runtime.compliance.eidas.testimony_signer import (
+from src.protocols.runtime.compliance.eidas.testimony_signer import (
     ALGORITHM,
     ENVELOPE_VERSION,
     sign_testimony,

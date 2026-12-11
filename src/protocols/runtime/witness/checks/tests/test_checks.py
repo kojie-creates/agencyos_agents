@@ -16,23 +16,23 @@ from pathlib import Path
 
 import pytest
 
-from runtime.substrate.schema import GateVerdict, WitnessObservation
-from runtime.witness.checks import Check, CheckRegistry, register_builtins
-from runtime.witness.checks.db import DbPoolHealthCheck
-from runtime.witness.checks.env import EnvVarCheck
-from runtime.witness.checks.fs import FilesystemPathCheck
-from runtime.witness.checks.http import DependencyHttpCheck
-from runtime.witness.checks.kernel import (
+from src.protocols.runtime.substrate.schema import GateVerdict, WitnessObservation
+from src.protocols.runtime.witness.checks import Check, CheckRegistry, register_builtins
+from src.protocols.runtime.witness.checks.db import DbPoolHealthCheck
+from src.protocols.runtime.witness.checks.env import EnvVarCheck
+from src.protocols.runtime.witness.checks.fs import FilesystemPathCheck
+from src.protocols.runtime.witness.checks.http import DependencyHttpCheck
+from src.protocols.runtime.witness.checks.kernel import (
     CgroupLimitCheck,
     CpuUsageCheck,
     FileDescriptorCheck,
     MemoryUsageCheck,
 )
-from runtime.witness.checks.net import NoUnexpectedPortsCheck, PortBoundCheck
-from runtime.witness.checks.pid import PidFileCheck
-from runtime.witness.checks.registry import default_registry
-from runtime.witness.checks.tls import TlsExpiryCheck
-from runtime.witness.observer import WitnessObserver
+from src.protocols.runtime.witness.checks.net import NoUnexpectedPortsCheck, PortBoundCheck
+from src.protocols.runtime.witness.checks.pid import PidFileCheck
+from src.protocols.runtime.witness.checks.registry import default_registry
+from src.protocols.runtime.witness.checks.tls import TlsExpiryCheck
+from src.protocols.runtime.witness.observer import WitnessObserver
 
 
 # ============================================================

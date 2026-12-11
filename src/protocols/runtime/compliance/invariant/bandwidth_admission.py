@@ -37,13 +37,13 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
-from runtime.evf.bandwidth_classifier import (
+from src.protocols.runtime.evf.bandwidth_classifier import (
     AdmissionPolicy,
     BandwidthClass,
     ReversibilityClass,
     VelocityClass,
 )
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------
@@ -205,7 +205,7 @@ def select_admission_policy(
     """
     if not saturated:
         # Normal path — use derive_admission_policy from the classifier
-        from runtime.evf.bandwidth_classifier import derive_admission_policy
+        from src.protocols.runtime.evf.bandwidth_classifier import derive_admission_policy
         return derive_admission_policy(bandwidth)
 
     # Saturated — use saturation rules

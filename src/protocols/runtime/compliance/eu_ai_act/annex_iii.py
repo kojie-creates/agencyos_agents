@@ -39,13 +39,13 @@ from datetime import datetime, timezone
 from typing import Optional
 
 try:
-    from runtime.compliance.control_violation_writer import ControlViolationWriter
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationWriter
     _CVW_AVAILABLE = True
 except ImportError:
     ControlViolationWriter = None  # type: ignore
     _CVW_AVAILABLE = False
 
-from runtime.compliance.eu_ai_act.annex_iii_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.annex_iii_schema import (
     AnnexIIICategory,
     AnnexIIIClassificationError,
     AnnexIIIClassificationResult,

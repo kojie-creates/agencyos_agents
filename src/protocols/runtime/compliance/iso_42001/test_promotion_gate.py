@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from runtime.compliance.iso_42001.promotion_gate import (
+from src.protocols.runtime.compliance.iso_42001.promotion_gate import (
     GateFinding,
     GateResult,
     PromotionGate,
     REPO_ROOT,
     run_promotion_gate,
 )
-from runtime.compliance.iso_42001.requirement_matrix import ApplicabilityRegister
+from src.protocols.runtime.compliance.iso_42001.requirement_matrix import ApplicabilityRegister
 
 
 def test_gate_instantiation() -> None:

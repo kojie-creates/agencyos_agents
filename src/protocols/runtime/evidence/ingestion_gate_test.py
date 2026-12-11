@@ -15,8 +15,8 @@ import uuid
 
 import pytest
 
-from runtime.evidence.ingestion_gate import IngestionGate, IngestionRecord
-from runtime.evidence.shared_envelope import IngestionVerificationState
+from src.protocols.runtime.evidence.ingestion_gate import IngestionGate, IngestionRecord
+from src.protocols.runtime.evidence.shared_envelope import IngestionVerificationState
 
 
 # =========================================================================

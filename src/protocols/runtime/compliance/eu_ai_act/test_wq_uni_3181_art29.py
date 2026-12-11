@@ -22,7 +22,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.eu_ai_act.art29_fria import (
+from src.protocols.runtime.compliance.eu_ai_act.art29_fria import (
     ART29FRIAEngine,
     ART29FRIAInput,
     ART29FRIAAssessment,
@@ -30,7 +30,7 @@ from runtime.compliance.eu_ai_act.art29_fria import (
 )
 
 # Import InfrastructureEvidenceRecord for tests that need it
-from runtime.evf.infra_evidence_record import (
+from src.protocols.runtime.evf.infra_evidence_record import (
     InfrastructureEvidenceRecord,
     ConstraintFeasibility,
     EnvironmentProfile,

@@ -14,7 +14,7 @@ Exports:
 
 from __future__ import annotations
 
-from runtime.compliance.canada.aida.prohibited_practices import (
+from src.protocols.runtime.compliance.canada.aida.prohibited_practices import (
     AIDAProhibitedPracticesEngine,
     AIDACheckResult,
     AIDAProhibition,
@@ -23,25 +23,25 @@ from runtime.compliance.canada.aida.prohibited_practices import (
     get_aida_prohibition_label,
     check_aida,
 )
-from runtime.compliance.canada.aida.high_impact_classifier import (
+from src.protocols.runtime.compliance.canada.aida.high_impact_classifier import (
     AIDAHighImpactClassifier,
 )
-from runtime.compliance.canada.aida.high_impact_classifier_schema import (
+from src.protocols.runtime.compliance.canada.aida.high_impact_classifier_schema import (
     AIDAImpactTier,
     AIDAImpactClassificationResult,
     AIDAProhibitionSection,
 )
-from runtime.compliance.canada.aida.transparency_obligations import (
+from src.protocols.runtime.compliance.canada.aida.transparency_obligations import (
     AIDATransparencyObligationsEngine,
 )
-from runtime.compliance.canada.aida.transparency_obligations_schema import (
+from src.protocols.runtime.compliance.canada.aida.transparency_obligations_schema import (
     AIDATransparencyObligation,
     AIDATransparencyNotice,
 )
-from runtime.compliance.canada.aida.accuracy_obligation import (
+from src.protocols.runtime.compliance.canada.aida.accuracy_obligation import (
     AIDAAccuracyObligationEngine,
 )
-from runtime.compliance.canada.aida.accuracy_obligation_schema import (
+from src.protocols.runtime.compliance.canada.aida.accuracy_obligation_schema import (
     AIDABiasAssessmentResult,
     AIDAAccuracyThreshold,
 )

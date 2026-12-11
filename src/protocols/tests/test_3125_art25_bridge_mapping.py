@@ -9,15 +9,15 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art25_substantial_modification import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_substantial_modification import (
     Art25SubstantialModificationEngine,
 )
-from runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
     ChangeDescriptor,
     Classification,
 )
-from runtime.reflect.art25_bridge import Art25Bridge, signal_change_id
-from runtime.reflect.models import DriftSignal
+from src.protocols.runtime.reflect.art25_bridge import Art25Bridge, signal_change_id
+from src.protocols.runtime.reflect.models import DriftSignal
 
 
 def _fixed_now():

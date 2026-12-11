@@ -109,7 +109,7 @@ class PartnerApplicationResponse(BaseModel):
 
 def _get_supabase() -> Any:
     """Lazy-import SupabaseRESTBackend and return an insert-ready client."""
-    from runtime.persistence.drivers.supabase_rest import SupabaseRESTBackend
+    from src.protocols.runtime.persistence.drivers.supabase_rest import SupabaseRESTBackend
 
     url = os.environ.get("SUPABASE_URL") or os.environ.get("SUPABASE_PUBLIC_URL")
     key = os.environ.get("SUPABASE_SECRET_KEY") or os.environ.get("SUPABASE_SERVICE_KEY")

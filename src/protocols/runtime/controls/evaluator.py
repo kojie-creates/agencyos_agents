@@ -22,8 +22,8 @@ from __future__ import annotations
 
 from typing import Dict, List
 
-from runtime.controls.registry import ControlNotFoundError, ControlRegistry
-from runtime.controls.schema import ControlResult, ControlType
+from src.protocols.runtime.controls.registry import ControlNotFoundError, ControlRegistry
+from src.protocols.runtime.controls.schema import ControlResult, ControlType
 
 # Minimum context keys required for each ControlType.
 _REQUIRED_KEYS: Dict[ControlType, List[str]] = {

@@ -59,7 +59,7 @@ def test_personnel_competence_engine() -> None:
     """Test PersonnelCompetenceEngine emits iso42001_competence_violation."""
     print("\n[Test: PersonnelCompetenceEngine]")
 
-    from runtime.compliance.iso_42001.personnel_competence import (
+    from src.protocols.runtime.compliance.iso_42001.personnel_competence import (
         PersonnelCompetenceStore,
         PersonnelCompetenceEngine,
         CompetenceArea,
@@ -170,7 +170,7 @@ def test_model_risk_tiering_engine() -> None:
     """Test ModelRiskTieringEngine emits sr11_7_risk_tiering_violation."""
     print("\n[Test: ModelRiskTieringEngine]")
 
-    from runtime.compliance.sr_11_7.model_risk_tiering import (
+    from src.protocols.runtime.compliance.sr_11_7.model_risk_tiering import (
         TierStore,
         ModelRiskTieringEngine,
         RiskLevel,
@@ -255,7 +255,7 @@ def test_challenger_validation_engine() -> None:
     """Test ChallengerValidationEngine emits sr11_7_challenger_violation."""
     print("\n[Test: ChallengerValidationEngine]")
 
-    from runtime.compliance.sr_11_7.challenger_validation import (
+    from src.protocols.runtime.compliance.sr_11_7.challenger_validation import (
         ChallengerValidationStore,
         ChallengerValidationEngine,
         ChallengerType,
@@ -331,7 +331,7 @@ def test_brazil_classification_engine() -> None:
     """Test BrazilRiskClassificationEngine emits brazil_classification_violation."""
     print("\n[Test: BrazilRiskClassificationEngine]")
 
-    from runtime.compliance.brazil.engine import (
+    from src.protocols.runtime.compliance.brazil.engine import (
         BrazilRiskClassificationEngine,
         BrazilClassificationInput,
     )
@@ -383,8 +383,8 @@ def test_aia_engine() -> None:
     """Test AIAEngine emits brazil_aia_violation."""
     print("\n[Test: AIAEngine]")
 
-    from runtime.compliance.brazil.aia_engine import AIAEngine
-    from runtime.compliance.brazil.schema import (
+    from src.protocols.runtime.compliance.brazil.aia_engine import AIAEngine
+    from src.protocols.runtime.compliance.brazil.schema import (
         BrazilRiskLevel,
         BrazilClassificationResult,
     )
@@ -437,7 +437,7 @@ def test_onc_hti1_transparency_engine() -> None:
     """Test ONCHTI1TransparencyEngine emits hti1_transparency_violation."""
     print("\n[Test: ONCHTI1TransparencyEngine]")
 
-    from runtime.compliance.onc_hti1_dsi_transparency import (
+    from src.protocols.runtime.compliance.onc_hti1_dsi_transparency import (
         ONCHTI1TransparencyEngine,
         DSITransparencyLabel,
         DSIType,
@@ -516,7 +516,7 @@ def test_bias_metric_engine() -> None:
     """Test BiasMetricEngine (trigger_remediation) emits governance_bias_violation."""
     print("\n[Test: BiasMetricEngine]")
 
-    from runtime.governance.bias_monitor import (
+    from src.protocols.runtime.governance.bias_monitor import (
         BiasAlert,
         trigger_remediation,
     )
@@ -577,7 +577,7 @@ def test_compliance_violation_mapper_entries() -> None:
     """Test that all 7 new violation types are in compliance_violation_mapper.py."""
     print("\n[Test: compliance_violation_mapper entries]")
 
-    from runtime.compliance.invariant.compliance_violation_mapper import (
+    from src.protocols.runtime.compliance.invariant.compliance_violation_mapper import (
         get_compliance_mapping,
         COMPLIANCE_VIOLATION_MAP,
     )
@@ -652,7 +652,7 @@ def test_consequence_ownership_null_consequence_owner() -> None:
     """Test that null consequence_owner raises UNCONSTRUCTABLE_UNOWNED_VIOLATION."""
     print("\n[Test: Null consequence_owner rejected]")
 
-    from runtime.compliance.control_violation_writer import ControlViolationRecord
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationRecord
 
     try:
         ControlViolationRecord(
@@ -676,7 +676,7 @@ def test_consequence_ownership_null_accountable_role() -> None:
     """Test that null accountable_role raises UNCONSTRUCTABLE_UNOWNED_VIOLATION."""
     print("\n[Test: Null accountable_role rejected]")
 
-    from runtime.compliance.control_violation_writer import ControlViolationRecord
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationRecord
 
     try:
         ControlViolationRecord(
@@ -700,7 +700,7 @@ def test_consequence_ownership_null_ownership_basis() -> None:
     """Test that null ownership_basis raises UNCONSTRUCTABLE_UNOWNED_VIOLATION."""
     print("\n[Test: Null ownership_basis rejected]")
 
-    from runtime.compliance.control_violation_writer import ControlViolationRecord
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationRecord
 
     try:
         ControlViolationRecord(
@@ -724,7 +724,7 @@ def test_consequence_ownership_speculative_basis_rejected() -> None:
     """Test that speculative ownership_basis is rejected."""
     print("\n[Test: Speculative ownership_basis rejected]")
 
-    from runtime.compliance.control_violation_writer import ControlViolationRecord
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationRecord
 
     speculative_values = [
         "derived from actor_id",
@@ -762,7 +762,7 @@ def test_consequence_ownership_unresolvable_role_rejected() -> None:
     """Test that unresolvable role names are rejected."""
     print("\n[Test: Unresolvable role rejected]")
 
-    from runtime.compliance.control_violation_writer import ControlViolationRecord
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationRecord
 
     try:
         ControlViolationRecord(
@@ -786,7 +786,7 @@ def test_consequence_ownership_valid_record() -> None:
     """Test that valid consequence ownership fields pass construction."""
     print("\n[Test: Valid ownership record constructs]")
 
-    from runtime.compliance.control_violation_writer import ControlViolationRecord
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationRecord
 
     record = ControlViolationRecord(
         control_id="UCL-013",
@@ -810,7 +810,7 @@ def test_consequence_ownership_fields_in_payload() -> None:
     """Test that consequence ownership fields appear in writer payload."""
     print("\n[Test: Ownership fields in ImmutableEventLog payload]")
 
-    from runtime.compliance.control_violation_writer import ControlViolationRecord, ControlViolationWriter
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationRecord, ControlViolationWriter
 
     class MockEventLog:
         def __init__(self) -> None:
@@ -866,7 +866,7 @@ def test_external_action_hold_registration_requires_ownership() -> None:
     """Test that register_integration() requires ownership fields."""
     print("\n[Test: external_action_hold registration requires ownership]")
 
-    from runtime.admissibility.external_action_hold import register_integration
+    from src.protocols.runtime.admissibility.external_action_hold import register_integration
 
     # Test with missing consequence_owner
     try:
@@ -918,7 +918,7 @@ def test_external_action_hold_emits_ownership_fields() -> None:
     """Test that external_action_held event includes ownership fields."""
     print("\n[Test: external_action_held emits ownership fields]")
 
-    from runtime.admissibility.external_action_hold import (
+    from src.protocols.runtime.admissibility.external_action_hold import (
         _HOLD_REGISTRY,
         register_integration,
         hold_external_action,
@@ -960,7 +960,7 @@ def test_ucl_020_registered() -> None:
     """Test that UCL-020 is registered in criticality registry."""
     print("\n[Test: UCL-020 registered in criticality registry]")
 
-    from runtime.compliance.invariant.ucl_criticality_registry import get_tier, is_exception_eligible
+    from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import get_tier, is_exception_eligible
 
     tier = get_tier("UCL-020")
     assert tier.value == "T1", f"Expected T1, got {tier.value}"
@@ -975,7 +975,7 @@ def test_gov_r011_registered() -> None:
     """Test that GOV-R011 is registered in violation control map."""
     print("\n[Test: GOV-R011 registered in violation control map]")
 
-    from runtime.compliance.invariant.violation_control_map import get_mapping
+    from src.protocols.runtime.compliance.invariant.violation_control_map import get_mapping
 
     entry = get_mapping("GOV-R011")
     assert entry.control_id == "UCL-020"

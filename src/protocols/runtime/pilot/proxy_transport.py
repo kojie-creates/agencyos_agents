@@ -16,23 +16,23 @@ from __future__ import annotations
 
 from typing import Any, Callable, Optional, Union
 
-from runtime.agencyos_local.endpoint_agent.agent import AgentContext, EndpointAgent
-from runtime.agencyos_local.endpoint_agent.denial import Denial
-from runtime.agencyos_local.endpoint_agent.proxy_client import (
+from src.protocols.runtime.agencyos_local.endpoint_agent.agent import AgentContext, EndpointAgent
+from src.protocols.runtime.agencyos_local.endpoint_agent.denial import Denial
+from src.protocols.runtime.agencyos_local.endpoint_agent.proxy_client import (
     ProxyClient,
     ProxyResponse,
 )
-from runtime.agencyos_local.onboarding.modes import Mode
+from src.protocols.runtime.agencyos_local.onboarding.modes import Mode
 
-from runtime.pilot.contract import parse_input_row
-from runtime.pilot.inline_gate import ActionDenied, GateResult
-from runtime.pilot.receipt import (
+from src.protocols.runtime.pilot.contract import parse_input_row
+from src.protocols.runtime.pilot.inline_gate import ActionDenied, GateResult
+from src.protocols.runtime.pilot.receipt import (
     PilotEnforcementState,
     PilotTrustReceipt,
     build_pilot_receipt,
 )
-from runtime.pilot.runner import CoreDecision
-from runtime.pilot.scenarios import scenario_decision
+from src.protocols.runtime.pilot.runner import CoreDecision
+from src.protocols.runtime.pilot.scenarios import scenario_decision
 
 #: Healthy agent context — online, proxy reachable, fresh policy, boundary intact.
 ONLINE_REACHABLE = AgentContext(

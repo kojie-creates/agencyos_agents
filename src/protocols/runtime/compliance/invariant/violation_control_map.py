@@ -50,8 +50,8 @@ import threading
 from dataclasses import dataclass
 from typing import NamedTuple, Optional
 
-from runtime.compliance.invariant.enforcement_gate import ConditionType, ResolutionType
-from runtime.compliance.invariant.concurrent_registry_error import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import ConditionType, ResolutionType
+from src.protocols.runtime.compliance.invariant.concurrent_registry_error import (
     ConcurrentRegistryMutationError,
 )
 

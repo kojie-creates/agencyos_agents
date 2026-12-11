@@ -36,7 +36,7 @@ def _install_fake_registration(monkeypatch, register_fn=None):
 
 
 def test_ensure_bootstrapped_runs_register_once_when_present(monkeypatch):
-    from runtime.contracts.bootstrap import ensure_bootstrapped
+    from src.protocols.runtime.contracts.bootstrap import ensure_bootstrapped
 
     calls = {"n": 0}
 
@@ -50,7 +50,7 @@ def test_ensure_bootstrapped_runs_register_once_when_present(monkeypatch):
 
 
 def test_ensure_bootstrapped_is_idempotent(monkeypatch):
-    from runtime.contracts.bootstrap import ensure_bootstrapped
+    from src.protocols.runtime.contracts.bootstrap import ensure_bootstrapped
 
     calls = {"n": 0}
 
@@ -66,7 +66,7 @@ def test_ensure_bootstrapped_is_idempotent(monkeypatch):
 
 
 def test_ensure_bootstrapped_no_op_when_module_absent(monkeypatch):
-    from runtime.contracts.bootstrap import ensure_bootstrapped
+    from src.protocols.runtime.contracts.bootstrap import ensure_bootstrapped
 
     monkeypatch.setitem(sys.modules, "runtime.evf._contract_registration", None)
 
@@ -75,7 +75,7 @@ def test_ensure_bootstrapped_no_op_when_module_absent(monkeypatch):
 
 
 def test_ensure_bootstrapped_no_op_when_module_has_no_register(monkeypatch):
-    from runtime.contracts.bootstrap import ensure_bootstrapped
+    from src.protocols.runtime.contracts.bootstrap import ensure_bootstrapped
 
     _install_fake_registration(monkeypatch, register_fn=None)
 
@@ -84,11 +84,11 @@ def test_ensure_bootstrapped_no_op_when_module_has_no_register(monkeypatch):
 
 
 def test_ensure_bootstrapped_wraps_contract_violation(monkeypatch):
-    from runtime.contracts.bootstrap import (
+    from src.protocols.runtime.contracts.bootstrap import (
         ContractsBootstrapError,
         ensure_bootstrapped,
     )
-    from runtime.contracts.errors import ContractViolation
+    from src.protocols.runtime.contracts.errors import ContractViolation
 
     def bad_register():
         raise ContractViolation("EVFDomainCompletionService", "<bad>")
@@ -100,7 +100,7 @@ def test_ensure_bootstrapped_wraps_contract_violation(monkeypatch):
 
 
 def test_ensure_bootstrapped_thread_safe_runs_register_once(monkeypatch):
-    from runtime.contracts.bootstrap import ensure_bootstrapped
+    from src.protocols.runtime.contracts.bootstrap import ensure_bootstrapped
 
     calls = {"n": 0}
     start_gate = threading.Event()
@@ -132,7 +132,7 @@ def test_ensure_bootstrapped_thread_safe_runs_register_once(monkeypatch):
 
 
 def test_reset_for_tests_allows_re_running(monkeypatch):
-    from runtime.contracts import bootstrap as bs
+    from src.protocols.runtime.contracts import bootstrap as bs
 
     calls = {"n": 0}
 

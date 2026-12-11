@@ -13,7 +13,7 @@ from pathlib import Path
 
 import runtime.continuity as continuity_pkg
 import runtime.continuity.expiry as expiry
-from runtime.continuity.expiry import claim_window
+from src.protocols.runtime.continuity.expiry import claim_window
 
 import runtime.claims.expiry_policy as src_expiry_policy
 import runtime.claims.expiry_sweeper as src_expiry_sweeper

@@ -49,7 +49,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -61,16 +61,16 @@ except ImportError:  # pragma: no cover
     ControlViolationRecord = None  # type: ignore
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 
-from runtime.compliance.gdpr.art32.confidentiality_integrity_engine import (
+from src.protocols.runtime.compliance.gdpr.art32.confidentiality_integrity_engine import (
     ConfidentialityIntegrityEngine,
 )
-from runtime.compliance.gdpr.art32.data_encryption_engine import DataEncryptionEngine
-from runtime.compliance.gdpr.art32.security_testing_engine import SecurityTestingEngine
-from runtime.compliance.gdpr.art32.processor_assessment_engine import ProcessorAssessmentEngine
+from src.protocols.runtime.compliance.gdpr.art32.data_encryption_engine import DataEncryptionEngine
+from src.protocols.runtime.compliance.gdpr.art32.security_testing_engine import SecurityTestingEngine
+from src.protocols.runtime.compliance.gdpr.art32.processor_assessment_engine import ProcessorAssessmentEngine
 
 
 @dataclass

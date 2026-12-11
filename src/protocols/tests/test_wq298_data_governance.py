@@ -22,13 +22,13 @@ import pytest
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from runtime.governance.data_classification import (
+from src.protocols.runtime.governance.data_classification import (
     ClassifiedInput,
     DataClassification,
     make_classified_input,
 )
-from runtime.governance.data_lineage import DataLineageRecord
-from runtime.governance.usage_policy import USAGE_POLICIES, validate_usage
+from src.protocols.runtime.governance.data_lineage import DataLineageRecord
+from src.protocols.runtime.governance.usage_policy import USAGE_POLICIES, validate_usage
 
 
 # ---------------------------------------------------------------------------

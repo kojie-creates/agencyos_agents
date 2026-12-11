@@ -22,11 +22,11 @@ Migration note (WQ-UNI-3205):
     Callsite migration of 45 os.getenv sites deferred to WQ-UNI-3206.
 """
 
-from runtime.config.schema import ConfigSchema
-from runtime.config.validator import ConfigurationError, validate_config, load_config
-from runtime.config.test_data_guard import TestDataGuard, TestDataInProductionError
-from runtime.config.env_settings import OrinSettings, DashboardSettings
-from runtime.config.drift import DriftReport, compute_drift, emit_drift_event
+from src.protocols.runtime.config.schema import ConfigSchema
+from src.protocols.runtime.config.validator import ConfigurationError, validate_config, load_config
+from src.protocols.runtime.config.test_data_guard import TestDataGuard, TestDataInProductionError
+from src.protocols.runtime.config.env_settings import OrinSettings, DashboardSettings
+from src.protocols.runtime.config.drift import DriftReport, compute_drift, emit_drift_event
 
 __all__ = [
     "ConfigSchema",

@@ -17,14 +17,14 @@ from __future__ import annotations
 
 from typing import Optional
 
-from runtime.decision_artifact.storage.jsonl_bridge import JsonlSyncBridge
-from runtime.decision_artifact.storage.local_receipt import (
+from src.protocols.runtime.decision_artifact.storage.jsonl_bridge import JsonlSyncBridge
+from src.protocols.runtime.decision_artifact.storage.local_receipt import (
     LocalReceipt,
     ReceiptDecision,
     ReceiptStatus,
 )
-from runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
-from runtime.decision_artifact.trust_receipt import BoundaryState, TrustReceipt
+from src.protocols.runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
+from src.protocols.runtime.decision_artifact.trust_receipt import BoundaryState, TrustReceipt
 
 
 __all__ = [

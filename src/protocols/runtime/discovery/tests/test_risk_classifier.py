@@ -10,14 +10,14 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.discovery.schema import (
+from src.protocols.runtime.discovery.schema import (
     AgentRiskLevel,
     DiscoveredAgent,
     RiskClassification,
     ScanResult,
     ScanSummary,
 )
-from runtime.discovery.risk_classifier import RiskClassifier
+from src.protocols.runtime.discovery.risk_classifier import RiskClassifier
 
 
 def _make_agent(

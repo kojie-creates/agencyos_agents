@@ -27,7 +27,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable
 
-from runtime.reporting.evidence_packager.bundle_schema import (
+from src.protocols.runtime.reporting.evidence_packager.bundle_schema import (
     EVIDENCE_STATES,
     ExternalReviewPacket,
     _compute_packet_hash,

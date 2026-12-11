@@ -128,8 +128,8 @@ def test_req005_custody_effect_is_structural_custody_with_evidence(
 def test_req005_nonzero_invocation_is_a_hard_stop() -> None:
     # build_structural_custody_assertion raises when invocation_count != 0 — the
     # construction failure is never suppressed (the harness relies on this).
-    from runtime.pilot.effect_not_formed import build_structural_custody_assertion
-    from runtime.pilot.effect_not_formed import CUSTODY_INLINE_GATE
+    from src.protocols.runtime.pilot.effect_not_formed import build_structural_custody_assertion
+    from src.protocols.runtime.pilot.effect_not_formed import CUSTODY_INLINE_GATE
 
     with pytest.raises(ValueError):
         build_structural_custody_assertion(
@@ -183,7 +183,7 @@ def test_req008_harness_emits_pure_function_fields_off_real_assertion(
 ) -> None:
     # The rendered claim/honesty_label match the shipped pure-function-of-mode
     # values exactly (the harness authors no prose).
-    from runtime.pilot.effect_not_formed import (
+    from src.protocols.runtime.pilot.effect_not_formed import (
         PreventionMode,
         claim_text,
         honesty_label,
@@ -247,7 +247,7 @@ def test_req011_counterfactual_outcomes_are_real_enum_values(
 ) -> None:
     # Both outcomes must be members of the real EnforcementState enum (the .value
     # of a re-driven decision) — never an arbitrary hand-typed string.
-    from runtime.compliance.invariant.enforcement_gate import EnforcementState
+    from src.protocols.runtime.compliance.invariant.enforcement_gate import EnforcementState
 
     valid = {s.value for s in EnforcementState}
     cf = _step(_chain(transcript, "structural_custody"), "counterfactual")
@@ -264,12 +264,12 @@ def test_req011_repaired_fixture_genuinely_redrives_to_allowed() -> None:
     import json as _json
     import tempfile
     from datetime import datetime, timezone
-    from runtime.compliance.invariant.enforcement_gate import (
+    from src.protocols.runtime.compliance.invariant.enforcement_gate import (
         EnforcementGate,
         EnforcementState,
         ResolutionType,
     )
-    from runtime.compliance.invariant.condition_evaluator import (
+    from src.protocols.runtime.compliance.invariant.condition_evaluator import (
         ConditionContext,
         ConditionType,
         UnblockingCondition,

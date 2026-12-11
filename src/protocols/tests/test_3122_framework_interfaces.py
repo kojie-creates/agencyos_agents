@@ -2,7 +2,7 @@
 import pytest
 from datetime import date
 from abc import ABC, abstractmethod
-from runtime.compliance.dynamic_frameworks.interfaces import (
+from src.protocols.runtime.compliance.dynamic_frameworks.interfaces import (
     FrameworkStore,
     DynamicFramework,
     DynamicArticle,
@@ -59,7 +59,7 @@ class TestExceptions:
     """Verify exception hierarchy."""
 
     def test_exception_hierarchy(self):
-        from runtime.compliance.dynamic_frameworks.exceptions import (
+        from src.protocols.runtime.compliance.dynamic_frameworks.exceptions import (
             DynamicFrameworkError, FrameworkNotFoundError, DuplicateFrameworkError,
             DuplicateArticleError, ArticleNotFoundError,
         )

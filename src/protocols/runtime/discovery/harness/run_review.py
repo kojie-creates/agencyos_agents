@@ -22,8 +22,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-from runtime.discovery.agent_contracts import HarnessAgentKind
-from runtime.discovery.harness.internal_run import (
+from src.protocols.runtime.discovery.agent_contracts import HarnessAgentKind
+from src.protocols.runtime.discovery.harness.internal_run import (
     check_acceptance,
     run_internal,
 )

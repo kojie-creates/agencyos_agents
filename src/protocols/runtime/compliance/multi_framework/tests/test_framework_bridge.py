@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.multi_framework.framework_bridge import (
+from src.protocols.runtime.compliance.multi_framework.framework_bridge import (
     FrameworkBridge,
     NormalizedControl,
     KNOWN_FRAMEWORKS,

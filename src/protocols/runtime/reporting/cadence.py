@@ -14,7 +14,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional, Tuple
 
-from runtime.reporting.schemas import ReportCadence, CadenceType
+from src.protocols.runtime.reporting.schemas import ReportCadence, CadenceType
 
 
 # ---------------------------------------------------------------------------

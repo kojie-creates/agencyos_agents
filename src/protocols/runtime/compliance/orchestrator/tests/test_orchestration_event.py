@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from runtime.compliance.orchestrator import orchestration_event as oe
-from runtime.compliance.orchestrator.orchestration_event import (
+from src.protocols.runtime.compliance.orchestrator import orchestration_event as oe
+from src.protocols.runtime.compliance.orchestrator.orchestration_event import (
     ORCHESTRATION_EVENT_TYPE,
     UCL_050_CONTROL_ID,
     build_orchestration_event_payload,
@@ -17,10 +17,10 @@ def test_register_event_type_idempotent_and_only_once(monkeypatch):
     register_orchestration_event_type()
     register_orchestration_event_type()  # idempotent
 
-    from runtime.diagnostics import causal_trace as ct
+    from src.protocols.runtime.diagnostics import causal_trace as ct
     assert ORCHESTRATION_EVENT_TYPE in ct.EVENT_TYPES
 
-    from runtime.compliance.invariant import ucl_criticality_registry as ucr
+    from src.protocols.runtime.compliance.invariant import ucl_criticality_registry as ucr
     assert UCL_050_CONTROL_ID in ucr._REGISTRY_INDEX
     entry = ucr._REGISTRY_INDEX[UCL_050_CONTROL_ID]
     assert entry.tier is ucr.CriticalityTier.T2

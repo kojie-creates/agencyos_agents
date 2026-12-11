@@ -20,7 +20,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 # Import from the new module directly for unit-level tests
-from runtime.admissibility.external_action_hold import (
+from src.protocols.runtime.admissibility.external_action_hold import (
     ExternalActionHold,
     ExternalActionHoldRegistry,
     HoldResult,
@@ -181,7 +181,7 @@ class TestExistingGateBehaviorUnchanged(unittest.TestCase):
     def test_wrap_handler_executes_on_confirmed_proof(self):
         """The existing gate wraps handlers with execution proof checks.
         Importing external_action_hold must not break this."""
-        from runtime.admissibility.execution_boundary_gate import _wrap_handler
+        from src.protocols.runtime.admissibility.execution_boundary_gate import _wrap_handler
         from pathlib import Path
 
         mock_handler = MagicMock(return_value="handler_output")
@@ -204,7 +204,7 @@ class TestExistingGateBehaviorUnchanged(unittest.TestCase):
 
     def test_wrap_handler_blocks_on_denied_proof(self):
         """The existing gate must still fail-closed on non-confirmed proof."""
-        from runtime.admissibility.execution_boundary_gate import _wrap_handler
+        from src.protocols.runtime.admissibility.execution_boundary_gate import _wrap_handler
         from pathlib import Path
 
         mock_handler = MagicMock(return_value="should_not_reach")

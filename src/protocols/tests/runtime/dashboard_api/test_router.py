@@ -11,8 +11,8 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from runtime.dashboard_api.pipeline import DashboardPipeline
-from runtime.dashboard_api.router import router
+from src.protocols.runtime.dashboard_api.pipeline import DashboardPipeline
+from src.protocols.runtime.dashboard_api.router import router
 
 
 @pytest.fixture
@@ -92,7 +92,7 @@ def mock_pipeline() -> MagicMock:
 @pytest.fixture(autouse=True)
 def _setup_pipeline(mock_pipeline: MagicMock):
     """Inject mock pipeline before each test, clean up after."""
-    from runtime.dashboard_api import pipeline as pkg
+    from src.protocols.runtime.dashboard_api import pipeline as pkg
     pkg._pipeline = mock_pipeline
     yield
     pkg._pipeline = None

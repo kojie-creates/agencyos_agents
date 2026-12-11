@@ -7,7 +7,7 @@ hardcoded here.
 
 Usage
 -----
-    from runtime.incident.escalator import IncidentEscalator, Notifier
+    from src.protocols.runtime.incident.escalator import IncidentEscalator, Notifier
 
     class MyNotifier:
         def send(self, incident: IncidentRecord) -> None:
@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from runtime.incident.schema import EscalationAction, IncidentRecord
+from src.protocols.runtime.incident.schema import EscalationAction, IncidentRecord
 
 
 # ---------------------------------------------------------------------------

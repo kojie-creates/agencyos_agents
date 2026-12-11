@@ -8,8 +8,8 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.compliance.multi_framework.temporal_validator import TemporalValidator
-from runtime.compliance.multi_framework.framework_bridge import NormalizedControl
+from src.protocols.runtime.compliance.multi_framework.temporal_validator import TemporalValidator
+from src.protocols.runtime.compliance.multi_framework.framework_bridge import NormalizedControl
 
 
 def _make_control(

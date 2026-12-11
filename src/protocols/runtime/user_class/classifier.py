@@ -67,7 +67,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Optional
 
-from runtime.user_class.schema import (
+from src.protocols.runtime.user_class.schema import (
     UserClass,
     UserClassification,
     UserClassificationError,

@@ -17,7 +17,7 @@ import pytest
 from unittest.mock import Mock
 from datetime import datetime, timezone
 
-from runtime.governance.high_risk_log_schema import (
+from src.protocols.runtime.governance.high_risk_log_schema import (
     LogType,
     OversightLevel,
     OversightType,
@@ -31,11 +31,11 @@ from runtime.governance.high_risk_log_schema import (
     OVERSIGHT_TYPES,
     VALIDATION_STATUSES,
 )
-from runtime.governance.high_risk_log_store import (
+from src.protocols.runtime.governance.high_risk_log_store import (
     HighRiskLogStore,
     get_high_risk_log_store,
 )
-from runtime.governance.high_risk_logger import (
+from src.protocols.runtime.governance.high_risk_logger import (
     HighRiskLogger,
     get_high_risk_logger,
     _RISK_TIER_TO_OVERSIGHT,

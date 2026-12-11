@@ -28,10 +28,10 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from runtime.decision_graph.builder import DecisionGraphBuilder
-from runtime.decision_graph.chain_store import InMemoryChainStore
-from runtime.decision_graph.query import DecisionGraphQuery
-from runtime.decision_graph.schema import (
+from src.protocols.runtime.decision_graph.builder import DecisionGraphBuilder
+from src.protocols.runtime.decision_graph.chain_store import InMemoryChainStore
+from src.protocols.runtime.decision_graph.query import DecisionGraphQuery
+from src.protocols.runtime.decision_graph.schema import (
     DecisionChain,
     DecisionNode,
     DecisionEdge,
@@ -42,7 +42,7 @@ from runtime.decision_graph.schema import (
     RuleVersionNode,
     TraceEventNode,
 )
-from runtime.state.causal_trace_log import CausalTraceRecord
+from src.protocols.runtime.state.causal_trace_log import CausalTraceRecord
 
 
 # ---------------------------------------------------------------------------
@@ -81,8 +81,8 @@ class FakeEventLog:
 
 class FakeVersionStore:
     def get_history(self, rule_id: str):
-        from runtime.rule_engine.lifecycle import RuleLifecycleState
-        from runtime.rule_engine.version_store import RuleVersionEntry
+        from src.protocols.runtime.rule_engine.lifecycle import RuleLifecycleState
+        from src.protocols.runtime.rule_engine.version_store import RuleVersionEntry
         return [
             RuleVersionEntry(
                 rule_id=rule_id,
@@ -440,7 +440,7 @@ def test_api_endpoint_200():
     from tools.mcp.server.main import app, _DECISION_GRAPH_BUILDER, _DECISION_CHAIN_STORE
 
     trace_id = "trace_api_17"
-    from runtime.state.causal_trace_log import _trace_by_id
+    from src.protocols.runtime.state.causal_trace_log import _trace_by_id
     _trace_by_id[trace_id] = [make_record(trace_id, sequence=1)]
 
     chain = _DECISION_GRAPH_BUILDER.build(trace_id)
@@ -718,7 +718,7 @@ def test_api_on_demand_resolves_trace_id():
     import tools.mcp.server.main as _main
     _main._INNERLIGHT_API_TOKEN = "test-token"
     from tools.mcp.server.main import app, _DECISION_GRAPH_BUILDER, _DECISION_CHAIN_STORE
-    from runtime.state.causal_trace_log import _trace_by_id
+    from src.protocols.runtime.state.causal_trace_log import _trace_by_id
 
     trace_id = "trace_ondemand_28"
     _trace_by_id[trace_id] = [make_record(trace_id, sequence=1)]

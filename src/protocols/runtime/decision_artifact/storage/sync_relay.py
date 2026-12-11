@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 from typing import Callable
 
-from runtime.decision_artifact.storage.jsonl_bridge import (
+from src.protocols.runtime.decision_artifact.storage.jsonl_bridge import (
     RETRY_LADDER,
     JsonlSyncBridge,
 )

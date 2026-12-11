@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.decision_artifact import (
+from src.protocols.runtime.decision_artifact import (
     AccountabilityBinding,
     AccountabilityLevel,
     BoundaryState,
@@ -16,9 +16,9 @@ from runtime.decision_artifact import (
     compute_truth_content_hash,
     generate_trust_receipt,
 )
-from runtime.decision_artifact.accountability import generate_binding
-from runtime.decision_artifact.tca_receipt_mapper import build_tca_receipt
-from runtime.decision_artifact.truth_record import generate_truth_record
+from src.protocols.runtime.decision_artifact.accountability import generate_binding
+from src.protocols.runtime.decision_artifact.tca_receipt_mapper import build_tca_receipt
+from src.protocols.runtime.decision_artifact.truth_record import generate_truth_record
 
 
 def _truth_record(decision_id: str = "decision-1") -> TruthRecord:
@@ -34,7 +34,7 @@ def _truth_record(decision_id: str = "decision-1") -> TruthRecord:
 
 
 def _consent_record(decision_id: str = "decision-1") -> ConsentRecord:
-    from runtime.decision_artifact import generate_consent_record
+    from src.protocols.runtime.decision_artifact import generate_consent_record
 
     return generate_consent_record(
         decision_id=decision_id,

@@ -10,7 +10,7 @@ On rejection, surface the actual status instead of inferring assurance.
 """
 from __future__ import annotations
 
-from runtime.monitor.verification import AssuranceStatus
+from src.protocols.runtime.monitor.verification import AssuranceStatus
 
 
 class AssuranceClaimRejected(RuntimeError):

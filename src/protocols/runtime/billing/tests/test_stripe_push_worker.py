@@ -16,8 +16,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.billing.stripe_push_worker import stripe_usage_worker
-from runtime.metering.metering_models import MeteringExport
+from src.protocols.runtime.billing.stripe_push_worker import stripe_usage_worker
+from src.protocols.runtime.metering.metering_models import MeteringExport
 
 
 @pytest.fixture

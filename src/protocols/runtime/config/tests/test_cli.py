@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.config.cli import main
+from src.protocols.runtime.config.cli import main
 
 HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parents[3]

@@ -13,7 +13,7 @@ import pytest
 from pathlib import Path
 from unittest.mock import patch, MagicMock, PropertyMock
 
-from runtime.diagnostics.regression_tracker import RegressionTracker
+from src.protocols.runtime.diagnostics.regression_tracker import RegressionTracker
 
 
 # ---------------------------------------------------------------------------

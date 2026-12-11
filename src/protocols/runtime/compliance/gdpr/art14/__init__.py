@@ -5,7 +5,7 @@ Instrument: gdpr-art14-transparency-v1
 Regulatory basis: GDPR Regulation (EU) 2016/679, Art 14
 """
 
-from runtime.compliance.gdpr.art14.engine import (
+from src.protocols.runtime.compliance.gdpr.art14.engine import (
     GDPRArt14Engine,
     Art14TransparencyPackage,
     Art14Record,

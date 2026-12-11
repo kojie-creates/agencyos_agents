@@ -26,23 +26,23 @@ the registry records the verification status, and a separate downstream
 consumer decides whether to surface an assured verdict. The registry
 never silently decides its own adequacy.
 """
-from runtime.monitor.backpressure import (
+from src.protocols.runtime.monitor.backpressure import (
     BackpressureConfig,
     BackpressurePolicy,
     SaturationEvent,
 )
-from runtime.monitor.policy import (
+from src.protocols.runtime.monitor.policy import (
     assured_verdict_allowed,
     AssuranceClaimRejected,
 )
-from runtime.monitor.registry import (
+from src.protocols.runtime.monitor.registry import (
     FreshnessWindow,
     MonitorRegistry,
     MonitorRegistryError,
     MonitorTarget,
     UnknownMonitorError,
 )
-from runtime.monitor.verification import (
+from src.protocols.runtime.monitor.verification import (
     AssuranceStatus,
     VerificationResult,
 )

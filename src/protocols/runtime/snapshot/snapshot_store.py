@@ -18,8 +18,8 @@ from __future__ import annotations
 import threading
 from typing import Optional
 
-from runtime.retention.schema import DataCategory
-from runtime.retention.hold_registry import LegalHoldRegistry
+from src.protocols.runtime.retention.schema import DataCategory
+from src.protocols.runtime.retention.hold_registry import LegalHoldRegistry
 from .schema import SnapshotKind, SystemStateSnapshot
 
 
@@ -81,7 +81,7 @@ class InMemorySnapshotStore:
             if self._hold_registry is not None and self._hold_registry.is_on_hold(
                 DataCategory.snapshot, snapshot.snapshot_id
             ):
-                from runtime.retention.schema import LegalHoldActiveError
+                from src.protocols.runtime.retention.schema import LegalHoldActiveError
 
                 hold_id = self._hold_registry.find_hold_id(
                     DataCategory.snapshot, snapshot.snapshot_id

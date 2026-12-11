@@ -11,7 +11,7 @@ from enum import Enum
 from functools import total_ordering
 from typing import Any, Mapping
 
-from runtime.governance.data_classification import DataClassification
+from src.protocols.runtime.governance.data_classification import DataClassification
 from .envelope import GovernedAction, SEVERITY_ORDER, max_severity
 from .situation_awareness import (
     SituationClassification,

@@ -1,10 +1,10 @@
 """Seed dynamic_framework tables from existing static framework metadata.
 
 Usage:
-    python -c "from runtime.compliance.dynamic_frameworks.seed import seed_from_static; from runtime.compliance.dynamic_frameworks.factory import get_framework_store; r = seed_from_static(get_framework_store()); print(r)"
+    python -c "from src.protocols.runtime.compliance.dynamic_frameworks.seed import seed_from_static; from src.protocols.runtime.compliance.dynamic_frameworks.factory import get_framework_store; r = seed_from_static(get_framework_store()); print(r)"
 """
-from runtime.compliance.dynamic_frameworks.interfaces import FrameworkStore
-from runtime.compliance.frameworks.schema import ComplianceFramework
+from src.protocols.runtime.compliance.dynamic_frameworks.interfaces import FrameworkStore
+from src.protocols.runtime.compliance.frameworks.schema import ComplianceFramework
 
 
 def _normalize_controls(raw: dict) -> dict[str, tuple[str, str, str]]:
@@ -41,10 +41,10 @@ def seed_from_static(store: FrameworkStore, org_id: str = "default") -> dict[str
     Skips frameworks already seeded (idempotent).
     Returns dict of framework_id -> article count.
     """
-    from runtime.compliance.frameworks.gdpr.article_32 import GDPR_ART32_CONTROLS
-    from runtime.compliance.frameworks.iso_27001.controls import ISO_27001_CONTROLS
-    from runtime.compliance.frameworks.pci_dss.controls import PCI_DSS_CONTROLS
-    from runtime.compliance.frameworks.ccpa.controls import CCPA_CONTROLS
+    from src.protocols.runtime.compliance.frameworks.gdpr.article_32 import GDPR_ART32_CONTROLS
+    from src.protocols.runtime.compliance.frameworks.iso_27001.controls import ISO_27001_CONTROLS
+    from src.protocols.runtime.compliance.frameworks.pci_dss.controls import PCI_DSS_CONTROLS
+    from src.protocols.runtime.compliance.frameworks.ccpa.controls import CCPA_CONTROLS
 
     FRAMEWORK_META = {
         ComplianceFramework.ISO_27001.value:  {"name": "ISO 27001", "jurisdiction": "GLOBAL"},

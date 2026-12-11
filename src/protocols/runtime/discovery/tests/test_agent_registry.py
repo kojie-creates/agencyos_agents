@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from runtime.discovery.agent_registry import AgentRegistry, RegisteredAgent
+from src.protocols.runtime.discovery.agent_registry import AgentRegistry, RegisteredAgent
 
 
 def _write_log(path, events):

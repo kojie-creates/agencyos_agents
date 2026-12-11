@@ -11,17 +11,17 @@ from pathlib import Path
 
 import pytest
 
-from runtime.decision_artifact.storage.eviction import (
+from src.protocols.runtime.decision_artifact.storage.eviction import (
     ArchiveVerificationError,
     Evictor,
     RETENTION_FLOOR_COUNT,
 )
-from runtime.decision_artifact.storage.local_receipt import (
+from src.protocols.runtime.decision_artifact.storage.local_receipt import (
     LocalReceipt,
     ReceiptDecision,
     ReceiptStatus,
 )
-from runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
+from src.protocols.runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
 
 
 def _receipt(rid, *, status=ReceiptStatus.synced, unsynced=False,

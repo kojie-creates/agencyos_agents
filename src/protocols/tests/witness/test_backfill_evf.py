@@ -10,7 +10,7 @@ import io
 
 import pytest
 
-from runtime.witness.evf_emitter import (
+from src.protocols.runtime.witness.evf_emitter import (
     InMemoryWitnessPersistence,
     WITNESS_GENESIS_HASH,
 )
@@ -385,7 +385,7 @@ def test_enumerate_source_rows_happy_path_normalises_uuids():
 def test_verify_chains_returns_broken_message_on_break():
     """Covers the BROKEN branch of verify_chains (line 277)."""
     from tools.witness.backfill_evf import verify_chains
-    from runtime.witness.evf_emitter import EVFSubmitTestimony, chain_hash
+    from src.protocols.runtime.witness.evf_emitter import EVFSubmitTestimony, chain_hash
 
     mem = InMemoryWitnessPersistence()
     chain_id = "evf:cust-broken"
@@ -420,7 +420,7 @@ def test_apply_path_default_persistence_factory(monkeypatch):
             pass
 
         def verify_chain(self, chain_id, **_kw):
-            from runtime.witness.evf_emitter import ChainVerificationResult
+            from src.protocols.runtime.witness.evf_emitter import ChainVerificationResult
             return ChainVerificationResult(
                 chain_id=chain_id, verified_count=1,
                 first_break_index=None, break_reason=None,

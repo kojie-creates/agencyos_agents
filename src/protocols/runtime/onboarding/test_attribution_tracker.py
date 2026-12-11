@@ -11,8 +11,8 @@ import unittest
 import time
 from pathlib import Path
 
-from runtime.onboarding import attribution_tracker
-from runtime.onboarding.attribution_tracker import (
+from src.protocols.runtime.onboarding import attribution_tracker
+from src.protocols.runtime.onboarding.attribution_tracker import (
     AttributionRecord,
     AttributionStore,
     AttributionTracker,

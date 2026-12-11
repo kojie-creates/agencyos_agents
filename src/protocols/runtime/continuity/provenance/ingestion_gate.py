@@ -11,13 +11,13 @@ Sources:
 """
 from __future__ import annotations
 
-from runtime.evidence.ingestion_gate import (  # noqa: F401
+from src.protocols.runtime.evidence.ingestion_gate import (  # noqa: F401
     IngestionResult,
     IngestionRecord,
     IngestionGate,
     VALID_TARGETS,
 )
-from runtime.evidence.shared_envelope import (  # noqa: F401
+from src.protocols.runtime.evidence.shared_envelope import (  # noqa: F401
     IngestionVerificationState,
 )
 

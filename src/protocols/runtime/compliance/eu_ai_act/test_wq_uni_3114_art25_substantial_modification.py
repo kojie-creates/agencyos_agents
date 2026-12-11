@@ -17,7 +17,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art25_event_types import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_event_types import (
     ART25_ANCHORS,
     ART25_CHANGE_CLASSIFIED_PAYLOAD_FIELDS,
     ART25_CONFORMITY_VOIDED_PAYLOAD_FIELDS,
@@ -30,7 +30,7 @@ from runtime.compliance.eu_ai_act.art25_event_types import (
     art25_gate_response_recorded,
     art25_reclassification_emitted,
 )
-from runtime.compliance.eu_ai_act.art25_substantial_modification import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_substantial_modification import (
     ART25_CONTROL_ID,
     ART25_RULE_ID,
     Art25SubstantialModificationEngine,
@@ -38,7 +38,7 @@ from runtime.compliance.eu_ai_act.art25_substantial_modification import (
     _classify,
     _hash_dataclass,
 )
-from runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
     Art25ReclassificationPackage,
     Band,
     ChangeDescriptor,

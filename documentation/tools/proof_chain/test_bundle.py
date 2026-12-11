@@ -22,7 +22,7 @@ from pathlib import Path
 import pytest
 
 import runtime.decision_artifact.verifier as verifier_mod
-from runtime.decision_artifact.verifier import verify_artifact_dict
+from src.protocols.runtime.decision_artifact.verifier import verify_artifact_dict
 
 from tools.proof_chain import bundle as bundle_mod
 from tools.proof_chain import verify_proof_bundle as cli

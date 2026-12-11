@@ -33,7 +33,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone, timedelta
 from typing import Optional
 
-from runtime.compliance.gdpr.art5.schema import (
+from src.protocols.runtime.compliance.gdpr.art5.schema import (
     Art5Attestation,
     PrincipleResult,
     PrincipleStatus,

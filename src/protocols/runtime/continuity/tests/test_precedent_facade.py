@@ -8,7 +8,7 @@ tests/cross_layer/test_envelope.py and are not duplicated here.
 from __future__ import annotations
 
 import runtime.continuity.precedent as facade
-from runtime.cross_layer import envelope as src_envelope
+from src.protocols.runtime.cross_layer import envelope as src_envelope
 
 
 ENVELOPE_EXPORTS = [
@@ -33,7 +33,7 @@ SPECULATIVE_NAMES = ["CrossLayerEnvelope", "emit_cross_layer_evidence"]
 
 
 def test_package_import():
-    from runtime.continuity import precedent as imported
+    from src.protocols.runtime.continuity import precedent as imported
 
     assert imported is facade
 
@@ -78,4 +78,4 @@ def test_no_runtime_memory_path_used():
     for name in ENVELOPE_EXPORTS:
         obj = getattr(facade, name)
         mod = getattr(obj, "__module__", "")
-        assert not mod.startswith("runtime.memory"), f"{name} sourced from runtime.memory"
+        assert not mod.startswith("runtime.memory"), f"{name} sourced from src.protocols.runtime.memory"

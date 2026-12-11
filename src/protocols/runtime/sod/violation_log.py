@@ -26,12 +26,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from runtime.compliance.audit_markers import AuditedWriter
-from runtime.sod.schema import SoDViolationRecord
+from src.protocols.runtime.compliance.audit_markers import AuditedWriter
+from src.protocols.runtime.sod.schema import SoDViolationRecord
 
 if TYPE_CHECKING:
     # Imported for type hints only to avoid circular imports at runtime.
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 class SoDViolationWriter(AuditedWriter):

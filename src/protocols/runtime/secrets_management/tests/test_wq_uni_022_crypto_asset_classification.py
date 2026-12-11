@@ -21,7 +21,7 @@ Coverage:
 import pytest
 from datetime import datetime, timezone
 
-from runtime.secrets_management.crypto_asset_classification import (
+from src.protocols.runtime.secrets_management.crypto_asset_classification import (
     CryptoAsset,
     CryptoAssetClassifier,
     CryptoAssetRegistry,

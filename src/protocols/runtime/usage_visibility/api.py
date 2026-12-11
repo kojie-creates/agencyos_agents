@@ -12,23 +12,23 @@ from typing import Any, Dict, Optional, Tuple
 
 from fastapi import APIRouter, Header, HTTPException, Query, Request
 
-from runtime.compliance.rbac.models import RuntimeAction
-from runtime.usage_visibility.schemas import (
+from src.protocols.runtime.compliance.rbac.models import RuntimeAction
+from src.protocols.runtime.usage_visibility.schemas import (
     SuccessResponse,
     ErrorResponse,
     UsageResponseMeta,
     SCHEMA_VERSION,
 )
-from runtime.usage_visibility.auth import (
+from src.protocols.runtime.usage_visibility.auth import (
     authenticate,
     authorize,
     enforce_tenant_scope,
     AuthenticatedPrincipal,
 )
-from runtime.usage_visibility.metrics import get_usage_events, get_usage_summary
-from runtime.usage_visibility.tier import get_usage_tier
-from runtime.usage_visibility.trends import get_usage_trends
-from runtime.usage_visibility.exceptions import (
+from src.protocols.runtime.usage_visibility.metrics import get_usage_events, get_usage_summary
+from src.protocols.runtime.usage_visibility.tier import get_usage_tier
+from src.protocols.runtime.usage_visibility.trends import get_usage_trends
+from src.protocols.runtime.usage_visibility.exceptions import (
     UsageAPIError,
     TenantScopeMismatchError,
     UnauthorizedError,
@@ -99,7 +99,7 @@ def _get_error_http_status(error: UsageAPIError) -> int:
 
 
 # Import error codes for mapping
-from runtime.usage_visibility.exceptions import (
+from src.protocols.runtime.usage_visibility.exceptions import (
     TENANT_SCOPE_MISMATCH,
     UNAUTHORIZED,
     FORBIDDEN,

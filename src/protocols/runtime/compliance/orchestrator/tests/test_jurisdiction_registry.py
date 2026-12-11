@@ -1,6 +1,6 @@
 """WQ-UNI-3110 — sidecar registry tests."""
 
-from runtime.compliance.orchestrator.jurisdiction_registry import (
+from src.protocols.runtime.compliance.orchestrator.jurisdiction_registry import (
     JURISDICTION_REGISTRY,
     jurisdictions_for,
 )

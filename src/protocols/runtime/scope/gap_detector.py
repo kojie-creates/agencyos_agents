@@ -29,8 +29,8 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
-from runtime.scope.registry import ScopeRegistry
-from runtime.scope.schema import ScopeDeclaration
+from src.protocols.runtime.scope.registry import ScopeRegistry
+from src.protocols.runtime.scope.schema import ScopeDeclaration
 
 
 class DiscoverySource(ABC):
@@ -81,7 +81,7 @@ class ScopeGapDetector:
             self._discovery = discovery_source
         else:
             # Lazy import to avoid a circular dependency at module load time.
-            from runtime.scope.discovery import RuntimeRegistryDiscoverySource
+            from src.protocols.runtime.scope.discovery import RuntimeRegistryDiscoverySource
             self._discovery = RuntimeRegistryDiscoverySource(self._registry)
 
     def detect(self, org_id: str) -> list[str]:

@@ -24,8 +24,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from runtime.compliance.invariant.enforcement_gate import EnforcementDecision
-    from runtime.compliance.regulation_version_binding import (
+    from src.protocols.runtime.compliance.invariant.enforcement_gate import EnforcementDecision
+    from src.protocols.runtime.compliance.regulation_version_binding import (
         RegulationVersionBindingStore,
     )
 

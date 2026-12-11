@@ -8,7 +8,7 @@ from __future__ import annotations
 import hashlib
 from typing import Any
 
-from runtime.substrate.schema import StageResult, SubstrateManifest
+from src.protocols.runtime.substrate.schema import StageResult, SubstrateManifest
 
 
 class FidelityChecker:

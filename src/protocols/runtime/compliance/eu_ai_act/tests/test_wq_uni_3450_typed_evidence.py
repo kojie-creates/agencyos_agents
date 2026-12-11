@@ -13,12 +13,12 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art6_3_filter_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_3_filter_schema import (
     Art63FilterCondition,
     Art63MaterialInfluenceEvidence,
     TypedEvidenceRef,
 )
-from runtime.compliance.eu_ai_act.art6_4_self_assessment import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_4_self_assessment import (
     Art64SelfAssessment,
 )
 

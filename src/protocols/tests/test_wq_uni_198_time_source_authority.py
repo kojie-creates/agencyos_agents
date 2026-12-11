@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.invariant.time_source_authority import (
+from src.protocols.runtime.compliance.invariant.time_source_authority import (
     ClockRollbackError,
     ClockSkewError,
     TimeSourceRecord,
@@ -44,7 +44,7 @@ def temp_log_path(tmp_path):
 @pytest.fixture
 def event_log(temp_log_path):
     """Create a real ImmutableEventLog instance."""
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
     return ImmutableEventLog(log_path=temp_log_path, enable_crypto=False)
 
 
@@ -130,7 +130,7 @@ def test_detect_skew_within_threshold_no_exception(temp_log_path):
     Given a 500ms skew (within 1000ms threshold):
     detect_skew returns TimeSourceRecord with skew_delta_ms=~500, no exception.
     """
-    from runtime.compliance.invariant import time_source_authority
+    from src.protocols.runtime.compliance.invariant import time_source_authority
 
     # Override module-level baseline to simulate 500ms skew
     # Save original baseline
@@ -161,7 +161,7 @@ def test_detect_skew_exceeds_threshold_raises_error(temp_log_path):
     Given a 1500ms skew (exceeds 1000ms threshold):
     detect_skew raises ClockSkewError with skew_delta_ms=~1500.
     """
-    from runtime.compliance.invariant import time_source_authority
+    from src.protocols.runtime.compliance.invariant import time_source_authority
 
     # Override module-level baseline to simulate large skew
     orig_initial_monotonic = time_source_authority._initial_monotonic
@@ -187,7 +187,7 @@ def test_detect_skew_exceeds_threshold_raises_error(temp_log_path):
 
 def test_skew_threshold_is_configurable():
     """Threshold is configurable via threshold_ms parameter."""
-    from runtime.compliance.invariant import time_source_authority
+    from src.protocols.runtime.compliance.invariant import time_source_authority
 
     # Override module-level baseline
     orig_initial_monotonic = time_source_authority._initial_monotonic

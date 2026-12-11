@@ -18,12 +18,12 @@ from datetime import datetime, timezone, timedelta
 
 import pytest
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementState,
     ResolutionType,
     ViolationTier,
 )
-from runtime.compliance.invariant.shadow_control_registry import (
+from src.protocols.runtime.compliance.invariant.shadow_control_registry import (
     EnforcementMode,
     ShadowControlRegistry,
     ShadowControlEntry,
@@ -33,7 +33,7 @@ from runtime.compliance.invariant.shadow_control_registry import (
     OBEXGATE_MAX_SHADOW_DURATION_DAYS,
     OBEXGATE_MIN_ALLOW_RATE,
 )
-from runtime.compliance.invariant.ucl_criticality_registry import CriticalityTier
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import CriticalityTier
 
 
 # ---------------------------------------------------------------------------
@@ -300,7 +300,7 @@ class TestT1ControlsCannotGraduate:
     def test_t1_controls_are_identified(self):
         """T1 controls (never-exceptionable) are correctly identified."""
         # UCL-001 is T1
-        from runtime.compliance.invariant.shadow_graduation import is_t1_control, can_graduate_to_enforced
+        from src.protocols.runtime.compliance.invariant.shadow_graduation import is_t1_control, can_graduate_to_enforced
         assert is_t1_control("UCL-001") is True
         assert is_t1_control("UCL-002") is True
         assert is_t1_control("UCL-006") is True
@@ -312,7 +312,7 @@ class TestT1ControlsCannotGraduate:
 
     def test_t1_controls_cannot_graduate(self):
         """T1 controls cannot graduate to enforced mode."""
-        from runtime.compliance.invariant.shadow_graduation import can_graduate_to_enforced
+        from src.protocols.runtime.compliance.invariant.shadow_graduation import can_graduate_to_enforced
         assert can_graduate_to_enforced("UCL-001") is False
         assert can_graduate_to_enforced("UCL-002") is False
         assert can_graduate_to_enforced("UCL-006") is False

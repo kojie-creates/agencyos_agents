@@ -14,16 +14,16 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.control_inventory import (
+from src.protocols.runtime.compliance.control_inventory import (
     ControlEntry,
     ControlInventoryStore,
     ControlStatus,
 )
-from runtime.compliance.evidence_manifest.frameworks import (
+from src.protocols.runtime.compliance.evidence_manifest.frameworks import (
     FrameworkRequirement,
     FRAMEWORK_REGISTRY,
 )
-from runtime.compliance.ai_cbom.coverage_mapper import CoverageMapper
+from src.protocols.runtime.compliance.ai_cbom.coverage_mapper import CoverageMapper
 
 
 # Minimal two-framework registry for deterministic testing

@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.compliance.governance_health import (
+from src.protocols.runtime.compliance.governance_health import (
     HealthCheckResult,
     HealthReport,
     HealthStatus,

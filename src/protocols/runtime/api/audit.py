@@ -12,8 +12,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.api.auth import CallerContext
-from runtime.state.immutable_event_log import EventRecord
+from src.protocols.runtime.api.auth import CallerContext
+from src.protocols.runtime.state.immutable_event_log import EventRecord
 
 
 # ---------------------------------------------------------------------------

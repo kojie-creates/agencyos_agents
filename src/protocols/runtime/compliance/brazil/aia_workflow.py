@@ -26,7 +26,7 @@ from datetime import datetime, timezone, timedelta
 from enum import Enum
 from typing import Dict, List, Optional, Tuple
 
-from runtime.compliance.brazil.schema import (
+from src.protocols.runtime.compliance.brazil.schema import (
     BrazilRiskLevel,
     BrazilClassificationResult,
     BrazilClassificationError,
@@ -196,7 +196,7 @@ class AIAWorkflowEngine:
 
     Usage::
 
-        from runtime.compliance.brazil import AIAWorkflowEngine, AIAWorkflowTrigger
+        from src.protocols.runtime.compliance.brazil import AIAWorkflowEngine, AIAWorkflowTrigger
 
         engine = AIAWorkflowEngine()
 

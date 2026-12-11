@@ -9,7 +9,7 @@ from datetime import date
 
 import pytest
 
-from runtime.compliance.eu_ai_act.provider_jurisdiction import (
+from src.protocols.runtime.compliance.eu_ai_act.provider_jurisdiction import (
     ProviderJurisdiction,
     EU_MEMBER_STATES,
     Art113TransitionalDate,

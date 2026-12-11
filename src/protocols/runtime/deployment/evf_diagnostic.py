@@ -9,8 +9,8 @@ Design constraints:
   - Stateless: no instance state, no side effects, no external calls.
   - Deterministic: identical system state produces identical EvfDiagnosticResult.
   - Fail-closed: any uninspectable or missing required artifact → all_inputs_validated=False.
-  - No circular imports: imports only CBOMOutput from runtime.deployment.preflight_gate
-    and IncentiveInversionDetector from runtime.deployment.incentive_inversion.
+  - No circular imports: imports only CBOMOutput from src.protocols.runtime.deployment.preflight_gate
+    and IncentiveInversionDetector from src.protocols.runtime.deployment.incentive_inversion.
 
 Extension point (WQ-UNI-039 delivered):
   _inspect_incentive_inversion() now delegates to IncentiveInversionDetector.inspect()
@@ -27,11 +27,11 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Sequence
 
-from runtime.deployment.incentive_inversion import (
+from src.protocols.runtime.deployment.incentive_inversion import (
     IncentiveInversionDetector,
     InversionInspectionContext,
 )
-from runtime.deployment.preflight_gate import CBOMOutput
+from src.protocols.runtime.deployment.preflight_gate import CBOMOutput
 
 
 # ---------------------------------------------------------------------------

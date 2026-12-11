@@ -12,7 +12,7 @@ Covers:
 
 import pytest
 
-from runtime.secrets_management.cbom_expander import CBOMEntry, CBOMExpander
+from src.protocols.runtime.secrets_management.cbom_expander import CBOMEntry, CBOMExpander
 
 
 @pytest.fixture

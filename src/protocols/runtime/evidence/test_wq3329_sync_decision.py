@@ -21,7 +21,7 @@ from typing import Any
 
 import pytest
 
-from runtime.evidence.sync_decision import (
+from src.protocols.runtime.evidence.sync_decision import (
     PriorityTier,
     SyncDecision,
     SyncDecisionAction,

@@ -23,10 +23,10 @@ from pathlib import Path
 
 import pytest
 
-from runtime.deployment.contract import DeploymentContract, DeploymentMode
-from runtime.deployment.metadata import EnvironmentMetadata
-from runtime.governance_monitor.schema import AlertSeverity, MonitoringAlert
-from runtime.operational_integrity import (
+from src.protocols.runtime.deployment.contract import DeploymentContract, DeploymentMode
+from src.protocols.runtime.deployment.metadata import EnvironmentMetadata
+from src.protocols.runtime.governance_monitor.schema import AlertSeverity, MonitoringAlert
+from src.protocols.runtime.operational_integrity import (
     AttestationStore,
     IntegrityAttestation,
     IntegrityBand,

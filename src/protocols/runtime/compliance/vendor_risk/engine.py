@@ -38,7 +38,7 @@ from .schema import (
 
 # Import vendor catalog from WQ-UNI-009
 try:
-    from runtime.vendor_risk import VendorRegistry, VendorRecord, VendorTier
+    from src.protocols.runtime.vendor_risk import VendorRegistry, VendorRecord, VendorTier
     _VENDOR_RISK_AVAILABLE = True
 except ImportError:
     _VENDOR_RISK_AVAILABLE = False
@@ -48,12 +48,12 @@ except ImportError:
 
 # Import control violation writer from WQ-UNI-007
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
     )
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _CONTROL_VIOLATION_AVAILABLE = True
 except ImportError:
     _CONTROL_VIOLATION_AVAILABLE = False

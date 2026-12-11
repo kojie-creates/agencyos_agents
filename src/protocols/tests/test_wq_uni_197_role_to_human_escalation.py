@@ -33,8 +33,8 @@ from typing import Any, Dict
 import pytest
 import yaml
 
-from runtime.state import immutable_event_log as _iel_module
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.state import immutable_event_log as _iel_module
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------
@@ -51,7 +51,7 @@ from runtime.state.immutable_event_log import EventType, ImmutableEventLog
 # This is a load-time symbol fix; no runtime log behaviour is mocked or
 # altered. The log exercises its genuine breach-handler codepath end-to-end.
 if not hasattr(_iel_module, "get_breach_handler"):
-    from runtime.state.integrity_breach_handler import get_breach_handler as _real_gbh
+    from src.protocols.runtime.state.integrity_breach_handler import get_breach_handler as _real_gbh
 
     _iel_module.get_breach_handler = _real_gbh
 
@@ -578,7 +578,7 @@ class TestBindingRegistry:
     # WQ-UNI-242: 4 targeted tests to close 97%→100% coverage gap
     def test_validate_binding_entry_non_mapping_raises(self):
         """Line 356: _validate_binding_entry raises when entry is not a Mapping."""
-        from runtime.compliance.invariant.role_to_human_escalation import (
+        from src.protocols.runtime.compliance.invariant.role_to_human_escalation import (
             _validate_binding_entry,
             BindingRegistryError,
         )

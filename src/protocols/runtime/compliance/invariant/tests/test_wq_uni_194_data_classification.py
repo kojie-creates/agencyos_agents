@@ -15,7 +15,7 @@ import os
 import unittest
 from typing import Any, Dict
 
-from runtime.compliance.invariant.data_classification_registry import (
+from src.protocols.runtime.compliance.invariant.data_classification_registry import (
     DataClass,
     FieldClassification,
     HandlingRule,
@@ -24,28 +24,28 @@ from runtime.compliance.invariant.data_classification_registry import (
     get_handling_rule,
 )
 
-from runtime.compliance.invariant.redaction_layer import (
+from src.protocols.runtime.compliance.invariant.redaction_layer import (
     RedactionLayer,
     RedactedField,
     RedactionResult,
 )
 
-from runtime.compliance.invariant.writers.control_violation_writer import (
+from src.protocols.runtime.compliance.invariant.writers.control_violation_writer import (
     ControlViolationWriter,
     ControlViolationRecord,
 )
 
-from runtime.compliance.invariant.writers.sod_violation_writer import (
+from src.protocols.runtime.compliance.invariant.writers.sod_violation_writer import (
     SoDViolationWriter,
     SoDViolationRecord,
 )
 
-from runtime.compliance.invariant.writers.incident_log_writer import (
+from src.protocols.runtime.compliance.invariant.writers.incident_log_writer import (
     IncidentLogWriter,
     IncidentLogRecord,
 )
 
-from runtime.compliance.invariant.writers.rtk_cross_framework_violation_writer import (
+from src.protocols.runtime.compliance.invariant.writers.rtk_cross_framework_violation_writer import (
     RTKCrossFrameworkViolationWriter,
     RTKCrossFrameworkViolationRecord,
 )

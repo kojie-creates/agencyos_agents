@@ -8,7 +8,7 @@ by PCI DSS controls.
 
 import pytest
 
-from runtime.compliance.frameworks.pci_dss.mapper import PCIDSSMapper
+from src.protocols.runtime.compliance.frameworks.pci_dss.mapper import PCIDSSMapper
 
 
 class TestPCIDSSArt32Coverage:

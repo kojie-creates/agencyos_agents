@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from runtime.compliance.orchestrator.decision_context import (
+from src.protocols.runtime.compliance.orchestrator.decision_context import (
     AggregatedComplianceResult,
     ComplianceDecisionContext,
     FrameworkDecision,
@@ -32,11 +32,11 @@ from runtime.compliance.orchestrator.decision_context import (
     TenantComplianceConfig,
     precedence_key,
 )
-from runtime.compliance.orchestrator.engine_selector import (
+from src.protocols.runtime.compliance.orchestrator.engine_selector import (
     EngineDescriptor,
     EngineSelector,
 )
-from runtime.compliance.orchestrator.orchestration_event import (
+from src.protocols.runtime.compliance.orchestrator.orchestration_event import (
     ORCHESTRATION_EVENT_TYPE,
     UCL_050_CONTROL_ID,
     build_orchestration_event_payload,
@@ -360,7 +360,7 @@ class ComplianceOrchestrator:
         ):
             return None
         try:
-            from runtime.regulatory_engagement.schema import EngagementType
+            from src.protocols.runtime.regulatory_engagement.schema import EngagementType
 
             blocked_by = ",".join(aggregated.blocked_by) or "engine_error"
             eng = self._engagement_service.open_engagement(

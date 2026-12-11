@@ -2,15 +2,15 @@
 
 import pytest
 
-from runtime.compliance.compliance_schema import ComplianceLevel
-from runtime.compliance.jurisdiction_compliance import JurisdictionComplianceState
-from runtime.compliance.jurisdiction_conflict_engine import (
+from src.protocols.runtime.compliance.compliance_schema import ComplianceLevel
+from src.protocols.runtime.compliance.jurisdiction_compliance import JurisdictionComplianceState
+from src.protocols.runtime.compliance.jurisdiction_conflict_engine import (
     JurisdictionConflict,
     JurisdictionConflictEngine,
 )
 
-from runtime.regulatory_discovery.pack import PackVersion, RegulatoryPack
-from runtime.regulatory_discovery.precedence import PrecedenceResolver
+from src.protocols.runtime.regulatory_discovery.pack import PackVersion, RegulatoryPack
+from src.protocols.runtime.regulatory_discovery.precedence import PrecedenceResolver
 
 
 def _pack(pack_id, jurisdiction, regime_family="ai"):

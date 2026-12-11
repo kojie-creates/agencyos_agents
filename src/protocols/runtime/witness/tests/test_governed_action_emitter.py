@@ -9,8 +9,8 @@ import logging
 
 import pytest
 
-from runtime.witness.evf_emitter import WITNESS_GENESIS_HASH
-from runtime.witness.governed_action_emitter import (
+from src.protocols.runtime.witness.evf_emitter import WITNESS_GENESIS_HASH
+from src.protocols.runtime.witness.governed_action_emitter import (
     GOVERNED_ACTION_CHAIN_PREFIX,
     GovernedActionEmitter,
     GovernedActionTestimony,

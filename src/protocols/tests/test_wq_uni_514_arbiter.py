@@ -8,8 +8,8 @@ blocks execution - it annotates the EnforcementDecision.
 
 import pytest
 
-from runtime.compliance.invariant.arbiter import Arbiter, ArbiterVerdict
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.arbiter import Arbiter, ArbiterVerdict
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementState,
     ResolutionType,
@@ -276,7 +276,7 @@ class TestStructuralNoConditions:
     """S-007: STRUCTURAL resolution with conditions is inconsistent."""
 
     def test_structural_with_conditions(self, valid_arbiter_kwargs):
-        from runtime.compliance.invariant.enforcement_gate import UnblockingCondition, ConditionType
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import UnblockingCondition, ConditionType
         kwargs = {
             **valid_arbiter_kwargs,
             "resolution_type": ResolutionType.STRUCTURAL,
@@ -339,7 +339,7 @@ class TestTopologyConsistency:
     """S-009: topology_resolved must be consistent with topology presence."""
 
     def test_resolved_no_topology(self, valid_arbiter_kwargs):
-        from runtime.compliance.invariant.condition_evaluator import ConditionContext
+        from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionContext
         context = ConditionContext(topology_resolved=True, topology=None)
         kwargs = {**valid_arbiter_kwargs, "condition_context": context}
         verdict = Arbiter.validate(**kwargs)
@@ -347,7 +347,7 @@ class TestTopologyConsistency:
         assert s009[1] is False
 
     def test_unresolved_with_topology(self, valid_arbiter_kwargs):
-        from runtime.compliance.invariant.condition_evaluator import ConditionContext
+        from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionContext
         from dataclasses import dataclass
         @dataclass
         class FakeTopology:
@@ -363,7 +363,7 @@ class TestTopologyConsistency:
         assert s009[1] is False
 
     def test_resolved_with_topology(self, valid_arbiter_kwargs):
-        from runtime.compliance.invariant.condition_evaluator import ConditionContext
+        from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionContext
         from dataclasses import dataclass
         @dataclass
         class FakeTopology:
@@ -506,7 +506,7 @@ class TestDecisionEmbedding:
     """REQ-514-007: EnforcementDecision has arbiter_verdict field."""
 
     def test_decision_has_arbiter_verdict(self, gate):
-        from runtime.compliance.invariant.enforcement_gate import EnforcementDecision
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import EnforcementDecision
         d = EnforcementDecision(
             decision_id="d-001",
             enforcement_state=EnforcementState.ALLOWED,

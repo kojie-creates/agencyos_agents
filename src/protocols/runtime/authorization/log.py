@@ -23,10 +23,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from runtime.authorization.schema import AuthorizationDecision
+from src.protocols.runtime.authorization.schema import AuthorizationDecision
 
 if TYPE_CHECKING:
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 class AuthorizationLog:

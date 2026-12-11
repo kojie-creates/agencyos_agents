@@ -26,8 +26,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Dict, Tuple
 
-from runtime.compliance.frameworks.soc2.controls import SOC_2_CONTROLS
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.soc2.controls import SOC_2_CONTROLS
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     ComplianceStatus,
     FrameworkControlMapping,

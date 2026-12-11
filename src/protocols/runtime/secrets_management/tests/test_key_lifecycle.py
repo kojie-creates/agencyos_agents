@@ -7,8 +7,8 @@ Unit tests for KeyLifecycleManager.
 import pytest
 from datetime import datetime, timezone, timedelta
 
-from runtime.secrets_management.key_lifecycle import KeyLifecycleManager, KeyLifecycleError
-from runtime.secrets_management.key_schema import KeyState
+from src.protocols.runtime.secrets_management.key_lifecycle import KeyLifecycleManager, KeyLifecycleError
+from src.protocols.runtime.secrets_management.key_schema import KeyState
 
 
 class TestKeyLifecycleManager:

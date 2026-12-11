@@ -9,8 +9,8 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from runtime.governance.action_classes import ActionClass, SurfaceKind
-from runtime.governance.multi_tenant.activity_inventory import (
+from src.protocols.runtime.governance.action_classes import ActionClass, SurfaceKind
+from src.protocols.runtime.governance.multi_tenant.activity_inventory import (
     ActivityEvent,
     ActivityStore,
     CrossTenantDenied,

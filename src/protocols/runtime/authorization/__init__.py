@@ -11,15 +11,15 @@ Public exports:
   AuthorizationLog      -- append-only authorization decision event writer
 """
 
-from runtime.authorization.schema import (
+from src.protocols.runtime.authorization.schema import (
     AuthorizationAction,
     AuthorizationDecision,
     AuthorizationError,
     AuthorizationRole,
     PermissionRule,
 )
-from runtime.authorization.authorizer import ActionAuthorizer
-from runtime.authorization.log import AuthorizationLog
+from src.protocols.runtime.authorization.authorizer import ActionAuthorizer
+from src.protocols.runtime.authorization.log import AuthorizationLog
 
 __all__ = [
     "AuthorizationAction",

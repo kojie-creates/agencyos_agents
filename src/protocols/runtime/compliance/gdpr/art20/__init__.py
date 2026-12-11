@@ -14,7 +14,7 @@ Modules:
 Regulatory basis: GDPR Art 20 (EU) 2016/679
 """
 
-from runtime.compliance.gdpr.art20.schema import (
+from src.protocols.runtime.compliance.gdpr.art20.schema import (
     ControllerIdentity,
     DataCategory,
     DataScope,
@@ -34,29 +34,29 @@ from runtime.compliance.gdpr.art20.schema import (
     VerificationMethod,
     VerificationRecord,
 )
-from runtime.compliance.gdpr.art20.state_machine import (
+from src.protocols.runtime.compliance.gdpr.art20.state_machine import (
     InvalidStateTransitionError,
     PortabilityRequestLifecycle,
 )
-from runtime.compliance.gdpr.art20.exclusion_filter import (
+from src.protocols.runtime.compliance.gdpr.art20.exclusion_filter import (
     apply_art20_3_exclusions,
     compute_exclusion_summary,
     DataRecord,
     ExclusionFilterResult,
     OtherSubjectDataExclusionError,
 )
-from runtime.compliance.gdpr.art20.export_formats import (
+from src.protocols.runtime.compliance.gdpr.art20.export_formats import (
     compute_export_digest,
     generate_json_export,
     generate_xml_export,
     verify_digest,
     verify_field_mapping_parity,
 )
-from runtime.compliance.gdpr.art20.attestation import (
+from src.protocols.runtime.compliance.gdpr.art20.attestation import (
     HMACVerificationError,
     PortabilityAttestationBuilder,
 )
-from runtime.compliance.gdpr.art20.engine import (
+from src.protocols.runtime.compliance.gdpr.art20.engine import (
     Art20Engine,
     ConsentContractGatingError,
     DigestMismatchError,

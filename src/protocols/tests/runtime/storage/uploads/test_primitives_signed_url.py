@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.storage.uploads.primitives import (
+from src.protocols.runtime.storage.uploads.primitives import (
     IsolationViolation,
     signed_url,
 )

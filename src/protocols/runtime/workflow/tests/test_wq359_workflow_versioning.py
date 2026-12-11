@@ -15,9 +15,9 @@ import tempfile
 
 import pytest
 
-from runtime.governance_monitor.schema import BaselineRecord
-from runtime.workflow import WorkflowVersionEntry, WorkflowVersionStore
-from runtime.workflow.lifecycle import WorkflowLifecycleTransitionError, WorkflowState
+from src.protocols.runtime.governance_monitor.schema import BaselineRecord
+from src.protocols.runtime.workflow import WorkflowVersionEntry, WorkflowVersionStore
+from src.protocols.runtime.workflow.lifecycle import WorkflowLifecycleTransitionError, WorkflowState
 
 
 @pytest.fixture

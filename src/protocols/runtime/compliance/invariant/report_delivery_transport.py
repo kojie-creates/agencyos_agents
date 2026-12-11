@@ -25,7 +25,7 @@ import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from runtime.compliance.invariant.alert_delivery_transport import (
+    from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
         AlertDeliveryTransport,
         TransportSendHandle,
         TransportConfirmation,
@@ -40,7 +40,7 @@ def __getattr__(name: str):
         # which imports this module. At runtime the Protocol class is already
         # defined in alert_delivery_transport.py before the alias assignment
         # executes, so we resolve it here rather than at module level.
-        from runtime.compliance.invariant.alert_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
             AlertDeliveryTransport,
         )
         return AlertDeliveryTransport

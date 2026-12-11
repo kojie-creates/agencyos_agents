@@ -19,7 +19,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.eidas.digital_identity import (
+from src.protocols.runtime.compliance.eidas.digital_identity import (
     ComplianceResult,
     DigitalIdentityEngine,
 )

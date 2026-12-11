@@ -5,7 +5,7 @@ import secrets
 
 import pytest
 
-from runtime.decision_artifact.storage.field_crypto import (
+from src.protocols.runtime.decision_artifact.storage.field_crypto import (
     MAGIC,
     NONCE_LEN,
     FieldCryptoError,

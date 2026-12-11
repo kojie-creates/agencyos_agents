@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.hipaa_security_rule import (
+from src.protocols.runtime.compliance.hipaa_security_rule import (
     AdministrativeSafeguardAssessment,
     PhysicalSafeguardAssessment,
     SecurityRuleAssessment,

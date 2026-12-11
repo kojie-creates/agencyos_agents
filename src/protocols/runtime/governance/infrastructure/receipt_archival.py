@@ -33,12 +33,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Optional
 
-from runtime.governance.infrastructure.archive_manifest import (
+from src.protocols.runtime.governance.infrastructure.archive_manifest import (
     SCHEMA_VERSION,
     ArchiveIndexEntry,
     ArchiveManifest,
 )
-from runtime.governance.infrastructure.retention_policy import (
+from src.protocols.runtime.governance.infrastructure.retention_policy import (
     ArchiveNotFoundError,
     ArchiveTamperError,
     ReceiptArchivalError,
@@ -46,7 +46,7 @@ from runtime.governance.infrastructure.retention_policy import (
     RetentionRegressionError,
     UnsyncedReceiptError,
 )
-from runtime.governance.infrastructure.store import InfrastructureStore
+from src.protocols.runtime.governance.infrastructure.store import InfrastructureStore
 
 
 __all__ = [

@@ -29,7 +29,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone, timedelta
 from typing import Any, Dict, List, Optional, Tuple
 
-from runtime.admissibility.role_resolver import validate_role
+from src.protocols.runtime.admissibility.role_resolver import validate_role
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -693,7 +693,7 @@ def record_intake_acknowledgement(
         request_id, right_id, data_subject_id, system_id,
         acknowledged_at, response_deadline
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     acknowledged_at = datetime.now(timezone.utc).isoformat()
     response_deadline = request.response_deadline()
@@ -763,7 +763,7 @@ def record_response_delivery(
         request_id, delivery_channel, delivered_at, delivered_by,
         data_subject_acknowledged
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     if delivery_channel not in RESPONSE_CHANNELS:
         raise ValueError(
@@ -838,7 +838,7 @@ def record_timeline_extension(
     Raises:
         ValueError: If extension_basis is not "justified_complexity" or "regulatory_required"
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     valid_bases = frozenset({"justified_complexity", "regulatory_required"})
     if extension_basis not in valid_bases:
@@ -912,7 +912,7 @@ def record_evidence_redaction(
     Raises:
         ValueError: If redaction_basis is not a permitted value
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     valid_bases = frozenset({"pii", "third_party_secret", "legal_hold"})
     if redaction_basis not in valid_bases:
@@ -987,7 +987,7 @@ def record_cross_border_routing(
     Raises:
         ValueError: If adequacy_status or safeguard_applied is not a permitted value
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     valid_adequacy = frozenset({"adequate", "equivalent", "restricted"})
     if adequacy_status not in valid_adequacy:
@@ -1065,7 +1065,7 @@ def record_transfer_prohibited(
     Raises:
         ValueError: If alternative_delivery is not a permitted value
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     valid_alternatives = frozenset({"on_premises", "encrypted_physical_media"})
     if alternative_delivery not in valid_alternatives:
@@ -1100,12 +1100,12 @@ def record_transfer_prohibited(
 # ---------------------------------------------------------------------------
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
     )
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _CVW_AVAILABLE = True
 except ImportError:  # pragma: no cover
     _CVW_AVAILABLE = False

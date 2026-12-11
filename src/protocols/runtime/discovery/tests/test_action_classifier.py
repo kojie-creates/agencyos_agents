@@ -8,12 +8,12 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.discovery.action_classifier import classify_agents
-from runtime.discovery.action_profile import ActionProfile
-from runtime.discovery.action_taxonomy import ACTION_CLASS_SIGNALS, ActionClass
-from runtime.discovery.harness import run_harness
-from runtime.discovery.agent_contracts import HarnessAgentKind
-from runtime.discovery.schema import DiscoveredAgent, ScanResult, ScanSummary
+from src.protocols.runtime.discovery.action_classifier import classify_agents
+from src.protocols.runtime.discovery.action_profile import ActionProfile
+from src.protocols.runtime.discovery.action_taxonomy import ACTION_CLASS_SIGNALS, ActionClass
+from src.protocols.runtime.discovery.harness import run_harness
+from src.protocols.runtime.discovery.agent_contracts import HarnessAgentKind
+from src.protocols.runtime.discovery.schema import DiscoveredAgent, ScanResult, ScanSummary
 
 
 MOVE_DATA_SIGNALS = ACTION_CLASS_SIGNALS[ActionClass.move_data].inference_signals

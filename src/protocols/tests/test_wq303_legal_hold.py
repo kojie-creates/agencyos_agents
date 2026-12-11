@@ -16,12 +16,12 @@ from unittest.mock import MagicMock
 import pytest
 from fastapi.testclient import TestClient
 
-from runtime.decision_artifact import InMemoryDecisionArtifactStore
-from runtime.decision_artifact.schema import CanonicalDecisionArtifact
-from runtime.retention import DataCategory, LegalHoldRegistry
-from runtime.retention.schema import LegalHoldActiveError
-from runtime.snapshot import InMemorySnapshotStore
-from runtime.snapshot.schema import SnapshotKind, SystemStateSnapshot
+from src.protocols.runtime.decision_artifact import InMemoryDecisionArtifactStore
+from src.protocols.runtime.decision_artifact.schema import CanonicalDecisionArtifact
+from src.protocols.runtime.retention import DataCategory, LegalHoldRegistry
+from src.protocols.runtime.retention.schema import LegalHoldActiveError
+from src.protocols.runtime.snapshot import InMemorySnapshotStore
+from src.protocols.runtime.snapshot.schema import SnapshotKind, SystemStateSnapshot
 
 
 # ---------------------------------------------------------------------------
@@ -206,7 +206,7 @@ def test_store_put_raises_for_held_object_not_others():
 
 def _make_snapshot(snapshot_id: str, decision_id: str | None = None) -> SystemStateSnapshot:
     """Factory to create a minimal SystemStateSnapshot for testing."""
-    from runtime.snapshot.schema import RuleVersionEntry
+    from src.protocols.runtime.snapshot.schema import RuleVersionEntry
     return SystemStateSnapshot(
         snapshot_id=snapshot_id,
         kind=SnapshotKind.decision_point,

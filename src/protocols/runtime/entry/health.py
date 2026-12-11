@@ -30,7 +30,7 @@ def check_health() -> str:
     """
     Return a minimal plain-text server-up confirmation.
 
-    This function executes without importing from runtime.entry.entrypoint_wired,
+    This function executes without importing from src.protocols.runtime.entry.entrypoint_wired,
     host_router, or any other runtime layer module. Calling it confirms only
     that the process is alive and this module is importable — not that any
     command has executed or that the full runtime stack is healthy.

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.dispatch.ledger.schema import (
+from src.protocols.runtime.dispatch.ledger.schema import (
     INVARIANT_ID_PATTERN,
     OPTIONAL_HEX64_PATTERN,
     RATIONALE_LINK_PATTERN,

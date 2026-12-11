@@ -16,12 +16,12 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.reporting.evidence_packager.bundle_schema import (
+from src.protocols.runtime.reporting.evidence_packager.bundle_schema import (
     EVIDENCE_STATES,
     ExternalReviewPacket,
     _compute_packet_hash,
 )
-from runtime.reporting.evidence_packager.external_review import ExternalReviewExporter
+from src.protocols.runtime.reporting.evidence_packager.external_review import ExternalReviewExporter
 
 
 # ===========================================================================

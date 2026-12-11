@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from runtime.governance.incentive_guardrail.schema import (
+from src.protocols.runtime.governance.incentive_guardrail.schema import (
     GuardrailMetric,
     IncentiveDriftAlert,
     MetricId,
     Severity,
 )
-from runtime.governance.incentive_guardrail.store import GuardrailMetricStore
+from src.protocols.runtime.governance.incentive_guardrail.store import GuardrailMetricStore
 
 
 def _metric(

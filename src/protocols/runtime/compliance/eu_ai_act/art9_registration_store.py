@@ -25,7 +25,7 @@ from __future__ import annotations
 import threading
 from typing import Optional
 
-from runtime.compliance.eu_ai_act.art9_registration_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art9_registration_schema import (
     Art9Registration,
     RegistrationState,
 )

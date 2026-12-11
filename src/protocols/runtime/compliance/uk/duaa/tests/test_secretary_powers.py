@@ -10,7 +10,7 @@ import tempfile
 
 import pytest
 
-from runtime.compliance.uk.duaa.secretary_powers import (
+from src.protocols.runtime.compliance.uk.duaa.secretary_powers import (
     SecretaryOfStateRegulations,
     get_applicable_regulations,
     load_active_regulations,

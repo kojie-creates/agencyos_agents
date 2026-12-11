@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Any, Optional
 
-from runtime.pilot.receipt import (
+from src.protocols.runtime.pilot.receipt import (
     _AUTHORITY_STATES,
     _CLINICAL_RISK_TIERS,
     _CONFLICT_RESOLUTION_STATUSES,

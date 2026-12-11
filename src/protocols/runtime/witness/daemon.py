@@ -43,9 +43,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from runtime.substrate.schema import GateVerdict, WitnessObservation
-from runtime.witness.observer import WitnessObserver
-from runtime.witness.protocol import (
+from src.protocols.runtime.substrate.schema import GateVerdict, WitnessObservation
+from src.protocols.runtime.witness.observer import WitnessObserver
+from src.protocols.runtime.witness.protocol import (
     KIND_HISTORY_QUERY_REQUEST,
     KIND_OBSERVATION_REQUEST,
     KIND_PING,

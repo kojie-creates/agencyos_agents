@@ -9,12 +9,12 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.decommission.ceremony_record import (
+from src.protocols.runtime.decommission.ceremony_record import (
     CeremonyRecord,
     PhaseName,
     PhaseResult,
 )
-from runtime.witness.emitter import emit_witness_event
+from src.protocols.runtime.witness.emitter import emit_witness_event
 
 
 def close_audit_trail(

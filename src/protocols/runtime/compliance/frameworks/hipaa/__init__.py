@@ -4,7 +4,7 @@ HIPAA (Health Insurance Portability and Accountability Act) — deferred to Phas
 Placeholder module — raises NotImplementedError on all public APIs.
 """
 
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     ComplianceStatus,
     FrameworkControlMapping,

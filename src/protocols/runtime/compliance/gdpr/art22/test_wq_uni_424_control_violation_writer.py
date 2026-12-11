@@ -12,8 +12,8 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.gdpr.art22.engine import Art22Engine
-from runtime.compliance.gdpr.art22.schema import GateVerdict
+from src.protocols.runtime.compliance.gdpr.art22.engine import Art22Engine
+from src.protocols.runtime.compliance.gdpr.art22.schema import GateVerdict
 
 
 class TestArt22ControlViolationWriter:
@@ -25,7 +25,7 @@ class TestArt22ControlViolationWriter:
         engine = Art22Engine(persist=False, control_writer=mock_writer)
 
         # Mock the gate to return a non-PASSED verdict
-        from runtime.compliance.gdpr.art22.gate import GateVerdictResult
+        from src.protocols.runtime.compliance.gdpr.art22.gate import GateVerdictResult
         mock_gate_result = GateVerdictResult(
             scope_determination={"in_scope": True},
             exception_results={},
@@ -63,7 +63,7 @@ class TestArt22ControlViolationWriter:
         engine = Art22Engine(persist=False, control_writer=mock_writer)
 
         # Mock the gate to return PASSED verdict
-        from runtime.compliance.gdpr.art22.gate import GateVerdictResult
+        from src.protocols.runtime.compliance.gdpr.art22.gate import GateVerdictResult
         mock_gate_result = GateVerdictResult(
             scope_determination={"in_scope": True},
             exception_results={},
@@ -94,7 +94,7 @@ class TestArt22ControlViolationWriter:
         engine = Art22Engine(persist=False, control_writer=None)
 
         # Mock gate to return non-PASSED
-        from runtime.compliance.gdpr.art22.gate import GateVerdictResult
+        from src.protocols.runtime.compliance.gdpr.art22.gate import GateVerdictResult
         mock_gate_result = GateVerdictResult(
             scope_determination={"in_scope": True},
             exception_results={},

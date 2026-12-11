@@ -13,7 +13,7 @@ from typing import Optional
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519, mldsa
 
-from runtime.compliance.admissibility.custody.base import (
+from src.protocols.runtime.compliance.admissibility.custody.base import (
     AdapterHealth,
     CustodyAdapter,
     CustodyError,

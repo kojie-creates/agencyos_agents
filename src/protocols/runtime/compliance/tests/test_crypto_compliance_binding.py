@@ -9,20 +9,20 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.secrets_management.hndl_risk import (
+from src.protocols.runtime.secrets_management.hndl_risk import (
     HNDLEnforcementReport,
     HNDLRiskResult,
     QuantumVulnerabilityLevel,
     DataAsset,
 )
-from runtime.secrets_management.crypto_timeline import (
+from src.protocols.runtime.secrets_management.crypto_timeline import (
     DeprecationEngine,
     AlgorithmRegistry,
     CryptoAlgorithmRecord,
     AlgorithmPhase,
 )
-from runtime.secrets_management.key_lifecycle import KeyLifecycleManager
-from runtime.compliance.crypto_compliance_binding import (
+from src.protocols.runtime.secrets_management.key_lifecycle import KeyLifecycleManager
+from src.protocols.runtime.compliance.crypto_compliance_binding import (
     CryptoComplianceBinder,
     CryptoComplianceBindingReport,
     CryptoComplianceFinding,

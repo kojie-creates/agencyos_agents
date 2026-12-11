@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 from typing import Optional
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -38,7 +38,7 @@ except ImportError:
     ControlViolationRecord = None  # type: ignore
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from runtime.compliance.uk.duaa.schema import (
+from src.protocols.runtime.compliance.uk.duaa.schema import (
     Art22BAssessment,
     SpecialCategoryRestriction,
     SpecialPublicInterestCondition,

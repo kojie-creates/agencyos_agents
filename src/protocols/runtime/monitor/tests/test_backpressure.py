@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.monitor import (
+from src.protocols.runtime.monitor import (
     AssuranceStatus,
     BackpressureConfig,
     BackpressurePolicy,

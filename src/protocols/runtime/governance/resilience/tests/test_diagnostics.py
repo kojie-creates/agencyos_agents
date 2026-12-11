@@ -10,13 +10,13 @@ from pathlib import Path
 
 import pytest
 
-from runtime.governance.resilience.diagnostic_finding import (
+from src.protocols.runtime.governance.resilience.diagnostic_finding import (
     DiagnosticCheck,
     DiagnosticContext,
     DiagnosticFinding,
     FindingStatus,
 )
-from runtime.governance.resilience.diagnostics import (
+from src.protocols.runtime.governance.resilience.diagnostics import (
     SCHEMA_VERSION,
     SEED_CHECKS,
     DiagnosticRegistry,
@@ -32,7 +32,7 @@ from runtime.governance.resilience.diagnostics import (
     run_all,
     utcnow_iso,
 )
-from runtime.governance.resilience.store import ResilienceStore
+from src.protocols.runtime.governance.resilience.store import ResilienceStore
 
 
 NOW = "2026-05-17T12:00:00Z"
@@ -570,7 +570,7 @@ def test_run_all_does_not_persist_by_default(tmp_path: Path):
 
 def test_run_all_persist_default_store(tmp_path: Path, monkeypatch):
     # Force the default store onto tmp_path by monkeypatching get_default_store.
-    from runtime.governance.resilience import diagnostics as diag_mod
+    from src.protocols.runtime.governance.resilience import diagnostics as diag_mod
 
     store = ResilienceStore(base_path=tmp_path)
     monkeypatch.setattr(diag_mod, "get_default_store", lambda: store)

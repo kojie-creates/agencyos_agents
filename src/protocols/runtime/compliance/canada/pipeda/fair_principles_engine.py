@@ -34,7 +34,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-from runtime.compliance.canada.pipeda.fair_principles_schema import (
+from src.protocols.runtime.compliance.canada.pipeda.fair_principles_schema import (
     PIPEDAPrinciple,
     PIPEDAComplianceStatus,
     PIPEDAFairnessAssessment,

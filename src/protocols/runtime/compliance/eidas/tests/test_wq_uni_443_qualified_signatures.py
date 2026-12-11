@@ -21,7 +21,7 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from runtime.compliance.eidas.qualified_signatures import (
+from src.protocols.runtime.compliance.eidas.qualified_signatures import (
     QualifiedSignatureEngine,
     ValidationResult,
 )

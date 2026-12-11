@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.witness.emitter import (
+from src.protocols.runtime.witness.emitter import (
     WITNESS_LOG_RELPATH,
     _compute_witness_status,
     emit_witness_event,

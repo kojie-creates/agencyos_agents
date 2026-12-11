@@ -62,12 +62,12 @@ class TestGenerateKeypair:
             output_dir = Path(tmp)
             priv_path, _ = generate_ed25519_keypair(output_dir)
 
-            from runtime.certification.hash_chain import _sha256, _canonical_json
-            from runtime.certification.schema import (
+            from src.protocols.runtime.certification.hash_chain import _sha256, _canonical_json
+            from src.protocols.runtime.certification.schema import (
                 GENESIS_HASH,
                 CertifiedRecord,
             )
-            from runtime.certification.signer import ExportSigner
+            from src.protocols.runtime.certification.signer import ExportSigner
             from datetime import datetime, timezone
 
             # Build a simple record

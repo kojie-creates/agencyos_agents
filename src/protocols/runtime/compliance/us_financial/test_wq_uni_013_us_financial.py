@@ -16,13 +16,13 @@ from __future__ import annotations
 import pytest
 from datetime import datetime, timezone
 
-from runtime.compliance.us_financial.schema import (
+from src.protocols.runtime.compliance.us_financial.schema import (
     ControlStatus,
     FinancialComplianceReport,
     FinancialControlMapping,
     USFinancialFramework,
 )
-from runtime.compliance.us_financial.mapper import (
+from src.protocols.runtime.compliance.us_financial.mapper import (
     USFinancialComplianceMapper,
     _derive_overall_status,
 )

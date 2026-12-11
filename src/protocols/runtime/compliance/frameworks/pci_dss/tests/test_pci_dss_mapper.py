@@ -5,8 +5,8 @@ Tests for PCI DSS Mapper — WQ-UNI-351 Phase 1.
 
 import pytest
 
-from runtime.compliance.frameworks.pci_dss.mapper import PCIDSSMapper
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.pci_dss.mapper import PCIDSSMapper
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     ComplianceStatus,
     FrameworkControlMapping,

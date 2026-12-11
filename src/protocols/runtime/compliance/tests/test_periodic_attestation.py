@@ -7,7 +7,7 @@ import json
 
 import pytest
 
-from runtime.compliance.periodic_attestation import (
+from src.protocols.runtime.compliance.periodic_attestation import (
     AttestationAssertion,
     AttestationRecord,
     PeriodicAttestation,

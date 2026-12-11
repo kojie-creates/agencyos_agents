@@ -23,9 +23,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from runtime.compliance.control_inventory import ControlInventoryStore
-from runtime.compliance.evidence_manifest.frameworks import FRAMEWORK_REGISTRY
-from runtime.compliance.ai_cbom.coverage_mapper import CoverageMapper
+from src.protocols.runtime.compliance.control_inventory import ControlInventoryStore
+from src.protocols.runtime.compliance.evidence_manifest.frameworks import FRAMEWORK_REGISTRY
+from src.protocols.runtime.compliance.ai_cbom.coverage_mapper import CoverageMapper
 
 # Runtime scan patterns for cryptographic imports
 _CRYPTO_IMPORT_RE = re.compile(

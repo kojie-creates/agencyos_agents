@@ -9,8 +9,8 @@ migrator.
 
 from __future__ import annotations
 
-from runtime.versioning.migrator import MIGRATOR
-from runtime.versioning.registry import current_version, version_field
+from src.protocols.runtime.versioning.migrator import MIGRATOR
+from src.protocols.runtime.versioning.registry import current_version, version_field
 
 
 def load(

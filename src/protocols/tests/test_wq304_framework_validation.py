@@ -27,7 +27,7 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from runtime.governance.framework_mapping_validation_schema import (
+from src.protocols.runtime.governance.framework_mapping_validation_schema import (
     FrameworkMappingTransitionError,
     FrameworkMappingValidationRecord,
     FrameworkMappingValidationState,
@@ -35,7 +35,7 @@ from runtime.governance.framework_mapping_validation_schema import (
     now_iso,
     validate_mapping_transition,
 )
-from runtime.governance.framework_mapping_validation_store import (
+from src.protocols.runtime.governance.framework_mapping_validation_store import (
     FrameworkMappingValidationStore,
 )
 
@@ -303,7 +303,7 @@ class TestFrameworkValidationAPIEndpoint:
         )
 
     def test_schema_importable(self):
-        from runtime.governance.framework_mapping_validation_schema import (
+        from src.protocols.runtime.governance.framework_mapping_validation_schema import (
             FrameworkMappingValidationState,
             FrameworkMappingValidationRecord,
         )

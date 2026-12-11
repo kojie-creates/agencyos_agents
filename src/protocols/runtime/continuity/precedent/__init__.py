@@ -3,7 +3,7 @@
 REQ-3412-005. Re-exports the cross-layer evidence primitives from the
 existing implementation at ``runtime/cross_layer/envelope.py``
 (WQ-UNI-3274), so consumers can import the Memory-node precedent surface
-via ``from runtime.continuity import precedent``.
+via ``from src.protocols.runtime.continuity import precedent``.
 
 The cross-layer envelope IS the precedent-carrying primitive across
 boundaries (Local / LAN / Enterprise / RegulatoryDiscovery) — it is the
@@ -26,7 +26,7 @@ Source module: runtime/cross_layer/envelope.py
 """
 from __future__ import annotations
 
-from runtime.cross_layer.envelope import (  # noqa: F401
+from src.protocols.runtime.cross_layer.envelope import (  # noqa: F401
     EnterprisePayload,
     Envelope,
     EventKind,

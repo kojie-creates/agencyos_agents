@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import json
 
-from runtime.discovery.agent_registry import AgentRegistry
-from runtime.discovery.reconciliation import Reconciler
-from runtime.discovery.schema import (
+from src.protocols.runtime.discovery.agent_registry import AgentRegistry
+from src.protocols.runtime.discovery.reconciliation import Reconciler
+from src.protocols.runtime.discovery.schema import (
     DiscoveredAgent,
     ScanResult,
     ScanSummary,

@@ -9,22 +9,22 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.oncalls.evidence import (
+from src.protocols.runtime.oncalls.evidence import (
     ONCALL_SHIFT_ENDED,
     ONCALL_SHIFT_STARTED,
     SLA_MET,
     SLA_VIOLATION,
     OnCallEvidenceRecorder,
 )
-from runtime.oncalls.escalation import SLAViolationEscalator
-from runtime.oncalls.rotation import OnCallRotation, NoActiveShiftError, OnCallRole
-from runtime.oncalls.schema import (
+from src.protocols.runtime.oncalls.escalation import SLAViolationEscalator
+from src.protocols.runtime.oncalls.rotation import OnCallRotation, NoActiveShiftError, OnCallRole
+from src.protocols.runtime.oncalls.schema import (
     ResponseTimeRecord,
     SLAPriority,
     SLATarget,
     SLATargetStore,
 )
-from runtime.oncalls.tracker import ResponseTracker
+from src.protocols.runtime.oncalls.tracker import ResponseTracker
 
 
 # ---------------------------------------------------------------------------
@@ -255,7 +255,7 @@ class TestSLAViolationEscalator:
             sla_store=store,
             on_violation=on_violation,
         )
-        from runtime.incident.schema import EscalationAction, IncidentRecord, IncidentSeverity
+        from src.protocols.runtime.incident.schema import EscalationAction, IncidentRecord, IncidentSeverity
         incident = IncidentRecord(
             incident_id="INC-001",
             rule_id="RULE-001",
@@ -280,7 +280,7 @@ class TestSLAViolationEscalator:
 class TestOnCallEvidenceRecorder:
     def test_record_shift_started(self) -> None:
         recorder = OnCallEvidenceRecorder()
-        from runtime.oncalls.rotation import OnCallShift
+        from src.protocols.runtime.oncalls.rotation import OnCallShift
         shift = OnCallShift(
             shift_id="SHIFT-001",
             assignee="alice",

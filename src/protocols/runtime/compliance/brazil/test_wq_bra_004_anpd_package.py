@@ -26,7 +26,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.brazil.anpd_package_schema import (
+from src.protocols.runtime.compliance.brazil.anpd_package_schema import (
     ANPDCompliancePackage,
     ANPDExportResult,
     ANPDSubmissionMetadata,
@@ -42,12 +42,12 @@ from runtime.compliance.brazil.anpd_package_schema import (
     ANPDMissingEvidenceError,
     ANPDIntegrityVerificationError,
 )
-from runtime.compliance.brazil.anpd_package_generator import ANPDPackageGenerator
-from runtime.compliance.brazil.schema import (
+from src.protocols.runtime.compliance.brazil.anpd_package_generator import ANPDPackageGenerator
+from src.protocols.runtime.compliance.brazil.schema import (
     BrazilRiskLevel,
     BrazilClassificationResult,
 )
-from runtime.compliance.brazil.aia_schema import (
+from src.protocols.runtime.compliance.brazil.aia_schema import (
     AIAReport,
     AIAReportStatus,
     AIAReportType,

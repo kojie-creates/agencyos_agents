@@ -30,26 +30,26 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.compliance.gdpr.art22.schema import (
+from src.protocols.runtime.compliance.gdpr.art22.schema import (
     Art22Attestation,
     GateVerdict,
     ExceptionResult,
     ExceptionType,
 )
-from runtime.compliance.gdpr.art22.scope import is_art22_in_scope, ScopeDetermination
-from runtime.compliance.gdpr.art22.exceptions import (
+from src.protocols.runtime.compliance.gdpr.art22.scope import is_art22_in_scope, ScopeDetermination
+from src.protocols.runtime.compliance.gdpr.art22.exceptions import (
     ALL_EXCEPTION_EVALUATORS,
     ConsentExceptionEvaluator,
     ContractPerformanceExceptionEvaluator,
     LegalAuthorityExceptionEvaluator,
     VitalInterestsExceptionEvaluator,
 )
-from runtime.compliance.gdpr.art22.human_review import (
+from src.protocols.runtime.compliance.gdpr.art22.human_review import (
     HumanReviewRequired,
     HumanReviewSubmission,
     human_review_required_event,
 )
-from runtime.compliance.gdpr.art22.conditions import get_art22_attestation
+from src.protocols.runtime.compliance.gdpr.art22.conditions import get_art22_attestation
 
 
 # ---------------------------------------------------------------------------

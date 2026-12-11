@@ -12,13 +12,13 @@ against the success criteria:
 import pytest
 from datetime import datetime, timezone, timedelta
 
-from runtime.decision_artifact.schema import (
+from src.protocols.runtime.decision_artifact.schema import (
     CanonicalDecisionArtifact,
     generate_decision_id,
     generate_timestamp,
 )
-from runtime.decision_artifact.store import InMemoryDecisionArtifactStore
-from runtime.decision_artifact.consistency import (
+from src.protocols.runtime.decision_artifact.store import InMemoryDecisionArtifactStore
+from src.protocols.runtime.decision_artifact.consistency import (
     ConsistencyChecker,
     ConsistencyContradiction,
     ConsistencyResult,

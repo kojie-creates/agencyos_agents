@@ -44,7 +44,7 @@ def compute_truth_state(org_id: str, sse_clients: dict) -> GlobalTruth:
         sse_clients: Module-level _SSE_CLIENTS dict from dashboard/server.py
             (``dict[str, set[queue.Queue]]`` mapping org_id → client queues).
     """
-    from runtime.dashboard_api.page_status import PAGE_STATUS_REGISTRY
+    from src.protocols.runtime.dashboard_api.page_status import PAGE_STATUS_REGISTRY
 
     org = _resolve_org(org_id)
     demo_mode = getattr(org, 'demo_mode', False) if org else False

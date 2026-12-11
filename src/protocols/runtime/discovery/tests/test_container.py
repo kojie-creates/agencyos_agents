@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.discovery.scanners.container import (
+from src.protocols.runtime.discovery.scanners.container import (
     ContainerImageObservation,
     ContainerImageScanner,
     ContainerScanInput,
@@ -244,7 +244,7 @@ def test_oci_walker_requires_oci_tarball():
 
 def test_walk_layer_handles_extractfile_returning_none(monkeypatch, tmp_path):
     """Cover the ``payload is None`` defensive branch in _walk_layer."""
-    from runtime.discovery.scanners import container as cmod
+    from src.protocols.runtime.discovery.scanners import container as cmod
 
     layer = _write_layer([("x/package.json", b'{"name":"openai","version":"1"}')])
     tar_bytes = _write_oci_tarball({"l/layer.tar": layer})
@@ -356,7 +356,7 @@ def test_oci_walker_layer_extractfile_returns_none(monkeypatch, tmp_path):
 
 def test_walk_layer_handles_extractfile_oserror(tmp_path):
     """Cover the ``except (KeyError, OSError)`` branch in _walk_layer."""
-    from runtime.discovery.scanners.container import _walk_layer
+    from src.protocols.runtime.discovery.scanners.container import _walk_layer
 
     # Build a layer where extractfile will raise OSError on the file member.
     buf = io.BytesIO()

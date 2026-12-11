@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.compliance.aku_oku.escalation import (
+from src.protocols.runtime.compliance.aku_oku.escalation import (
     AkuOkuClassificationView,
     AuthorityAttestation,
     AuthorityHoldRecord,
@@ -16,7 +16,7 @@ from runtime.compliance.aku_oku.escalation import (
     HeldElement,
     OperationContext,
 )
-from runtime.compliance.aku_oku.schema import (
+from src.protocols.runtime.compliance.aku_oku.schema import (
     AkuOkuCategory,
     AkuOkuClassificationResult,
     AuthorityValidationResult,

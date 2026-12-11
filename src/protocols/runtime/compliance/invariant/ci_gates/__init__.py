@@ -8,6 +8,6 @@ Architect design: team/handoffs/WQ-UNI-239_architect_design.md
 
 from __future__ import annotations
 
-from runtime.compliance.invariant.ci_gates.actor_id_gate import ActorIdGate
+from src.protocols.runtime.compliance.invariant.ci_gates.actor_id_gate import ActorIdGate
 
 __all__ = ["ActorIdGate"]

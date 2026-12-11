@@ -6,7 +6,7 @@ Package exports:
   - engine: RiskManagementEngine
 """
 
-from runtime.compliance.risk_mgmt.schema import (
+from src.protocols.runtime.compliance.risk_mgmt.schema import (
     ALL_ART21_RISK_CATEGORIES,
     BCMMetadata,
     GovernedSystemStatus,
@@ -24,7 +24,7 @@ from runtime.compliance.risk_mgmt.schema import (
     TestFindingStatus,
 )
 
-from runtime.compliance.risk_mgmt.engine import RiskManagementEngine
+from src.protocols.runtime.compliance.risk_mgmt.engine import RiskManagementEngine
 
 __all__ = [
     "ALL_ART21_RISK_CATEGORIES",

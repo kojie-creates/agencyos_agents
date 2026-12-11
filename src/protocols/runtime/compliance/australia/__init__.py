@@ -68,7 +68,7 @@ Exports:
     get_applicable_australian_frameworks -- Determine applicable frameworks
 """
 
-from runtime.compliance.australia.schema import (
+from src.protocols.runtime.compliance.australia.schema import (
     AustraliaRegulatoryFramework,
     AUSTRALIA_FAILURE_TYPES,
     APPComplianceRecord,
@@ -76,7 +76,7 @@ from runtime.compliance.australia.schema import (
     is_within_ndb_notification_window,
 )
 
-from runtime.compliance.australia.app_module import (
+from src.protocols.runtime.compliance.australia.app_module import (
     APPComplianceError,
     CrossBorderDataViolation,
     register_app_compliance,
@@ -86,7 +86,7 @@ from runtime.compliance.australia.app_module import (
     configure_app_control_writer,
 )
 
-from runtime.compliance.australia.ndb_module import (
+from src.protocols.runtime.compliance.australia.ndb_module import (
     NDBComplianceError,
     NDBNotificationLate,
     register_notifiable_breach,
@@ -97,7 +97,7 @@ from runtime.compliance.australia.ndb_module import (
     configure_ndb_control_writer,
 )
 
-from runtime.compliance.australia.ai_ethics_module import (
+from src.protocols.runtime.compliance.australia.ai_ethics_module import (
     AIEthicsRecord,
     AIEthicsPrinciples,
     AIEthicsAssessmentEngine,
@@ -107,7 +107,7 @@ from runtime.compliance.australia.ai_ethics_module import (
     configure_ethics_control_writer,
 )
 
-from runtime.compliance.australia.safety_standard_module import (
+from src.protocols.runtime.compliance.australia.safety_standard_module import (
     SafetyStandardRecord,
     SafetyStandardGuardrails,
     SafetyStandardAssessmentEngine,
@@ -117,7 +117,7 @@ from runtime.compliance.australia.safety_standard_module import (
     configure_safety_control_writer,
 )
 
-from runtime.compliance.australia.s13g_module import (
+from src.protocols.runtime.compliance.australia.s13g_module import (
     S13GViolationRecord,
     S13GAssessmentRecord,
     S13GAssessmentEngine,
@@ -129,7 +129,7 @@ from runtime.compliance.australia.s13g_module import (
     configure_s13g_control_writer,
 )
 
-from runtime.compliance.australia.regulatory_surface import (
+from src.protocols.runtime.compliance.australia.regulatory_surface import (
     query_australia_regulatory_surface,
     get_applicable_australian_frameworks,
 )

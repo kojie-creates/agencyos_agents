@@ -1,8 +1,8 @@
 """WQ-INTEL-B3: org_id on GovernedActionAssessment + AssessmentStore.iter_by_org."""
 from __future__ import annotations
 
-from runtime.governance.intelligence.envelope import GovernedActionAssessment
-from runtime.governance.intelligence.store import AssessmentStore
+from src.protocols.runtime.governance.intelligence.envelope import GovernedActionAssessment
+from src.protocols.runtime.governance.intelligence.store import AssessmentStore
 
 
 def _mk(action_id: str, *, org_id=None, assessed_at="2026-06-03T00:00:00Z"):

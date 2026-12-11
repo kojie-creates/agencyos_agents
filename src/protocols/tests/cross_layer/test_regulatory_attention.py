@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.cross_layer.envelope import Layer, RegulatoryAttention
-from runtime.cross_layer.regulatory_attention import (
+from src.protocols.runtime.cross_layer.envelope import Layer, RegulatoryAttention
+from src.protocols.runtime.cross_layer.regulatory_attention import (
     DowngradeNotAllowed,
     RegulatoryAttentionPropagator,
 )

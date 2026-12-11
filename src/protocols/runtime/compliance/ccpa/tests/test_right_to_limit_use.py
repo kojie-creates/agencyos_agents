@@ -6,14 +6,14 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.ccpa.schema import (
+from src.protocols.runtime.compliance.ccpa.schema import (
     CCPARight,
     CCPAComplianceStatus,
     CCPAVerificationMethod,
     SensitivePICategory,
     CCPARequest,
 )
-from runtime.compliance.ccpa.right_to_limit_use import (
+from src.protocols.runtime.compliance.ccpa.right_to_limit_use import (
     check_right_to_limit_use,
     assess_sensitive_pi_use,
     assess_limit_use_request,

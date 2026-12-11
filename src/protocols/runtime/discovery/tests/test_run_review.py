@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.discovery.harness.run_review import main_review, run_review
+from src.protocols.runtime.discovery.harness.run_review import main_review, run_review
 
 
 def _repo(tmp_path) -> Path:

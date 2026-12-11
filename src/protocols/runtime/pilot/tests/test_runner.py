@@ -1,9 +1,9 @@
 """WQ-PILOT-02 — batch runner tests (F-ID-aligned core decision + lineage chain)."""
 import pytest
 
-from runtime.pilot.receipt import PilotEnforcementState, PilotTrustReceipt
-from runtime.pilot.runner import CoreDecision, core_decision, run_batch
-from runtime.pilot.contract import parse_input_row
+from src.protocols.runtime.pilot.receipt import PilotEnforcementState, PilotTrustReceipt
+from src.protocols.runtime.pilot.runner import CoreDecision, core_decision, run_batch
+from src.protocols.runtime.pilot.contract import parse_input_row
 
 
 def _row(**over):
@@ -159,7 +159,7 @@ def test_run_batch_receipt_id_derived_from_action():
 def test_run_batch_escalate_row_carries_target():
     # Escalate now arises via the scenario layer (Ambiguous in an escalate-permitted
     # scenario). core_decision alone Holds Ambiguous (v6.0 §5.2).
-    from runtime.pilot.scenarios import scenario_decision
+    from src.protocols.runtime.pilot.scenarios import scenario_decision
     rows = [_row(scenario=1, failure_mode_id="F-06")]
     receipts = run_batch(rows, decide=scenario_decision, timestamp="2026-06-10T00:00:00+00:00")
     assert receipts[0].enforcement_state == "Escalate"

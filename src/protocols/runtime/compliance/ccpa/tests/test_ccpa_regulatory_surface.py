@@ -8,7 +8,7 @@ import pytest
 
 import runtime.compliance.ccpa.regulatory_surface as _ccpa_rs
 
-from runtime.compliance.ccpa.regulatory_surface import (
+from src.protocols.runtime.compliance.ccpa.regulatory_surface import (
     CCPAApplicabilityCheck,
     query_ccpa_regulatory_surface,
     get_applicable_ccpa_frameworks,

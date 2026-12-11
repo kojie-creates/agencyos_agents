@@ -19,16 +19,16 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from runtime.deployment.contract import (
+from src.protocols.runtime.deployment.contract import (
     DeploymentContract,
     DeploymentMode,
     SovereigntyMode,
 )
-from runtime.deployment.classification_engine import (
+from src.protocols.runtime.deployment.classification_engine import (
     CriterionTrace,
     DeployabilityClassificationEngine,
 )
-from runtime.deployment.preflight_gate import CBOMOutput
+from src.protocols.runtime.deployment.preflight_gate import CBOMOutput
 
 
 # ---------------------------------------------------------------------------
@@ -236,7 +236,7 @@ class TestCBOMOutputDeploymentContext:
 class TestEVF8Criterion:
     def test_evf8_present_in_criteria_list(self):
         """EVF-8 is listed in _EVF_CRITERIA."""
-        from runtime.deployment.classification_engine import _EVF_CRITERIA
+        from src.protocols.runtime.deployment.classification_engine import _EVF_CRITERIA
         ids = [cid for cid, _ in _EVF_CRITERIA]
         assert "EVF-8" in ids
         assert len(ids) == 8

@@ -13,10 +13,10 @@ from __future__ import annotations
 import dataclasses
 from typing import Any
 
-from runtime.governance.resilience.learning_lifecycle import (
+from src.protocols.runtime.governance.resilience.learning_lifecycle import (
     LearningReceiptLedger, approve_proposal, reject,
 )
-from runtime.governance.resilience.learning_receipt import LearningState
+from src.protocols.runtime.governance.resilience.learning_receipt import LearningState
 
 
 def ratify_proposal(

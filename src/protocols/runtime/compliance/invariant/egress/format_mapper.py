@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from runtime.compliance.invariant.egress.sink_interface import (
+from src.protocols.runtime.compliance.invariant.egress.sink_interface import (
     EgressEvent,
     OutputFormat,
 )

@@ -18,12 +18,12 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.compliance.secure_disposal.engine import DisposalEngine
-from runtime.compliance.secure_disposal.schema import (
+from src.protocols.runtime.compliance.secure_disposal.engine import DisposalEngine
+from src.protocols.runtime.compliance.secure_disposal.schema import (
     DisposalMethod,
     KeyDestructionMethod,
 )
-from runtime.compliance.control_violation_writer import (
+from src.protocols.runtime.compliance.control_violation_writer import (
     ControlViolationRecord,
     ControlViolationWriter,
 )
@@ -249,10 +249,10 @@ class TestSecureDisposalMapperEntry:
     """The violation_type must be resolvable via get_compliance_mapping."""
 
     def test_mapper_resolves_secure_disposal_violation(self) -> None:
-        from runtime.compliance.invariant.compliance_violation_mapper import (
+        from src.protocols.runtime.compliance.invariant.compliance_violation_mapper import (
             get_compliance_mapping,
         )
-        from runtime.compliance.invariant.enforcement_gate import ResolutionType
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import ResolutionType
 
         entry = get_compliance_mapping("secure_disposal_violation")
         assert entry.control_id == "UCL-003"

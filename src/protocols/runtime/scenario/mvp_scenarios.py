@@ -5,8 +5,8 @@ Each scenario has an expected boundary state from the accepted state set.
 All scenarios enforce simulated=True, production_event=False.
 """
 
-from runtime.boundary.state import ExecutionBoundaryState
-from runtime.scenario.schema import ScenarioDef
+from src.protocols.runtime.boundary.state import ExecutionBoundaryState
+from src.protocols.runtime.scenario.schema import ScenarioDef
 
 
 MVP_SCENARIOS: list[ScenarioDef] = [
@@ -78,6 +78,6 @@ MVP_SCENARIOS: list[ScenarioDef] = [
 
 def seed_mvp_scenarios(catalog: "ScenarioCatalog") -> None:
     """Register all MVP scenarios into a catalog."""
-    from runtime.scenario.catalog import ScenarioCatalog
+    from src.protocols.runtime.scenario.catalog import ScenarioCatalog
     for scenario in MVP_SCENARIOS:
         catalog.register(scenario)

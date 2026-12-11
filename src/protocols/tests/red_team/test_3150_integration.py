@@ -11,17 +11,17 @@ from typing import List
 
 import pytest
 
-from runtime.red_team.exercise_runner import (
+from src.protocols.runtime.red_team.exercise_runner import (
     ExerciseResult,
     RedTeamExerciseRunner,
 )
-from runtime.red_team.integration import RedTeamScheduler, _default_severity
-from runtime.red_team.scenario_registry import (
+from src.protocols.runtime.red_team.integration import RedTeamScheduler, _default_severity
+from src.protocols.runtime.red_team.scenario_registry import (
     AdversarialScenario,
     ScenarioRegistry,
     build_default_registry,
 )
-from runtime.red_team.vulnerability_log import VulnerabilityLog
+from src.protocols.runtime.red_team.vulnerability_log import VulnerabilityLog
 
 
 class _StubMonitor:
@@ -191,7 +191,7 @@ def test_custom_severity_classifier(monkeypatch, tmp_path: Path):
 
 def test_emit_red_team_finding_swallows_io_errors(monkeypatch, tmp_path: Path):
     """Witness emission must never raise — failures are logged, not propagated."""
-    from runtime.witness import emitter as em
+    from src.protocols.runtime.witness import emitter as em
 
     def _bust(*args, **kwargs):
         raise OSError("disk full")

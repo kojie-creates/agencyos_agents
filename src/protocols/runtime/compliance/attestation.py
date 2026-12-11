@@ -74,9 +74,9 @@ class AttestationEngine:
         to retrieve or create the active key.  The raw key bytes are injected as the
         HMAC secret so no static default ships in source.
         """
-        from runtime.encryption.at_rest import DekManager
-        from runtime.secrets_management.key_store import KeyStore
-        from runtime.secrets_management.key_lifecycle import KeyLifecycleManager
+        from src.protocols.runtime.encryption.at_rest import DekManager
+        from src.protocols.runtime.secrets_management.key_store import KeyStore
+        from src.protocols.runtime.secrets_management.key_lifecycle import KeyLifecycleManager
 
         manager = DekManager(
             key_store=key_store or KeyStore(),

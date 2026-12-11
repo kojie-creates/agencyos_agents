@@ -92,7 +92,7 @@ def _reset_last_scan():
 
 def _make_mock_scan_result():
     """Build a minimal ScanResult that mimics a real live scan."""
-    from runtime.discovery.schema import (
+    from src.protocols.runtime.discovery.schema import (
         AgentRiskLevel,
         DiscoveredAgent,
         RiskClassification,

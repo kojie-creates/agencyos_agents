@@ -19,8 +19,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.discovery.preflight import PreflightReport
-from runtime.discovery.schema import DiscoveredAgent, DiscoverySourceLabel, ScanResult
+from src.protocols.runtime.discovery.preflight import PreflightReport
+from src.protocols.runtime.discovery.schema import DiscoveredAgent, DiscoverySourceLabel, ScanResult
 
 
 # ---------------------------------------------------------------------------

@@ -10,8 +10,8 @@ Proves the assertion calibrates its claim to the real architecture:
 """
 import pytest
 
-from runtime.pilot.inline_gate import ActionDenied, enforce
-from runtime.pilot.effect_not_formed import (
+from src.protocols.runtime.pilot.inline_gate import ActionDenied, enforce
+from src.protocols.runtime.pilot.effect_not_formed import (
     ADVISORY_CALLER_CONTRACT,
     CUSTODY_GUARD_VIA_PROXY,
     CUSTODY_INLINE_GATE,

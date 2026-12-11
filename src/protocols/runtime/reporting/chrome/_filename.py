@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from runtime.reporting.chrome._context import DocType
+from src.protocols.runtime.reporting.chrome._context import DocType
 
 
 def generate_filename(

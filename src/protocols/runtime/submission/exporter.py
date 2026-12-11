@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
-from runtime.submission._composition import (
+from src.protocols.runtime.submission._composition import (
     build_auditor_bundle,
     build_certification_chain,
     build_compliance_reports,
@@ -22,7 +22,7 @@ from runtime.submission._composition import (
     build_report_registry_index,
     build_rule_versions,
 )
-from runtime.submission.schema import (
+from src.protocols.runtime.submission.schema import (
     CertificationSubmissionPackage,
     SectionRecord,
     compute_aggregate_hash,

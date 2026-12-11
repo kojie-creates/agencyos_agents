@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.governance.trust_lists.tests.fixture_builder import (
+from src.protocols.runtime.governance.trust_lists.tests.fixture_builder import (
     build_all_fixtures,
 )
 

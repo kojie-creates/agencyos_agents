@@ -20,7 +20,7 @@ Success:
 """
 
 import pytest
-from runtime.compliance.lifecycle_coverage_engine import (
+from src.protocols.runtime.compliance.lifecycle_coverage_engine import (
     LifecycleStage,
     LIFECYCLE_STAGES,
     StageControl,

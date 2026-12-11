@@ -16,8 +16,8 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.governance.signature_engine import QualifiedSignatureEngine
-from runtime.governance.signature_schema import (
+from src.protocols.runtime.governance.signature_engine import QualifiedSignatureEngine
+from src.protocols.runtime.governance.signature_schema import (
     HashAlgorithm,
     KeyType,
     SignatureError,
@@ -31,7 +31,7 @@ from runtime.governance.signature_schema import (
     RFC3161Provider,
     QUALIFIED_SIGNATURE_TYPES,
 )
-from runtime.governance.signature_store import SignatureStore
+from src.protocols.runtime.governance.signature_store import SignatureStore
 
 
 @dataclass(frozen=True)
@@ -294,7 +294,7 @@ def test_rfc3161_provider_is_real_client():
     p = RFC3161Provider()
     assert p.legally_binding is True
     # stamp without a transport raises TimestampProviderError (unreachable TSA)
-    from runtime.governance.signature_schema import TimestampProviderError
+    from src.protocols.runtime.governance.signature_schema import TimestampProviderError
     with pytest.raises((TimestampProviderError, Exception)):
         p.stamp("deadbeef")
     # verify with malformed base64 raises TimestampProviderError

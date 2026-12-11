@@ -10,7 +10,7 @@ import json
 import shutil
 from datetime import datetime, timezone
 
-from runtime.governance.framework_mapping_validation_schema import (
+from src.protocols.runtime.governance.framework_mapping_validation_schema import (
     FrameworkMappingValidationState,
     FrameworkMappingValidationRecord,
     FrameworkMappingTransitionError,
@@ -195,7 +195,7 @@ class TestFrameworkMappingValidationStore:
         reviewed_by=None,
         approved_by=None,
     ):
-        from runtime.governance.framework_mapping_validation_schema import (
+        from src.protocols.runtime.governance.framework_mapping_validation_schema import (
             FrameworkMappingValidationRecord,
         )
         return FrameworkMappingValidationRecord(
@@ -215,7 +215,7 @@ class TestFrameworkMappingValidationStore:
         )
 
     def test_add_and_get(self):
-        from runtime.governance.framework_mapping_validation_store import (
+        from src.protocols.runtime.governance.framework_mapping_validation_store import (
             FrameworkMappingValidationStore,
         )
         store = FrameworkMappingValidationStore(store_path=self._store_path())
@@ -227,14 +227,14 @@ class TestFrameworkMappingValidationStore:
         assert retrieved.framework == "EU-AI-ACT"
 
     def test_get_nonexistent(self):
-        from runtime.governance.framework_mapping_validation_store import (
+        from src.protocols.runtime.governance.framework_mapping_validation_store import (
             FrameworkMappingValidationStore,
         )
         store = FrameworkMappingValidationStore(store_path=self._store_path())
         assert store.get("nonexistent") is None
 
     def test_list_by_framework(self):
-        from runtime.governance.framework_mapping_validation_store import (
+        from src.protocols.runtime.governance.framework_mapping_validation_store import (
             FrameworkMappingValidationStore,
         )
         store = FrameworkMappingValidationStore(store_path=self._store_path())
@@ -245,7 +245,7 @@ class TestFrameworkMappingValidationStore:
         assert len(eu_records) == 2
 
     def test_list_by_policy(self):
-        from runtime.governance.framework_mapping_validation_store import (
+        from src.protocols.runtime.governance.framework_mapping_validation_store import (
             FrameworkMappingValidationStore,
         )
         store = FrameworkMappingValidationStore(store_path=self._store_path())
@@ -256,7 +256,7 @@ class TestFrameworkMappingValidationStore:
         assert pol1[0].policy_id == "POL-001"
 
     def test_list_by_rule(self):
-        from runtime.governance.framework_mapping_validation_store import (
+        from src.protocols.runtime.governance.framework_mapping_validation_store import (
             FrameworkMappingValidationStore,
         )
         store = FrameworkMappingValidationStore(store_path=self._store_path())
@@ -266,7 +266,7 @@ class TestFrameworkMappingValidationStore:
         assert len(r1) == 1
 
     def test_list_by_state(self):
-        from runtime.governance.framework_mapping_validation_store import (
+        from src.protocols.runtime.governance.framework_mapping_validation_store import (
             FrameworkMappingValidationStore,
         )
         store = FrameworkMappingValidationStore(store_path=self._store_path())
@@ -279,7 +279,7 @@ class TestFrameworkMappingValidationStore:
         assert drafts[0].validation_id == "v1"
 
     def test_version_chain_single(self):
-        from runtime.governance.framework_mapping_validation_store import (
+        from src.protocols.runtime.governance.framework_mapping_validation_store import (
             FrameworkMappingValidationStore,
         )
         store = FrameworkMappingValidationStore(store_path=self._store_path())
@@ -290,7 +290,7 @@ class TestFrameworkMappingValidationStore:
         assert chain[0].validation_id == "v-root"
 
     def test_version_chain_multiple(self):
-        from runtime.governance.framework_mapping_validation_store import (
+        from src.protocols.runtime.governance.framework_mapping_validation_store import (
             FrameworkMappingValidationStore,
         )
         store = FrameworkMappingValidationStore(store_path=self._store_path())
@@ -324,7 +324,7 @@ class TestFrameworkMappingValidationStore:
         assert [c.validation_id for c in chain] == ["v-root", "v-reviewed", "v-approved"]
 
     def test_get_active_for_decision_approved(self):
-        from runtime.governance.framework_mapping_validation_store import (
+        from src.protocols.runtime.governance.framework_mapping_validation_store import (
             FrameworkMappingValidationStore,
         )
         store = FrameworkMappingValidationStore(store_path=self._store_path())
@@ -351,7 +351,7 @@ class TestFrameworkMappingValidationStore:
         assert active.state == FrameworkMappingValidationState.APPROVED
 
     def test_get_active_for_decision_no_approved(self):
-        from runtime.governance.framework_mapping_validation_store import (
+        from src.protocols.runtime.governance.framework_mapping_validation_store import (
             FrameworkMappingValidationStore,
         )
         store = FrameworkMappingValidationStore(store_path=self._store_path())
@@ -366,7 +366,7 @@ class TestFrameworkMappingValidationStore:
         assert active is None
 
     def test_persistence_round_trip(self):
-        from runtime.governance.framework_mapping_validation_store import (
+        from src.protocols.runtime.governance.framework_mapping_validation_store import (
             FrameworkMappingValidationStore,
         )
         path = self._store_path()
@@ -398,7 +398,7 @@ class TestFrameworkMappingValidationStore:
         assert retrieved.approved_by == "carol"
 
     def test_persistence_malformed_file_graceful(self):
-        from runtime.governance.framework_mapping_validation_store import (
+        from src.protocols.runtime.governance.framework_mapping_validation_store import (
             FrameworkMappingValidationStore,
         )
         path = self._store_path()

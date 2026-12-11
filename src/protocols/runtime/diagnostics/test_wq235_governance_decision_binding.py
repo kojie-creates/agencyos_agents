@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.state.immutable_event_log import (
+from src.protocols.runtime.state.immutable_event_log import (
     EventRecord,
     ImmutableEventLog,
     ImmutableLogError,

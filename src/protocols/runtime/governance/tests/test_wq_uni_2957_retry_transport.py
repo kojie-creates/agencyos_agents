@@ -20,23 +20,23 @@ from typing import List, Optional
 
 import pytest
 
-from runtime.governance.signature_schema import TimestampProviderError
-from runtime.governance.retry_transport import (
+from src.protocols.runtime.governance.signature_schema import TimestampProviderError
+from src.protocols.runtime.governance.retry_transport import (
     DrainReport,
     HttpTransport,
     RetryingTransport,
 )
-from runtime.governance.tsa_queue.cache_backend import (
+from src.protocols.runtime.governance.tsa_queue.cache_backend import (
     InMemoryCacheBackend,
     SQLiteCacheBackend,
 )
-from runtime.governance.tsa_queue.queue_backend import (
+from src.protocols.runtime.governance.tsa_queue.queue_backend import (
     InMemoryQueueBackend,
     QueueEntry,
     SQLiteQueueBackend,
     authority_slug,
 )
-from runtime.governance.tsa_queue.retry_policy import (
+from src.protocols.runtime.governance.tsa_queue.retry_policy import (
     RetryPolicy,
     RetryableHTTPError,
 )

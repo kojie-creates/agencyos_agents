@@ -24,7 +24,7 @@ Architecture:
   Defined in work_queue.md WQ-070.
 
 Usage:
-  from runtime.admissibility.admissibility_closure import AdmissibilityClosureGuard, ClosureViolation
+  from src.protocols.runtime.admissibility.admissibility_closure import AdmissibilityClosureGuard, ClosureViolation
 
   guard = AdmissibilityClosureGuard()
 

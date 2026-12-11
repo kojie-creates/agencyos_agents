@@ -22,23 +22,23 @@ import pytest
 from datetime import datetime, timezone, timedelta
 from unittest.mock import MagicMock
 
-from runtime.compliance.security_training import (
+from src.protocols.runtime.compliance.security_training import (
     CompletionStatus,
     PersonnelCategory,
     SecurityTrainingEngine,
 )
-from runtime.compliance.security_training.schema import TrainingRecord
-from runtime.compliance.training_gating import (
+from src.protocols.runtime.compliance.security_training.schema import TrainingRecord
+from src.protocols.runtime.compliance.training_gating import (
     TrainingCompletionResult,
     TrainingGatingEngine,
 )
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionContext,
     ConditionEvaluator,
     ConditionType,
     UnblockingCondition,
 )
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementState,
     ResolutionType,

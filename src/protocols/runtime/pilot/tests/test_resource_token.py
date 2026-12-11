@@ -1,7 +1,7 @@
 """WQ-PILOT-10 — resource-side capability token: fail-closed at the asset."""
 import pytest
 
-from runtime.pilot.resource_token import (
+from src.protocols.runtime.pilot.resource_token import (
     CapabilityToken,
     ResourceDenied,
     ResourceGuard,

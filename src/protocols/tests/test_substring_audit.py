@@ -9,7 +9,7 @@ import sys
 import unittest
 
 sys.path.insert(0, ".")
-from runtime.signal.signal_engine import _SIGNAL_CUES, SignalEngine
+from src.protocols.runtime.signal.signal_engine import _SIGNAL_CUES, SignalEngine
 
 
 def _cue_hits(text: str) -> dict:

@@ -11,15 +11,15 @@ All secrets are clearly fake values (SYNTHETIC_KEY convention).
 
 from __future__ import annotations
 
-from runtime.discovery.persistence import write_diff, write_inventory
-from runtime.discovery.pilot_export import (
+from src.protocols.runtime.discovery.persistence import write_diff, write_inventory
+from src.protocols.runtime.discovery.pilot_export import (
     PilotExportBuilder,
     PilotJSONExporter,
     PilotMarkdownExporter,
 )
-from runtime.discovery.scanner import ScannerEngine, ScannerProvider
-from runtime.discovery.schema import DiscoveredAgent
-from runtime.discovery.schema_extensions import ReconciliationDiff
+from src.protocols.runtime.discovery.scanner import ScannerEngine, ScannerProvider
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.schema_extensions import ReconciliationDiff
 
 
 # One synthetic secret per pattern class (design section 2.3).

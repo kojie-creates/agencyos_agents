@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.compliance.regulatory_expiry import (
+from src.protocols.runtime.compliance.regulatory_expiry import (
     DEFAULT_TTL_DAYS,
     ExpiryRecord,
     RegulatoryExpiry,
@@ -75,7 +75,7 @@ class TestRegulatoryExpiry:
 
     def test_check_stale_returns_expired(self):
         from datetime import timedelta
-        from runtime.compliance.regulatory_expiry import ExpiryRecord
+        from src.protocols.runtime.compliance.regulatory_expiry import ExpiryRecord
         re = RegulatoryExpiry(ttl_days=1)
         re.register_mapping("m1", "Framework X")
         # Force expiry by setting expires_at in the past
@@ -159,7 +159,7 @@ class TestRegulatoryExpiry:
 
     def test_get_expired_mappings(self):
         from datetime import timedelta
-        from runtime.compliance.regulatory_expiry import ExpiryRecord
+        from src.protocols.runtime.compliance.regulatory_expiry import ExpiryRecord
         re = RegulatoryExpiry(ttl_days=1)
         re.register_mapping("m1", "Framework X")
         re.register_mapping("m2", "Framework Y", ttl_days=365)
@@ -197,7 +197,7 @@ class TestRegulatoryExpiry:
 
     def test_has_stale_flag_when_stale_present(self):
         from datetime import timedelta
-        from runtime.compliance.regulatory_expiry import ExpiryRecord
+        from src.protocols.runtime.compliance.regulatory_expiry import ExpiryRecord
         re = RegulatoryExpiry(ttl_days=1)
         re.register_mapping("m1", "Framework X")
         existing = re._mappings["m1"]
@@ -219,7 +219,7 @@ class TestRegulatoryExpiry:
 
     def test_report_to_dict_roundtrip(self):
         from datetime import timedelta
-        from runtime.compliance.regulatory_expiry import ExpiryRecord
+        from src.protocols.runtime.compliance.regulatory_expiry import ExpiryRecord
         re = RegulatoryExpiry(ttl_days=1)
         re.register_mapping("m1", "Framework X")
         existing = re._mappings["m1"]

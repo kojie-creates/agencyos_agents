@@ -11,9 +11,9 @@ from __future__ import annotations
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from runtime.prism.contestability.rest_api import create_router
-from runtime.prism.contestability.workflow import ContestationWorkflow
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.prism.contestability.rest_api import create_router
+from src.protocols.runtime.prism.contestability.workflow import ContestationWorkflow
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 def _make_client(tmp_path):

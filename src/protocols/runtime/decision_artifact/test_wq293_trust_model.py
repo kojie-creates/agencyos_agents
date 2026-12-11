@@ -14,14 +14,14 @@ from pathlib import Path
 
 import pytest
 
-from runtime.decision_artifact.schema import (
+from src.protocols.runtime.decision_artifact.schema import (
     CanonicalDecisionArtifact,
     SIGNING_AUTHORITY,
     CURRENT_KEY_ID,
     ALGORITHM,
     build_canonical_artifact_bytes,
 )
-from runtime.decision_artifact.verifier import (
+from src.protocols.runtime.decision_artifact.verifier import (
     verify_artifact_dict,
     verify_integrity,
     PhaseOutcome,
@@ -129,7 +129,7 @@ class TestVerifyArtifactDict:
     def test_verify_artifact_dict_with_trust_fields(self):
         """A well-formed artifact with trust fields passes all three phases."""
         from unittest.mock import patch
-        from runtime.decision_artifact.verifier import PhaseResult, PhaseOutcome
+        from src.protocols.runtime.decision_artifact.verifier import PhaseResult, PhaseOutcome
 
         artifact_dict = {
             "decision_id": "dec-test-001",

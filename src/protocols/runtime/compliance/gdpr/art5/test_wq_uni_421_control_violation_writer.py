@@ -13,7 +13,7 @@ import pytest
 from unittest.mock import MagicMock, call
 from datetime import datetime, timezone
 
-from runtime.compliance.gdpr.art5.engine import Art5PrinciplesEngine
+from src.protocols.runtime.compliance.gdpr.art5.engine import Art5PrinciplesEngine
 
 
 class TestArt5ControlViolationWriter:

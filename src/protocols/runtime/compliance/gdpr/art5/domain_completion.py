@@ -25,9 +25,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from runtime.evf.schema import EVFDomain
-from runtime.evf.domain_completion import DomainCompletion, EVFDomainCompletionEngine
-from runtime.compliance.gdpr.art5.schema import Art5PrinciplesSchema
+from src.protocols.runtime.evf.schema import EVFDomain
+from src.protocols.runtime.evf.domain_completion import DomainCompletion, EVFDomainCompletionEngine
+from src.protocols.runtime.compliance.gdpr.art5.schema import Art5PrinciplesSchema
 
 
 class Art5DomainCompletionEngine(EVFDomainCompletionEngine):

@@ -3,7 +3,7 @@ ReasoningStore - WQ-277.
 """
 from __future__ import annotations
 import threading
-from runtime.reasoning.schema import ModelReasoning
+from src.protocols.runtime.reasoning.schema import ModelReasoning
 
 
 class ReasoningStore:

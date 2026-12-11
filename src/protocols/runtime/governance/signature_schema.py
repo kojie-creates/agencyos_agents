@@ -549,7 +549,7 @@ class RFC3161Provider:
     """
 
     def __new__(cls, *args, **kwargs):
-        from runtime.governance.rfc3161_client import (
+        from src.protocols.runtime.governance.rfc3161_client import (
             RFC3161Provider as _RealProvider,
         )
         return _RealProvider(*args, **kwargs)

@@ -19,37 +19,37 @@ SQLCipher integration is deferred to a follow-up ticket; this MVP ships
 plaintext SQLite with a capability flag (``sqlcipher_available`` returns
 False).
 """
-from runtime.decision_artifact.storage.hash_chain import (
+from src.protocols.runtime.decision_artifact.storage.hash_chain import (
     ReceiptHashChain,
     canonical_fields,
 )
-from runtime.decision_artifact.storage.jsonl_bridge import JsonlSyncBridge
-from runtime.decision_artifact.storage.local_receipt import (
+from src.protocols.runtime.decision_artifact.storage.jsonl_bridge import JsonlSyncBridge
+from src.protocols.runtime.decision_artifact.storage.local_receipt import (
     LocalReceipt,
     ReceiptDecision,
     ReceiptStatus,
 )
-from runtime.decision_artifact.storage.sequence_counter import SequenceCounter
-from runtime.decision_artifact.storage.sqlite_store import (
+from src.protocols.runtime.decision_artifact.storage.sequence_counter import SequenceCounter
+from src.protocols.runtime.decision_artifact.storage.sqlite_store import (
     LocalReceiptStore,
     AppendOnlyViolation,
     sqlcipher_available,
 )
-from runtime.decision_artifact.storage.exhaustion import (
+from src.protocols.runtime.decision_artifact.storage.exhaustion import (
     StorageExhaustionMonitor,
     ExhaustionState,
     StorageExhaustedError,
     RiskTier,
     classify_risk,
 )
-from runtime.decision_artifact.storage.eviction import (
+from src.protocols.runtime.decision_artifact.storage.eviction import (
     Evictor,
     EvictionResult,
     ArchiveVerificationError,
     RETENTION_FLOOR_COUNT,
 )
-from runtime.decision_artifact.storage.sync_relay import SyncRelayReader
-from runtime.decision_artifact.storage.verdict_followup import (
+from src.protocols.runtime.decision_artifact.storage.sync_relay import SyncRelayReader
+from src.protocols.runtime.decision_artifact.storage.verdict_followup import (
     FollowupSource,
     FollowupVerdict,
     followups_for,

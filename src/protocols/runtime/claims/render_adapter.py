@@ -10,15 +10,15 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from runtime.claims.provenance_ledger import (
+from src.protocols.runtime.claims.provenance_ledger import (
     MissingProvenanceError,
     ProvenanceLedger,
 )
-from runtime.decision_artifact.correction_receipt import (
+from src.protocols.runtime.decision_artifact.correction_receipt import (
     CorrectionKind,
     CorrectionReceipt,
 )
-from runtime.decision_artifact.receipt_index import ReceiptIndex
+from src.protocols.runtime.decision_artifact.receipt_index import ReceiptIndex
 
 
 _BANNER_PREFIX = {

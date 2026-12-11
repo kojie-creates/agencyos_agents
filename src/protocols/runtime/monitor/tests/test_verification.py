@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.monitor import (
+from src.protocols.runtime.monitor import (
     AssuranceStatus,
     MonitorTarget,
     VerificationResult,

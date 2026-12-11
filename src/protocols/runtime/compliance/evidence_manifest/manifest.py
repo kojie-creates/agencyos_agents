@@ -13,11 +13,11 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from runtime.compliance.evidence_manifest.frameworks import (
+from src.protocols.runtime.compliance.evidence_manifest.frameworks import (
     FRAMEWORK_REGISTRY,
     FrameworkRequirement,
 )
-from runtime.compliance.evidence_manifest import collector as _collector
+from src.protocols.runtime.compliance.evidence_manifest import collector as _collector
 
 
 @dataclass

@@ -19,7 +19,7 @@ from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
 
 import tools.mcp.server.main as m
-from runtime.auth.service_trust import mint_trust_token
+from src.protocols.runtime.auth.service_trust import mint_trust_token
 from monitor.org import load_orgs
 
 
@@ -40,7 +40,7 @@ def real_org_id():
 def _trust_secret(monkeypatch):
     monkeypatch.setenv("EVF_UPLOAD_TRUST_SECRET", SECRET)
     # Reset the process-local nonce cache between tests to avoid leakage.
-    from runtime.auth.service_trust import NonceCache
+    from src.protocols.runtime.auth.service_trust import NonceCache
     monkeypatch.setattr(m, "_SERVICE_TRUST_NONCE_CACHE", NonceCache())
 
 

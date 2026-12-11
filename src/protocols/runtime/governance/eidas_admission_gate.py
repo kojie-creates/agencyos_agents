@@ -14,29 +14,29 @@ import uuid
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.compliance.control_violation_writer import (
+from src.protocols.runtime.compliance.control_violation_writer import (
     ControlViolationRecord,
     ControlViolationWriter,
     canonical_incident_emit,
 )
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionContext,
     ConditionType,
     UnblockingCondition,
 )
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementState,
     ResolutionType,
     ViolationTier,
 )
-from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
-from runtime.governance.signature_validation_service import (
+from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+from src.protocols.runtime.governance.signature_validation_service import (
     QualifiedValidationReport,
     QualifiedValidationService,
 )
-from runtime.governance.signature_validator import CertificateChainValidator
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.governance.signature_validator import CertificateChainValidator
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 _UCL_SIGNATURE_VALIDITY = "UCL-037"

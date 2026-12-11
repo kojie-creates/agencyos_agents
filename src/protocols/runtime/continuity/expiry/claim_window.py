@@ -10,7 +10,7 @@ Sources:
 """
 from __future__ import annotations
 
-from runtime.claims.expiry_policy import (  # noqa: F401
+from src.protocols.runtime.claims.expiry_policy import (  # noqa: F401
     SEVERITY_ORDER,
     ValidationError,
     UnknownClaimKindError,
@@ -19,7 +19,7 @@ from runtime.claims.expiry_policy import (  # noqa: F401
     load_policy,
     ExpiryPolicyStore,
 )
-from runtime.claims.expiry_sweeper import (  # noqa: F401
+from src.protocols.runtime.claims.expiry_sweeper import (  # noqa: F401
     Claim,
     ClaimStore,
     ClaimExpiredEvent,

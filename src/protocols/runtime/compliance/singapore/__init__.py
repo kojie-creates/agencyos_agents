@@ -62,7 +62,7 @@ Exports:
     get_applicable_singapore_frameworks  -- Determine applicable frameworks
 """
 
-from runtime.compliance.singapore.schema import (
+from src.protocols.runtime.compliance.singapore.schema import (
     SingaporeRegulatoryFramework,
     SINGAPORE_FAILURE_TYPES,
     PDPAComplianceRecord,
@@ -71,7 +71,7 @@ from runtime.compliance.singapore.schema import (
     AIVerifyTestResult,
 )
 
-from runtime.compliance.singapore.pdpa_module import (
+from src.protocols.runtime.compliance.singapore.pdpa_module import (
     PDPAComplianceError,
     PDPAConsentViolation,
     PDPAPurposeLimitViolation,
@@ -86,7 +86,7 @@ from runtime.compliance.singapore.pdpa_module import (
     configure_pdpa_control_writer,
 )
 
-from runtime.compliance.singapore.mas_module import (
+from src.protocols.runtime.compliance.singapore.mas_module import (
     MASComplianceError,
     MASGovernanceGap,
     MASExplainabilityGap,
@@ -100,7 +100,7 @@ from runtime.compliance.singapore.mas_module import (
     configure_mas_control_writer,
 )
 
-from runtime.compliance.singapore.ai_verify_module import (
+from src.protocols.runtime.compliance.singapore.ai_verify_module import (
     AIVerifyComplianceError,
     AIVerifyTestFailure,
     submit_ai_verify_test,
@@ -109,7 +109,7 @@ from runtime.compliance.singapore.ai_verify_module import (
     configure_ai_verify_control_writer,
 )
 
-from runtime.compliance.singapore.regulatory_surface import (
+from src.protocols.runtime.compliance.singapore.regulatory_surface import (
     SingaporeRegulatorySurfaceQueryResult,
     query_singapore_regulatory_surface,
     get_applicable_singapore_frameworks,

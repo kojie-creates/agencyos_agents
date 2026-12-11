@@ -7,7 +7,7 @@ from nested acquisition within the same thread.
 
 Usage::
 
-    from runtime.concurrency import LockRegistry
+    from src.protocols.runtime.concurrency import LockRegistry
     registry = LockRegistry()
     with registry.get_lock("org", org_id):
         # atomic per-org operations

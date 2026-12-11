@@ -35,7 +35,7 @@ from typing import Optional
 
 # WQ-UNI-424: Import control violation writer
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -45,17 +45,17 @@ except ImportError:
     ControlViolationRecord = None  # type: ignore
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 
-from runtime.compliance.gdpr.art22.schema import (
+from src.protocols.runtime.compliance.gdpr.art22.schema import (
     Art22Attestation,
     GateVerdict,
     ExceptionType,
 )
-from runtime.compliance.gdpr.art22.gate import Art22Gate, GateVerdictResult
-from runtime.compliance.gdpr.art22.human_review import HumanReviewSubmission
+from src.protocols.runtime.compliance.gdpr.art22.gate import Art22Gate, GateVerdictResult
+from src.protocols.runtime.compliance.gdpr.art22.human_review import HumanReviewSubmission
 
 
 _logger = logging.getLogger(__name__)

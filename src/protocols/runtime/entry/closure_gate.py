@@ -15,8 +15,8 @@ Authority:
                   Activates only when is_cross_env_comparison=True is passed by the caller.
 
 Usage:
-  from runtime.entry.verification_result_consumer import VerificationResultConsumer
-  from runtime.entry.closure_gate import ClosureGate
+  from src.protocols.runtime.entry.verification_result_consumer import VerificationResultConsumer
+  from src.protocols.runtime.entry.closure_gate import ClosureGate
 
   consumer = VerificationResultConsumer(STATE_ROOT)
   result = consumer.get_post_turn(turn_id)

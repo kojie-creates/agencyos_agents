@@ -16,7 +16,7 @@ import pytest
 from unittest.mock import Mock
 from datetime import datetime, timezone
 
-from runtime.governance.ai_system_schema import (
+from src.protocols.runtime.governance.ai_system_schema import (
     AISystemType,
     RiskTier,
     AISystemClassification,
@@ -25,11 +25,11 @@ from runtime.governance.ai_system_schema import (
     AI_SYSTEM_TYPES,
     RISK_TIERS,
 )
-from runtime.governance.ai_system_store import (
+from src.protocols.runtime.governance.ai_system_store import (
     AISystemClassificationStore,
     get_ai_classification_store,
 )
-from runtime.governance.ai_system_classifier import (
+from src.protocols.runtime.governance.ai_system_classifier import (
     AISystemClassifier,
     ClassificationError,
     ClassificationMissingDataError,

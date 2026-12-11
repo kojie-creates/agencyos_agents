@@ -15,15 +15,15 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.compliance.eu_ai_act.dpia_fria_bridge import (
+from src.protocols.runtime.compliance.eu_ai_act.dpia_fria_bridge import (
     DpiaFriaBridge,
     _DPIA_AVAILABLE,
     _FRIA_AVAILABLE,
 )
-from runtime.compliance.eu_ai_act.art29_fria import ART29FRIAAssessment
-from runtime.compliance.eu_ai_act.fria_questionnaire import FriaAnswer, FriaQuestionnaireEngine
-from runtime.compliance.eu_ai_act.fria_questionnaire_engine import FriaQuestionnaireResult
-from runtime.compliance.gdpr.art35.schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art29_fria import ART29FRIAAssessment
+from src.protocols.runtime.compliance.eu_ai_act.fria_questionnaire import FriaAnswer, FriaQuestionnaireEngine
+from src.protocols.runtime.compliance.eu_ai_act.fria_questionnaire_engine import FriaQuestionnaireResult
+from src.protocols.runtime.compliance.gdpr.art35.schema import (
     DPIAStage,
     Likelihood,
     MitigationMeasure,

@@ -12,8 +12,8 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from runtime.governance.resilience import learning_lifecycle as ll
-from runtime.governance.resilience.learning_receipt import (
+from src.protocols.runtime.governance.resilience import learning_lifecycle as ll
+from src.protocols.runtime.governance.resilience.learning_receipt import (
     TERMINAL_STATES,
     AuthorityConflictError,
     IllegalTransitionError,
@@ -25,7 +25,7 @@ from runtime.governance.resilience.learning_receipt import (
     ProposalNotFoundError,
     compute_payload_hash,
 )
-from runtime.governance.resilience.store import ResilienceStore
+from src.protocols.runtime.governance.resilience.store import ResilienceStore
 
 
 # ---------------------------------------------------------------- fixtures
@@ -443,7 +443,7 @@ def test_receipt_from_dict_with_from_state_none():
 
 # ---------------------------------------------------------------- default-store fall-through
 def test_default_store_used_when_not_injected(tmp_path, monkeypatch, delta):
-    from runtime.governance.resilience import learning_lifecycle as mod
+    from src.protocols.runtime.governance.resilience import learning_lifecycle as mod
 
     captured = {}
 
@@ -466,7 +466,7 @@ def test_default_store_used_when_not_injected(tmp_path, monkeypatch, delta):
 
 
 def test_default_store_used_for_ledger(monkeypatch):
-    from runtime.governance.resilience import learning_lifecycle as mod
+    from src.protocols.runtime.governance.resilience import learning_lifecycle as mod
 
     class _Spy:
         def iter_learning_receipts(self):
@@ -479,7 +479,7 @@ def test_default_store_used_for_ledger(monkeypatch):
 
 
 def test_default_store_used_for_export(monkeypatch):
-    from runtime.governance.resilience import learning_lifecycle as mod
+    from src.protocols.runtime.governance.resilience import learning_lifecycle as mod
 
     class _Spy:
         def iter_learning_receipts(self):

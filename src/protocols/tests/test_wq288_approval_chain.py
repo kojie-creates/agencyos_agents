@@ -13,9 +13,9 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.governance_change.approval_workflow import ChangeApprovalWorkflow
-from runtime.governance_change.change_store import InMemoryChangeStore
-from runtime.governance_change.schema import ChangeKind
+from src.protocols.runtime.governance_change.approval_workflow import ChangeApprovalWorkflow
+from src.protocols.runtime.governance_change.change_store import InMemoryChangeStore
+from src.protocols.runtime.governance_change.schema import ChangeKind
 
 
 # ---------------------------------------------------------------------------

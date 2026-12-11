@@ -18,11 +18,11 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.fedramp.controls import (
+from src.protocols.runtime.compliance.fedramp.controls import (
     get_controls_for_baseline,
 )
-from runtime.compliance.fedramp.engine import FedRAMPAssessmentEngine
-from runtime.compliance.fedramp.schema import (
+from src.protocols.runtime.compliance.fedramp.engine import FedRAMPAssessmentEngine
+from src.protocols.runtime.compliance.fedramp.schema import (
     FedRAMPAssessmentResult,
     FedRAMPBaseline,
     FedRAMPControl,

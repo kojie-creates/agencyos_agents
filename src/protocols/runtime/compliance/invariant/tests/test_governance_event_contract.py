@@ -21,7 +21,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.invariant.governance_event_contract import (
+from src.protocols.runtime.compliance.invariant.governance_event_contract import (
     ACTIVATION_DATE,
     GOVERNANCE_EVENT_CATEGORIES,
     GovernanceEventContractError,
@@ -429,7 +429,7 @@ class TestModuleSingleton:
 
     def test_get_contract_returns_same_instance(self) -> None:
         """get_contract() returns the same instance on repeated calls."""
-        from runtime.compliance.invariant.governance_event_contract import get_contract
+        from src.protocols.runtime.compliance.invariant.governance_event_contract import get_contract
 
         c1 = get_contract()
         c2 = get_contract()

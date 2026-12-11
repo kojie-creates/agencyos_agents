@@ -7,13 +7,13 @@ Also exposes a DMA (Reg 2022/1925) reference cross-map — REFERENCE ONLY,
 NOT a runtime gate (every entry enforced=False). See dma_crossmap.
 """
 
-from runtime.compliance.framework_library.dma_crossmap import (
+from src.protocols.runtime.compliance.framework_library.dma_crossmap import (
     DMA_CROSSMAP_TABLE,
     DMAObligationEntry,
     get_dma_obligation,
     list_dma_crossmap,
 )
-from runtime.compliance.framework_library.nist_ai_rmf_crosswalk import (
+from src.protocols.runtime.compliance.framework_library.nist_ai_rmf_crosswalk import (
     CROSSWALK_TABLE,
     CrosswalkEntry,
     get_crosswalk_for_nist,

@@ -6,7 +6,7 @@ import threading
 
 import pytest
 
-from runtime.reflect.agent_registry import AgentRegistry
+from src.protocols.runtime.reflect.agent_registry import AgentRegistry
 
 
 class TestRegisterUnregister:

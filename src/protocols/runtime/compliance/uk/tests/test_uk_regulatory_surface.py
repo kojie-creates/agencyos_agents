@@ -8,13 +8,13 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.uk.uk_regulatory_surface import (
+from src.protocols.runtime.compliance.uk.uk_regulatory_surface import (
     query_uk_regulatory_surface,
     get_applicable_frameworks,
     _emit_surface_access_event,
 )
-from runtime.compliance.uk.schema import UKRegulatoryFramework
-from runtime.compliance.uk import (
+from src.protocols.runtime.compliance.uk.schema import UKRegulatoryFramework
+from src.protocols.runtime.compliance.uk import (
     fca_module,
     pra_module,
     uk_gdpr_module,
@@ -331,7 +331,7 @@ class TestUKSurfaceEventEmission:
 
     def test_emit_surface_access_event_success(self):
         """_emit_surface_access_event emits event when log is available."""
-        from runtime.compliance.uk.schema import (
+        from src.protocols.runtime.compliance.uk.schema import (
             UKRegulatorySurfaceQueryResult,
             UKRegulatoryFramework,
         )
@@ -369,7 +369,7 @@ class TestUKSurfaceEventEmission:
 
     def test_emit_surface_access_event_no_log_returns_empty(self):
         """_emit_surface_access_event returns empty string when no log."""
-        from runtime.compliance.uk.schema import UKRegulatorySurfaceQueryResult
+        from src.protocols.runtime.compliance.uk.schema import UKRegulatorySurfaceQueryResult
 
         result = UKRegulatorySurfaceQueryResult(
             system_id="test-system-surface-no-log",

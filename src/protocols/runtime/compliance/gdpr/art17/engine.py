@@ -44,7 +44,7 @@ from typing import Dict, List, Optional
 
 # WQ-UNI-422: Import control violation writer
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -54,12 +54,12 @@ except ImportError:
     ControlViolationRecord = None  # type: ignore
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 
-from runtime.compliance.gdpr.art5.events import StorageLimitationBreach
-from runtime.compliance.gdpr.art17.schema import (
+from src.protocols.runtime.compliance.gdpr.art5.events import StorageLimitationBreach
+from src.protocols.runtime.compliance.gdpr.art17.schema import (
     ErasureAttestation,
     ErasurePhase,
     ErasureRefusalAttestation,
@@ -70,11 +70,11 @@ from runtime.compliance.gdpr.art17.schema import (
     RefusalGround,
     StoreErasureStatus,
 )
-from runtime.compliance.gdpr.art17.erasure_engine import CascadingErasureEngine
-from runtime.compliance.gdpr.art17.erasure_engine import CascadingErasureResult
-from runtime.compliance.gdpr.art17.event_handlers import StorageLimitationBreachHandler
-from runtime.compliance.gdpr.art17.lifecycle import Art17LifecycleStateMachine
-from runtime.compliance.gdpr.art17.request import create_erasure_request
+from src.protocols.runtime.compliance.gdpr.art17.erasure_engine import CascadingErasureEngine
+from src.protocols.runtime.compliance.gdpr.art17.erasure_engine import CascadingErasureResult
+from src.protocols.runtime.compliance.gdpr.art17.event_handlers import StorageLimitationBreachHandler
+from src.protocols.runtime.compliance.gdpr.art17.lifecycle import Art17LifecycleStateMachine
+from src.protocols.runtime.compliance.gdpr.art17.request import create_erasure_request
 
 
 # ---------------------------------------------------------------------------

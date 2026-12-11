@@ -15,16 +15,16 @@ from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from typing import TYPE_CHECKING, Optional
 
-from runtime.compliance.eu_ai_act.art6_3_filter_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_3_filter_schema import (
     Art63FilterCondition,
     Art63MaterialInfluenceEvidence,
     FilterAssessment,
     TypedEvidenceRef,
 )
-from runtime.compliance.eu_ai_act.eu_db_submission_adapter import SubmissionStatus
+from src.protocols.runtime.compliance.eu_ai_act.eu_db_submission_adapter import SubmissionStatus
 
 if TYPE_CHECKING:
-    from runtime.compliance.eu_ai_act.provider_jurisdiction import ProviderJurisdiction
+    from src.protocols.runtime.compliance.eu_ai_act.provider_jurisdiction import ProviderJurisdiction
 
 logger = logging.getLogger(__name__)
 
@@ -313,7 +313,7 @@ class Art64SelfAssessmentEngine:
         # Build ProviderJurisdiction when domicile is provided
         pj: Optional[ProviderJurisdiction] = None
         if provider_domicile:
-            from runtime.compliance.eu_ai_act.provider_jurisdiction import (
+            from src.protocols.runtime.compliance.eu_ai_act.provider_jurisdiction import (
                 ProviderJurisdiction,
             )
             pj = ProviderJurisdiction(

@@ -11,15 +11,15 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.compliance.rbac.models import ActorContext, RuntimeAction
-from runtime.compliance.rbac.enforcer import RBACEnforcer
-from runtime.compliance.rbac.resolver import (
+from src.protocols.runtime.compliance.rbac.models import ActorContext, RuntimeAction
+from src.protocols.runtime.compliance.rbac.enforcer import RBACEnforcer
+from src.protocols.runtime.compliance.rbac.resolver import (
     InvalidRoleError as RBACInvalidRoleError,
     SharedCanonicalRoleResolver,
 )
-from runtime.compliance.rbac.permissions import RuntimeActionPermissions
+from src.protocols.runtime.compliance.rbac.permissions import RuntimeActionPermissions
 
-from runtime.usage_visibility.exceptions import (
+from src.protocols.runtime.usage_visibility.exceptions import (
     UnauthorizedError,
     ForbiddenError,
     InvalidRoleError,
@@ -199,7 +199,7 @@ def enforce_tenant_scope(
         TenantScopeMismatchError: If requested_org_id != principal.org_id.
     """
     if requested_org_id is not None and requested_org_id != principal.org_id:
-        from runtime.usage_visibility.exceptions import TenantScopeMismatchError
+        from src.protocols.runtime.usage_visibility.exceptions import TenantScopeMismatchError
         raise TenantScopeMismatchError(
             requested_org_id=requested_org_id,
             authenticated_org_id=principal.org_id,

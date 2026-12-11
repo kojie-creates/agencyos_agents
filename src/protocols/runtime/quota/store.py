@@ -21,7 +21,7 @@ from __future__ import annotations
 import threading
 from typing import Dict, Tuple
 
-from runtime.concurrency import LockRegistry
+from src.protocols.runtime.concurrency import LockRegistry
 
 
 class QuotaStore:

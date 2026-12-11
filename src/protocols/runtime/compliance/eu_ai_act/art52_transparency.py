@@ -25,10 +25,10 @@ from datetime import datetime, timezone
 from typing import Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from runtime.compliance.control_violation_writer import ControlViolationWriter, canonical_incident_emit
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationWriter, canonical_incident_emit
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 
@@ -154,7 +154,7 @@ class Art52TransparencyEngine:
             return
 
         try:
-            from runtime.compliance.control_violation_writer import ControlViolationRecord, canonical_incident_emit
+            from src.protocols.runtime.compliance.control_violation_writer import ControlViolationRecord, canonical_incident_emit
         except ImportError:
             return
 

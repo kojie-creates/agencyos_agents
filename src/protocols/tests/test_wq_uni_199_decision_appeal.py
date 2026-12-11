@@ -16,17 +16,17 @@ import pytest
 from datetime import datetime, timezone
 from unittest.mock import MagicMock
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementGate,
     EnforcementState,
     ResolutionType,
     ViolationTier,
 )
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     UnknownControlError,
 )
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     UCL_CRITICALITY_REGISTRY,
     CriticalityTier,
 )
@@ -55,14 +55,14 @@ def mock_event_log():
 
 class TestAppealResolutionStateValues:
     def test_all_four_values_present(self):
-        from runtime.compliance.invariant.appeal_registry import AppealResolutionState
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealResolutionState
         assert hasattr(AppealResolutionState, "UPHOLD_BLOCK")
         assert hasattr(AppealResolutionState, "APPROVE_ONCE")
         assert hasattr(AppealResolutionState, "PROMOTE_TO_EXCEPTION")
         assert hasattr(AppealResolutionState, "RE_TIER_CONTROL")
 
     def test_values_are_strings(self):
-        from runtime.compliance.invariant.appeal_registry import AppealResolutionState
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealResolutionState
         assert AppealResolutionState.UPHOLD_BLOCK.value == "uphold_block"
         assert AppealResolutionState.APPROVE_ONCE.value == "approve_once"
         assert AppealResolutionState.PROMOTE_TO_EXCEPTION.value == "promote_to_exception"
@@ -75,7 +75,7 @@ class TestAppealResolutionStateValues:
 
 class TestAppealRequestDataclass:
     def test_appeal_request_is_frozen(self):
-        from runtime.compliance.invariant.appeal_registry import AppealRequest
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRequest
         req = AppealRequest(
             appeal_id="a1",
             enforcement_decision_id="d1",
@@ -94,7 +94,7 @@ class TestAppealRequestDataclass:
         assert req.escalated_to_186 is False
 
     def test_appeal_request_tier_and_resolution_are_strings(self):
-        from runtime.compliance.invariant.appeal_registry import AppealRequest
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRequest
         req = AppealRequest(
             appeal_id="a2",
             enforcement_decision_id="d2",
@@ -113,7 +113,7 @@ class TestAppealRequestDataclass:
 
 class TestAppealDecisionDataclass:
     def test_appeal_decision_is_frozen(self):
-        from runtime.compliance.invariant.appeal_registry import AppealDecision, AppealResolutionState
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealDecision, AppealResolutionState
         dec = AppealDecision(
             decision_id="dec-001",
             appeal_id="a1",
@@ -129,7 +129,7 @@ class TestAppealDecisionDataclass:
         assert dec.resolution is AppealResolutionState.UPHOLD_BLOCK
 
     def test_temporal_constraint_required_for_approve_once(self):
-        from runtime.compliance.invariant.appeal_registry import AppealDecision, AppealResolutionState
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealDecision, AppealResolutionState
         dec = AppealDecision(
             decision_id="dec-002",
             appeal_id="a2",
@@ -150,7 +150,7 @@ class TestAppealDecisionDataclass:
 
 class TestAppealRegistryAddRequest:
     def test_add_request_returns_appeal_request(self):
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry
         registry = AppealRegistry()
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
         req = registry.add_request(
@@ -171,7 +171,7 @@ class TestAppealRegistryAddRequest:
         assert req.appealed_at == "2026-04-16T00:00:00+00:00"
 
     def test_second_appeal_sets_repeated_appeal_flag(self):
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry
         registry = AppealRegistry()
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
         req1 = registry.add_request(
@@ -199,7 +199,7 @@ class TestAppealRegistryAddRequest:
         assert req2.escalated_to_186 is False  # 2 < threshold
 
     def test_third_appeal_triggers_186_escalation(self):
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry
         registry = AppealRegistry()
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
 
@@ -243,7 +243,7 @@ class TestAppealRegistryAddRequest:
         assert req3.escalated_to_186 is True  # count >= 3
 
     def test_get_appeal_count(self):
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry
         registry = AppealRegistry()
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
         assert registry.get_appeal_count("UCL-003") == 0
@@ -260,7 +260,7 @@ class TestAppealRegistryAddRequest:
         assert registry.get_appeal_count("UCL-003") == 1
 
     def test_get_requests_for_control(self):
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry
         registry = AppealRegistry()
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
         registry.add_request(
@@ -283,7 +283,7 @@ class TestAppealRegistryAddRequest:
 
 class TestAppealRegistryRecordDecision:
     def test_record_uphold_block(self):
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
         registry = AppealRegistry()
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
         req = registry.add_request(
@@ -310,7 +310,7 @@ class TestAppealRegistryRecordDecision:
         assert dec.requires_joint_authority is False
 
     def test_record_approve_once_with_temporal_constraint(self):
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
         registry = AppealRegistry()
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
         req = registry.add_request(
@@ -335,7 +335,7 @@ class TestAppealRegistryRecordDecision:
         assert dec.temporal_constraint == "2026-04-17T00:00:00+00:00"
 
     def test_record_decision_unknown_appeal_id_raises(self):
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
         registry = AppealRegistry()
         with pytest.raises(ValueError, match="not found"):
             registry.record_decision(
@@ -347,7 +347,7 @@ class TestAppealRegistryRecordDecision:
             )
 
     def test_record_decision_duplicate_raises(self):
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
         registry = AppealRegistry()
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
         req = registry.add_request(
@@ -380,7 +380,7 @@ class TestAppealRegistryRecordDecision:
 
     def test_t1_non_uphold_requires_joint_authority(self):
         """Tier-1 appeals with non-uphold require Architect + Product Steward."""
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
         registry = AppealRegistry()
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
         req = registry.add_request(
@@ -406,7 +406,7 @@ class TestAppealRegistryRecordDecision:
 
     def test_t1_uphold_block_single_authority_sufficient(self):
         """T1 uphold-block does NOT require joint authority (it's a denial)."""
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
         registry = AppealRegistry()
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
         req = registry.add_request(
@@ -431,7 +431,7 @@ class TestAppealRegistryRecordDecision:
 
     def test_t1_non_uphold_with_joint_authority_succeeds(self):
         """T1 non-uphold with Architect + Product Steward succeeds."""
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
         registry = AppealRegistry()
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
         req = registry.add_request(
@@ -457,7 +457,7 @@ class TestAppealRegistryRecordDecision:
 
     def test_record_decision_emits_appeal_decided_event(self):
         """record_decision emits EventType.appeal_decided to the event log."""
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
         registry = AppealRegistry()
         mock_log = MagicMock()
         mock_log.append_event = MagicMock(return_value="evt-dec-001")
@@ -506,7 +506,7 @@ class TestAppealRegistryRecordDecision:
 
     def test_record_decision_event_emission_is_nonblocking(self):
         """Event emission failure does not prevent decision from being recorded."""
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
         registry = AppealRegistry()
         mock_log = MagicMock()
         mock_log.append_event = MagicMock(side_effect=RuntimeError("log unavailable"))
@@ -538,7 +538,7 @@ class TestAppealRegistryRecordDecision:
 
     def test_record_decision_no_event_log_still_records(self):
         """When event_log is None, decision is still recorded successfully."""
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry, AppealResolutionState
         registry = AppealRegistry()
 
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
@@ -571,7 +571,7 @@ class TestAppealRegistryRecordDecision:
 
 class TestAppealConditionEvaluator:
     def test_valid_approve_once(self):
-        from runtime.compliance.invariant.appeal_registry import (
+        from src.protocols.runtime.compliance.invariant.appeal_registry import (
             AppealConditionEvaluator,
             AppealConditionContext,
             AppealDecision,
@@ -596,7 +596,7 @@ class TestAppealConditionEvaluator:
         assert is_valid is True
 
     def test_expired_approve_once(self):
-        from runtime.compliance.invariant.appeal_registry import (
+        from src.protocols.runtime.compliance.invariant.appeal_registry import (
             AppealConditionEvaluator,
             AppealConditionContext,
             AppealDecision,
@@ -621,7 +621,7 @@ class TestAppealConditionEvaluator:
         assert "expired" in reason
 
     def test_no_temporal_constraint_is_valid(self):
-        from runtime.compliance.invariant.appeal_registry import (
+        from src.protocols.runtime.compliance.invariant.appeal_registry import (
             AppealConditionEvaluator,
             AppealConditionContext,
             AppealDecision,
@@ -645,7 +645,7 @@ class TestAppealConditionEvaluator:
         assert is_valid is True
 
     def test_non_approve_once_raises(self):
-        from runtime.compliance.invariant.appeal_registry import (
+        from src.protocols.runtime.compliance.invariant.appeal_registry import (
             AppealConditionEvaluator,
             AppealConditionContext,
             AppealDecision,
@@ -675,7 +675,7 @@ class TestAppealConditionEvaluator:
 class TestEnforcementGateAppealEmission:
     def test_blocked_with_path_emits_appeal_request(self, gate, mock_event_log):
         """BLOCKED_WITH_PATH decision triggers appeal request emission."""
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry
 
         registry = AppealRegistry()
         decision = gate.evaluate(
@@ -705,7 +705,7 @@ class TestEnforcementGateAppealEmission:
 
     def test_blocked_exception_emits_appeal_request(self, gate, mock_event_log):
         """BLOCKED_EXCEPTION decision (AUTHORITY resolution) triggers appeal."""
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry
 
         registry = AppealRegistry()
         decision = gate.evaluate(
@@ -724,8 +724,8 @@ class TestEnforcementGateAppealEmission:
 
     def test_allowed_does_not_emit_appeal(self, gate, mock_event_log):
         """ALLOWED decision does NOT emit an appeal request."""
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry
-        from runtime.compliance.invariant.condition_evaluator import ConditionContext
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry
+        from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionContext
 
         registry = AppealRegistry()
         # UCL-003 T2 + VALIDITY + conditions satisfied → ALLOWED
@@ -775,17 +775,17 @@ class TestEnforcementGateAppealEmission:
 
 class TestAppealEventTypes:
     def test_appeal_filed_in_event_type(self):
-        from runtime.state.immutable_event_log import EventType
+        from src.protocols.runtime.state.immutable_event_log import EventType
         assert hasattr(EventType, "appeal_filed")
         assert EventType.appeal_filed.value == "appeal_filed"
 
     def test_appeal_decided_in_event_type(self):
-        from runtime.state.immutable_event_log import EventType
+        from src.protocols.runtime.state.immutable_event_log import EventType
         assert hasattr(EventType, "appeal_decided")
         assert EventType.appeal_decided.value == "appeal_decided"
 
     def test_category_for_appeal_filed(self):
-        from runtime.state.immutable_event_log import EventType
+        from src.protocols.runtime.state.immutable_event_log import EventType
         cat = EventType.category(EventType.appeal_filed.value)
         # Should be classified — falls through to "unknown" or a named category
         assert cat in {"decision", "action", "override", "system_event",
@@ -793,7 +793,7 @@ class TestAppealEventTypes:
                        "incident", "unknown"}
 
     def test_category_for_appeal_decided(self):
-        from runtime.state.immutable_event_log import EventType
+        from src.protocols.runtime.state.immutable_event_log import EventType
         cat = EventType.category(EventType.appeal_decided.value)
         assert cat in {"decision", "action", "override", "system_event",
                        "violation", "check", "attribution", "boundary",
@@ -807,7 +807,7 @@ class TestAppealEventTypes:
 class TestAppealEscalationWiring:
     def test_escalated_to_186_is_true_at_threshold(self):
         """When appeal count >= 3, escalated_to_186 flag is True."""
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry
         registry = AppealRegistry()
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
 
@@ -826,7 +826,7 @@ class TestAppealEscalationWiring:
 
     def test_escalated_to_186_is_false_below_threshold(self):
         """When appeal count < 3, escalated_to_186 flag is False."""
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry
         registry = AppealRegistry()
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
         req1 = registry.add_request(
@@ -842,7 +842,7 @@ class TestAppealEscalationWiring:
 
     def test_different_controls_have_separate_counts(self):
         """Appeals on different controls have independent counters."""
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry
         registry = AppealRegistry()
         now_fn = lambda: datetime(2026, 4, 16, 0, 0, 0, tzinfo=timezone.utc)
 

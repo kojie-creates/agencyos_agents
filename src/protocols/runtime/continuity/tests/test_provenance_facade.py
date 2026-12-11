@@ -13,7 +13,7 @@ from pathlib import Path
 
 import runtime.continuity as continuity_pkg
 import runtime.continuity.provenance as provenance
-from runtime.continuity.provenance import ai_generation, ingestion_gate
+from src.protocols.runtime.continuity.provenance import ai_generation, ingestion_gate
 
 import runtime.decision_artifact.claim_provenance as src_claim_provenance
 import runtime.evidence.ingestion_gate as src_ingestion_gate

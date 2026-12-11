@@ -23,7 +23,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from runtime.decision_graph.schema import DecisionChain, NodeKind
+from src.protocols.runtime.decision_graph.schema import DecisionChain, NodeKind
 
 
 class DecisionGraphQuery:

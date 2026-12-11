@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.evidence.shared_envelope import IngestionVerificationState
+from src.protocols.runtime.evidence.shared_envelope import IngestionVerificationState
 
 _log = logging.getLogger("runtime.evidence.ingestion_gate")
 

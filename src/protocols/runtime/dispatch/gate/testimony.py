@@ -23,8 +23,8 @@ from __future__ import annotations
 
 from typing import Any, Dict, Literal, Sequence
 
-from runtime.dispatch.gate.brief import Brief
-from runtime.dispatch.gate.rejection import GateReject, GateVerdict, Violation
+from src.protocols.runtime.dispatch.gate.brief import Brief
+from src.protocols.runtime.dispatch.gate.rejection import GateReject, GateVerdict, Violation
 
 
 # Frozen schema marker. Any shape change requires a new version string and

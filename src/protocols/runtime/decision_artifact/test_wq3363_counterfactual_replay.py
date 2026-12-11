@@ -4,7 +4,7 @@ WQ-UNI-3363 tests: Counterfactual Decision Replay Harness.
 
 import pytest
 from datetime import datetime, timezone
-from runtime.decision_artifact.counterfactual_replay import (
+from src.protocols.runtime.decision_artifact.counterfactual_replay import (
     MutationDimension,
     CounterfactualMutation,
     CounterfactualScenario,

@@ -27,17 +27,17 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from runtime.governance.policy_schema import (
+from src.protocols.runtime.governance.policy_schema import (
     PolicyLifecycleState,
     PolicyObject,
     PolicyVersionEntry,
 )
-from runtime.policy_registry.registry import (
+from src.protocols.runtime.policy_registry.registry import (
     PolicyAlreadyRegisteredError,
     PolicyNotFoundError,
     PolicyObjectRegistry,
 )
-from runtime.policy_registry.linker import (
+from src.protocols.runtime.policy_registry.linker import (
     DecisionPolicyLink,
     PolicyDecisionLinker,
     PolicyRuleLinker,

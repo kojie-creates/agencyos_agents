@@ -29,8 +29,8 @@ from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
 
 if TYPE_CHECKING:
-    from runtime.state.immutable_event_log import ImmutableEventLog
-from runtime.compliance.risk_mgmt.schema import (
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.compliance.risk_mgmt.schema import (
     ALL_ART21_RISK_CATEGORIES,
     BCMMetadata,
     GovernedSystemStatus,

@@ -1,7 +1,7 @@
 """Tests for user auth data model and UserStore."""
 import pytest
-from runtime.auth.schema import User
-from runtime.authorization.schema import AuthorizationRole
+from src.protocols.runtime.auth.schema import User
+from src.protocols.runtime.authorization.schema import AuthorizationRole
 
 
 def test_user_has_name_field():
@@ -20,8 +20,8 @@ def test_user_has_name_field():
 
 import os
 import tempfile
-from runtime.auth.user_store import UserStore
-from runtime.auth.schema import OrgMembership
+from src.protocols.runtime.auth.user_store import UserStore
+from src.protocols.runtime.auth.schema import OrgMembership
 
 
 def _make_user(user_id="u-001", name="Alice", email="alice@example.com", org_id="org-001"):
@@ -75,10 +75,10 @@ def test_userstore_update_roles():
 
 def test_setup_creates_super_admin_with_system_org():
     """POST /api/setup creates a user with org_id='system'."""
-    from runtime.auth.user_store import UserStore
-    from runtime.auth.authenticator import Authenticator
-    from runtime.auth.schema import User as AuthUser
-    from runtime.authorization.schema import AuthorizationRole
+    from src.protocols.runtime.auth.user_store import UserStore
+    from src.protocols.runtime.auth.authenticator import Authenticator
+    from src.protocols.runtime.auth.schema import User as AuthUser
+    from src.protocols.runtime.authorization.schema import AuthorizationRole
     import uuid
     from datetime import datetime, timezone
 

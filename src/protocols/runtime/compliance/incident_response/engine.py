@@ -37,7 +37,7 @@ from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Tuple
 
-from runtime.compliance.incident_response.schema import (
+from src.protocols.runtime.compliance.incident_response.schema import (
     ContainmentStrategy,
     DetectionInput,
     EradicationRecord,
@@ -56,7 +56,7 @@ from runtime.compliance.incident_response.schema import (
 
 # Import control violation writer from WQ-UNI-007
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
     )

@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from runtime.semantic.types import SemanticType, SemanticTypeRegistry
-from runtime.semantic.semantic_register import SemanticRegister
+from src.protocols.runtime.semantic.types import SemanticType, SemanticTypeRegistry
+from src.protocols.runtime.semantic.semantic_register import SemanticRegister
 
 
 class CrossFieldConsistencyChecker:

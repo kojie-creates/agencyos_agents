@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Callable
 from unittest.mock import MagicMock, patch, ANY
 
-from runtime.compliance.invariant.escalation_contract import (
+from src.protocols.runtime.compliance.invariant.escalation_contract import (
     ClusteringDetector,
     TierReevaluationEngine,
     TierReevaluationRecommendation,
@@ -29,21 +29,21 @@ from runtime.compliance.invariant.escalation_contract import (
     T2_CLUSTER_THRESHOLD,
     T3_CLUSTER_THRESHOLD,
 )
-from runtime.compliance.invariant.escalation_contract.clustering_detector import (
+from src.protocols.runtime.compliance.invariant.escalation_contract.clustering_detector import (
     ClusteringDetectionResult,
 )
-from runtime.compliance.invariant.escalation_contract.reevaluation_engine import (
+from src.protocols.runtime.compliance.invariant.escalation_contract.reevaluation_engine import (
     ReevaluationDecisionType,
 )
-from runtime.compliance.invariant.criticality_review_queue import (
+from src.protocols.runtime.compliance.invariant.criticality_review_queue import (
     CriticalityReviewQueue,
     CriticalityReviewRequest,
     REVIEW_QUEUE,
     ReviewRequestError,
     ReviewRequestStatus,
 )
-from runtime.compliance.invariant.enforcement_gate import ViolationTier
-from runtime.state.immutable_event_log import EventType
+from src.protocols.runtime.compliance.invariant.enforcement_gate import ViolationTier
+from src.protocols.runtime.state.immutable_event_log import EventType
 
 
 class TestEscalationEventTypesInEventType:
@@ -192,7 +192,7 @@ class TestClusteringDetectorWiring:
         """
         Integration: using real UCL registry tiers for UCL-003 (T2) and UCL-009 (T3).
         """
-        from runtime.compliance.invariant.ucl_criticality_registry import get_tier
+        from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import get_tier
 
         detector = ClusteringDetector()
         window_start = "2026-03-18"
@@ -335,7 +335,7 @@ class TestAlertDeliveryIntegration:
         reads these events and dispatches notifications).
         """
         with tempfile.TemporaryDirectory() as tmpdir:
-            from runtime.state.immutable_event_log import ImmutableEventLog
+            from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
             log = ImmutableEventLog(
                 log_path=os.path.join(tmpdir, "test_event_log.jsonl"),
@@ -372,7 +372,7 @@ class TestAlertDeliveryIntegration:
         transport to subscribe and dispatch notifications.
         """
         with tempfile.TemporaryDirectory() as tmpdir:
-            from runtime.state.immutable_event_log import ImmutableEventLog
+            from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
             log = ImmutableEventLog(
                 log_path=os.path.join(tmpdir, "test_event_log.jsonl"),

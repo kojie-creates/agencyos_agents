@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.invariant.exception_registry import (
+from src.protocols.runtime.compliance.invariant.exception_registry import (
     JustificationType,
     ExceptionEscalationState,
     AttestationRecord,
@@ -32,7 +32,7 @@ from runtime.compliance.invariant.exception_registry import (
     ExceptionExhaustedError,
     JustificationFieldError,
 )
-from runtime.compliance.invariant.enforcement_gate import ResolutionType
+from src.protocols.runtime.compliance.invariant.enforcement_gate import ResolutionType
 
 
 # ---------------------------------------------------------------------------

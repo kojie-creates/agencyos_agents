@@ -20,8 +20,8 @@ from unittest.mock import MagicMock, call, patch
 
 import pytest
 
-from runtime.jobs.queue import JobQueue
-from runtime.jobs.schema import Job, JobResult, JobStatus
+from src.protocols.runtime.jobs.queue import JobQueue
+from src.protocols.runtime.jobs.schema import Job, JobResult, JobStatus
 
 
 def _succeed_fn(*args, **kwargs):

@@ -18,8 +18,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Dict, Tuple
 
-from runtime.compliance.frameworks.pci_dss.controls import PCI_DSS_CONTROLS
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.pci_dss.controls import PCI_DSS_CONTROLS
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     ComplianceStatus,
     FrameworkControlMapping,

@@ -15,10 +15,10 @@ import time
 from pathlib import Path
 from typing import Any, Iterator, Optional, Union
 
-from runtime.pilot import resolution as _resolution
-from runtime.pilot import scale as _scale
-from runtime.pilot.contract import PilotInputRow
-from runtime.pilot.integrity import verify_lineage_chain, verify_receipt_integrity
+from src.protocols.runtime.pilot import resolution as _resolution
+from src.protocols.runtime.pilot import scale as _scale
+from src.protocols.runtime.pilot.contract import PilotInputRow
+from src.protocols.runtime.pilot.integrity import verify_lineage_chain, verify_receipt_integrity
 from tools.pilot_proof import generate, ingest, methodology_dataset, run, score, warehouse
 
 _FIXED_TS = "2026-06-12T00:00:00+00:00"

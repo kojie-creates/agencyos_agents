@@ -21,7 +21,7 @@ from datetime import timezone, datetime
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art11_technical_documentation import (
+from src.protocols.runtime.compliance.eu_ai_act.art11_technical_documentation import (
     ART11TechnicalDocEngine,
     ART11TechnicalDocPackage,
     DocumentationSection,

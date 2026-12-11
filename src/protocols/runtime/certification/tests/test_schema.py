@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.certification.schema import (
+from src.protocols.runtime.certification.schema import (
     GENESIS_HASH,
     CertificationError,
     CertifiedRecord,

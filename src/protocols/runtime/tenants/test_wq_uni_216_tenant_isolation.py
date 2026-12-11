@@ -18,9 +18,9 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.tenants.resolver import TenantResolver
-from runtime.tenants.context import TenantContext, ContextType
-from runtime.tenants.violations import (
+from src.protocols.runtime.tenants.resolver import TenantResolver
+from src.protocols.runtime.tenants.context import TenantContext, ContextType
+from src.protocols.runtime.tenants.violations import (
     CrossTenantIsolationViolation,
     TenantResolutionError,
     CROSS_TENANT_ISOLATION_VIOLATION,
@@ -28,7 +28,7 @@ from runtime.tenants.violations import (
     OperationType,
     ResourceType,
 )
-from runtime.state.immutable_event_log import EventType
+from src.protocols.runtime.state.immutable_event_log import EventType
 
 
 class TestTenantResolverSingleton:

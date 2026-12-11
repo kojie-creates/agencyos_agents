@@ -10,8 +10,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.boundary.state import ExecutionBoundaryState
-from runtime.scenario.schema import ScenarioDef, ScenarioResult
+from src.protocols.runtime.boundary.state import ExecutionBoundaryState
+from src.protocols.runtime.scenario.schema import ScenarioDef, ScenarioResult
 
 
 class ScenarioCatalog:

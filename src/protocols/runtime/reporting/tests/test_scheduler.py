@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 import pytest
 
-from runtime.reporting.scheduler import (
+from src.protocols.runtime.reporting.scheduler import (
     ReportScheduler,
     load_scheduled_report_registry,
     save_scheduled_report_registry,
@@ -18,7 +18,7 @@ from runtime.reporting.scheduler import (
     _is_speculative,
     _validate_subscription,
 )
-from runtime.reporting.schemas import (
+from src.protocols.runtime.reporting.schemas import (
     ReportType,
     ReportCadence,
     ReportDeliveryConfig,
@@ -26,7 +26,7 @@ from runtime.reporting.schemas import (
     ScheduledReportSubscription,
     CadenceType,
 )
-from runtime.reporting.delivery_dispatcher import DeliveryDispatcher
+from src.protocols.runtime.reporting.delivery_dispatcher import DeliveryDispatcher
 
 
 class TestIsSpeculative:

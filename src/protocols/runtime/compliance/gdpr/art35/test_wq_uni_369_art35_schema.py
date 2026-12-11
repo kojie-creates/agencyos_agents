@@ -7,7 +7,7 @@ import pytest
 from datetime import datetime, timezone
 from dataclasses import FrozenInstanceError
 
-from runtime.compliance.gdpr.art35.schema import (
+from src.protocols.runtime.compliance.gdpr.art35.schema import (
     DPIAStage,
     StageStatus,
     RiskLevel,

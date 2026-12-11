@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.hipaa_npp import (
+from src.protocols.runtime.compliance.hipaa_npp import (
     NPPAcknowledgement,
     NPPDeliveryRecord,
     NPPDocument,

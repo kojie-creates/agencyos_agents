@@ -1,12 +1,12 @@
 """Tests for runtime.adapters.capability -- WQ-UNI-3506."""
 
 import pytest
-from runtime.adapters.capability import (
+from src.protocols.runtime.adapters.capability import (
     AdapterCapability,
     CapabilityFlag,
     capability_flag_from_string,
 )
-from runtime.availability.capability import CapabilityState
+from src.protocols.runtime.availability.capability import CapabilityState
 
 
 class TestCapabilityFlag:

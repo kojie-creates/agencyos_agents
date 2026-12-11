@@ -17,9 +17,9 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-from runtime.substrate.schema import GateVerdict, WitnessObservation
-from runtime.witness.checks import Check
-from runtime.witness.checks.registry import CheckRegistry
+from src.protocols.runtime.substrate.schema import GateVerdict, WitnessObservation
+from src.protocols.runtime.witness.checks import Check
+from src.protocols.runtime.witness.checks.registry import CheckRegistry
 
 logger = logging.getLogger(__name__)
 
@@ -91,9 +91,9 @@ class WitnessObserver:
         The output of ``.observe()`` is identical to the old hardcoded
         ``WitnessObserver(dep_paths=..., required_env_vars=..., pidfile_paths=...)``.
         """
-        from runtime.witness.checks.fs import FilesystemPathCheck
-        from runtime.witness.checks.env import EnvVarCheck
-        from runtime.witness.checks.pid import PidFileCheck
+        from src.protocols.runtime.witness.checks.fs import FilesystemPathCheck
+        from src.protocols.runtime.witness.checks.env import EnvVarCheck
+        from src.protocols.runtime.witness.checks.pid import PidFileCheck
 
         registry = CheckRegistry()
         for path in dep_paths:

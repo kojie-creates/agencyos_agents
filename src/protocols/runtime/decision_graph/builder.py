@@ -36,7 +36,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-from runtime.decision_graph.schema import (
+from src.protocols.runtime.decision_graph.schema import (
     DecisionChain,
     DecisionEdge,
     DecisionNode,

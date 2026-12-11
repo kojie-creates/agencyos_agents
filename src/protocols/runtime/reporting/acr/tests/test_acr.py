@@ -3,8 +3,8 @@ from __future__ import annotations
 
 from unittest.mock import ANY, patch
 
-from runtime.reporting.acr import ACRRenderer
-from runtime.reporting.chrome import DocType
+from src.protocols.runtime.reporting.acr import ACRRenderer
+from src.protocols.runtime.reporting.chrome import DocType
 
 
 class TestACRRenderer:

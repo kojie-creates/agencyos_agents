@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.hipaa_breach_notification import (
+from src.protocols.runtime.compliance.hipaa_breach_notification import (
     BreachHarmClassification,
     BreachIncident,
     BreachIncidentError,
@@ -75,7 +75,7 @@ class TestConstants:
         assert MEDIA_NOTIFICATION_THRESHOLD == 500
 
     def test_notification_deadline_is_60(self) -> None:
-        from runtime.compliance.hipaa_breach_notification import NOTIFICATION_DEADLINE_DAYS
+        from src.protocols.runtime.compliance.hipaa_breach_notification import NOTIFICATION_DEADLINE_DAYS
         assert NOTIFICATION_DEADLINE_DAYS == 60
 
 

@@ -59,7 +59,7 @@ class TestProfileNoSlug:
     """No slug → incomplete with target_client_identifier."""
 
     def test_no_slug_returns_incomplete(self, tmp_path):
-        from runtime.entry.runtime_entrypoint_wired import (
+        from src.protocols.runtime.entry.runtime_entrypoint_wired import (
             _parse_profile_args,
             _hybrid_banner,
         )
@@ -83,7 +83,7 @@ class TestProfileSaveNoCandidate:
     """--save with no candidate file → incomplete with profile_source_data."""
 
     def test_save_no_candidate_returns_profile_source_data(self, tmp_path):
-        from runtime.entry.runtime_entrypoint_wired import _build_profile_save_candidate
+        from src.protocols.runtime.entry.runtime_entrypoint_wired import _build_profile_save_candidate
         import runtime.entry.runtime_entrypoint_wired as ep
 
         original_dir = ep._CANDIDATE_DATA_DIR
@@ -102,11 +102,11 @@ class TestProfileSaveWithCandidate:
 
     def test_save_writes_profile_and_resolves(self, tmp_path):
         import runtime.entry.runtime_entrypoint_wired as ep
-        from runtime.entry.runtime_entrypoint_wired import (
+        from src.protocols.runtime.entry.runtime_entrypoint_wired import (
             _save_profile_payload,
             _build_profile_save_candidate,
         )
-        from runtime.resolution.profile_resolver import profile_resolver
+        from src.protocols.runtime.resolution.profile_resolver import profile_resolver
 
         candidate_dir = tmp_path / "profile_candidates"
         candidate_dir.mkdir(parents=True, exist_ok=True)
@@ -160,7 +160,7 @@ class TestProfileAlreadyResolved:
 
     def test_already_resolved_skips_early_ingestion(self, tmp_path):
         import runtime.entry.runtime_entrypoint_wired as ep
-        from runtime.entry.runtime_entrypoint_wired import _save_profile_payload
+        from src.protocols.runtime.entry.runtime_entrypoint_wired import _save_profile_payload
 
         slug = "already-resolved"
         state_profiles_dir = tmp_path / "runtime_state" / "profiles"
@@ -178,7 +178,7 @@ class TestProfileAlreadyResolved:
 
             # Now call profile_resolver — should find it
             # (testing the gate condition: profile_resolver(slug) is None must be False)
-            from runtime.resolution.profile_resolver import profile_resolver as _real_resolver
+            from src.protocols.runtime.resolution.profile_resolver import profile_resolver as _real_resolver
             # Patch PROFILE_CACHE_ROOT to tmp_path/runtime_state/profiles
             import runtime.resolution.profile_resolver as pr_module
             original_cache_root = pr_module.PROFILE_CACHE_ROOT

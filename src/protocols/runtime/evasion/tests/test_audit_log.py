@@ -7,13 +7,13 @@ import tempfile
 from pathlib import Path
 
 import pytest
-from runtime.evasion.audit_log import (
+from src.protocols.runtime.evasion.audit_log import (
     EVASION_GENESIS_HASH,
     ChainIntegrityReport,
     EvasionAuditLog,
     EvasionAuditRecord,
 )
-from runtime.evasion.detector import EvasionEvent
+from src.protocols.runtime.evasion.detector import EvasionEvent
 
 
 def _make_event(

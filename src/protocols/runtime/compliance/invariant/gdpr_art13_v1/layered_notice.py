@@ -19,7 +19,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from runtime.compliance.invariant.gdpr_art13_v1.schema import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.schema import (
     LayeredNotice,
     Layer1Notice,
     Layer2Notice,

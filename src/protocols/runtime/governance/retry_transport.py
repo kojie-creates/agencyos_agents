@@ -28,10 +28,10 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Callable, Optional, Protocol, runtime_checkable
 
-from runtime.governance.signature_schema import TimestampProviderError
-from runtime.governance.tsa_queue.cache_backend import CacheBackend
-from runtime.governance.tsa_queue.queue_backend import QueueBackend, QueueEntry
-from runtime.governance.tsa_queue.retry_policy import (
+from src.protocols.runtime.governance.signature_schema import TimestampProviderError
+from src.protocols.runtime.governance.tsa_queue.cache_backend import CacheBackend
+from src.protocols.runtime.governance.tsa_queue.queue_backend import QueueBackend, QueueEntry
+from src.protocols.runtime.governance.tsa_queue.retry_policy import (
     RetryableHTTPError,
     RetryPolicy,
 )

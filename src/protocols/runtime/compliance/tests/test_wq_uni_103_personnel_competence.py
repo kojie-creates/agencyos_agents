@@ -31,7 +31,7 @@ from __future__ import annotations
 import pytest
 import threading
 
-from runtime.compliance.iso_42001.personnel_competence import (
+from src.protocols.runtime.compliance.iso_42001.personnel_competence import (
     AwarenessProgram,
     AwarenessTraining,
     CompetenceArea,

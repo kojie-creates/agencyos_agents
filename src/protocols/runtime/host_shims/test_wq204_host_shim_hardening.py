@@ -17,7 +17,7 @@ from unittest.mock import patch, MagicMock
 
 def test_claude_artifact_handoff_logs_warning_on_handler_exception(tmp_path, caplog):
     """Handler raises -> warning logged, original text returned."""
-    from runtime.host_shims.claude.claude_artifact_handoff import finalize_client_handoff
+    from src.protocols.runtime.host_shims.claude.claude_artifact_handoff import finalize_client_handoff
 
     bundle = tmp_path / "bundle.zip"
     bundle.write_text("data")
@@ -49,7 +49,7 @@ def test_claude_artifact_handoff_logs_warning_on_handler_exception(tmp_path, cap
 
 def test_gpt_artifact_handoff_logs_warning_on_handler_exception(tmp_path, caplog):
     """Handler raises -> warning logged, original text returned."""
-    from runtime.host_shims.gpt.gpt_artifact_handoff import finalize_client_handoff
+    from src.protocols.runtime.host_shims.gpt.gpt_artifact_handoff import finalize_client_handoff
 
     bundle = tmp_path / "bundle.zip"
     bundle.write_text("data")
@@ -81,7 +81,7 @@ def test_gpt_artifact_handoff_logs_warning_on_handler_exception(tmp_path, caplog
 
 def test_gpt_host_wrapper_extract_path_logs_warning(caplog):
     """Path construction raises -> warning logged, returns None."""
-    from runtime.host_shims.gpt.gpt_host_wrapper import _extract_delivery_bundle_path
+    from src.protocols.runtime.host_shims.gpt.gpt_host_wrapper import _extract_delivery_bundle_path
 
     # Feed text that matches the regex so the try block is entered,
     # then patch Path.expanduser to raise.
@@ -100,7 +100,7 @@ def test_gpt_host_wrapper_extract_path_logs_warning(caplog):
 
 def test_gpt_host_wrapper_hybrid_handoff_logs_warning(tmp_path, caplog):
     """Internal error in hybrid handoff -> warning logged, returns False."""
-    from runtime.host_shims.gpt import gpt_host_wrapper
+    from src.protocols.runtime.host_shims.gpt import gpt_host_wrapper
 
     bundle = tmp_path / "bundle.zip"
     bundle.write_text("data")

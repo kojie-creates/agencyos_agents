@@ -6,14 +6,14 @@ import threading
 
 import pytest
 
-from runtime.decision_artifact.correction_receipt import (
+from src.protocols.runtime.decision_artifact.correction_receipt import (
     CorrectionKind,
     CorrectionReceipt,
     PropagationState,
     ValidationError,
     _coerce_state,
 )
-from runtime.decision_artifact.receipt_index import ReceiptIndex
+from src.protocols.runtime.decision_artifact.receipt_index import ReceiptIndex
 
 
 def _base_kwargs(**overrides):

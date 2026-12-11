@@ -2,12 +2,12 @@
 
 import pytest
 
-from runtime.regulatory_discovery.classifier import (
+from src.protocols.runtime.regulatory_discovery.classifier import (
     MLClassifierStub,
     RuleClassifier,
     _eval_predicate,
 )
-from runtime.regulatory_discovery.pack import PackVersion, RegulatoryPack
+from src.protocols.runtime.regulatory_discovery.pack import PackVersion, RegulatoryPack
 
 
 def _pack(rules):

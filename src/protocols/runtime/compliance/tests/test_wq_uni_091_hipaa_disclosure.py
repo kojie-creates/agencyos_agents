@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.compliance.hipaa_disclosure_accounting import (
+from src.protocols.runtime.compliance.hipaa_disclosure_accounting import (
     AccountingPeriodError,
     DisclosureAccountingReport,
     DisclosureRecordError,

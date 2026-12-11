@@ -106,7 +106,7 @@ def _request_history(
     Returns the records list, or ``None`` on protocol error.
     """
     try:
-        from runtime.witness.protocol import (
+        from src.protocols.runtime.witness.protocol import (
             KIND_HISTORY_QUERY_REQUEST,
             HistoryQueryRequest,
             encode_frame,

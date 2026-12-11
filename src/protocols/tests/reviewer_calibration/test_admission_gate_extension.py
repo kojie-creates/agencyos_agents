@@ -8,26 +8,26 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.evf.admission_gate import (
+from src.protocols.runtime.evf.admission_gate import (
     AdmissionWithCalibration,
     ReviewerCalibrationSubCheck,
     SignedField,
     SystemAdmissionResult,
     evaluate_admission_with_calibration,
 )
-from runtime.evf.admissibility_validator import (
+from src.protocols.runtime.evf.admissibility_validator import (
     AdmissibilityWithCalibration,
     EVFAdmissibilityResult,
     ReviewerFieldCalibration,
     attach_reviewer_calibration,
 )
-from runtime.evf.reviewer_calibration.engine import CalibrationEngine
-from runtime.evf.reviewer_calibration.schema import (
+from src.protocols.runtime.evf.reviewer_calibration.engine import CalibrationEngine
+from src.protocols.runtime.evf.reviewer_calibration.schema import (
     CalibrationState,
     EvidenceKind,
     ReviewerCalibrationEntry,
 )
-from runtime.evf.reviewer_calibration.store import ReviewerCalibrationStore
+from src.protocols.runtime.evf.reviewer_calibration.store import ReviewerCalibrationStore
 
 
 # ----- helpers --------------------------------------------------------------

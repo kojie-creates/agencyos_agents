@@ -10,7 +10,7 @@ import hashlib
 
 import pytest
 
-from runtime.governance.drift_sentinel import (
+from src.protocols.runtime.governance.drift_sentinel import (
     DRIFT_VECTORS,
     ApiContractDetector,
     ConnectorDetector,

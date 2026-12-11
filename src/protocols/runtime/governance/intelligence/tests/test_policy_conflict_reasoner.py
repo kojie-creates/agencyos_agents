@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.governance.intelligence.envelope import GovernedAction
-from runtime.governance.intelligence.consequence_classifier import Severity
-from runtime.governance.intelligence.policy_conflict_reasoner import (
+from src.protocols.runtime.governance.intelligence.envelope import GovernedAction
+from src.protocols.runtime.governance.intelligence.consequence_classifier import Severity
+from src.protocols.runtime.governance.intelligence.policy_conflict_reasoner import (
     Layer, ConflictAxis, LayerPosition, ConflictFinding, ConflictClassification,
     classify_conflict,
 )

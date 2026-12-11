@@ -5,17 +5,17 @@ Tests for usage_visibility/trends.py — WQ-UNI-219.
 import pytest
 from datetime import datetime, timezone
 
-from runtime.usage_visibility.trends import (
+from src.protocols.runtime.usage_visibility.trends import (
     compute_direction,
     compute_change_pct,
     get_usage_trends,
     VALID_METRICS,
 )
-from runtime.usage_visibility.schemas import (
+from src.protocols.runtime.usage_visibility.schemas import (
     UsageTrend,
     TrendPeriod,
 )
-from runtime.usage_visibility.exceptions import InvalidMetricError
+from src.protocols.runtime.usage_visibility.exceptions import InvalidMetricError
 
 
 class TestComputeDirection:

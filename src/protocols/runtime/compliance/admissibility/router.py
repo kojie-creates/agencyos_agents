@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
 from starlette.middleware.base import BaseHTTPMiddleware
 
-from runtime.compliance.admissibility import dynamic_path, deprecation
+from src.protocols.runtime.compliance.admissibility import dynamic_path, deprecation
 
 router = APIRouter()
 

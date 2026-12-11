@@ -23,28 +23,28 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Dict, List, Optional, Tuple
 
 if TYPE_CHECKING:
-    from runtime.compliance.invariant.alert_delivery_transport import (
+    from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
         AlertDeliveryTransport,
         TransportConfirmation,
         AlertDeliveryAttempt,
     )
-from runtime.compliance.invariant.role_to_human_escalation import (
+from src.protocols.runtime.compliance.invariant.role_to_human_escalation import (
     EscalationTriggerEvent,
 )
-from runtime.reporting.schemas import (
+from src.protocols.runtime.reporting.schemas import (
     DeliveryMechanism,
     ReportDeliveryConfig,
     ReportMetadata,
     TenantReportScope,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # Lazily resolved at runtime to avoid circular import.
 # dispatch_alert is only called inside dispatch_report() at runtime,
 # after all modules have finished loading.
 def _get_dispatch_alert():
-    from runtime.compliance.invariant.alert_delivery_transport import (
+    from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
         dispatch_alert as _dispatch,
     )
     return _dispatch

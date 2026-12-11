@@ -27,9 +27,9 @@ from typing import Any
 from fastapi import FastAPI, Header, HTTPException, status
 
 from monitor.org import resolve_credential
-from runtime.event.intake.session import IntakeSession
-from runtime.event.intake.supabase_persistence import SupabasePersistenceAdapter
-from runtime.event.rest_api import create_app
+from src.protocols.runtime.event.intake.session import IntakeSession
+from src.protocols.runtime.event.intake.supabase_persistence import SupabasePersistenceAdapter
+from src.protocols.runtime.event.rest_api import create_app
 from tools.secret_loader import get_secret
 
 _log = logging.getLogger("tools.prism_event_app")

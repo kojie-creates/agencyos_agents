@@ -16,8 +16,8 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from runtime.evf.intake_instrument import EVFIntakeInstrument
-from runtime.evf.rest_api import (
+from src.protocols.runtime.evf.intake_instrument import EVFIntakeInstrument
+from src.protocols.runtime.evf.rest_api import (
     ERR_EVF_INVALID_API_KEY,
     ERR_EVF_MISSING_API_KEY,
     ERR_EVF_MISSING_CUSTOMER_ID,

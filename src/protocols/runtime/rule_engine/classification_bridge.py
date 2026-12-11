@@ -9,9 +9,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import List
 
-from runtime.governance.data_classification import DataClassification
-from runtime.governance.data_lineage import DataLineageRecord
-from runtime.governance.usage_policy import validate_usage, USAGE_POLICIES
+from src.protocols.runtime.governance.data_classification import DataClassification
+from src.protocols.runtime.governance.data_lineage import DataLineageRecord
+from src.protocols.runtime.governance.usage_policy import validate_usage, USAGE_POLICIES
 
 
 @dataclass(frozen=True)

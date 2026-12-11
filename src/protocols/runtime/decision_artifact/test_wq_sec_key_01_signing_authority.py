@@ -19,8 +19,8 @@ from __future__ import annotations
 import os
 import unittest
 
-from runtime.decision_artifact.generator import _sign_bytes, _get_signing_key_seed
-from runtime.decision_artifact.verifier import _load_verification_key
+from src.protocols.runtime.decision_artifact.generator import _sign_bytes, _get_signing_key_seed
+from src.protocols.runtime.decision_artifact.verifier import _load_verification_key
 
 
 class TestSigningAuthorityCoherence(unittest.TestCase):

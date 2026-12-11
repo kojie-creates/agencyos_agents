@@ -11,12 +11,12 @@ Public surface:
                             exceeded
 """
 
-from runtime.resource_limits.schema import (
+from src.protocols.runtime.resource_limits.schema import (
     ResourceCheckResult,
     ResourceLimitsConfig,
     ResourceViolation,
 )
-from runtime.resource_limits.enforcer import ResourceLimitsEnforcer
+from src.protocols.runtime.resource_limits.enforcer import ResourceLimitsEnforcer
 
 __all__ = [
     "ResourceLimitsEnforcer",

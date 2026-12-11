@@ -16,8 +16,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.ownership.registry import OwnershipRecord, OwnershipRegistry
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.ownership.registry import OwnershipRecord, OwnershipRegistry
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 
 @dataclass(frozen=True)

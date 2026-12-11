@@ -30,11 +30,11 @@ import uuid
 from datetime import datetime, timezone
 from typing import Collection, Optional, Sequence
 
-from runtime.sod.schema import SoDConstraint, SoDRole, SoDViolationRecord
+from src.protocols.runtime.sod.schema import SoDConstraint, SoDRole, SoDViolationRecord
 
 # Import control violation writer from WQ-UNI-169
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,

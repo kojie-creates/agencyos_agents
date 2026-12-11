@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.frameworks.fedramp import FedRAMPMapper
-from runtime.compliance.frameworks.fedramp.controls import FEDRAMP_CONTROLS
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.fedramp import FedRAMPMapper
+from src.protocols.runtime.compliance.frameworks.fedramp.controls import FEDRAMP_CONTROLS
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     FrameworkControlMapping,
     FrameworkControlReport,

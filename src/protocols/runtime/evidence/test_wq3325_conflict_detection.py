@@ -23,7 +23,7 @@ from typing import Any
 
 import pytest
 
-from runtime.evidence.conflict_detector import (
+from src.protocols.runtime.evidence.conflict_detector import (
     ConflictCoverageImpact,
     ConflictDetector,
     ConflictDimension,

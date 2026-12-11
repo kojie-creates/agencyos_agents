@@ -6,14 +6,14 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.decision_artifact.receipt_posture import enrich_receipt_posture
-from runtime.decision_artifact.trust_receipt import (
+from src.protocols.runtime.decision_artifact.receipt_posture import enrich_receipt_posture
+from src.protocols.runtime.decision_artifact.trust_receipt import (
     BoundaryState,
     TrustReceipt,
     generate_trust_receipt,
 )
-from runtime.governance.override_request import OverrideRequest, OverrideStatus
-from runtime.prism.contestability.workflow import Contestation, ContestationStatus
+from src.protocols.runtime.governance.override_request import OverrideRequest, OverrideStatus
+from src.protocols.runtime.prism.contestability.workflow import Contestation, ContestationStatus
 
 
 # ---------------------------------------------------------------------------

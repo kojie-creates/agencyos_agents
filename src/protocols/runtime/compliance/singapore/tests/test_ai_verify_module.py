@@ -8,7 +8,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.singapore.ai_verify_module import (
+from src.protocols.runtime.compliance.singapore.ai_verify_module import (
     submit_ai_verify_test,
     get_ai_verify_results,
     get_test_history,
@@ -16,7 +16,7 @@ from runtime.compliance.singapore.ai_verify_module import (
     configure_ai_verify_control_writer,
     _emit_ai_verify_violation,
 )
-from runtime.compliance.singapore.schema import AIVerifyTestResult
+from src.protocols.runtime.compliance.singapore.schema import AIVerifyTestResult
 
 
 class TestAIVerifySubmission:

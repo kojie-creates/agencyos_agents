@@ -22,10 +22,10 @@ from datetime import datetime, timezone
 from typing import Callable, Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from runtime.state.immutable_event_log import ImmutableEventLog
-    from runtime.compliance.invariant.tier_enforcement import ClaimsToken, TierAccessViolationError
-    from runtime.compliance.invariant.feature_registry import FeatureRegistry, FeatureRegistryEntry
-    from runtime.admissibility.cap_enforcer import CapEnforcer
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.compliance.invariant.tier_enforcement import ClaimsToken, TierAccessViolationError
+    from src.protocols.runtime.compliance.invariant.feature_registry import FeatureRegistry, FeatureRegistryEntry
+    from src.protocols.runtime.admissibility.cap_enforcer import CapEnforcer
 
 
 # ---------------------------------------------------------------------------
@@ -174,7 +174,7 @@ class AdmissionPipeline:
         feature_registry = self._feature_registry_provider()
 
         # Import here to avoid circular import at module level
-        from runtime.compliance.invariant.tier_enforcement import (
+        from src.protocols.runtime.compliance.invariant.tier_enforcement import (
             admission_tier_gate,
             TierAccessViolationError,
         )
@@ -197,7 +197,7 @@ class AdmissionPipeline:
 
         # Gate 4b: Cap enforcement (WQ-UNI-3178) -- sub-check after tier level passes
         if self._cap_enforcer is not None:
-            from runtime.admissibility.cap_enforcer import CapEnforcer as _CE
+            from src.protocols.runtime.admissibility.cap_enforcer import CapEnforcer as _CE
 
             # Forward-declare CapEnforcer to resolve TYPE_CHECKING-only import
             _cap_enforcer: _CE = self._cap_enforcer  # noqa: F841
@@ -253,6 +253,6 @@ def _lazy_import_condition_context() -> None:
     global ConditionContext
     if ConditionContext is None:
         try:
-            from runtime.compliance.invariant.condition_evaluator import ConditionContext
+            from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionContext
         except ImportError:
             pass

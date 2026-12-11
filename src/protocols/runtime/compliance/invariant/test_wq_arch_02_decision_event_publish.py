@@ -22,8 +22,8 @@ import uuid
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.invariant import enforcement_gate as eg
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant import enforcement_gate as eg
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementState,
     ResolutionType,
@@ -31,7 +31,7 @@ from runtime.compliance.invariant.enforcement_gate import (
     ConditionType,
     set_decision_event_publisher,
 )
-from runtime.compliance.invariant.condition_evaluator import ConditionContext
+from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionContext
 
 
 @pytest.fixture
@@ -207,7 +207,7 @@ def test_set_and_clear_publisher_round_trip():
 
 def test_shadow_mode_decision_also_publishes(captured_events):
     """REQ-ARCH02-003: the shadow-mode return path also publishes (line covered)."""
-    from runtime.compliance.invariant.shadow_control_registry import (
+    from src.protocols.runtime.compliance.invariant.shadow_control_registry import (
         EnforcementMode,
         get_shadow_registry,
     )

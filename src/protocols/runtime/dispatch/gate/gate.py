@@ -13,16 +13,16 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
-from runtime.dispatch.gate.brief import Brief
-from runtime.dispatch.gate.evaluator import EVALUATORS, evaluate_g7
-from runtime.dispatch.gate.ledger_reader import LedgerReader, get_default_reader
-from runtime.dispatch.gate.rejection import (
+from src.protocols.runtime.dispatch.gate.brief import Brief
+from src.protocols.runtime.dispatch.gate.evaluator import EVALUATORS, evaluate_g7
+from src.protocols.runtime.dispatch.gate.ledger_reader import LedgerReader, get_default_reader
+from src.protocols.runtime.dispatch.gate.rejection import (
     GatePass,
     GateReject,
     GateVerdict,
     Violation,
 )
-from runtime.dispatch.gate.testimony import emit_dispatch_admission_testimony
+from src.protocols.runtime.dispatch.gate.testimony import emit_dispatch_admission_testimony
 
 
 def _now_iso() -> str:

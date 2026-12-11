@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.admissibility.adversarial_input_gate import (
+from src.protocols.runtime.admissibility.adversarial_input_gate import (
     AdversarialInputGate,
     AdversarialInputResult,
     evaluate_adversarial_input,

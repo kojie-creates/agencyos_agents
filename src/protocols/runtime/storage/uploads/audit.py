@@ -17,7 +17,7 @@ import threading
 import uuid
 from typing import Optional
 
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 class UploadEventKind(str, enum.Enum):

@@ -13,8 +13,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
-from runtime.governance.reflection_gate import (
+from src.protocols.runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
+from src.protocols.runtime.governance.reflection_gate import (
     ReflectionGateConfig,
     ReflectionResult,
     ReflectionVerdict,
@@ -25,9 +25,9 @@ from runtime.governance.reflection_gate import (
     observe_drift,
     reflect,
 )
-from runtime.monitor.registry import MonitorRegistry, UnknownMonitorError
-from runtime.monitor.verification import AssuranceStatus, VerificationResult
-from runtime.monitor import MonitorTarget
+from src.protocols.runtime.monitor.registry import MonitorRegistry, UnknownMonitorError
+from src.protocols.runtime.monitor.verification import AssuranceStatus, VerificationResult
+from src.protocols.runtime.monitor import MonitorTarget
 
 # --------------------------------------------------------------------------- helpers
 
@@ -465,7 +465,7 @@ class TestRoundTrip:
 
         # Round-trip through JSONL store
         with tempfile.TemporaryDirectory() as tmpdir:
-            from runtime.governance.resilience.store import ResilienceStore
+            from src.protocols.runtime.governance.resilience.store import ResilienceStore
             store = ResilienceStore(base_path=tmpdir)
             store.append_reflection_result(original.to_dict())
 
@@ -501,7 +501,7 @@ class TestRoundTrip:
         )
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            from runtime.governance.resilience.store import ResilienceStore
+            from src.protocols.runtime.governance.resilience.store import ResilienceStore
             store = ResilienceStore(base_path=tmpdir)
             store.append_reflection_result(original.to_dict())
 

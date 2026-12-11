@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.invariant.soc2_tsc_mapper import (
+from src.protocols.runtime.compliance.invariant.soc2_tsc_mapper import (
     TSC_CRITERIA,
     EvidenceLocationType,
     get_tsc_to_ucl_mapping,
@@ -114,7 +114,7 @@ class TestEvidenceLocationsValid:
 
     def test_event_types_match_immutable_event_log(self):
         """Event types in the mapper exist in the EventType enum."""
-        from runtime.state.immutable_event_log import EventType
+        from src.protocols.runtime.state.immutable_event_log import EventType
 
         all_event_types = {e.value for e in EventType}
         for evt in EVENT_TYPE_EVIDENCE_LOCATIONS:
@@ -122,7 +122,7 @@ class TestEvidenceLocationsValid:
 
     def test_report_types_match_report_schema(self):
         """Report types in the mapper exist in the ReportType enum."""
-        from runtime.reporting.schemas import ReportType
+        from src.protocols.runtime.reporting.schemas import ReportType
 
         all_report_types = {r.value for r in ReportType}
         for rpt in REPORT_TYPE_LOCATIONS:
@@ -281,15 +281,15 @@ class TestPublicExports:
     """Verify soc2_tsc_mapper module exports required public API."""
 
     def test_module_exports_tsc_criteria(self):
-        from runtime.compliance.invariant.soc2_tsc_mapper import TSC_CRITERIA
+        from src.protocols.runtime.compliance.invariant.soc2_tsc_mapper import TSC_CRITERIA
         assert TSC_CRITERIA is not None
 
     def test_module_exports_evidence_location_type(self):
-        from runtime.compliance.invariant.soc2_tsc_mapper import EvidenceLocationType
+        from src.protocols.runtime.compliance.invariant.soc2_tsc_mapper import EvidenceLocationType
         assert EvidenceLocationType.EVENT_LOG == "event_log"
 
     def test_module_exports_coverage_functions(self):
-        from runtime.compliance.invariant.soc2_tsc_mapper import get_coverage_summary
+        from src.protocols.runtime.compliance.invariant.soc2_tsc_mapper import get_coverage_summary
         summary = get_coverage_summary()
         assert "all_tsc_mapped" in summary
         assert "all_controls_mapped" in summary

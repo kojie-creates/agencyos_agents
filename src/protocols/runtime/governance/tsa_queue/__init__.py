@@ -3,14 +3,14 @@
 Public surface re-exports for ergonomic imports.
 """
 
-from runtime.governance.tsa_queue.retry_policy import RetryPolicy, RetryableHTTPError
-from runtime.governance.tsa_queue.queue_backend import (
+from src.protocols.runtime.governance.tsa_queue.retry_policy import RetryPolicy, RetryableHTTPError
+from src.protocols.runtime.governance.tsa_queue.queue_backend import (
     QueueBackend,
     QueueEntry,
     SQLiteQueueBackend,
     InMemoryQueueBackend,
 )
-from runtime.governance.tsa_queue.cache_backend import (
+from src.protocols.runtime.governance.tsa_queue.cache_backend import (
     CacheBackend,
     SQLiteCacheBackend,
     InMemoryCacheBackend,

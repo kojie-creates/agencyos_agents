@@ -6,8 +6,8 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.billing.audit import AuditEngine
-from runtime.billing.partner import Partner, PartnerRepository
+from src.protocols.runtime.billing.audit import AuditEngine
+from src.protocols.runtime.billing.partner import Partner, PartnerRepository
 
 
 @pytest.fixture
@@ -112,7 +112,7 @@ class TestAuditEngine:
         assert engine.is_locked_out("p1") is False
 
     def test_revocation_expires_attributions(self, engine):
-        from runtime.billing.attribution import AttributionTracker
+        from src.protocols.runtime.billing.attribution import AttributionTracker
         tracker = AttributionTracker(engine._repo)
         tracker.register("a1", "p1", "e1", "c1")
         engine.revoke_partner("p1", reason="fraud")

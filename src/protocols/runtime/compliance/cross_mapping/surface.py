@@ -21,15 +21,15 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Dict, List, Tuple
 
-from runtime.compliance.cross_mapping.schema import (
+from src.protocols.runtime.compliance.cross_mapping.schema import (
     CrossMappingCoverageEntry,
     CrossMappingCoverageReport,
     CrossMappingQuery,
     CrossMappingReference,
     CrossMappingResult,
 )
-from runtime.compliance.frameworks.catalog import FrameworkCatalog
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.catalog import FrameworkCatalog
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     FrameworkControlMapping,
 )

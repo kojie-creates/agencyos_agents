@@ -34,7 +34,7 @@ class _DummyArtifactStore:
     def __init__(self) -> None:
         import uuid
         from dataclasses import dataclass, field
-        from runtime.decision_artifact.schema import CanonicalDecisionArtifact
+        from src.protocols.runtime.decision_artifact.schema import CanonicalDecisionArtifact
 
         @dataclass(frozen=True)
         class _FakeArtifact:
@@ -85,7 +85,7 @@ def dummy_store():
 @pytest.fixture
 def populated_store(dummy_store):
     """Store with one CanonicalDecisionArtifact."""
-    from runtime.decision_artifact.schema import CanonicalDecisionArtifact
+    from src.protocols.runtime.decision_artifact.schema import CanonicalDecisionArtifact
 
     art = CanonicalDecisionArtifact(
         decision_id="dec-test-001",
@@ -120,7 +120,7 @@ def signing_key():
 # ---------------------------------------------------------------------------
 
 def test_regulator_proof_artifact_to_dict():
-    from runtime.regulator_proof.schema import (
+    from src.protocols.runtime.regulator_proof.schema import (
         RegulatorProofArtifact,
         CustodyEvent,
         ReplayEvidence,
@@ -157,7 +157,7 @@ def test_regulator_proof_artifact_to_dict():
 
 
 def test_regulator_proof_artifact_for_export():
-    from runtime.regulator_proof.schema import (
+    from src.protocols.runtime.regulator_proof.schema import (
         RegulatorProofArtifact,
         CustodyEvent,
         ReplayEvidence,
@@ -188,7 +188,7 @@ def test_regulator_proof_artifact_for_export():
 
 
 def test_replay_evidence_to_dict():
-    from runtime.regulator_proof.schema import ReplayEvidence
+    from src.protocols.runtime.regulator_proof.schema import ReplayEvidence
 
     re = ReplayEvidence(
         replay_available=True,
@@ -208,7 +208,7 @@ def test_replay_evidence_to_dict():
 
 
 def test_custody_event_hash():
-    from runtime.regulator_proof.schema import (
+    from src.protocols.runtime.regulator_proof.schema import (
         CustodyEvent,
         compute_custody_event_hash,
     )
@@ -235,7 +235,7 @@ def test_custody_event_hash():
 
 
 def test_generate_admissibility_id():
-    from runtime.regulator_proof.schema import generate_admissibility_id
+    from src.protocols.runtime.regulator_proof.schema import generate_admissibility_id
 
     id1 = generate_admissibility_id()
     id2 = generate_admissibility_id()
@@ -244,7 +244,7 @@ def test_generate_admissibility_id():
 
 
 def test_generate_timestamp():
-    from runtime.regulator_proof.schema import generate_timestamp
+    from src.protocols.runtime.regulator_proof.schema import generate_timestamp
 
     ts = generate_timestamp()
     assert "T" in ts
@@ -256,14 +256,14 @@ def test_generate_timestamp():
 # ---------------------------------------------------------------------------
 
 def test_generator_requires_store():
-    from runtime.regulator_proof.generator import RegulatorProofGenerator
+    from src.protocols.runtime.regulator_proof.generator import RegulatorProofGenerator
 
     with pytest.raises(ValueError, match="artifact_store is required"):
         RegulatorProofGenerator(artifact_store=None)
 
 
 def test_generator_decision_id_not_found(populated_store):
-    from runtime.regulator_proof.generator import RegulatorProofGenerator
+    from src.protocols.runtime.regulator_proof.generator import RegulatorProofGenerator
 
     generator = RegulatorProofGenerator(
         artifact_store=populated_store,
@@ -275,7 +275,7 @@ def test_generator_decision_id_not_found(populated_store):
 
 def test_generator_basic(populated_store, signing_key, monkeypatch):
     # Use a mock signing key path for testing
-    from runtime.regulator_proof.generator import RegulatorProofGenerator
+    from src.protocols.runtime.regulator_proof.generator import RegulatorProofGenerator
 
     monkeypatch.setenv("ORIN_REGULATOR_PROOF_SIGNING_KEY", signing_key)  # WQ-UNI-118
 
@@ -299,7 +299,7 @@ def test_generator_basic(populated_store, signing_key, monkeypatch):
 
 def test_generator_without_signing_key(populated_store):
     os.environ.pop("ORIN_REGULATOR_PROOF_SIGNING_KEY", None)  # WQ-UNI-118
-    from runtime.regulator_proof.generator import RegulatorProofGenerator
+    from src.protocols.runtime.regulator_proof.generator import RegulatorProofGenerator
 
     generator = RegulatorProofGenerator(
         artifact_store=populated_store,
@@ -311,8 +311,8 @@ def test_generator_without_signing_key(populated_store):
 
 
 def test_generator_multiple_artifacts(dummy_store, signing_key, monkeypatch):
-    from runtime.decision_artifact.schema import CanonicalDecisionArtifact
-    from runtime.regulator_proof.generator import RegulatorProofGenerator
+    from src.protocols.runtime.decision_artifact.schema import CanonicalDecisionArtifact
+    from src.protocols.runtime.regulator_proof.generator import RegulatorProofGenerator
 
     # Add two artifacts
     for i in range(2):
@@ -348,8 +348,8 @@ def test_generator_multiple_artifacts(dummy_store, signing_key, monkeypatch):
 # ---------------------------------------------------------------------------
 
 def test_export_proof_to_json(populated_store, signing_key, monkeypatch, tmp_path):
-    from runtime.regulator_proof.generator import RegulatorProofGenerator
-    from runtime.regulator_proof.exporter import export_proof_to_json
+    from src.protocols.runtime.regulator_proof.generator import RegulatorProofGenerator
+    from src.protocols.runtime.regulator_proof.exporter import export_proof_to_json
 
     monkeypatch.setenv("ORIN_REGULATOR_PROOF_SIGNING_KEY", signing_key)  # WQ-UNI-118
 
@@ -367,8 +367,8 @@ def test_export_proof_to_json(populated_store, signing_key, monkeypatch, tmp_pat
 
 
 def test_export_proof_bundle(populated_store, signing_key, monkeypatch, tmp_path):
-    from runtime.regulator_proof.generator import RegulatorProofGenerator
-    from runtime.regulator_proof.exporter import export_proof
+    from src.protocols.runtime.regulator_proof.generator import RegulatorProofGenerator
+    from src.protocols.runtime.regulator_proof.exporter import export_proof
 
     monkeypatch.setenv("ORIN_REGULATOR_PROOF_SIGNING_KEY", signing_key)  # WQ-UNI-118
 
@@ -384,8 +384,8 @@ def test_export_proof_bundle(populated_store, signing_key, monkeypatch, tmp_path
 
 
 def test_pdf_text_export_fallback(populated_store, signing_key, monkeypatch):
-    from runtime.regulator_proof.generator import RegulatorProofGenerator
-    from runtime.regulator_proof.exporter import export_proof_to_pdf_text
+    from src.protocols.runtime.regulator_proof.generator import RegulatorProofGenerator
+    from src.protocols.runtime.regulator_proof.exporter import export_proof_to_pdf_text
 
     monkeypatch.setenv("ORIN_REGULATOR_PROOF_SIGNING_KEY", signing_key)  # WQ-UNI-118
 
@@ -404,8 +404,8 @@ def test_pdf_text_export_fallback(populated_store, signing_key, monkeypatch):
 # ---------------------------------------------------------------------------
 
 def test_verify_proof_signature_pass(populated_store, signing_key, monkeypatch, tmp_path):
-    from runtime.regulator_proof.generator import RegulatorProofGenerator
-    from runtime.regulator_proof.verifier import verify_proof
+    from src.protocols.runtime.regulator_proof.generator import RegulatorProofGenerator
+    from src.protocols.runtime.regulator_proof.verifier import verify_proof
     import runtime.decision_artifact.verifier as da_verifier
     import runtime.regulator_proof.generator as rp_generator
     import runtime.regulator_proof.verifier as rp_verifier
@@ -428,8 +428,8 @@ def test_verify_proof_signature_pass(populated_store, signing_key, monkeypatch, 
 
 
 def test_verify_proof_dict(populated_store, signing_key, monkeypatch, tmp_path):
-    from runtime.regulator_proof.generator import RegulatorProofGenerator
-    from runtime.regulator_proof.verifier import verify_proof_dict
+    from src.protocols.runtime.regulator_proof.generator import RegulatorProofGenerator
+    from src.protocols.runtime.regulator_proof.verifier import verify_proof_dict
     import runtime.decision_artifact.verifier as da_verifier
     import runtime.regulator_proof.generator as rp_generator
     import runtime.regulator_proof.verifier as rp_verifier
@@ -451,9 +451,9 @@ def test_verify_proof_dict(populated_store, signing_key, monkeypatch, tmp_path):
 
 
 def test_verify_proof_custody_chain_tampered(populated_store, signing_key, monkeypatch, tmp_path):
-    from runtime.regulator_proof.generator import RegulatorProofGenerator
-    from runtime.regulator_proof.verifier import verify_proof
-    from runtime.regulator_proof.schema import RegulatorProofArtifact
+    from src.protocols.runtime.regulator_proof.generator import RegulatorProofGenerator
+    from src.protocols.runtime.regulator_proof.verifier import verify_proof
+    from src.protocols.runtime.regulator_proof.schema import RegulatorProofArtifact
     import runtime.decision_artifact.verifier as da_verifier
     import runtime.regulator_proof.generator as rp_generator
     import runtime.regulator_proof.verifier as rp_verifier

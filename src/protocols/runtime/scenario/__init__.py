@@ -7,8 +7,8 @@ Exports:
     ScenarioCatalog   -- in-memory scenario store
 """
 
-from runtime.scenario.schema import ScenarioDef, ScenarioResult
-from runtime.scenario.catalog import ScenarioCatalog
+from src.protocols.runtime.scenario.schema import ScenarioDef, ScenarioResult
+from src.protocols.runtime.scenario.catalog import ScenarioCatalog
 
 __all__ = [
     "ScenarioDef",

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.diagnostics.causal_trace import (
+from src.protocols.runtime.diagnostics.causal_trace import (
     TraceEvent,
     TraceEmitter,
     HANDOFF_PACKET_MUTATION,
@@ -23,7 +23,7 @@ from runtime.diagnostics.causal_trace import (
     DISPATCH_CHOKE,
     ATTESTATION_FAILURE,
 )
-from runtime.diagnostics.orchestrator_recovery import (
+from src.protocols.runtime.diagnostics.orchestrator_recovery import (
     RecoveryState,
     RecoveryResult,
     recover,
@@ -184,14 +184,14 @@ def test_recovery_result_is_frozen():
 
 def test_recovery_rules_cover_all_causes():
     """Every cause in the closed taxonomy maps to a rule."""
-    from runtime.diagnostics.causal_trace import FAILURE_CAUSES
+    from src.protocols.runtime.diagnostics.causal_trace import FAILURE_CAUSES
     for cause in FAILURE_CAUSES:
         assert cause in _RECOVERY_RULES, f"Missing recovery rule for {cause}"
 
 
 def test_recovery_action_event_type_exists():
     """RECOVERY_ACTION is a registered event type constant."""
-    from runtime.diagnostics.causal_trace import EVENT_TYPES
+    from src.protocols.runtime.diagnostics.causal_trace import EVENT_TYPES
     assert RECOVERY_ACTION in EVENT_TYPES
 
 

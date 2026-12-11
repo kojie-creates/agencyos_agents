@@ -12,10 +12,10 @@ is inherited transparently from chrome.build_pdf.
 """
 from __future__ import annotations
 
-from runtime.evf.engine._result import EVFResult
-from runtime.reporting.chrome import DocType
-from runtime.reporting.evf_matrix._base import MatrixRendererBase
-from runtime.reporting.evf_matrix._models import MatrixRow
+from src.protocols.runtime.evf.engine._result import EVFResult
+from src.protocols.runtime.reporting.chrome import DocType
+from src.protocols.runtime.reporting.evf_matrix._base import MatrixRendererBase
+from src.protocols.runtime.reporting.evf_matrix._models import MatrixRow
 
 # Domain-to-TSC criterion mapping (renderer-local; intentionally simpler
 # than the bidirectional map in runtime/compliance/invariant/soc2_tsc_mapper.py)

@@ -12,7 +12,7 @@ import re
 import pytest
 from unittest.mock import MagicMock, call
 
-from runtime.compliance.nis2.risk_management.engine import (
+from src.protocols.runtime.compliance.nis2.risk_management.engine import (
     ComplianceResult,
     NIS2RiskMgmtRecord,
     NIS2RiskManagementEngine,

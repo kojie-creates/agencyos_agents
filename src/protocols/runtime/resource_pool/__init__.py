@@ -10,6 +10,6 @@ Exports:
     TenantResourcePoolManager -- per-tenant thread/connection pool manager
 """
 
-from runtime.resource_pool.manager import TenantResourcePoolManager
+from src.protocols.runtime.resource_pool.manager import TenantResourcePoolManager
 
 __all__ = ["TenantResourcePoolManager"]

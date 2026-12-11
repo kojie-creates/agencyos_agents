@@ -74,7 +74,7 @@ def main() -> None:
 
     # Import verifier
     try:
-        from runtime.decision_artifact.verifier import (
+        from src.protocols.runtime.decision_artifact.verifier import (
             verify_artifact_dict,
             PhaseOutcome,
         )

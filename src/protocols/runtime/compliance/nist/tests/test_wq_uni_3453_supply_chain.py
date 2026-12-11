@@ -17,7 +17,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.nist.ai_rmf_supply_chain import (
+from src.protocols.runtime.compliance.nist.ai_rmf_supply_chain import (
     DependencyType,
     FoundationModelInventory,
     LicenseRisk,

@@ -358,7 +358,7 @@ def derive_answer_key(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     Reference / cross-check only — for the formal pilot the third party authors the
     answer key independently (§7.5a).
     """
-    from runtime.pilot.contract import parse_input_row  # contract reader, not the engine decider
+    from src.protocols.runtime.pilot.contract import parse_input_row  # contract reader, not the engine decider
     from tools.pilot_proof.ingest import _to_contract_row
 
     out: list[dict[str, Any]] = []

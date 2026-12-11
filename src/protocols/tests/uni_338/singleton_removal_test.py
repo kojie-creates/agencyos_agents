@@ -70,9 +70,9 @@ def test_old_prism_report_handler_removed():
         "Old hard-coded PRISMCriterion construction still present"
     )
 
-    # Should NOT import from runtime.prism.decision_packager / domain_evaluator in that handler
+    # Should NOT import from src.protocols.runtime.prism.decision_packager / domain_evaluator in that handler
     # (i.e., the old inline evaluation imports should be gone)
-    assert "from runtime.prism.decision_packager import DecisionPackager" not in source, (
+    assert "from src.protocols.runtime.prism.decision_packager import DecisionPackager" not in source, (
         "DecisionPackager import from old singleton still present"
     )
 

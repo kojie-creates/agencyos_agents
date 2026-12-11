@@ -17,9 +17,9 @@ import json
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.discovery.cloud_providers.base import CloudProvider, DiscoveryQuotaError
-from runtime.discovery.fingerprints import AWS_FINGERPRINTS, CloudFingerprint
-from runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.cloud_providers.base import CloudProvider, DiscoveryQuotaError
+from src.protocols.runtime.discovery.fingerprints import AWS_FINGERPRINTS, CloudFingerprint
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
 
 
 class AWSProvider(CloudProvider):

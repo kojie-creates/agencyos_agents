@@ -9,7 +9,7 @@ not duplicated here.
 from __future__ import annotations
 
 import runtime.continuity.learning as facade
-from runtime.governance.resilience import (
+from src.protocols.runtime.governance.resilience import (
     learning_lifecycle as src_lifecycle,
     learning_receipt as src_receipt,
 )
@@ -37,7 +37,7 @@ SPECULATIVE_NAMES = ["LearningObservation", "LifecycleHandle"]
 
 
 def test_package_import():
-    from runtime.continuity import learning as imported
+    from src.protocols.runtime.continuity import learning as imported
 
     assert imported is facade
 
@@ -87,4 +87,4 @@ def test_no_runtime_memory_path_used():
     for name in LIFECYCLE_EXPORTS + RECEIPT_EXPORTS:
         obj = getattr(facade, name)
         mod = getattr(obj, "__module__", "")
-        assert not mod.startswith("runtime.memory"), f"{name} sourced from runtime.memory"
+        assert not mod.startswith("runtime.memory"), f"{name} sourced from src.protocols.runtime.memory"

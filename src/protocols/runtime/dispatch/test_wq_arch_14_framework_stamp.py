@@ -18,18 +18,18 @@ import uuid
 from datetime import datetime, timezone
 from unittest.mock import patch
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementState,
     ResolutionType,
     ViolationTier,
 )
-from runtime.compliance.regulation_binding_stamp import stamp_regulation_binding
-from runtime.compliance.regulation_version_binding import (
+from src.protocols.runtime.compliance.regulation_binding_stamp import stamp_regulation_binding
+from src.protocols.runtime.compliance.regulation_version_binding import (
     RegulationVersionBinding,
     RegulationVersionBindingStore,
 )
-from runtime.prism.enforcement_explainer import _derive_regulatory_basis
+from src.protocols.runtime.prism.enforcement_explainer import _derive_regulatory_basis
 
 
 _BOUND_FRAMEWORK = "EU_AI_ACT"
@@ -147,7 +147,7 @@ def test_unstamped_decision_yields_empty_prism_basis(tmp_path):
 
 def test_evaluate_for_framework_bound_stamps_and_explains(tmp_path):
     """evaluate_for_framework(bound) -> stamped; PRISM basis non-empty."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
     store = make_store(tmp_path, with_binding=True)
     bridge = DispatchEnforcementBridge(binding_store=store)
@@ -172,7 +172,7 @@ def test_evaluate_for_framework_bound_stamps_and_explains(tmp_path):
 
 def test_evaluate_for_framework_unbound_leaves_none(tmp_path):
     """evaluate_for_framework(unbound) -> regulation_binding None, basis []."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
     store = make_store(tmp_path, with_binding=True)
     bridge = DispatchEnforcementBridge(binding_store=store)
@@ -194,7 +194,7 @@ def test_evaluate_for_framework_unbound_leaves_none(tmp_path):
 
 def test_default_binding_store_is_constructed(tmp_path):
     """No binding_store supplied -> bridge still holds a usable store (default)."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
     bridge = DispatchEnforcementBridge()
     assert isinstance(bridge._binding_store, RegulationVersionBindingStore)
@@ -206,7 +206,7 @@ def test_default_binding_store_is_constructed(tmp_path):
 
 def test_existing_evaluate_path_leaves_binding_none(tmp_path):
     """Old path (evaluate_dispatch_admission) never stamps regulation_binding."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
     store = make_store(tmp_path, with_binding=True)
     bridge = DispatchEnforcementBridge(binding_store=store)

@@ -18,7 +18,7 @@ def test_prism_module_imports_clean():
 
 
 def test_prism_value_protocols_runtime_checkable():
-    from runtime.contracts.prism import (
+    from src.protocols.runtime.contracts.prism import (
         PRISMDomainLike,
         EvidenceGapLike,
         PRISMDecisionPackageLike,
@@ -35,7 +35,7 @@ def test_prism_value_protocols_runtime_checkable():
 
 
 def test_prism_domain_like_structural_match():
-    from runtime.contracts.prism import PRISMDomainLike
+    from src.protocols.runtime.contracts.prism import PRISMDomainLike
 
     class FakeDomain:
         name = "FAIRNESS"
@@ -45,7 +45,7 @@ def test_prism_domain_like_structural_match():
 
 
 def test_evidence_gap_like_structural_match():
-    from runtime.contracts.prism import EvidenceGapLike
+    from src.protocols.runtime.contracts.prism import EvidenceGapLike
 
     class FakeDomain:
         name = "X"
@@ -61,7 +61,7 @@ def test_evidence_gap_like_structural_match():
 
 
 def test_decision_package_like_structural_match():
-    from runtime.contracts.prism import PRISMDecisionPackageLike
+    from src.protocols.runtime.contracts.prism import PRISMDecisionPackageLike
 
     class FakePackage:
         package_id = "p-1"
@@ -73,7 +73,7 @@ def test_decision_package_like_structural_match():
 
 
 def test_feedback_record_like_structural_match():
-    from runtime.contracts.prism import FeedbackRecordLike
+    from src.protocols.runtime.contracts.prism import FeedbackRecordLike
 
     class FakeRecord:
         record_id = "r-1"
@@ -84,7 +84,7 @@ def test_feedback_record_like_structural_match():
 
 
 def test_service_protocols_declare_methods():
-    from runtime.contracts.prism import PRISMPipelineService, PRISMReportService
+    from src.protocols.runtime.contracts.prism import PRISMPipelineService, PRISMReportService
 
     assert hasattr(PRISMPipelineService, "run")
     assert hasattr(PRISMReportService, "generate")
@@ -95,5 +95,5 @@ def test_contracts_module_does_not_import_runtime_prism():
     src_path = prism_mod.__file__
     with open(src_path, "r", encoding="utf-8") as f:
         src = f.read()
-    assert "from runtime.prism" not in src
+    assert "from src.protocols.runtime.prism" not in src
     assert "import runtime.prism" not in src

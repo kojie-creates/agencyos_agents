@@ -20,7 +20,7 @@ Success:
 """
 
 import pytest
-from runtime.compliance.risk_domain_coverage import (
+from src.protocols.runtime.compliance.risk_domain_coverage import (
     RiskDomain,
     RISK_DOMAINS,
     DomainCoverageRecord,

@@ -15,9 +15,9 @@ import sqlite3
 
 import pytest
 
-from runtime.pilot.contract import parse_input_row
-from runtime.pilot.integrity import verify_receipt_integrity
-from runtime.pilot.receipt import (
+from src.protocols.runtime.pilot.contract import parse_input_row
+from src.protocols.runtime.pilot.integrity import verify_receipt_integrity
+from src.protocols.runtime.pilot.receipt import (
     CANONICAL_FIELD_ORDER,
     PilotEnforcementState,
     build_pilot_receipt,

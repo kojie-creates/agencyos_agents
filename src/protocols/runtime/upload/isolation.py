@@ -10,7 +10,7 @@ Consumed by both EVF upload (WQ-UNI-3009) and workflow PDF upload (WQ-UNI-3010).
 
 from __future__ import annotations
 
-from runtime.upload.r2_keying import (
+from src.protocols.runtime.upload.r2_keying import (
     InvalidKeyError,
     parse_upload_key,
     UploadKey,

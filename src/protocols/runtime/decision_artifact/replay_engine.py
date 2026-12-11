@@ -43,8 +43,8 @@ from .replay_schema import (
     ReplayVarianceExplanation,
 )
 from .replay_store import InMemoryReplayResultStore
-from runtime.replay import ReplayEngine, ReplayNotFound, ReplayBlocker
-from runtime.state.causal_trace_log import get_trace_events
+from src.protocols.runtime.replay import ReplayEngine, ReplayNotFound, ReplayBlocker
+from src.protocols.runtime.state.causal_trace_log import get_trace_events
 
 
 logger = logging.getLogger(__name__)
@@ -261,7 +261,7 @@ class ArtifactReplayEngine:
         """
         # Iterate all trace_ids in the trace log (there is no index by trace_hash)
         # Collect unique trace_ids from in-memory registry
-        from runtime.state import causal_trace_log
+        from src.protocols.runtime.state import causal_trace_log
 
         # causal_trace_log module exposes _trace_by_id dict keyed by trace_id
         trace_ids: list[str] = list(getattr(causal_trace_log, "_trace_by_id", {}).keys())

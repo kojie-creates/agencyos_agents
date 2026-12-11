@@ -9,11 +9,11 @@ lazy-imported per provider so test imports never require all three SDKs.
 IP boundary: Kojie. No EVF / PRISM coupling.
 """
 
-from runtime.discovery.scanners.cloud.auth import (
+from src.protocols.runtime.discovery.scanners.cloud.auth import (
     CloudCredentialResolver,
     CloudCredentialError,
 )
-from runtime.discovery.scanners.cloud.rate_limit import TokenBucket
+from src.protocols.runtime.discovery.scanners.cloud.rate_limit import TokenBucket
 
 __all__ = (
     "CloudCredentialResolver",

@@ -14,8 +14,8 @@ Tests cover:
 import pytest
 from unittest.mock import MagicMock, call
 
-from runtime.compliance.brazil.pl_2338_2023 import PL2338EnforcementEngine
-from runtime.compliance.brazil.schema import BrazilRiskLevel
+from src.protocols.runtime.compliance.brazil.pl_2338_2023 import PL2338EnforcementEngine
+from src.protocols.runtime.compliance.brazil.schema import BrazilRiskLevel
 
 
 class MockControlViolationWriter:

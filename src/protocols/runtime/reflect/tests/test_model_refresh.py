@@ -6,12 +6,12 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.reflect.models import (
+from src.protocols.runtime.reflect.models import (
     DriftSignal,
     IncidentRetrospective,
     ModelRefreshGovernanceEvent,
 )
-from runtime.reflect.model_refresh import ModelRefreshGovernance
+from src.protocols.runtime.reflect.model_refresh import ModelRefreshGovernance
 
 
 # -- helpers ----------------------------------------------------------------
@@ -150,13 +150,13 @@ class TestModelRefreshGovernance:
 
     # WQ-UNI-3151 -- single-source-of-truth integration
     def test_attest_writes_inventory_when_supplied(self):
-        from runtime.model_inventory.schema import (
+        from src.protocols.runtime.model_inventory.schema import (
             ModelRecord,
             ModelStatus,
             RiskTier,
         )
-        from runtime.model_inventory.store import ModelInventoryStore
-        from runtime.model_inventory.version_tracker import ModelVersionTracker
+        from src.protocols.runtime.model_inventory.store import ModelInventoryStore
+        from src.protocols.runtime.model_inventory.version_tracker import ModelVersionTracker
 
         store = ModelInventoryStore()
         tracker = ModelVersionTracker()
@@ -187,8 +187,8 @@ class TestModelRefreshGovernance:
         assert tracker.is_current_hash("model-int", "new_h") is True
 
     def test_attest_no_inventory_write_when_model_absent(self):
-        from runtime.model_inventory.store import ModelInventoryStore
-        from runtime.model_inventory.version_tracker import ModelVersionTracker
+        from src.protocols.runtime.model_inventory.store import ModelInventoryStore
+        from src.protocols.runtime.model_inventory.version_tracker import ModelVersionTracker
 
         store = ModelInventoryStore()
         tracker = ModelVersionTracker()
@@ -209,12 +209,12 @@ class TestModelRefreshGovernance:
         assert tracker.is_current_hash("ghost", "b") is True
 
     def test_attest_inventory_only_no_tracker(self):
-        from runtime.model_inventory.schema import (
+        from src.protocols.runtime.model_inventory.schema import (
             ModelRecord,
             ModelStatus,
             RiskTier,
         )
-        from runtime.model_inventory.store import ModelInventoryStore
+        from src.protocols.runtime.model_inventory.store import ModelInventoryStore
 
         store = ModelInventoryStore()
         store.register(ModelRecord(

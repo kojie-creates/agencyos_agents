@@ -22,9 +22,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
-    from runtime.metering.store import MeteringStore
-    from runtime.billing.tier_mapper import TierMapper
-    from runtime.admissibility.admission_pipeline import AdmissionPipelineResult
+    from src.protocols.runtime.metering.store import MeteringStore
+    from src.protocols.runtime.billing.tier_mapper import TierMapper
+    from src.protocols.runtime.admissibility.admission_pipeline import AdmissionPipelineResult
 
 
 class CapEnforcer:
@@ -80,7 +80,7 @@ class CapEnforcer:
             cap = self._tier_mapper.system_cap(tier_name)
         except ValueError:
             # Unknown tier -- fail closed
-            from runtime.admissibility.admission_pipeline import AdmissionPipelineResult
+            from src.protocols.runtime.admissibility.admission_pipeline import AdmissionPipelineResult
             return AdmissionPipelineResult(
                 admitted=False,
                 rejection_reason=f"governance_scope_exceeded: unknown tier {tier_name!r}",
@@ -99,7 +99,7 @@ class CapEnforcer:
             )
         except Exception:
             # Store failure -- fail closed
-            from runtime.admissibility.admission_pipeline import AdmissionPipelineResult
+            from src.protocols.runtime.admissibility.admission_pipeline import AdmissionPipelineResult
             return AdmissionPipelineResult(
                 admitted=False,
                 rejection_reason="governance_scope_exceeded: metering store unavailable",
@@ -108,7 +108,7 @@ class CapEnforcer:
 
         # Compare against cap
         if current_total >= cap:
-            from runtime.admissibility.admission_pipeline import AdmissionPipelineResult
+            from src.protocols.runtime.admissibility.admission_pipeline import AdmissionPipelineResult
             return AdmissionPipelineResult(
                 admitted=False,
                 rejection_reason=(

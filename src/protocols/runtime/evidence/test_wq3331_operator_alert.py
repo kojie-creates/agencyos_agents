@@ -20,19 +20,19 @@ from typing import Any
 
 import pytest
 
-from runtime.evidence.operator_alert import (
+from src.protocols.runtime.evidence.operator_alert import (
     AlertSeverity,
     AlertStatus,
     CoverageImpact,
     PermanentFailureAlert,
     PermanentFailureMonitor,
 )
-from runtime.evidence.local_sync_relay import (
+from src.protocols.runtime.evidence.local_sync_relay import (
     LocalSyncRelay,
     MAX_RETRIES,
     SyncTarget,
 )
-from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
 
 # ---------------------------------------------------------------------------
 # Constants

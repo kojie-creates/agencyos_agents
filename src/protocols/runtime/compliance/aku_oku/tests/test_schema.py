@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.aku_oku.schema import (
+from src.protocols.runtime.compliance.aku_oku.schema import (
     AkuOkuCategory,
     AkuOkuClassificationResult,
     AuthorityValidationResult,

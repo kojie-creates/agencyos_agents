@@ -5,8 +5,8 @@ from unittest.mock import ANY, patch
 
 import pytest
 
-from runtime.reporting.dpia import DPIARenderer, _build_dpia_body
-from runtime.reporting.chrome import DocType
+from src.protocols.runtime.reporting.dpia import DPIARenderer, _build_dpia_body
+from src.protocols.runtime.reporting.chrome import DocType
 
 
 class TestDPIARenderer:
@@ -120,7 +120,7 @@ class TestDPIARenderer:
     @patch("runtime.reporting.dpia.build_pdf")
     def test_html_escaping(self, mock_build_pdf, dpia_chrome_context):
         """Malicious input is HTML-escaped."""
-        from runtime.evf.engine._result import (
+        from src.protocols.runtime.evf.engine._result import (
             DomainResult,
             EVFResult,
             RiskSignal,

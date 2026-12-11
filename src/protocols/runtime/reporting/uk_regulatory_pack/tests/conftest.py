@@ -3,14 +3,14 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.evf.engine._result import (
+from src.protocols.runtime.evf.engine._result import (
     AISystem,
     CompositeIndicators,
     DomainResult,
     EVFResult,
     RiskSignal,
 )
-from runtime.reporting.chrome import ChromeContext, DocType
+from src.protocols.runtime.reporting.chrome import ChromeContext, DocType
 
 
 @pytest.fixture

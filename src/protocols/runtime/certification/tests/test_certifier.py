@@ -12,8 +12,8 @@ from pathlib import Path
 
 import pytest
 
-from runtime.certification.certifier import EvidenceCertifier
-from runtime.certification.schema import GENESIS_HASH, ChainHead
+from src.protocols.runtime.certification.certifier import EvidenceCertifier
+from src.protocols.runtime.certification.schema import GENESIS_HASH, ChainHead
 
 
 class TestEvidenceCertifierCertify:

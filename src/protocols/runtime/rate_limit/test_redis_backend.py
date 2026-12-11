@@ -18,8 +18,8 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from runtime.rate_limit.redis_backend import RedisSlidingWindow, RedisNotAvailable
-from runtime.rate_limit.schema import RateLimitOutcome
+from src.protocols.runtime.rate_limit.redis_backend import RedisSlidingWindow, RedisNotAvailable
+from src.protocols.runtime.rate_limit.schema import RateLimitOutcome
 
 
 @pytest.fixture

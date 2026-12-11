@@ -19,8 +19,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Dict, Tuple
 
-from runtime.compliance.frameworks.gdpr.article_32 import GDPR_ART32_CONTROLS
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.gdpr.article_32 import GDPR_ART32_CONTROLS
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     ComplianceStatus,
     FrameworkControlMapping,

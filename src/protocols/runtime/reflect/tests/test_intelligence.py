@@ -7,8 +7,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.reflect.intelligence import IntelligenceLayer
-from runtime.reflect.models import IntelligencePattern
+from src.protocols.runtime.reflect.intelligence import IntelligenceLayer
+from src.protocols.runtime.reflect.models import IntelligencePattern
 
 
 # -- helpers ----------------------------------------------------------------

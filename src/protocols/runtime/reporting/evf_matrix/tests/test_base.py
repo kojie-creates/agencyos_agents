@@ -6,10 +6,10 @@ from dataclasses import dataclass
 
 import pytest
 
-from runtime.evf.engine._result import EVFResult
-from runtime.reporting.chrome import DocType
-from runtime.reporting.evf_matrix._base import MatrixRendererBase
-from runtime.reporting.evf_matrix._models import MatrixRow
+from src.protocols.runtime.evf.engine._result import EVFResult
+from src.protocols.runtime.reporting.chrome import DocType
+from src.protocols.runtime.reporting.evf_matrix._base import MatrixRendererBase
+from src.protocols.runtime.reporting.evf_matrix._models import MatrixRow
 
 
 # ---------------------------------------------------------------------------

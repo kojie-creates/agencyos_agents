@@ -8,7 +8,7 @@ WQ-UNI-3038_architect_design.md, "Composite-key derivation rules").
 
 import pytest
 
-from runtime.evf.composite_key import (
+from src.protocols.runtime.evf.composite_key import (
     AssessmentType,
     ERR_INVALID_ASSESSMENT_TYPE,
     ERR_INVALID_DATE_OF_INTAKE,

@@ -13,7 +13,7 @@ import pytest
 @pytest.fixture(autouse=True)
 def _bootstrap_registry():
     """Reset latch + run the real Niti registration before each test."""
-    from runtime.contracts import bootstrap as bs
+    from src.protocols.runtime.contracts import bootstrap as bs
 
     bs._reset_for_tests()
     assert bs.ensure_bootstrapped() is True
@@ -22,13 +22,13 @@ def _bootstrap_registry():
 
 
 def test_service_protocols_registered():
-    from runtime.contracts.evf import (
+    from src.protocols.runtime.contracts.evf import (
         EVFBandwidthClassifierService,
         EVFDomainCompletionService,
         EVFSchemaProvider,
         EVFSubmissionValidationService,
     )
-    from runtime.contracts.registry import default_registry
+    from src.protocols.runtime.contracts.registry import default_registry
 
     reg = default_registry()
     assert reg.has(EVFDomainCompletionService)
@@ -38,7 +38,7 @@ def test_service_protocols_registered():
 
 
 def test_class_providers_return_live_niti_classes():
-    from runtime.contracts.evf import (
+    from src.protocols.runtime.contracts.evf import (
         EVFBandwidthClassFactory,
         EVFDomainCompletionEngineFactory,
         EVFDomainEnumProvider,
@@ -46,15 +46,15 @@ def test_class_providers_return_live_niti_classes():
         EVFSubmissionFactory,
         EVFVelocityEnumProvider,
     )
-    from runtime.contracts.registry import default_registry
-    from runtime.evf.bandwidth_classifier import (
+    from src.protocols.runtime.contracts.registry import default_registry
+    from src.protocols.runtime.evf.bandwidth_classifier import (
         BandwidthClass,
         ReversibilityClass,
         VelocityClass,
     )
-    from runtime.evf.domain_completion import EVFDomainCompletionEngine
-    from runtime.evf.schema import EVFDomain
-    from runtime.evf.submission_validator import EVFSubmission
+    from src.protocols.runtime.evf.domain_completion import EVFDomainCompletionEngine
+    from src.protocols.runtime.evf.schema import EVFDomain
+    from src.protocols.runtime.evf.submission_validator import EVFSubmission
 
     reg = default_registry()
 
@@ -78,18 +78,18 @@ def test_class_providers_return_live_niti_classes():
 def test_enum_identity_is_live_not_mirrored():
     """A VelocityClass member resolved via the provider must be == to a member
     obtained from the Niti package directly (i.e. same class identity)."""
-    from runtime.contracts.evf import EVFVelocityEnumProvider
-    from runtime.contracts.registry import default_registry
-    from runtime.evf.bandwidth_classifier import VelocityClass
+    from src.protocols.runtime.contracts.evf import EVFVelocityEnumProvider
+    from src.protocols.runtime.contracts.registry import default_registry
+    from src.protocols.runtime.evf.bandwidth_classifier import VelocityClass
 
     enum_cls = default_registry().get(EVFVelocityEnumProvider).velocity_enum()
     assert enum_cls.SUB_SECOND is VelocityClass.SUB_SECOND
 
 
 def test_bandwidth_classifier_service_round_trips():
-    from runtime.contracts.evf import EVFBandwidthClassifierService
-    from runtime.contracts.registry import default_registry
-    from runtime.evf.submission_validator import EVFSubmission
+    from src.protocols.runtime.contracts.evf import EVFBandwidthClassifierService
+    from src.protocols.runtime.contracts.registry import default_registry
+    from src.protocols.runtime.evf.submission_validator import EVFSubmission
 
     sub = EVFSubmission(
         submission_id="s1",
@@ -117,7 +117,7 @@ def test_bandwidth_classifier_service_round_trips():
 
 def test_register_is_idempotent_via_ensure_bootstrapped():
     """Calling ensure_bootstrapped twice does not raise."""
-    from runtime.contracts.bootstrap import ensure_bootstrapped
+    from src.protocols.runtime.contracts.bootstrap import ensure_bootstrapped
 
     assert ensure_bootstrapped() is True
     assert ensure_bootstrapped() is True
@@ -125,8 +125,8 @@ def test_register_is_idempotent_via_ensure_bootstrapped():
 
 def test_register_directly_is_idempotent():
     """Calling register() twice (e.g. via reset + re-bootstrap) overwrites cleanly."""
-    from runtime.contracts import bootstrap as bs
-    from runtime.evf import _contract_registration
+    from src.protocols.runtime.contracts import bootstrap as bs
+    from src.protocols.runtime.evf import _contract_registration
 
     bs._reset_for_tests()
     _contract_registration.register()
@@ -134,8 +134,8 @@ def test_register_directly_is_idempotent():
 
 
 def test_schema_provider_returns_default_schema():
-    from runtime.contracts.evf import EVFSchemaProvider
-    from runtime.contracts.registry import default_registry
+    from src.protocols.runtime.contracts.evf import EVFSchemaProvider
+    from src.protocols.runtime.contracts.registry import default_registry
 
     schema = default_registry().get(EVFSchemaProvider).default_schema()
     assert schema is not None

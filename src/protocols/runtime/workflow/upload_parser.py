@@ -21,12 +21,12 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Callable, Literal, Optional
 
-from runtime.audit.schema import (
+from src.protocols.runtime.audit.schema import (
     HandoffType,
     InputSource,
     VerificationMethod,
 )
-from runtime.storage.uploads.sanitizer import (
+from src.protocols.runtime.storage.uploads.sanitizer import (
     CorruptPdfError,
     EncryptedPdfError,
     NotPdfError,

@@ -33,7 +33,7 @@ from typing import Dict, List, Optional, Tuple
 
 # Import control violation writer from WQ-UNI-073
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -46,7 +46,7 @@ except ImportError:
 
 # IncidentResponseEngine for canonical incident promotion (WQ-UNI-3171)
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _INCIDENT_ENGINE_AVAILABLE = True
 except ImportError:
     _INCIDENT_ENGINE_AVAILABLE = False
@@ -56,7 +56,7 @@ except ImportError:
 # ---------------------------------------------------------------------------
 # Shared schema import (cross-harness contract for WQ-UNI-102)
 # ---------------------------------------------------------------------------
-from runtime.compliance._shared.model_risk_profile import RiskLevel
+from src.protocols.runtime.compliance._shared.model_risk_profile import RiskLevel
 
 # ---------------------------------------------------------------------------
 # Enumerations (local aliases for ValidationIntensity, MonitoringIntensity only)

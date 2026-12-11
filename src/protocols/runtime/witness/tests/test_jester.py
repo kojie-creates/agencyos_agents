@@ -11,9 +11,9 @@ from typing import Any
 
 import pytest
 
-from runtime.substrate.schema import GateVerdict, WitnessObservation
-from runtime.witness import jester as J
-from runtime.witness.checks import Check
+from src.protocols.runtime.substrate.schema import GateVerdict, WitnessObservation
+from src.protocols.runtime.witness import jester as J
+from src.protocols.runtime.witness.checks import Check
 
 
 # --------------------------------------------------------------------------- #
@@ -334,7 +334,7 @@ class _FailCheck:
 
 
 def _make_registry(checks: list[Check] | None = None) -> Any:
-    from runtime.witness.checks.registry import CheckRegistry
+    from src.protocols.runtime.witness.checks.registry import CheckRegistry
     reg = CheckRegistry()
     if checks:
         for c in checks:
@@ -343,7 +343,7 @@ def _make_registry(checks: list[Check] | None = None) -> Any:
 
 
 def _make_observer(checks: list[Check] | None = None) -> Any:
-    from runtime.witness.observer import WitnessObserver
+    from src.protocols.runtime.witness.observer import WitnessObserver
     return WitnessObserver(registry=_make_registry(checks))
 
 
@@ -426,8 +426,8 @@ def test_jester_scheduler_drift_on_transition(tmp_path: Path):
         ),
         emit_block_on_drift=True,
     )
-    from runtime.witness.checks.registry import CheckRegistry
-    from runtime.witness.observer import WitnessObserver
+    from src.protocols.runtime.witness.checks.registry import CheckRegistry
+    from src.protocols.runtime.witness.observer import WitnessObserver
 
     reg = CheckRegistry()
     reg.register(_PassCheck())

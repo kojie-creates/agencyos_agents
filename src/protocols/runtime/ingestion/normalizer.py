@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from runtime.ingestion.schema import ExternalComplianceRecord, IngestionStatus
+from src.protocols.runtime.ingestion.schema import ExternalComplianceRecord, IngestionStatus
 
 _REQUIRED_FIELDS = ("source_id", "framework_id", "control_id", "status")
 

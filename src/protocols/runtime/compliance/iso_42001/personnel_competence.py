@@ -43,11 +43,11 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Tuple
 
-from runtime.compliance.incident_response.engine import IncidentResponseEngine
+from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 
 # Import control violation writer from WQ-UNI-073
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Protocol, runtime_checkable
 
-from runtime.witness.checks.registry import CheckRegistry, default_registry
+from src.protocols.runtime.witness.checks.registry import CheckRegistry, default_registry
 
 
 @runtime_checkable
@@ -56,19 +56,19 @@ def register_builtins(registry: CheckRegistry) -> None:
     This is the single place a new built-in check module is wired in.
     Add one line per new module; no other edits required.
     """
-    from runtime.witness.checks.fs import FilesystemPathCheck
-    from runtime.witness.checks.env import EnvVarCheck
-    from runtime.witness.checks.pid import PidFileCheck
-    from runtime.witness.checks.net import PortBoundCheck, NoUnexpectedPortsCheck
-    from runtime.witness.checks.db import DbPoolHealthCheck
-    from runtime.witness.checks.http import DependencyHttpCheck
-    from runtime.witness.checks.kernel import (
+    from src.protocols.runtime.witness.checks.fs import FilesystemPathCheck
+    from src.protocols.runtime.witness.checks.env import EnvVarCheck
+    from src.protocols.runtime.witness.checks.pid import PidFileCheck
+    from src.protocols.runtime.witness.checks.net import PortBoundCheck, NoUnexpectedPortsCheck
+    from src.protocols.runtime.witness.checks.db import DbPoolHealthCheck
+    from src.protocols.runtime.witness.checks.http import DependencyHttpCheck
+    from src.protocols.runtime.witness.checks.kernel import (
         CgroupLimitCheck,
         CpuUsageCheck,
         FileDescriptorCheck,
         MemoryUsageCheck,
     )
-    from runtime.witness.checks.tls import TlsExpiryCheck
+    from src.protocols.runtime.witness.checks.tls import TlsExpiryCheck
 
     # Each module also exports a ``register_with(registry)`` function so
     # callers can register specific subsets.  ``register_builtins`` calls

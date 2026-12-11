@@ -11,37 +11,37 @@ from typing import Any, Optional
 
 import pytest
 
-from runtime.agencyos_local import endpoint_agent as ea
-from runtime.agencyos_local.endpoint_agent.agent import (
+from src.protocols.runtime.agencyos_local import endpoint_agent as ea
+from src.protocols.runtime.agencyos_local.endpoint_agent.agent import (
     AgentContext,
     AgentState,
     EndpointAgent,
     _resolve_state,
 )
-from runtime.agencyos_local.endpoint_agent.denial import (
+from src.protocols.runtime.agencyos_local.endpoint_agent.denial import (
     Denial,
     DenialReason,
     build_denial,
 )
-from runtime.agencyos_local.endpoint_agent.health import (
+from src.protocols.runtime.agencyos_local.endpoint_agent.health import (
     HealthPayload,
     HealthStatus,
     agent_health,
 )
-from runtime.agencyos_local.endpoint_agent.proxy_client import (
+from src.protocols.runtime.agencyos_local.endpoint_agent.proxy_client import (
     InvalidProxyResponse,
     ProxyClient,
     ProxyResponse,
 )
-from runtime.agencyos_local.endpoint_agent.surfaces import (
+from src.protocols.runtime.agencyos_local.endpoint_agent.surfaces import (
     SURFACES,
     ForbiddenInputError,
     Surface,
     SurfaceContract,
     sanitize_surface_input,
 )
-from runtime.agencyos_local.onboarding import selection as selection_mod
-from runtime.agencyos_local.onboarding.modes import Mode
+from src.protocols.runtime.agencyos_local.onboarding import selection as selection_mod
+from src.protocols.runtime.agencyos_local.onboarding.modes import Mode
 
 
 @pytest.fixture(autouse=True)

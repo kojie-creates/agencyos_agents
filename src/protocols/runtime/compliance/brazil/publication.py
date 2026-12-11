@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Dict, List, Optional, Tuple
 
-from runtime.compliance.brazil.schema import (
+from src.protocols.runtime.compliance.brazil.schema import (
     BrazilRiskLevel,
     BrazilClassificationResult,
     BrazilPublicAssessment,
@@ -213,7 +213,7 @@ class BrazilPublicationEngine:
 
     Usage::
 
-        from runtime.compliance.brazil import (
+        from src.protocols.runtime.compliance.brazil import (
             BrazilPublicationEngine,
             BrazilClassificationResult,
             BrazilRiskLevel,

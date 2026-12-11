@@ -73,7 +73,7 @@ class InMemoryChangeStore:
         Payload fields: proposal_id, kind, rule_id, policy_id, proposed_by,
         proposed_at, justification, proposed_content; schema_version optional.
         """
-        from runtime.isolation.input_gate import admit
+        from src.protocols.runtime.isolation.input_gate import admit
         from .schema import ChangeKind
         payload = admit(envelope, sod_enforcer=sod_enforcer)
         kind = payload["kind"]

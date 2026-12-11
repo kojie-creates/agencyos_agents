@@ -6,7 +6,7 @@ EU AI Act Article 14 Human Oversight Surface.
 Authority: WQ-UNI-208 engineering handoff packet (2026-04-16)
 """
 
-from runtime.operator_surface.art14_event_types import (
+from src.protocols.runtime.operator_surface.art14_event_types import (
     art14_handover,
     art14_halt,
     art14_interpret,
@@ -21,7 +21,7 @@ from runtime.operator_surface.art14_event_types import (
     ART14_HANDOVER_PAYLOAD_FIELDS,
     ART14_OVERSIGHT_VIOLATION_PAYLOAD_FIELDS,
 )
-from runtime.operator_surface.exceptions import (
+from src.protocols.runtime.operator_surface.exceptions import (
     OperatorSurfaceError,
     OperatorRoleUnresolvableError,
     Tier1OverrideRejection,
@@ -35,8 +35,8 @@ from runtime.operator_surface.exceptions import (
     HandoverValidationError,
     DecisionNotFoundError,
 )
-from runtime.operator_surface.halt_state_machine import HaltStateMachine
-from runtime.operator_surface.schemas import (
+from src.protocols.runtime.operator_surface.halt_state_machine import HaltStateMachine
+from src.protocols.runtime.operator_surface.schemas import (
     OperatorSurfaceAction,
     InterpretAction,
     InterpretResult,
@@ -49,7 +49,7 @@ from runtime.operator_surface.schemas import (
     HandoverAction,
     HandoverResult,
 )
-from runtime.operator_surface.operator_surface_service import (
+from src.protocols.runtime.operator_surface.operator_surface_service import (
     OperatorSurfaceService,
     register_enforcement_decision,
     get_enforcement_decision,

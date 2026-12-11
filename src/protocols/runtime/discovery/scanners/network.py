@@ -23,13 +23,13 @@ import socket
 from datetime import datetime, timezone
 from typing import Callable, Optional
 
-from runtime.discovery.activation.schema import (
+from src.protocols.runtime.discovery.activation.schema import (
     AIRuntimeInventory,
     EnvironmentScope,
     ScanAuthorization,
 )
-from runtime.discovery.scanner import ScannerProvider
-from runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.scanner import ScannerProvider
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
 
 # Probe one host:port. Returns a service-identity dict on a hit, else None.
 Prober = Callable[[str, int, float], Optional[dict]]

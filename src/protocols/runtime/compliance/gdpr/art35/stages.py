@@ -23,7 +23,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
-from runtime.compliance.gdpr.art35.schema import (
+from src.protocols.runtime.compliance.gdpr.art35.schema import (
     DPIAStage,
     StageStatus,
     StageResult,
@@ -323,7 +323,7 @@ def evaluate_risks(input_data: Stage4Input) -> StageResult:
 
     Returns COMPLETED with list of RiskAssessment output, or BLOCKED.
     """
-    from runtime.compliance.gdpr.art35.risk_matrix import RiskAssessmentEngine
+    from src.protocols.runtime.compliance.gdpr.art35.risk_matrix import RiskAssessmentEngine
 
     if not input_data.risks:
         return StageResult(
@@ -440,7 +440,7 @@ def re_evaluate_residual_risk(input_data: Stage6Input) -> StageResult:
 
     Returns COMPLETED with list of updated RiskAssessment (residual) output.
     """
-    from runtime.compliance.gdpr.art35.risk_matrix import RiskAssessmentEngine
+    from src.protocols.runtime.compliance.gdpr.art35.risk_matrix import RiskAssessmentEngine
 
     engine = RiskAssessmentEngine()
     residual = engine.assess_residual(

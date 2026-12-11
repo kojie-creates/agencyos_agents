@@ -7,7 +7,7 @@ Test suite for supervisory system implementation.
 import pytest
 from datetime import datetime, timezone
 
-from runtime.governance.supervisory_schema import (
+from src.protocols.runtime.governance.supervisory_schema import (
     SupervisorRole,
     SupervisorAssignment,
     InterventionRecord,
@@ -16,7 +16,7 @@ from runtime.governance.supervisory_schema import (
     SupervisoryReport,
     SUPERVISOR_ROLES,
 )
-from runtime.governance.supervisory_store import (
+from src.protocols.runtime.governance.supervisory_store import (
     SupervisorAssignmentStore,
     InterventionRecordStore,
     SupervisoryEventStore,
@@ -24,7 +24,7 @@ from runtime.governance.supervisory_store import (
     get_intervention_record_store,
     get_supervisory_event_store,
 )
-from runtime.governance.supervisory_engine import (
+from src.protocols.runtime.governance.supervisory_engine import (
     SupervisorySystemEngine,
     SupervisoryError,
     create_supervisory_system_engine,
@@ -532,7 +532,7 @@ class TestSupervisorySystemEngine:
     def test_assign_supervisor(self, tmp_path, monkeypatch):
         """Verify supervisor assignment."""
         # Create fresh stores for this test
-        from runtime.governance import supervisory_store
+        from src.protocols.runtime.governance import supervisory_store
         monkeypatch.setattr(supervisory_store, '_SUPERVISOR_ASSIGNMENT_STORE',
                            SupervisorAssignmentStore(storage_path=tmp_path / "a.jsonl"))
         monkeypatch.setattr(supervisory_store, '_INTERVENTION_RECORD_STORE',
@@ -553,7 +553,7 @@ class TestSupervisorySystemEngine:
 
     def test_assign_invalid_role_raises(self, tmp_path, monkeypatch):
         """Verify invalid role raises SupervisoryError."""
-        from runtime.governance import supervisory_store
+        from src.protocols.runtime.governance import supervisory_store
         monkeypatch.setattr(supervisory_store, '_SUPERVISOR_ASSIGNMENT_STORE',
                            SupervisorAssignmentStore(storage_path=tmp_path / "a.jsonl"))
         monkeypatch.setattr(supervisory_store, '_INTERVENTION_RECORD_STORE',
@@ -573,7 +573,7 @@ class TestSupervisorySystemEngine:
 
     def test_assign_duplicate_system_raises(self, tmp_path, monkeypatch):
         """Verify duplicate assignment raises."""
-        from runtime.governance import supervisory_store
+        from src.protocols.runtime.governance import supervisory_store
         monkeypatch.setattr(supervisory_store, '_SUPERVISOR_ASSIGNMENT_STORE',
                            SupervisorAssignmentStore(storage_path=tmp_path / "a.jsonl"))
         monkeypatch.setattr(supervisory_store, '_INTERVENTION_RECORD_STORE',
@@ -600,7 +600,7 @@ class TestSupervisorySystemEngine:
 
     def test_get_applicable_supervisor(self, tmp_path, monkeypatch):
         """Verify getting applicable supervisor."""
-        from runtime.governance import supervisory_store
+        from src.protocols.runtime.governance import supervisory_store
         monkeypatch.setattr(supervisory_store, '_SUPERVISOR_ASSIGNMENT_STORE',
                            SupervisorAssignmentStore(storage_path=tmp_path / "a.jsonl"))
         monkeypatch.setattr(supervisory_store, '_INTERVENTION_RECORD_STORE',
@@ -621,7 +621,7 @@ class TestSupervisorySystemEngine:
 
     def test_get_supervisor_not_found_raises(self, tmp_path, monkeypatch):
         """Verify missing supervisor raises."""
-        from runtime.governance import supervisory_store
+        from src.protocols.runtime.governance import supervisory_store
         monkeypatch.setattr(supervisory_store, '_SUPERVISOR_ASSIGNMENT_STORE',
                            SupervisorAssignmentStore(storage_path=tmp_path / "a.jsonl"))
         monkeypatch.setattr(supervisory_store, '_INTERVENTION_RECORD_STORE',
@@ -635,7 +635,7 @@ class TestSupervisorySystemEngine:
 
     def test_trigger_intervention(self, tmp_path, monkeypatch):
         """Verify intervention triggering."""
-        from runtime.governance import supervisory_store
+        from src.protocols.runtime.governance import supervisory_store
         monkeypatch.setattr(supervisory_store, '_SUPERVISOR_ASSIGNMENT_STORE',
                            SupervisorAssignmentStore(storage_path=tmp_path / "a.jsonl"))
         monkeypatch.setattr(supervisory_store, '_INTERVENTION_RECORD_STORE',
@@ -662,7 +662,7 @@ class TestSupervisorySystemEngine:
 
     def test_trigger_intervention_invalid_type_raises(self, tmp_path, monkeypatch):
         """Verify invalid intervention type raises."""
-        from runtime.governance import supervisory_store
+        from src.protocols.runtime.governance import supervisory_store
         monkeypatch.setattr(supervisory_store, '_SUPERVISOR_ASSIGNMENT_STORE',
                            SupervisorAssignmentStore(storage_path=tmp_path / "a.jsonl"))
         monkeypatch.setattr(supervisory_store, '_INTERVENTION_RECORD_STORE',
@@ -681,7 +681,7 @@ class TestSupervisorySystemEngine:
 
     def test_resolve_intervention(self, tmp_path, monkeypatch):
         """Verify intervention resolution."""
-        from runtime.governance import supervisory_store
+        from src.protocols.runtime.governance import supervisory_store
         monkeypatch.setattr(supervisory_store, '_SUPERVISOR_ASSIGNMENT_STORE',
                            SupervisorAssignmentStore(storage_path=tmp_path / "a.jsonl"))
         monkeypatch.setattr(supervisory_store, '_INTERVENTION_RECORD_STORE',
@@ -712,7 +712,7 @@ class TestSupervisorySystemEngine:
 
     def test_emergency_halt_requires_emergency_role(self, tmp_path, monkeypatch):
         """Verify emergency halt requires EMERGENCY role."""
-        from runtime.governance import supervisory_store
+        from src.protocols.runtime.governance import supervisory_store
         monkeypatch.setattr(supervisory_store, '_SUPERVISOR_ASSIGNMENT_STORE',
                            SupervisorAssignmentStore(storage_path=tmp_path / "a.jsonl"))
         monkeypatch.setattr(supervisory_store, '_INTERVENTION_RECORD_STORE',
@@ -736,7 +736,7 @@ class TestSupervisorySystemEngine:
 
     def test_generate_supervisory_report(self, tmp_path, monkeypatch):
         """Verify report generation."""
-        from runtime.governance import supervisory_store
+        from src.protocols.runtime.governance import supervisory_store
         monkeypatch.setattr(supervisory_store, '_SUPERVISOR_ASSIGNMENT_STORE',
                            SupervisorAssignmentStore(storage_path=tmp_path / "a.jsonl"))
         monkeypatch.setattr(supervisory_store, '_INTERVENTION_RECORD_STORE',
@@ -757,7 +757,7 @@ class TestSupervisorySystemEngine:
 
     def test_create_handoff_packet(self, tmp_path, monkeypatch):
         """Verify handoff packet creation."""
-        from runtime.governance import supervisory_store
+        from src.protocols.runtime.governance import supervisory_store
         monkeypatch.setattr(supervisory_store, '_SUPERVISOR_ASSIGNMENT_STORE',
                            SupervisorAssignmentStore(storage_path=tmp_path / "a.jsonl"))
         monkeypatch.setattr(supervisory_store, '_INTERVENTION_RECORD_STORE',
@@ -793,7 +793,7 @@ class TestIntegration:
 
     def test_full_supervisory_workflow(self, tmp_path, monkeypatch):
         """Test complete supervisory workflow: assign -> intervene -> resolve -> report."""
-        from runtime.governance import supervisory_store
+        from src.protocols.runtime.governance import supervisory_store
         monkeypatch.setattr(supervisory_store, '_SUPERVISOR_ASSIGNMENT_STORE',
                            SupervisorAssignmentStore(storage_path=tmp_path / "a.jsonl"))
         monkeypatch.setattr(supervisory_store, '_INTERVENTION_RECORD_STORE',

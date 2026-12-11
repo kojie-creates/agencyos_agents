@@ -25,15 +25,15 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art12_transparency_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art12_transparency_schema import (
     AuditTrailCompletenessReport,
     AuditTrailGapRecord,
     DecisionTransparencyRecord,
 )
-from runtime.compliance.eu_ai_act.art12_transparency_store import (
+from src.protocols.runtime.compliance.eu_ai_act.art12_transparency_store import (
     DecisionTransparencyStore,
 )
-from runtime.compliance.eu_ai_act.art12_transparency_engine import (
+from src.protocols.runtime.compliance.eu_ai_act.art12_transparency_engine import (
     Art12TransparencyEngine,
 )
 

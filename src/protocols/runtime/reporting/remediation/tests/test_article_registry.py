@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.reporting.remediation.article_registry import (
+from src.protocols.runtime.reporting.remediation.article_registry import (
     EU_AI_ACT_REGISTRY,
     FRAMEWORK_REGISTRIES,
     GDPR_REGISTRY,

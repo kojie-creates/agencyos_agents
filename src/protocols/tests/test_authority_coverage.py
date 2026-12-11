@@ -10,10 +10,10 @@ from __future__ import annotations
 import tempfile
 from pathlib import Path
 
-from runtime.compliance.authority.conflict_resolver import ConflictResolver
-from runtime.compliance.authority.registry import AuthorityRegistry
-from runtime.compliance.authority.schema import RuleAuthority
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.compliance.authority.conflict_resolver import ConflictResolver
+from src.protocols.runtime.compliance.authority.registry import AuthorityRegistry
+from src.protocols.runtime.compliance.authority.schema import RuleAuthority
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 def _make_log() -> ImmutableEventLog:

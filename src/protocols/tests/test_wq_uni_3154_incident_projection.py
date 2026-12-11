@@ -9,12 +9,12 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.control_violation_writer import (
+from src.protocols.runtime.compliance.control_violation_writer import (
     ControlViolationRecord,
     canonical_incident_emit,
 )
-from runtime.compliance.incident_response.engine import IncidentResponseEngine
-from runtime.compliance.incident_response.schema import (
+from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
+from src.protocols.runtime.compliance.incident_response.schema import (
     DetectionInput,
     EvidenceReference,
     IncidentCategory,
@@ -23,18 +23,18 @@ from runtime.compliance.incident_response.schema import (
     IncidentSeverity as CanonicalSeverity,
     IncidentSource,
 )
-from runtime.incident.projection import (
+from src.protocols.runtime.incident.projection import (
     _ESCALATION_BY_SEVERITY,
     _SEVERITY_DOWNMAP,
     _parse_iso,
     project_canonical_to_v275,
 )
-from runtime.incident.schema import (
+from src.protocols.runtime.incident.schema import (
     EscalationAction,
     IncidentRecord as V275IncidentRecord,
     IncidentSeverity as V275Severity,
 )
-from runtime.oncalls.escalation import SLAViolationEscalator
+from src.protocols.runtime.oncalls.escalation import SLAViolationEscalator
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]

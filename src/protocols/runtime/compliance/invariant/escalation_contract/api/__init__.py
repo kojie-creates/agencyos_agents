@@ -11,11 +11,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
 
-from runtime.compliance.invariant.escalation_contract.reevaluation_engine import (
+from src.protocols.runtime.compliance.invariant.escalation_contract.reevaluation_engine import (
     TierReevaluationRecommendation,
     ReevaluationDecisionType,
 )
-from runtime.compliance.invariant.escalation_contract.clustering_detector import (
+from src.protocols.runtime.compliance.invariant.escalation_contract.clustering_detector import (
     ClusteringDetectionResult,
 )
 

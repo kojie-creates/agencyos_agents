@@ -7,8 +7,8 @@ Unit tests for RotationScheduler.
 import pytest
 from datetime import datetime, timedelta, timezone
 
-from runtime.secrets_management.rotation_scheduler import RotationScheduler
-from runtime.secrets_management.key_schema import SecretKey, KeyState
+from src.protocols.runtime.secrets_management.rotation_scheduler import RotationScheduler
+from src.protocols.runtime.secrets_management.key_schema import SecretKey, KeyState
 
 
 class TestRotationScheduler:

@@ -13,7 +13,7 @@ Tests cover:
 import pytest
 from datetime import datetime, timezone
 
-from runtime.onboarding.evf_intake import (
+from src.protocols.runtime.onboarding.evf_intake import (
     IntakeQuestion,
     IntakeSession,
     QuestionRegistry,

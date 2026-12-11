@@ -8,16 +8,16 @@ Public surface:
     EvidenceCertifier                                                 (certifier)
 """
 
-from runtime.certification.schema import (
+from src.protocols.runtime.certification.schema import (
     CertifiedRecord,
     ChainHead,
     ExportManifest,
     CertificationError,
     GENESIS_HASH,
 )
-from runtime.certification.hash_chain import HashChain
-from runtime.certification.signer import ExportSigner
-from runtime.certification.certifier import EvidenceCertifier
+from src.protocols.runtime.certification.hash_chain import HashChain
+from src.protocols.runtime.certification.signer import ExportSigner
+from src.protocols.runtime.certification.certifier import EvidenceCertifier
 
 __all__ = [
     "CertifiedRecord",

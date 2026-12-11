@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.compliance.nist.ai_rmf_decommission import (
+from src.protocols.runtime.compliance.nist.ai_rmf_decommission import (
     DecommissionAttestationBridge,
     DecommissionPlan,
     DecommissionViolationEmitter,
@@ -14,11 +14,11 @@ from runtime.compliance.nist.ai_rmf_decommission import (
     OrphanedSystemRecord,
     SunsetRecommendation,
 )
-from runtime.compliance.nist.ai_rmf_manage import (
+from src.protocols.runtime.compliance.nist.ai_rmf_manage import (
     AIRMFSManageEngine,
     ManageElement,
 )
-from runtime.governance.kill_switch import KillSwitchEvent
+from src.protocols.runtime.governance.kill_switch import KillSwitchEvent
 
 
 _NOW = datetime(2026, 5, 20, 12, 0, 0, tzinfo=timezone.utc)

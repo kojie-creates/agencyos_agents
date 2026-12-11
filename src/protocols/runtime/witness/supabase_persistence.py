@@ -14,7 +14,7 @@ from typing import Any
 
 import requests
 
-from runtime.witness.evf_emitter import (
+from src.protocols.runtime.witness.evf_emitter import (
     EVF_DRAFT_CHAIN_PREFIX,
     EVFDraftSavedTestimony,
     EVFSubmitTestimony,

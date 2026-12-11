@@ -13,7 +13,7 @@ from __future__ import annotations
 import unittest
 from datetime import datetime, timezone
 
-from runtime.compliance.incident_reporting.engine import (
+from src.protocols.runtime.compliance.incident_reporting.engine import (
     NIS2IncidentReportingEngine,
     create_nis2_reporting_engine,
     NotificationPhase,

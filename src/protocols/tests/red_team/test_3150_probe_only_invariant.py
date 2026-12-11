@@ -17,10 +17,10 @@ from pathlib import Path
 
 import pytest
 
-from runtime.red_team.exercise_runner import RedTeamExerciseRunner
-from runtime.red_team.integration import RedTeamScheduler
-from runtime.red_team.scenario_registry import build_default_registry
-from runtime.red_team.vulnerability_log import VulnerabilityLog
+from src.protocols.runtime.red_team.exercise_runner import RedTeamExerciseRunner
+from src.protocols.runtime.red_team.integration import RedTeamScheduler
+from src.protocols.runtime.red_team.scenario_registry import build_default_registry
+from src.protocols.runtime.red_team.vulnerability_log import VulnerabilityLog
 
 
 _INTEGRATION_PATH = (
@@ -74,7 +74,7 @@ def test_run_all_only_writes_witness_jsonl(tmp_path: Path):
     """Run all 6 baseline scenarios + RT-NO-PROBE (error outcome); assert only witness log created."""
     reg = build_default_registry()
     # Register scenario with no probe — runner returns error outcome, exercising witness path
-    from runtime.red_team.scenario_registry import AdversarialScenario
+    from src.protocols.runtime.red_team.scenario_registry import AdversarialScenario
 
     reg.register(AdversarialScenario(
         id="RT-NO-PROBE",

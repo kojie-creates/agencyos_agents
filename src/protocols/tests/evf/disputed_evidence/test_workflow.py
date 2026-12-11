@@ -10,8 +10,8 @@ import itertools
 
 import pytest
 
-from runtime.evf.disputed_evidence.schema import DisputeState
-from runtime.evf.disputed_evidence.workflow import (
+from src.protocols.runtime.evf.disputed_evidence.schema import DisputeState
+from src.protocols.runtime.evf.disputed_evidence.workflow import (
     IllegalDisputeTransitionError,
     LEGAL_TRANSITIONS,
     assert_legal_transition,

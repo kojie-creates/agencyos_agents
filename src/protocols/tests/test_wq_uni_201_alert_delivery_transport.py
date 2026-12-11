@@ -40,15 +40,15 @@ from typing import Any, Dict, List, Optional
 import pytest
 import yaml
 
-from runtime.state import immutable_event_log as _iel_module
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.state import immutable_event_log as _iel_module
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------
 # Baseline-repair shim — same pattern as tests/test_wq_uni_197.
 # ---------------------------------------------------------------------------
 if not hasattr(_iel_module, "get_breach_handler"):
-    from runtime.state.integrity_breach_handler import (
+    from src.protocols.runtime.state.integrity_breach_handler import (
         get_breach_handler as _real_gbh,
     )
 
@@ -178,7 +178,7 @@ def valid_registry_entries() -> list:
 @pytest.fixture
 def escalation_event(adt_module):
     """Build a valid EscalationTriggerEvent fixture for dispatch tests."""
-    from runtime.compliance.invariant.role_to_human_escalation import (
+    from src.protocols.runtime.compliance.invariant.role_to_human_escalation import (
         EscalationTriggerEvent,
     )
 
@@ -233,7 +233,7 @@ class FakeConformantAdapter:
         self.confirm_calls: List[str] = []
 
     def send(self, event):
-        from runtime.compliance.invariant.alert_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
             TransportSendHandle,
         )
 
@@ -246,7 +246,7 @@ class FakeConformantAdapter:
         )
 
     def confirm(self, handle, *, timeout_seconds: float):
-        from runtime.compliance.invariant.alert_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
             TransportConfirmation,
         )
 
@@ -260,7 +260,7 @@ class FakeConformantAdapter:
         )
 
     def describe(self):
-        from runtime.compliance.invariant.alert_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
             TransportDescriptor,
         )
 
@@ -279,7 +279,7 @@ class FakeTimingOutAdapter(FakeConformantAdapter):
     adapter_kind = "pagerduty"
 
     def confirm(self, handle, *, timeout_seconds: float):
-        from runtime.compliance.invariant.alert_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
             TransportConfirmTimeout,
         )
 
@@ -295,7 +295,7 @@ class FakeSendErrorAdapter(FakeConformantAdapter):
     adapter_kind = "opsgenie"
 
     def send(self, event):
-        from runtime.compliance.invariant.alert_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
             TransportSendError,
         )
 
@@ -309,7 +309,7 @@ class FakeConfirmErrorAdapter(FakeConformantAdapter):
     adapter_kind = "webhook"
 
     def confirm(self, handle, *, timeout_seconds: float):
-        from runtime.compliance.invariant.alert_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
             TransportConfirmError,
         )
 
@@ -1443,7 +1443,7 @@ class TestTransportEnableDisableAudit:
 
 class TestCredentialShim:
     def test_wq_uni_192_scheme_raises_unavailable(self):
-        from runtime.compliance.invariant.transports.credential_resolver import (
+        from src.protocols.runtime.compliance.invariant.transports.credential_resolver import (
             CredentialResolverUnavailable,
             resolve_credential_reference,
         )
@@ -1452,7 +1452,7 @@ class TestCredentialShim:
             resolve_credential_reference("wq_uni_192://credentials/x")
 
     def test_other_scheme_raises_unsupported(self):
-        from runtime.compliance.invariant.transports.credential_resolver import (
+        from src.protocols.runtime.compliance.invariant.transports.credential_resolver import (
             UnsupportedCredentialScheme,
             resolve_credential_reference,
         )
@@ -1461,7 +1461,7 @@ class TestCredentialShim:
             resolve_credential_reference("env://SOME_VAR")
 
     def test_malformed_ref_raises_malformed(self):
-        from runtime.compliance.invariant.transports.credential_resolver import (
+        from src.protocols.runtime.compliance.invariant.transports.credential_resolver import (
             MalformedCredentialReference,
             resolve_credential_reference,
         )
@@ -1578,7 +1578,7 @@ class TestBoundaryPreservation:
         EscalationTriggerEvent with a customer-specific role and running
         dispatch_alert MUST succeed without touching the role resolver.
         """
-        from runtime.compliance.invariant.role_to_human_escalation import (
+        from src.protocols.runtime.compliance.invariant.role_to_human_escalation import (
             EscalationTriggerEvent,
         )
 
@@ -1622,7 +1622,7 @@ class TestReplayDeterminism:
         self, tmp_path, adt_module, valid_registry_entries
     ):
         """Inject pinned now_fn/event_id_fn and assert byte-identical confirmations."""
-        from runtime.compliance.invariant.role_to_human_escalation import (
+        from src.protocols.runtime.compliance.invariant.role_to_human_escalation import (
             EscalationTriggerEvent,
         )
 
@@ -1679,7 +1679,7 @@ class TestReplayDeterminism:
         valid_registry_entries,
     ):
         _stub_secondary_bindings(tmp_path, severity="critical")
-        from runtime.compliance.invariant.role_to_human_escalation import (
+        from src.protocols.runtime.compliance.invariant.role_to_human_escalation import (
             EscalationTriggerEvent,
         )
 

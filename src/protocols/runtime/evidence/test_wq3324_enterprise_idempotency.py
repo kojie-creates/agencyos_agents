@@ -19,12 +19,12 @@ from typing import Any
 
 import pytest
 
-from runtime.evidence.enterprise_sync_relay import (
+from src.protocols.runtime.evidence.enterprise_sync_relay import (
     AcknowledgementError,
     BatchAcknowledgement,
     EnterpriseSyncRelay,
 )
-from runtime.evidence.idempotency import (
+from src.protocols.runtime.evidence.idempotency import (
     EnterpriseIdempotencyLayer,
 )
 

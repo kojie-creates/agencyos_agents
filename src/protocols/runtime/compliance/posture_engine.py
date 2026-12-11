@@ -26,12 +26,12 @@ from typing import Any, Optional
 
 # Import control violation writer from WQ-UNI-169
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
     )
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _CONTROL_VIOLATION_AVAILABLE = True
 except ImportError:
     _CONTROL_VIOLATION_AVAILABLE = False
@@ -47,12 +47,12 @@ def _get_incident_engine():
     """Lazily import and return the IncidentResponseEngine singleton."""
     global _incident_engine
     if _incident_engine is None:
-        from runtime.compliance.incident_response.engine import IncidentResponseEngine
+        from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
         _incident_engine = IncidentResponseEngine()
     return _incident_engine
 
 # Import per-control inventory types from compliance output contract (WQ-UNI-3095)
-from runtime.compliance.compliance_output_contract import PerControlDetail
+from src.protocols.runtime.compliance.compliance_output_contract import PerControlDetail
 
 
 class FrameworkMissingError(ValueError):

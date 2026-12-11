@@ -33,8 +33,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
-from runtime.onboarding.tier_access import AccessTier
-from runtime.onboarding.support_usage import UsageThresholdResult
+from src.protocols.runtime.onboarding.tier_access import AccessTier
+from src.protocols.runtime.onboarding.support_usage import UsageThresholdResult
 
 
 # ---------------------------------------------------------------------------

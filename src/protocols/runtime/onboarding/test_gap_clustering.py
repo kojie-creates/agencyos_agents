@@ -12,7 +12,7 @@ from __future__ import annotations
 import pytest
 from dataclasses import FrozenInstanceError
 
-from runtime.onboarding.gap_clustering import (
+from src.protocols.runtime.onboarding.gap_clustering import (
     GapClusteringEngine,
     GapCluster,
     GapSeverity,

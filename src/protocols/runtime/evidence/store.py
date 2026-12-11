@@ -122,7 +122,7 @@ class NormalizedEventStore:
         with _lock:
             if not self._store_path.exists():
                 return None
-            from runtime.evidence.schema import NormalizedEvent
+            from src.protocols.runtime.evidence.schema import NormalizedEvent
 
             with open(self._store_path, "r", encoding="utf-8") as fh:
                 for line in fh:
@@ -248,7 +248,7 @@ class NormalizedEventStore:
         workloads.  Engineering may substitute a persistent indexed backend
         without changing the interface.
         """
-        from runtime.evidence.schema import NormalizedEvent
+        from src.protocols.runtime.evidence.schema import NormalizedEvent
 
         if not self._store_path.exists():
             return []

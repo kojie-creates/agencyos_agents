@@ -1,0 +1,292 @@
+# AgencyOS Alerting Rules
+# Per ADR-019: Production Alerting Standards
+#
+# Deploy this configuration to your Prometheus/Grafana instance.
+# Adjust thresholds based on your operational requirements.
+
+groups:
+  - name: agencyos_alerts
+    rules:
+      # ========================================================================
+      # HEALTH CHECK ALERTS (CRITICAL)
+      # ========================================================================
+      
+      - alert: RunnerServiceUnhealthy
+        expr: |
+          agent_runner_service_health_liveness == 0
+        for: 2m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Runner service is unhealthy"
+          description: "The runner service has been unhealthy for more than 2 minutes. Check container logs and dependencies."
+          runbook_url: https://github.com/agencyos/runbooks#health-check-failing
+
+      - alert: TraceConsumerUnhealthy
+        expr: |
+          agent_trace_consumer_health_liveness == 0
+        for: 2m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Trace consumer service is unhealthy"
+          description: "The trace consumer service has been unhealthy. Audit trail may be incomplete."
+
+      - alert: IntakeGatewayUnhealthy
+        expr: |
+          agent_intake_gateway_health_liveness == 0
+        for: 2m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Intake gateway service is unhealthy"
+          description: "The intake gateway cannot accept external messages."
+
+      # ========================================================================
+      # MIGRATION ALERTS (CRITICAL)
+      # ========================================================================
+      
+      - alert: MigrationFailed
+        expr: |
+          increase(migrations_failed_total[5m]) > 0
+        for: 1m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Database migration failed"
+          description: "A database migration has failed. This may cause data inconsistency."
+
+      - alert: MigrationStuck
+        expr: |
+          (time() - migrations_last_applied_timestamp) > 300
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Migration process appears stuck"
+          description: "No migration progress detected in the last 5 minutes."
+
+      # ========================================================================
+      # ERROR RATE ALERTS (HIGH)
+      # ========================================================================
+      
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_requests_total{job="agencyos"}[5m])) by (job) /
+          (sum(rate(http_requests_total{job="agencyos", status=~"5.."}[5m])) by (job) + 1) > 0.01
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate exceeds 1% in the last 5 minutes. Investigate recent deployments or traffic spikes."
+
+      - alert: CriticalErrorRate
+        expr: |
+          sum(rate(http_requests_total{job="agencyos", status=~"5.."}[5m])) by (job) /
+          (sum(rate(http_requests_total{job="agencyos"}[5m])) by (job) + 1) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Critical error rate detected"
+          description: "Error rate exceeds 5%. Immediate investigation required."
+
+      # ========================================================================
+      # QUEUE DEPTH ALERTS (MEDIUM)
+      # ========================================================================
+      
+      - alert: ValidatedQueueHighDepth
+        expr: |
+          rabbitmq_queue_messages_ready{queue="compliance_validated"} > 1000
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Validated queue depth is high"
+          description: "The compliance_validated queue has over 1000 pending messages. Check consumer health."
+
+      - alert: ValidatedQueueVeryHighDepth
+        expr: |
+          rabbitmq_queue_messages_ready{queue="compliance_validated"} > 5000
+        for: 2m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Validated queue depth is critically high"
+          description: "The compliance_validated queue has over 5000 pending messages. Immediate action required."
+
+      - alert: TraceConsumerQueueDepth
+        expr: |
+          rabbitmq_queue_messages_ready{queue="compliance_events_dlq"} > 100
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Dead letter queue has messages"
+          description: "Messages have been failed and moved to the dead letter queue."
+
+      # ========================================================================
+      # RESOURCE UTILIZATION ALERTS (MEDIUM)
+      # ========================================================================
+      
+      - alert: HighMemoryUsage
+        expr: |
+          (sum(container_memory_usage_bytes) by (container_name, image) / 
+           sum(container_spec_memory_limit_bytes) by (container_name, image)) * 100 > 80
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High memory usage detected"
+          description: "Container memory usage exceeds 80% of limit."
+
+      - alert: HighCPUUsage
+        expr: |
+          sum(rate(container_cpu_usage_seconds_total[5m])) by (container_name, image) /
+          sum(container_spec_cpu_quota) by (container_name, image) * 100 > 80
+        for: 10m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "High CPU usage detected"
+          description: "Container CPU usage exceeds 80% of limit."
+
+      # ========================================================================
+      # DATABASE ALERTS (HIGH)
+      # ========================================================================
+      
+      - alert: DatabaseConnectionFailed
+        expr: |
+          supabase_connection_status == "disconnected"
+        for: 1m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Database connection failed"
+          description: "Supabase database connection is unavailable. Data persistence may be affected."
+
+      - alert: DatabaseSlowQueries
+        expr: |
+          rate(supabase_query_duration_seconds{quantile="0.95"}[5m]) > 1
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Slow database queries detected"
+          description: "95th percentile query duration exceeds 1 second."
+
+      # ========================================================================
+      # RABBITMQ ALERTS (HIGH)
+      # ========================================================================
+      
+      - alert: RabbitmqConnectionLost
+        expr: |
+          rabbitmq_connection_state == "closed"
+        for: 1m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "RabbitMQ connection lost"
+          description: "Application has lost connection to RabbitMQ. Message processing is paused."
+
+      - alert: RabbitmqQueueFull
+        expr: |
+          rabbitmq_queue_message_bytes{queue="compliance_validated"} > 1073741824
+        for: 5m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "RabbitMQ queue approaching capacity"
+          description: "Queue size exceeds 1GB. Risk of message overflow."
+
+      # ========================================================================
+      # MIGRATION ROLLBACK SAFETY ALERTS (MEDIUM)
+      # ========================================================================
+      
+      - alert: MigrationRollbackFailed
+        expr: |
+          increase(migrations_rollback_failed_total[1h]) > 0
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Migration rollback test failed"
+          description: "A migration rollback test has failed. Database state may be inconsistent."
+
+      # ========================================================================
+      # BUSINESS LOGIC ALERTS (CUSTOM)
+      # ========================================================================
+      
+      - alert: ComplianceValidationBlocked
+        expr: |
+          compliance_validated_count == 0 and time() > compliance_last_message_received_offset_seconds[5m]
+        for: 10m
+        labels:
+          severity: info
+          team: platform
+        annotations:
+          summary: "No validated messages received"
+          description: "The intake gateway has not received any validated messages in the last 10 minutes."
+
+      - alert: StateTransitionStuck
+        expr: |
+          state_service_pending_transitions > 100
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "State transitions backing up"
+          description: "Over 100 state transitions are pending processing."
+
+      # ========================================================================
+      # INFRASTRUCTURE ALERTS (STANDARD)
+      # ========================================================================
+      
+      - alert: ContainerNotReady
+        expr: |
+          kube_pod_status_ready{pod=~".*"} == 0
+        for: 5m
+        annotations:
+          summary: "Container not ready"
+          description: "{{ $labels.pod }} has not been ready for more than 5 minutes."
+
+      - alert: PodCrashLooping
+        expr: |
+          increase(kube_pod_container_status_restarts_total[1h]) > 3
+        annotations:
+          summary: "Container crash looping"
+          description: "{{ $labels.pod }} has restarted more than 3 times in the last hour."
+
+---
+
+# Prometheus Recording Rules (Optional)
+# Add to prometheus.yml rules section for pre-computed metrics
+
+rules:
+  - record: agencyos:health_check_liveness_total
+    expr: sum(up{job=~".*agencyos.*"})
+
+  - record: agencyos:health_check_readiness_total
+    expr: sum(up{job=~".*agencyos.*", __name__=~"agent_.*_health_readiness"})
+
+  - record: agencyos:migration_version_current
+    expr: max(migrations_version) by (migrations_name)

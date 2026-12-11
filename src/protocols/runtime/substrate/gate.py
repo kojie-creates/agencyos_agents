@@ -12,10 +12,10 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.substrate.completeness import CompletenessChecker
-from runtime.substrate.epistemic import EpistemicChecker, SourceVerifierProtocol
-from runtime.substrate.fidelity import FidelityChecker
-from runtime.substrate.schema import (
+from src.protocols.runtime.substrate.completeness import CompletenessChecker
+from src.protocols.runtime.substrate.epistemic import EpistemicChecker, SourceVerifierProtocol
+from src.protocols.runtime.substrate.fidelity import FidelityChecker
+from src.protocols.runtime.substrate.schema import (
     EpistemicContext,
     GateVerdict,
     IntegrityReport,

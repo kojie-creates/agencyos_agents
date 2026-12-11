@@ -14,7 +14,7 @@ Public API:
 
 Typical usage (workflow submission path)::
 
-    from runtime.quota import QuotaEnforcer, QuotaConfig, QuotaExceededError
+    from src.protocols.runtime.quota import QuotaEnforcer, QuotaConfig, QuotaExceededError
 
     _enforcer = QuotaEnforcer(
         config=QuotaConfig(
@@ -28,9 +28,9 @@ Typical usage (workflow submission path)::
         _enforcer.check(org_id)   # raises QuotaExceededError if over limit
         _do_submit(payload)
 """
-from runtime.quota.schema import QuotaConfig, QuotaDecision, QuotaExceededError
-from runtime.quota.store import QuotaStore
-from runtime.quota.enforcer import QuotaEnforcer
+from src.protocols.runtime.quota.schema import QuotaConfig, QuotaDecision, QuotaExceededError
+from src.protocols.runtime.quota.store import QuotaStore
+from src.protocols.runtime.quota.enforcer import QuotaEnforcer
 
 __all__ = [
     "QuotaConfig",

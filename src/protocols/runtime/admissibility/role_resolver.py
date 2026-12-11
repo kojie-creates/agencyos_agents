@@ -8,7 +8,7 @@ Authority:
   context/governance/role_identity_authority.md (WQ-UNI-179) — declares canonical path
 
 Usage:
-  from runtime.admissibility.role_resolver import validate_role, resolve_role
+  from src.protocols.runtime.admissibility.role_resolver import validate_role, resolve_role
 
   # Validate a role name (returns True/False)
   if validate_role("Engineering"):

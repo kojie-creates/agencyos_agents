@@ -32,7 +32,7 @@ from __future__ import annotations
 import pytest
 from datetime import datetime, timezone, timedelta
 
-from runtime.secrets_management.hndl_risk import (
+from src.protocols.runtime.secrets_management.hndl_risk import (
     QuantumVulnerabilityLevel,
     QuantumAlgorithmProfile,
     QuantumProfileRegistry,

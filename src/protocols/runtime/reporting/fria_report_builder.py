@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from typing import Any, Optional
 
 try:
-    from runtime.reporting.shared_chrome import (
+    from src.protocols.runtime.reporting.shared_chrome import (
         ChromeConfig,
         ChromeGenerationResult,
         ChromePalette,
@@ -33,14 +33,14 @@ except ImportError:
     ChromeGenerationResult = None  # type: ignore
 
 try:
-    from runtime.reporting.bucket_registry import Bucket2Assessment
+    from src.protocols.runtime.reporting.bucket_registry import Bucket2Assessment
     _BUCKET_AVAILABLE = True
 except ImportError:
     _BUCKET_AVAILABLE = False
     Bucket2Assessment = None  # type: ignore
 
 try:
-    from runtime.reporting.remediation.remediation_section_builder import (
+    from src.protocols.runtime.reporting.remediation.remediation_section_builder import (
         build_remediation_sections,
     )
     _REMEDIATION_AVAILABLE = True
@@ -168,7 +168,7 @@ class FriaReportBuilder:
 
     def _build_metadata(self, assessment: Any) -> Any:
         """Build ReportMetadata from a Bucket2Assessment."""
-        from runtime.reporting.shared_chrome import ReportMetadata
+        from src.protocols.runtime.reporting.shared_chrome import ReportMetadata
 
         return ReportMetadata(
             report_id=getattr(assessment, "assessment_id", ""),
@@ -183,7 +183,7 @@ class FriaReportBuilder:
 
     def _build_chrome_config(self, metadata: Any) -> Any:
         """Build ChromeConfig with cover sheet."""
-        from runtime.reporting.shared_chrome import ChromeConfig, CoverSheet
+        from src.protocols.runtime.reporting.shared_chrome import ChromeConfig, CoverSheet
 
         cfg = self._config.chrome_config
         if self._config.show_cover:
@@ -212,7 +212,7 @@ class FriaReportBuilder:
             return list(assessment.to_sections())
 
         # Manual conversion for plain dict assessments
-        from runtime.reporting.shared_chrome import ReportSection
+        from src.protocols.runtime.reporting.shared_chrome import ReportSection
 
         sections: list[ReportSection] = []
         sections.append(ReportSection(

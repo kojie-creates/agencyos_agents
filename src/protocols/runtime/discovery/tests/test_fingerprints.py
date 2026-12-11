@@ -7,7 +7,7 @@ helpers return correct results, and that banner matching works.
 
 from __future__ import annotations
 
-from runtime.discovery.fingerprints import (
+from src.protocols.runtime.discovery.fingerprints import (
     AWS_FINGERPRINTS,
     AZURE_FINGERPRINTS,
     CLOUD_FINGERPRINT_MAP,

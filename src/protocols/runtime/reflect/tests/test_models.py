@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.reflect.models import (
+from src.protocols.runtime.reflect.models import (
     DriftSignal,
     IncidentRetrospective,
     IntelligencePattern,

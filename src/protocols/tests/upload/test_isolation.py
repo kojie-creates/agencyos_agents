@@ -5,7 +5,7 @@ Tests for runtime/upload/isolation.py
 import hashlib
 import pytest
 
-from runtime.upload.isolation import (
+from src.protocols.runtime.upload.isolation import (
     OrgScopeError,
     check_org_scope,
     validate_upload_key_for_org,
@@ -66,7 +66,7 @@ class TestValidateUploadKeyForOrg:
             validate_upload_key_for_org(key, "org_wrong")
 
     def test_invalid_key_format_raises(self):
-        from runtime.upload.r2_keying import InvalidKeyError
+        from src.protocols.runtime.upload.r2_keying import InvalidKeyError
         with pytest.raises(InvalidKeyError):
             validate_upload_key_for_org("not-a-valid-key", "org_abc")
 
@@ -74,7 +74,7 @@ class TestValidateUploadKeyForOrg:
 class TestCheckOrgScopeEdgeCases:
     def test_too_few_segments_raises(self):
         # Covers isolation.py line 68: len(segments) < 2 branch.
-        from runtime.upload.isolation import check_org_scope, OrgScopeError
+        from src.protocols.runtime.upload.isolation import check_org_scope, OrgScopeError
         with pytest.raises(OrgScopeError) as exc_info:
             check_org_scope("nopath", "org_abc")
         assert "too few path segments" in str(exc_info.value)

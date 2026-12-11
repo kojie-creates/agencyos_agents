@@ -21,15 +21,15 @@ from typing import Any
 import pytest
 import json
 
-from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
-from runtime.evidence.regulatory_propagator import (
+from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+from src.protocols.runtime.evidence.regulatory_propagator import (
     DiscoveryAdvisory,
     DiscoveryState,
     DiscoveryUnreachableClassification,
     RegulatoryAttentionPropagator,
 )
-from runtime.evidence.local_sync_relay import LocalSyncRelay, SyncTarget
-from runtime.evidence.enterprise_sync_relay import EnterpriseSyncRelay
+from src.protocols.runtime.evidence.local_sync_relay import LocalSyncRelay, SyncTarget
+from src.protocols.runtime.evidence.enterprise_sync_relay import EnterpriseSyncRelay
 
 
 # ---------------------------------------------------------------------------

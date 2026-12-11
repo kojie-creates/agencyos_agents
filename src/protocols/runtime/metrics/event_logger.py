@@ -8,7 +8,7 @@ Each event is written as a single JSON line to the configured log path.
 The log is append-only; no update or delete operations are exposed.
 
 Usage:
-    from runtime.metrics.event_logger import CriticalEventLogger, CriticalEventKind
+    from src.protocols.runtime.metrics.event_logger import CriticalEventLogger, CriticalEventKind
 
     logger = CriticalEventLogger("/path/to/system_events.jsonl")
     logger.emit(CriticalEventKind.STARTUP, detail="service started")

@@ -7,7 +7,7 @@ import os
 
 import requests
 
-from runtime.reporting.chrome._context import PdfShiftConfig
+from src.protocols.runtime.reporting.chrome._context import PdfShiftConfig
 
 _log = logging.getLogger("runtime.reporting.chrome.gotenberg")
 

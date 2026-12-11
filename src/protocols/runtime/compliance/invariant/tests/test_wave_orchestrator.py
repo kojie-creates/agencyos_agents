@@ -7,7 +7,7 @@ Tests for WQ-UNI-278: CryptoWaveOrchestrator
 import hashlib
 import pytest
 
-from runtime.compliance.invariant.wave_orchestrator import (
+from src.protocols.runtime.compliance.invariant.wave_orchestrator import (
     WaveTier,
     WaveGateError,
     WaveDefinition,

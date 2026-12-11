@@ -40,7 +40,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.compliance.invariant.governance_event_contract import (
+from src.protocols.runtime.compliance.invariant.governance_event_contract import (
     GovernedEventContract,
     GovernanceEventContractError,
     get_waiver_registry,
@@ -83,7 +83,7 @@ class ActorIdGate:
         if contract is not None:
             self._contract = contract
         else:
-            from runtime.compliance.invariant.governance_event_contract import (
+            from src.protocols.runtime.compliance.invariant.governance_event_contract import (
                 WaiverRegistry,
             )
 

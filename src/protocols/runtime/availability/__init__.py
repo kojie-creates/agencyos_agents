@@ -10,13 +10,13 @@ Public API:
   capability_state_from_string — safe string-to-enum converter
 """
 
-from runtime.availability.sla import (
+from src.protocols.runtime.availability.sla import (
     SLATier,
     DegradedMode,
     SystemStatus,
     get_system_status,
 )
-from runtime.availability.capability import (
+from src.protocols.runtime.availability.capability import (
     CapabilityState,
     capability_state_from_string,
 )

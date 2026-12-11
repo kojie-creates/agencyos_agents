@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from runtime.discovery.action_taxonomy import ActionClass
+from src.protocols.runtime.discovery.action_taxonomy import ActionClass
 
 
 VALID_VERIFICATION_STATUSES = frozenset({"deterministic", "verified", "unconfirmed"})

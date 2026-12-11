@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from runtime.compliance.iso_42001.improvement import (
+from src.protocols.runtime.compliance.iso_42001.improvement import (
     ImprovementEngine,
     ImprovementRecord,
     ImprovementStatus,

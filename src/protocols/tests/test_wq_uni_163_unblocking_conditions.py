@@ -13,21 +13,21 @@ Success criteria covered:
 
 import pytest
 
-from runtime.rule_engine.registry import GAP_TAXONOMY_RULES
-from runtime.compliance.invariant.violation_control_map import (
+from src.protocols.runtime.rule_engine.registry import GAP_TAXONOMY_RULES
+from src.protocols.runtime.compliance.invariant.violation_control_map import (
     VIOLATION_CONTROL_MAP,
     ViolationControlEntry,
     UnblockingConditionTemplate,
     get_mapping,
 )
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     ConditionType,
     EnforcementGate,
     EnforcementState,
     ResolutionType,
     UnblockingCondition,
 )
-from runtime.router.host_router import _build_unblocking_conditions
+from src.protocols.runtime.router.host_router import _build_unblocking_conditions
 
 
 # ---------------------------------------------------------------------------

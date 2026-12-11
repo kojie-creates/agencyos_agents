@@ -10,8 +10,8 @@ from typing import Dict
 
 import pytest
 
-from runtime.compliance.compliance_schema import ComplianceStore, ViolationKind
-from runtime.enforcement.drift_monitor import (
+from src.protocols.runtime.compliance.compliance_schema import ComplianceStore, ViolationKind
+from src.protocols.runtime.enforcement.drift_monitor import (
     ContinuousDriftMonitor,
     DriftCondition,
     EntityRecord,

@@ -19,9 +19,9 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from runtime.authorization.authorizer import ActionAuthorizer
-from runtime.authorization.integrity_engine import AuthorizationIntegrityEngine
-from runtime.authorization.schema import (
+from src.protocols.runtime.authorization.authorizer import ActionAuthorizer
+from src.protocols.runtime.authorization.integrity_engine import AuthorizationIntegrityEngine
+from src.protocols.runtime.authorization.schema import (
     AuthorizationAction,
     AuthorizationDecision,
     AuthorizationError,

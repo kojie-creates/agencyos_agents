@@ -15,7 +15,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.ftc.section5_gate import ComplianceResult, FTCSection5Gate
+from src.protocols.runtime.compliance.ftc.section5_gate import ComplianceResult, FTCSection5Gate
 
 
 # ---------------------------------------------------------------------------

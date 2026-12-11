@@ -11,8 +11,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from runtime.compliance.invariant.egress.sink_interface import EgressEvent
-from runtime.compliance.invariant.redaction_layer import RedactionLayer
+from src.protocols.runtime.compliance.invariant.egress.sink_interface import EgressEvent
+from src.protocols.runtime.compliance.invariant.redaction_layer import RedactionLayer
 
 
 class EgressFilter:
@@ -73,8 +73,8 @@ class EgressFilter:
             (Currently no such case since all formats handle all field classes
             — this is for future sinks with restricted schemas.)
         """
-        from runtime.compliance.invariant.egress.sink_interface import OutputFormat
-        from runtime.compliance.invariant.egress.exceptions import (
+        from src.protocols.runtime.compliance.invariant.egress.sink_interface import OutputFormat
+        from src.protocols.runtime.compliance.invariant.egress.exceptions import (
             SIEMEgressUnconfirmedError,
             EGRESS_REASON_UNSUPPORTED_FORMAT,
         )

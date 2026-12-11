@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import pytest
-from runtime.dashboard_api.page_status import (
+from src.protocols.runtime.dashboard_api.page_status import (
     SourceStatus,
     DocPath,
     PageSource,

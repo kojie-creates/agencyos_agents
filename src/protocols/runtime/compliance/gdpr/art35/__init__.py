@@ -17,7 +17,7 @@ Seven-stage linear workflow:
 Reference: GDPR Art 35 (EU) 2016/679; WP29 Guidelines on DPIA (WP248rev1).
 """
 
-from runtime.compliance.gdpr.art35.schema import (
+from src.protocols.runtime.compliance.gdpr.art35.schema import (
     DPIAStage,
     DPIAStageOutcome,
     StageStatus,
@@ -36,7 +36,7 @@ from runtime.compliance.gdpr.art35.schema import (
     DPIAAttestation,
 )
 
-from runtime.compliance.gdpr.art35.triggers import (
+from src.protocols.runtime.compliance.gdpr.art35.triggers import (
     TriggerCriterion,
     DPIARequirementStatus,
     DPIARequirementResult,
@@ -45,13 +45,13 @@ from runtime.compliance.gdpr.art35.triggers import (
     is_dpia_required,
 )
 
-from runtime.compliance.gdpr.art35.risk_matrix import (
+from src.protocols.runtime.compliance.gdpr.art35.risk_matrix import (
     compute_risk_level,
     compute_residual_risk_level,
     RiskAssessmentEngine,
 )
 
-from runtime.compliance.gdpr.art35.stages import (
+from src.protocols.runtime.compliance.gdpr.art35.stages import (
     Stage1Input,
     Stage2Input,
     Stage3Input,
@@ -68,7 +68,7 @@ from runtime.compliance.gdpr.art35.stages import (
     attest,
 )
 
-from runtime.compliance.gdpr.art35.dpo import (
+from src.protocols.runtime.compliance.gdpr.art35.dpo import (
     DPO_CONSULTATION_ADVISORY,
     DPO_CONSULTATION_BLOCKING,
     ConsultationRequirement,
@@ -80,7 +80,7 @@ from runtime.compliance.gdpr.art35.dpo import (
     evaluate_dpo_consultation_outcome,
 )
 
-from runtime.compliance.gdpr.art35.engine import (
+from src.protocols.runtime.compliance.gdpr.art35.engine import (
     DPIAWorkflowEngine,
     DPIAWorkflowStatus,
     DPIAWorkflowError,
@@ -89,7 +89,7 @@ from runtime.compliance.gdpr.art35.engine import (
     DPIAWorkflowRecord,
 )
 
-from runtime.compliance.gdpr.art35.conditions import (
+from src.protocols.runtime.compliance.gdpr.art35.conditions import (
     AttestationNotFoundError,
     MalformedAttestationError,
     art35_dpia_complete_condition,

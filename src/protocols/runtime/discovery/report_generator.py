@@ -15,7 +15,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.discovery.schema import (
+from src.protocols.runtime.discovery.schema import (
     AgentRiskLevel,
     DiscoveredAgentRecord,
     RiskClassification,

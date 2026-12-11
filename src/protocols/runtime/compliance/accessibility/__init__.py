@@ -5,7 +5,7 @@ Modules:
     vpat_engine: VpatEngine — frozen dataclass for VPAT 2.5 conformance evaluation.
 """
 
-from runtime.compliance.accessibility.vpat_engine import (
+from src.protocols.runtime.compliance.accessibility.vpat_engine import (
     VpatEngine,
     VpatCriterion,
     VpatSection,

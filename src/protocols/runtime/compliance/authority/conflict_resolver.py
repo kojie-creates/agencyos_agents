@@ -11,7 +11,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.compliance.authority.schema import AuthorityConflict, RuleAuthority
+from src.protocols.runtime.compliance.authority.schema import AuthorityConflict, RuleAuthority
 
 
 class ConflictResolver:

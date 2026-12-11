@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from runtime.compliance.orchestrator.decision_context import (
+from src.protocols.runtime.compliance.orchestrator.decision_context import (
     ComplianceDecisionContext,
     FrameworkDecision,
     FrameworkVerdict,
     TenantComplianceConfig,
 )
-from runtime.compliance.orchestrator.engine_selector import (
+from src.protocols.runtime.compliance.orchestrator.engine_selector import (
     EngineDescriptor,
     EngineSelector,
     _always_applicable,

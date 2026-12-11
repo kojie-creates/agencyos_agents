@@ -22,13 +22,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple
 
-from runtime.dispatch.ledger.replay import (
+from src.protocols.runtime.dispatch.ledger.replay import (
     BriefSource,
     ReplayTicketResult,
     brief_source_from_on_disk,
     replay_epic_tickets,
 )
-from runtime.state.role_keys import get_role_signer
+from src.protocols.runtime.state.role_keys import get_role_signer
 
 
 # ---------------------------------------------------------------------------

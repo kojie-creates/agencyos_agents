@@ -14,19 +14,19 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.admissibility.witness_keys import (
+from src.protocols.runtime.compliance.admissibility.witness_keys import (
     WITNESS_KEY_ID,
     canonicalise,
     payload_hash,
     sign,
 )
-from runtime.pilot.receipt import (
+from src.protocols.runtime.pilot.receipt import (
     PilotEnforcementState,
     build_pilot_receipt,
 )
-from runtime.substrate.schema import GateVerdict
-from runtime.witness import verifier as V
-from runtime.witness.verifier import (
+from src.protocols.runtime.substrate.schema import GateVerdict
+from src.protocols.runtime.witness import verifier as V
+from src.protocols.runtime.witness.verifier import (
     WitnessVerdict,
     emit_witness_verdict,
     verify_chain_independently,

@@ -12,10 +12,10 @@ from typing import get_args
 
 import pytest
 
-from runtime.persistence import Backend, Filter, FilterOp, Order, get_backend
-from runtime.persistence import factory as _factory
-from runtime.persistence.drivers.postgres import PostgresBackend
-from runtime.persistence.drivers.supabase_rest import SupabaseRESTBackend
+from src.protocols.runtime.persistence import Backend, Filter, FilterOp, Order, get_backend
+from src.protocols.runtime.persistence import factory as _factory
+from src.protocols.runtime.persistence.drivers.postgres import PostgresBackend
+from src.protocols.runtime.persistence.drivers.supabase_rest import SupabaseRESTBackend
 
 
 PROTOCOL_METHODS = (

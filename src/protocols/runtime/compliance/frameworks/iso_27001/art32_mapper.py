@@ -11,8 +11,8 @@ from __future__ import annotations
 
 from typing import Tuple
 
-from runtime.compliance.frameworks.iso_27001.mapper import ISO27001Mapper
-from runtime.compliance.frameworks.schema import FrameworkControlMapping
+from src.protocols.runtime.compliance.frameworks.iso_27001.mapper import ISO27001Mapper
+from src.protocols.runtime.compliance.frameworks.schema import FrameworkControlMapping
 
 
 class ISO27001Art32Mapper:

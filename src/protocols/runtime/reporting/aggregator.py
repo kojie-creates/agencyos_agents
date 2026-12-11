@@ -20,7 +20,7 @@ from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
-from runtime.reporting.schemas import (
+from src.protocols.runtime.reporting.schemas import (
     ReportType,
     ReportMetadata,
     ReportCadence,
@@ -42,8 +42,8 @@ from runtime.reporting.schemas import (
     RedactionMetadata,
     TenantReportScope,
 )
-from runtime.reporting.cadence import get_window
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.reporting.cadence import get_window
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------
@@ -493,7 +493,7 @@ class ReportAggregator:
         now = _now_iso()
 
         if exception_registry is not None:
-            from runtime.compliance.invariant.exception_analytics import (
+            from src.protocols.runtime.compliance.invariant.exception_analytics import (
                 ExceptionAnalyticsEngine,
             )
             engine = ExceptionAnalyticsEngine(exception_registry)

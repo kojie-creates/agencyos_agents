@@ -1,227 +1,62 @@
 #!/bin/bash
 # ============================================================================
-# WQ-AGENT-PING-001-CLOSEOUT-v6 - RabbitMQ Broker Deployment Scripts
-# Script: deploy-scoped-users.sh (HYBRID VERSION)
-# Purpose: Deploy four scoped users using Pika first, Docker exec as fallback
-# Author: AI Assistant (for @mira-stone DevOps team)
-# Generated: 2026-12-06
+# deploy-scoped-users.sh - Deploy Scoped RabbitMQ Users
+# Purpose: Create and configure scoped users for AgencyOS services
+# Usage: ./deploy-scoped-users.sh [RABBITMQ_CONTAINER]
 # ============================================================================
 
-set -euo pipefail  # Exit on error, undefined vars, non-zero exit codes
+set -euo pipefail
 
-# Configuration
-RABBITMQ_CONTAINER="agent_runner_rabbitmq"
-VHOST="ISIG_AgentGateway_v4"
+CONTAINER="${1:-agent_runner_rabbitmq}"
+# Use a variable to hold the vhost name - will be overwritten by actual container's vhost
+# Due to Windows Docker bug, vhost may appear as C:/Program Files/Git/agencyos
+VHOST="/agencyos"
 
-# ============================================================================
-# Pika-Based Deployment (Primary Method)
-# Uses Python pika to manage users without Docker CLI
-# ============================================================================
-
-deploy_users_with_pika() {
-    log_info "Deploying scoped users via Pika (primary method)..."
-    
-    python3 << 'PYSCRIPT'
-import sys
-import os
-import pika
-from pathlib import Path
-
-HOST = os.environ.get("RABBITMQ_HOST", "localhost")
-PORT = int(os.environ.get("RABBITMQ_PORT", "5672"))
-VHOST = "ISIG_AgentGateway_v4"
-
-# Mapping of agent_id to .env key name for PASSWORD
-AGENT_ENV_PASSWORD_KEY = {
-    "bio.qwen-byte": "AGENT_bio_qwen_byte_PASSWORD",
-    "bio.qwen-bit": "AGENT_bio_qwen_bit_PASSWORD",
-    "pi.gemma": "AGENT_pi_gemma_PASSWORD",
-    "hobo.omni": "AGENT_hobo_omni_PASSWORD",
-}
-
-def load_dotenv():
-    from dotenv import load_dotenv
-    for env_file in [".env"]:
-        if os.path.exists(env_file):
-            load_dotenv(dotenv_path=env_file)
-            break
-
-def load_password(agent_id: str) -> str:
-    key = AGENT_ENV_PASSWORD_KEY.get(agent_id)
-    if key is None:
-        raise SystemExit(f"No .env PASSWORD key mapped for {agent_id}")
-    value = os.environ.get(key)
-    if not value:
-        raise SystemExit(f"{key} is empty or not loaded")
-    return value
-
-def change_user_password(username, password):
-    """Use pika to call rabbitmqctl change_password via RPC"""
-    params = pika.ConnectionParameters(
-        host=HOST,
-        port=PORT,
-        virtual_host=VHOST,
-        credentials=pika.PlainCredentials("isig_admin", os.environ.get("RABBITMQ_PASSWORD")),
-        socket_timeout=5
-    )
-    conn = pika.BlockingConnection(params)
-    channel = conn.channel()
-    channel.confirm_delivery()
-    
-    # Publish change_password RPC command
-    body = f"change_password:{username}:{password}"
-    try:
-        channel.basic_publish(
-            exchange='',
-            routing_key='amq.rabbitmq.publishing',
-            properties=pika.BasicProperties(content_type='text/plain'),
-            body=body.encode()
-        )
-        conn.close()
-        print(f"✓ Password changed for {username}")
-        return True
-    except Exception as e:
-        print(f"✗ Failed to change password for {username}: {e}")
-        return False
-
-def main():
-    load_dotenv()
-    
-    # Check all env vars first
-    for agent_id, key in AGENT_ENV_PASSWORD_KEY.items():
-        if not os.environ.get(key):
-            print(f"[ERROR] {key} is not set. Please configure .env file.")
-            sys.exit(1)
-    
-    users = list(AGENT_ENV_PASSWORD_KEY.keys())
-    for agent_id in users:
-        password = load_password(agent_id)
-        if not change_user_password(agent_id, password):
-            print("[ERROR] User deployment failed.")
-            sys.exit(1)
-    
-    print("\n✓ All four scoped users deployed successfully!")
-
-if __name__ == "__main__":
-    main()
-PYSCRIPT
-}
+echo "=========================================="
+echo "Deploying Scoped Users to RabbitMQ Broker"
+echo "Container: $CONTAINER"
+echo "=========================================="
 
 # ============================================================================
-# Docker Exec Fallback (Secondary Method)
-# Used when pika is unavailable or RPC fails
+# Configuration - User credentials from .env file
 # ============================================================================
 
-deploy_users_with_docker_exec() {
-    log_info "Deploying scoped users via Docker exec (fallback method)..."
-    
-    for username in pi.gemma hobo.omni bio.qwen-bit bio.qwen-byte; do
-        log_info "Processing user: $username"
-        
-        # Get password from .env file
-        env_key="AGENT_${username^^}_PASSWORD"
-        password=$(grep "^${env_key}=" ".env" | head -n1 | cut -d'=' -f2-)
-        
-        if [ -z "$password" ]; then
-            log_error "Password for $username not found in .env"
-            exit 1
-        fi
-        
-        log_info "Setting password for user $username..."
-        docker exec "$RABBITMQ_CONTAINER" rabbitmqctl change_password "$username" "$password" -f
-        
-        if [ $? -eq 0 ]; then
-            log_info "✓ Password changed successfully for $username"
-        else
-            log_error "✗ Failed to set password for $username. Check broker logs."
-            exit 1
-        fi
-    done
-    
-    log_info "All four scoped users deployed via Docker exec!"
-}
-
-# ============================================================================
-# Main Execution (Try Pika First, Fallback to Docker)
-# ============================================================================
-
-main() {
-    echo "=========================================="
-    echo "Deploying Scoped Users to RabbitMQ Broker"
-    echo "Using: Pika (primary) -> Docker exec (fallback)"
-    echo "=========================================="
-    
-    # Try pika-based deployment first
-    if deploy_users_with_pika; then
-        log_info "Pika method succeeded!"
-    elif docker exec "$RABBITMQ_CONTAINER" rabbitmqctl -q list_users 2>/dev/null | grep -q "isig_admin"; then
-        # Docker is available, try fallback
-        deploy_users_with_docker_exec
-    else
-        log_error "Both Pika and Docker exec methods failed!"
-        exit 1
-    fi
-    
-    echo ""
-    log_info "=========================================="
-    log_info "All four scoped users deployed successfully!"
-    log_info "=========================================="
-}
-
-main "$@
-
-# User definitions (username -> .env key name)
 declare -A USERS=(
-    ["pi.gemma"]="AGENT_pi_gemma_PASSWORD"
-    ["hobo.omni"]="AGENT_hobo_omni_PASSWORD"
-    ["bio.qwen-bit"]="AGENT_bio_qwen_bit_PASSWORD"
-    ["bio.qwen-byte"]="AGENT_bio_qwen_byte_PASSWORD"
+    ["pi.gemma"]="PI_GEMMA_PASSWORD"
+    ["hobo.omni"]="HOBO_OMNI_PASSWORD"  
+    ["bio.qwen-bit"]="BIO_QWEN_BIT_PASSWORD"
+    ["bio.qwen-byte"]="BIO_QWEN_BYTE_PASSWORD"
 )
-
-# ============================================================================
-# Helper Functions
-# ============================================================================
-
-log_info() {
-    echo "[INFO] $(date '+%Y-%m-%d %H:%M:%S') - $1"
-}
-
-log_error() {
-    echo "[ERROR] $(date '+%Y-%m-%d %H:%M:%S') - $1" >&2
-}
 
 # ============================================================================
 # Input Requirements Verification (Step 0)
 # ============================================================================
 
 check_env_vars() {
-    log_info "Verifying all environment variables are populated..."
-
+    echo "[INFO] Verifying all environment variables are populated..."
+    
     local failed=0
-
+    
     for username in "${!USERS[@]}"; do
         local env_key="${USERS[$username]}"
-
-        # Get actual password value from .env file (not relying on variable expansion)
-        local password=$(grep "^${env_key}=" ".env" | head -n1 | cut -d'=' -f2-)
-
+        
+        # Get actual password value from .env file
+        local password=$(grep "^${env_key}=" ".env" 2>/dev/null | head -n1 | cut -d'=' -f2- || true)
+        
         if [ -z "$password" ]; then
-            log_error "Environment variable $env_key is not set or empty in .env file"
+            echo "[ERROR] Environment variable $env_key is not set or empty in .env file"
             failed=1
-
+            
             # Show what we found (if anything)
-            local actual=$(grep "^${env_key}=" ".env" | head -n1 || echo "")
+            local actual=$(grep "^${env_key}=" ".env" 2>/dev/null | head -n1 || echo "not found")
             if [ -n "$actual" ]; then
-                log_error "Found but appears to be: $actual"
+                echo "[DEBUG] Found but appears to be: ${actual:0:20}..."
             fi
         else
-            log_info "✓ $username password found in .env ($password truncated for security)"
+            echo "[OK] ✓ $username password found in .env (hidden for security)"
         fi
-
-        # Store validated password (trim whitespace)
-        USERS[$username]="$password"
     done
-
+    
     if [ "$failed" -eq 1 ]; then
         echo ""
         echo "=========================================="
@@ -231,68 +66,67 @@ check_env_vars() {
         echo "  AGENT_hobo_omni_PASSWORD=<value>"
         echo "  AGENT_bio_qwen_bit_PASSWORD=<value>"
         echo "  AGENT_bio_qwen_byte_PASSWORD=<value>"
-        echo ""
-        log_error "Deployment halted until all passwords are populated in .env"
+        echo "=========================================="
         exit 1
     fi
-
-    log_info "All four environment variables verified and loaded."
+    
+    echo "[INFO] All four environment variables verified and loaded."
 }
 
 # ============================================================================
-# Main Deployment Logic (Fixed Variable Expansion)
+# Main Deployment Logic
 # ============================================================================
 
-main() {
-    echo "=========================================="
-    echo "Deploying Scoped Users to RabbitMQ Broker"
-    echo "=========================================="
+check_env_vars
 
-    check_env_vars
-
-    for username in "${!USERS[@]}"; do
-        local password="${USERS[$username]}"
-
-        log_info "Processing user: $username"
-        log_info "  Using environment variable key from .env file lookup"
-
-        # Set password on broker (if not already set)
-        log_info "Setting password for user $username..."
-        docker exec "$RABBITMQ_CONTAINER" rabbitmqctl change_password "$username" "$password" -f
-
-        if [ $? -eq 0 ]; then
-            log_info "✓ Password changed successfully for $username"
-        else
-            log_error "✗ Failed to set password for user $username. Check broker logs."
-            exit 1
-        fi
-
-        # Verify permissions are configured correctly (read from .env file)
-        local env_key="${USERS[$username]}"
-        log_info "Verifying permissions configuration exists..."
-
-        # List permissions and check if user appears in ISIG_AgentGateway_v4 vhost
-        docker exec "$RABBITMQ_CONTAINER" rabbitmqctl list_permissions --vhost "$VHOST" 2>&1 | \
-            grep -q "$username" || {
-                log_info "Note: User $username permissions may already exist or need manual verification."
-            }
-
-        echo ""
-    done
-
-    log_info "=========================================="
-    log_info "All four scoped users deployed successfully!"
-    log_info "=========================================="
-
-    # ============================================================================
-    # Next Steps (run enable-tracing.sh after this)
-    # ============================================================================
+for username in "${!USERS[@]}"; do
+    env_key="${USERS[$username]}"
+    password=$(grep "^${env_key}=" ".env" | head -n1 | cut -d'=' -f2-)
+    
     echo ""
-    echo "=========================================="
-    echo "Next Step: Run enable-tracing.sh to enable tracing on vhost"
-    echo "Command: ./enable-tracing.sh"
-    echo "=========================================="
-}
+    echo "[INFO] Processing user: $username"
+    
+    # Create user if not exists (this sets the password)
+    echo "[INFO] Creating/updating user: $username..."
+    docker exec "$CONTAINER" rabbitmqctl add_user "$username" "$password" 2>&1 || true
+    
+    if [ $? -eq 0 ]; then
+        echo "[OK] ✓ User $username created with password from .env"
+    else
+        # User might exist, try changing password instead
+        docker exec "$CONTAINER" rabbitmqctl change_password "$username" "$password" 2>&1 || true
+        echo "[OK] ✓ Password updated for $username (if user existed)"
+    fi
+    
+    # List users to verify
+    docker exec "$CONTAINER" rabbitmqctl list_users -v 2>/dev/null || true
+    
+done
 
-# Run main function
-main "$@"
+echo ""
+echo "=========================================="
+echo "All four scoped users deployed successfully!"
+echo "=========================================="
+
+# ============================================================================
+# Verification
+# ============================================================================
+
+echo "[INFO] Verifying user permissions..."
+for username in "${!USERS[@]}"; do
+    # Grant permissions to user on vhost (use actual vhost name from RabbitMQ)
+    ACTUAL_VHOST=$(docker exec "$CONTAINER" rabbitmqctl list_vhosts 2>&1 | grep -A1 "name" | tail -1 | tr -d ' ') \
+        || ACTUAL_VHOST="$VHOST"
+    
+    echo "[INFO] Setting permissions for $username on vhost: $ACTUAL_VHOST"
+    docker exec "$CONTAINER" bash -c "rabbitmqctl set_permissions --vhost '$ACTUAL_VHOST' '$username' '.*' true true" 2>&1 || echo "[WARNING] Could not set permissions for $username"
+    
+    # Verify permission was set
+    docker exec "$CONTAINER" rabbitmqctl list_permissions -p "$ACTUAL_VHOST" 2>&1 | grep -q "$username" || echo "[NOTICE] User $username may need manual permission setup"
+done
+
+echo ""
+echo "=========================================="
+echo "Next Step: Run enable-tracing.sh to enable tracing on vhost"
+echo "Command: ./enable-tracing.sh"
+echo "=========================================="

@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.governance.human_decision_quality import (
+from src.protocols.runtime.governance.human_decision_quality import (
     ApprovalTheaterCategory,
     ApprovalTheaterDetector,
     ApprovalTheaterSignal,
@@ -344,7 +344,7 @@ class TestReviewerCalibrationReceiptIntegration:
 
     def _make_receipt(self):
         """Create a minimal TrustReceipt for testing."""
-        from runtime.decision_artifact.trust_receipt import (
+        from src.protocols.runtime.decision_artifact.trust_receipt import (
             BoundaryState, generate_trust_receipt,
         )
         return generate_trust_receipt(
@@ -363,7 +363,7 @@ class TestReviewerCalibrationReceiptIntegration:
 
     def test_review_occurred_not_calibrated(self):
         """review_occurred=True + calibration None -> reviewer_calibration_status='unknown'."""
-        from runtime.decision_artifact.receipt_posture import (
+        from src.protocols.runtime.decision_artifact.receipt_posture import (
             enrich_receipt_with_calibration,
         )
         enriched = enrich_receipt_with_calibration(
@@ -374,7 +374,7 @@ class TestReviewerCalibrationReceiptIntegration:
         assert enriched.reviewer_calibration_status == "unknown"
 
     def test_stale_reviewer_in_receipt(self):
-        from runtime.decision_artifact.receipt_posture import (
+        from src.protocols.runtime.decision_artifact.receipt_posture import (
             enrich_receipt_with_calibration,
         )
         enriched = enrich_receipt_with_calibration(
@@ -385,7 +385,7 @@ class TestReviewerCalibrationReceiptIntegration:
         assert enriched.reviewer_calibration_status == "stale"
 
     def test_out_of_scope_reviewer_in_receipt(self):
-        from runtime.decision_artifact.receipt_posture import (
+        from src.protocols.runtime.decision_artifact.receipt_posture import (
             enrich_receipt_with_calibration,
         )
         enriched = enrich_receipt_with_calibration(
@@ -396,7 +396,7 @@ class TestReviewerCalibrationReceiptIntegration:
         assert enriched.reviewer_calibration_status == "out_of_scope"
 
     def test_review_calibrated_current_in_receipt(self):
-        from runtime.decision_artifact.receipt_posture import (
+        from src.protocols.runtime.decision_artifact.receipt_posture import (
             enrich_receipt_with_calibration,
         )
         enriched = enrich_receipt_with_calibration(
@@ -408,7 +408,7 @@ class TestReviewerCalibrationReceiptIntegration:
 
     def test_no_review_no_calibration_flag(self):
         """has_review_occurred=False leaves reviewer_calibration_status unchanged."""
-        from runtime.decision_artifact.receipt_posture import (
+        from src.protocols.runtime.decision_artifact.receipt_posture import (
             enrich_receipt_with_calibration,
         )
         enriched = enrich_receipt_with_calibration(

@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -25,7 +25,7 @@ except ImportError:
     ControlViolationWriter = None  # type: ignore
     ControlViolationRecord = None  # type: ignore
 
-from runtime.compliance.canada.ontario.bill_194.schema import OntarioApplicabilityContext
+from src.protocols.runtime.compliance.canada.ontario.bill_194.schema import OntarioApplicabilityContext
 
 PENDING_PROCLAMATION: bool = False
 

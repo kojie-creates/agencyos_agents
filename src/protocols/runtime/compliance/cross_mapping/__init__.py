@@ -12,12 +12,12 @@ Public exports:
   CrossMappingSurface    -- Surface class that builds cross-references from FrameworkCatalog
 """
 
-from runtime.compliance.cross_mapping.schema import (
+from src.protocols.runtime.compliance.cross_mapping.schema import (
     CrossMappingReference,
     CrossMappingQuery,
     CrossMappingResult,
 )
-from runtime.compliance.cross_mapping.surface import CrossMappingSurface
+from src.protocols.runtime.compliance.cross_mapping.surface import CrossMappingSurface
 
 __all__ = [
     "CrossMappingReference",

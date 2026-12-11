@@ -33,7 +33,7 @@ Group B engines (WQ-UNI-448, expansion):
 
 Usage::
 
-    from runtime.compliance.regulatory_surface_factory import build_regulatory_surface
+    from src.protocols.runtime.compliance.regulatory_surface_factory import build_regulatory_surface
 
     surface = build_regulatory_surface(
         event_log,
@@ -49,10 +49,10 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 try:
-    from runtime.compliance.control_violation_writer import ControlViolationWriter
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationWriter
     _WRITER_AVAILABLE = True
 except ImportError:
     _WRITER_AVAILABLE = False
@@ -62,14 +62,14 @@ except ImportError:
 # Group A imports
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.eu_ai_act.art52_transparency import Art52TransparencyEngine
-    from runtime.compliance.eu_ai_act.gpai_governance import GPAIGovernanceEngine
-    from runtime.compliance.eidas.digital_identity import DigitalIdentityEngine
-    from runtime.compliance.eidas.qualified_signatures import QualifiedSignatureEngine
-    from runtime.compliance.ftc.section5_gate import FTCSection5Gate
-    from runtime.compliance.ftc.health_breach_notification import HealthBreachNotificationEngine
-    from runtime.compliance.fda.information_blocking import InformationBlockingEngine
-    from runtime.compliance.fda.samd_validation import SaMDValidationEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art52_transparency import Art52TransparencyEngine
+    from src.protocols.runtime.compliance.eu_ai_act.gpai_governance import GPAIGovernanceEngine
+    from src.protocols.runtime.compliance.eidas.digital_identity import DigitalIdentityEngine
+    from src.protocols.runtime.compliance.eidas.qualified_signatures import QualifiedSignatureEngine
+    from src.protocols.runtime.compliance.ftc.section5_gate import FTCSection5Gate
+    from src.protocols.runtime.compliance.ftc.health_breach_notification import HealthBreachNotificationEngine
+    from src.protocols.runtime.compliance.fda.information_blocking import InformationBlockingEngine
+    from src.protocols.runtime.compliance.fda.samd_validation import SaMDValidationEngine
     _GROUP_A_AVAILABLE = True
 except ImportError as _e:
     _GROUP_A_AVAILABLE = False
@@ -79,21 +79,21 @@ except ImportError as _e:
 # Group B imports
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.lgpd.article_20_workflow import Article20ExplanationEngine
-    from runtime.compliance.lgpd.article_33_cross_border import CrossBorderTransferEngine
-    from runtime.compliance.eu_ai_act.art9_risk_management import ART9RiskManagementEngine
-    from runtime.compliance.eu_ai_act.art14_human_oversight import ART14HumanOversightEngine
-    from runtime.compliance.eu_ai_act.art16_29_conformity_pack_generator import Art1629ConformityPackGenerator
-    from runtime.compliance.eu_ai_act.art72_post_market_monitoring import ART72PostMarketMonitoringEngine
-    from runtime.compliance.eu_ai_act.art55_71_penalties import ART5571PenaltiesEngine
-    from runtime.compliance.eu_ai_act.art42_49_conformity import ART4249ConformityEngine
-    from runtime.compliance.soc2.privacy_cc import PrivacyCCEngine
-    from runtime.compliance.soc2.security_cc import SOC2SecurityCCEngine
-    from runtime.compliance.availability.engine import AvailabilityEngine
-    from runtime.compliance.hipaa_security_rule import SecurityRuleAssessmentEngine, SecurityRuleStore
-    from runtime.compliance.hipaa_disclosure_accounting import HIPAADisclosureAccountingEngine
-    from runtime.compliance.dora._374_third_party import ThirdPartyRiskEngine
-    from runtime.compliance.nis2.supply_chain.engine import NIS2SupplyChainEngine
+    from src.protocols.runtime.compliance.lgpd.article_20_workflow import Article20ExplanationEngine
+    from src.protocols.runtime.compliance.lgpd.article_33_cross_border import CrossBorderTransferEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art9_risk_management import ART9RiskManagementEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art14_human_oversight import ART14HumanOversightEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack_generator import Art1629ConformityPackGenerator
+    from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_monitoring import ART72PostMarketMonitoringEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art55_71_penalties import ART5571PenaltiesEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art42_49_conformity import ART4249ConformityEngine
+    from src.protocols.runtime.compliance.soc2.privacy_cc import PrivacyCCEngine
+    from src.protocols.runtime.compliance.soc2.security_cc import SOC2SecurityCCEngine
+    from src.protocols.runtime.compliance.availability.engine import AvailabilityEngine
+    from src.protocols.runtime.compliance.hipaa_security_rule import SecurityRuleAssessmentEngine, SecurityRuleStore
+    from src.protocols.runtime.compliance.hipaa_disclosure_accounting import HIPAADisclosureAccountingEngine
+    from src.protocols.runtime.compliance.dora._374_third_party import ThirdPartyRiskEngine
+    from src.protocols.runtime.compliance.nis2.supply_chain.engine import NIS2SupplyChainEngine
     _GROUP_B_AVAILABLE = True
 except ImportError as _e:
     _GROUP_B_AVAILABLE = False
@@ -103,11 +103,11 @@ except ImportError as _e:
 # Group C imports
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.brazil.pl_2338_2023 import PL2338EnforcementEngine
-    from runtime.compliance.hipaa_npp import NPPEngine, NPPStore
-    from runtime.compliance.lgpd.breach_notification import LGPDArt48BreachEngine
-    from runtime.compliance.lgpd.dpo_contact import LGPDDPOEngine
-    from runtime.compliance.lgpd.article_18_workflow import LGPDArt18Engine
+    from src.protocols.runtime.compliance.brazil.pl_2338_2023 import PL2338EnforcementEngine
+    from src.protocols.runtime.compliance.hipaa_npp import NPPEngine, NPPStore
+    from src.protocols.runtime.compliance.lgpd.breach_notification import LGPDArt48BreachEngine
+    from src.protocols.runtime.compliance.lgpd.dpo_contact import LGPDDPOEngine
+    from src.protocols.runtime.compliance.lgpd.article_18_workflow import LGPDArt18Engine
     _GROUP_C_AVAILABLE = True
 except ImportError as _e:
     _GROUP_C_AVAILABLE = False
@@ -117,18 +117,18 @@ except ImportError as _e:
 # Group D imports — EU Roadmap (GDPR Art5/13/14/17/20/22/35, AI Act Art12, DORA ×3)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.gdpr.art25.engine import GDPRArt25Engine
-    from runtime.compliance.gdpr.art5.engine import Art5PrinciplesEngine
-    from runtime.compliance.gdpr.art13.engine import GDPRArt13Engine
-    from runtime.compliance.gdpr.art14.engine import GDPRArt14Engine
-    from runtime.compliance.gdpr.art17.engine import Art17Engine
-    from runtime.compliance.gdpr.art20.engine import Art20Engine
-    from runtime.compliance.gdpr.art22.engine import Art22Engine
-    from runtime.compliance.gdpr.art35.engine import DPIAWorkflowEngine
-    from runtime.compliance.eu_ai_act.art12_transparency_engine import Art12TransparencyEngine
-    from runtime.compliance.dora._371_ict_risk import ICTRiskEngine
-    from runtime.compliance.dora._372_incident import DORAIncidentEngine
-    from runtime.compliance.dora._373_resilience import ResilienceTestingEngine
+    from src.protocols.runtime.compliance.gdpr.art25.engine import GDPRArt25Engine
+    from src.protocols.runtime.compliance.gdpr.art5.engine import Art5PrinciplesEngine
+    from src.protocols.runtime.compliance.gdpr.art13.engine import GDPRArt13Engine
+    from src.protocols.runtime.compliance.gdpr.art14.engine import GDPRArt14Engine
+    from src.protocols.runtime.compliance.gdpr.art17.engine import Art17Engine
+    from src.protocols.runtime.compliance.gdpr.art20.engine import Art20Engine
+    from src.protocols.runtime.compliance.gdpr.art22.engine import Art22Engine
+    from src.protocols.runtime.compliance.gdpr.art35.engine import DPIAWorkflowEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art12_transparency_engine import Art12TransparencyEngine
+    from src.protocols.runtime.compliance.dora._371_ict_risk import ICTRiskEngine
+    from src.protocols.runtime.compliance.dora._372_incident import DORAIncidentEngine
+    from src.protocols.runtime.compliance.dora._373_resilience import ResilienceTestingEngine
     _GROUP_D_AVAILABLE = True
 except ImportError as _e:
     _GROUP_D_AVAILABLE = False
@@ -138,10 +138,10 @@ except ImportError as _e:
 # Group E imports — US NIST AI RMF (Govern / Map / Measure / Manage)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.nist.ai_rmf_govern import AIRMFSGovernEngine
-    from runtime.compliance.nist.ai_rmf_map import AIRMFSMapEngine
-    from runtime.compliance.nist.ai_rmf_measure import AIRMFSMeasureEngine
-    from runtime.compliance.nist.ai_rmf_manage import AIRMFSManageEngine
+    from src.protocols.runtime.compliance.nist.ai_rmf_govern import AIRMFSGovernEngine
+    from src.protocols.runtime.compliance.nist.ai_rmf_map import AIRMFSMapEngine
+    from src.protocols.runtime.compliance.nist.ai_rmf_measure import AIRMFSMeasureEngine
+    from src.protocols.runtime.compliance.nist.ai_rmf_manage import AIRMFSManageEngine
     _GROUP_E_AVAILABLE = True
 except ImportError as _e:
     _GROUP_E_AVAILABLE = False
@@ -155,10 +155,10 @@ except ImportError as _e:
 _AIDA_ACTIVE: bool = False
 
 try:
-    from runtime.compliance.canada.pipeda.consent_framework import PIPEDAConsentFramework
+    from src.protocols.runtime.compliance.canada.pipeda.consent_framework import PIPEDAConsentFramework
     if _AIDA_ACTIVE:
-        from runtime.compliance.canada.aida.accuracy_obligation import AIDAAccuracyObligationEngine
-        from runtime.compliance.canada.aida.transparency_obligations import AIDATransparencyObligationsEngine
+        from src.protocols.runtime.compliance.canada.aida.accuracy_obligation import AIDAAccuracyObligationEngine
+        from src.protocols.runtime.compliance.canada.aida.transparency_obligations import AIDATransparencyObligationsEngine
     _GROUP_F_AVAILABLE = True
 except ImportError as _e:
     _GROUP_F_AVAILABLE = False
@@ -169,8 +169,8 @@ except ImportError as _e:
 # (WQ-UNI-452)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.onc_hti1_dsi_transparency import ONCHTI1TransparencyEngine
-    from runtime.compliance.onc.information_blocking import ONCInformationBlockingEngine
+    from src.protocols.runtime.compliance.onc_hti1_dsi_transparency import ONCHTI1TransparencyEngine
+    from src.protocols.runtime.compliance.onc.information_blocking import ONCInformationBlockingEngine
     _GROUP_G_AVAILABLE = True
 except ImportError as _e:
     _GROUP_G_AVAILABLE = False
@@ -180,7 +180,7 @@ except ImportError as _e:
 # Group H imports — GDPR Art 32 Security of Processing (WQ-UNI-449)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.gdpr.art32.engine import Art32SecurityOfProcessingEngine
+    from src.protocols.runtime.compliance.gdpr.art32.engine import Art32SecurityOfProcessingEngine
     _GROUP_H_AVAILABLE = True
 except ImportError as _e:
     _GROUP_H_AVAILABLE = False
@@ -190,8 +190,8 @@ except ImportError as _e:
 # Group I imports — SOC 2 Confidentiality CC (C1 + C2) (WQ-UNI-451)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.soc2.confidentiality_c1 import ConfidentialityC1Engine
-    from runtime.compliance.soc2.confidentiality_cc import ConfidentialityCC
+    from src.protocols.runtime.compliance.soc2.confidentiality_c1 import ConfidentialityC1Engine
+    from src.protocols.runtime.compliance.soc2.confidentiality_cc import ConfidentialityCC
     _GROUP_I_AVAILABLE = True
 except ImportError as _e:
     _GROUP_I_AVAILABLE = False
@@ -201,7 +201,7 @@ except ImportError as _e:
 # Group J imports — SOC 2 Processing Integrity PI1 (WQ-UNI-2969)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.soc2.processing_integrity_pi1 import SOC2ProcessingIntegrityEngine
+    from src.protocols.runtime.compliance.soc2.processing_integrity_pi1 import SOC2ProcessingIntegrityEngine
     _GROUP_J_AVAILABLE = True
 except ImportError as _e:
     _GROUP_J_AVAILABLE = False
@@ -211,7 +211,7 @@ except ImportError as _e:
 # Group K imports — SOC 3 Public Report Surface (WQ-UNI-2970)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.frameworks.soc3.soc3_report_generator import SOC3ReportGenerator
+    from src.protocols.runtime.compliance.frameworks.soc3.soc3_report_generator import SOC3ReportGenerator
     _GROUP_K_AVAILABLE = True
 except ImportError as _e:
     _GROUP_K_AVAILABLE = False
@@ -222,9 +222,9 @@ except ImportError as _e:
 # Group L imports — Brazil orphans
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.brazil.engine import BrazilRiskClassificationEngine
-    from runtime.compliance.brazil.aia_engine import AIAEngine
-    from runtime.compliance.brazil.anpd_package_generator import ANPDPackageGenerator
+    from src.protocols.runtime.compliance.brazil.engine import BrazilRiskClassificationEngine
+    from src.protocols.runtime.compliance.brazil.aia_engine import AIAEngine
+    from src.protocols.runtime.compliance.brazil.anpd_package_generator import ANPDPackageGenerator
     _GROUP_L_AVAILABLE = True
 except ImportError as _e:
     _GROUP_L_AVAILABLE = False
@@ -234,12 +234,12 @@ except ImportError as _e:
 # Group M imports — EU AI Act orphans (Art6-8/10/11/13/15, Annex III)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.eu_ai_act.art6_8_classification_rules import HighRiskClassifierEngine
-    from runtime.compliance.eu_ai_act.art10_data_governance import ART10DataGovernanceEngine
-    from runtime.compliance.eu_ai_act.art11_technical_documentation import ART11TechnicalDocEngine
-    from runtime.compliance.eu_ai_act.art13_transparency import ART13TransparencyEngine
-    from runtime.compliance.eu_ai_act.art15_accuracy_robustness import ART15Engine
-    from runtime.compliance.eu_ai_act.annex_iii import AnnexIIIClassificationEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art6_8_classification_rules import HighRiskClassifierEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art10_data_governance import ART10DataGovernanceEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art11_technical_documentation import ART11TechnicalDocEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art13_transparency import ART13TransparencyEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art15_accuracy_robustness import ART15Engine
+    from src.protocols.runtime.compliance.eu_ai_act.annex_iii import AnnexIIIClassificationEngine
     _GROUP_M_AVAILABLE = True
 except ImportError as _e:
     _GROUP_M_AVAILABLE = False
@@ -249,9 +249,9 @@ except ImportError as _e:
 # Group N imports — NIS2 board liability + 42 CFR Part 2
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.incident_reporting.engine import NIS2IncidentReportingEngine
-    from runtime.compliance.nis2.board_liability._410_umbrella import BoardLiabilityCoordinator
-    from runtime.compliance.cfr_part2_redisclosure import CFRPart2NoticeGenerator
+    from src.protocols.runtime.compliance.incident_reporting.engine import NIS2IncidentReportingEngine
+    from src.protocols.runtime.compliance.nis2.board_liability._410_umbrella import BoardLiabilityCoordinator
+    from src.protocols.runtime.compliance.cfr_part2_redisclosure import CFRPart2NoticeGenerator
     _GROUP_N_AVAILABLE = True
 except ImportError as _e:
     _GROUP_N_AVAILABLE = False
@@ -261,12 +261,12 @@ except ImportError as _e:
 # Group O imports — Ontario Bill 194 (all 6 wirable modules)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.canada.ontario.bill_194.pia_fippa import FIPPAPrivacyImpactAssessment
-    from runtime.compliance.canada.ontario.bill_194.cybersecurity_program import OntarioCybersecurityProgram
-    from runtime.compliance.canada.ontario.bill_194.breach_notification_ipc import IPCBreachNotification
-    from runtime.compliance.canada.ontario.bill_194.ai_accountability_disclosure import OntarioAIAccountabilityDisclosure
-    from runtime.compliance.canada.ontario.bill_194.commissioner_oversight import IPCOversightSurface
-    from runtime.compliance.canada.ontario.bill_194.childrens_data_governance import ChildrensDataGovernanceEngine
+    from src.protocols.runtime.compliance.canada.ontario.bill_194.pia_fippa import FIPPAPrivacyImpactAssessment
+    from src.protocols.runtime.compliance.canada.ontario.bill_194.cybersecurity_program import OntarioCybersecurityProgram
+    from src.protocols.runtime.compliance.canada.ontario.bill_194.breach_notification_ipc import IPCBreachNotification
+    from src.protocols.runtime.compliance.canada.ontario.bill_194.ai_accountability_disclosure import OntarioAIAccountabilityDisclosure
+    from src.protocols.runtime.compliance.canada.ontario.bill_194.commissioner_oversight import IPCOversightSurface
+    from src.protocols.runtime.compliance.canada.ontario.bill_194.childrens_data_governance import ChildrensDataGovernanceEngine
     _GROUP_O_AVAILABLE = True
 except ImportError as _e:
     _GROUP_O_AVAILABLE = False
@@ -276,7 +276,7 @@ except ImportError as _e:
 # Group P imports — NIS2 Art 21 Risk Management
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.nis2.risk_management.engine import NIS2RiskManagementEngine
+    from src.protocols.runtime.compliance.nis2.risk_management.engine import NIS2RiskManagementEngine
     _GROUP_P_AVAILABLE = True
 except ImportError as _e:
     _GROUP_P_AVAILABLE = False
@@ -287,9 +287,9 @@ except ImportError as _e:
 # Group Q imports — UK DUAA Section 80 ADM (WQ-UNI-454)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.uk.duaa.engine import DUAAEngine
-    from runtime.compliance.uk.duaa.dpa2018_part3 import DPA2018Part3Engine
-    from runtime.compliance.uk.duaa.dpa2018_part4 import DPA2018Part4Engine
+    from src.protocols.runtime.compliance.uk.duaa.engine import DUAAEngine
+    from src.protocols.runtime.compliance.uk.duaa.dpa2018_part3 import DPA2018Part3Engine
+    from src.protocols.runtime.compliance.uk.duaa.dpa2018_part4 import DPA2018Part4Engine
     _GROUP_Q_AVAILABLE = True
 except ImportError as _e:
     _GROUP_Q_AVAILABLE = False
@@ -299,7 +299,7 @@ except ImportError as _e:
 # Group R imports — Singapore (PDPA, MAS AI Governance, AI Verify) (WQ-UNI-3068)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.singapore import (
+    from src.protocols.runtime.compliance.singapore import (
         configure_pdpa_control_writer,
         configure_mas_control_writer,
         configure_ai_verify_control_writer,
@@ -315,7 +315,7 @@ except ImportError as _e:
 # Group S imports — Australia (Privacy Act 1988: APP + NDB) (WQ-UNI-3066)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.australia import (
+    from src.protocols.runtime.compliance.australia import (
         configure_app_control_writer,
         configure_ndb_control_writer,
         query_australia_regulatory_surface,
@@ -330,7 +330,7 @@ except ImportError as _e:
 # Group V imports — New Zealand (Privacy Act 2020: IPPs 1-13) (WQ-UNI-3079)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.new_zealand import (
+    from src.protocols.runtime.compliance.new_zealand import (
         configure_ipps_control_writer,
         query_new_zealand_regulatory_surface,
         get_applicable_nz_frameworks,
@@ -344,7 +344,7 @@ except ImportError as _e:
 # Group T imports — ISO 27001 cross-reference mapper (WQ-UNI-3081)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.iso_27001 import ISO27001Mapper
+    from src.protocols.runtime.compliance.iso_27001 import ISO27001Mapper
     _ISO27001_MAPPER_AVAILABLE = True
 except ImportError as _e:
     _ISO27001_MAPPER_AVAILABLE = False
@@ -354,7 +354,7 @@ except ImportError as _e:
 # Group AA imports — ISO 42001 scoped AI management system engine
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.iso_42001 import ISO42001Engine
+    from src.protocols.runtime.compliance.iso_42001 import ISO42001Engine
     _ISO42001_AVAILABLE = True
 except ImportError as _e:
     _ISO42001_AVAILABLE = False
@@ -364,7 +364,7 @@ except ImportError as _e:
 # Group U imports — PCI DSS v4.0 Cross-Reference Framework (WQ-UNI-3082)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.pci_dss import PCIDSSEngine
+    from src.protocols.runtime.compliance.pci_dss import PCIDSSEngine
     _GROUP_U_AVAILABLE = True
 except ImportError as _e:
     _GROUP_U_AVAILABLE = False
@@ -375,10 +375,10 @@ except ImportError as _e:
 # (WQ-UNI-468)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.eu_ai_act.art5_prohibited_practices import Art5ProhibitedPracticesEngine
-    from runtime.compliance.eu_ai_act.art10_data_quality import ART10DataQualityEngine
-    from runtime.compliance.eu_ai_act.art9_data_governance import ART9DataGovernanceEngine
-    from runtime.compliance.eu_ai_act.art9_registration_engine import Art9RegistrationEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art5_prohibited_practices import Art5ProhibitedPracticesEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art10_data_quality import ART10DataQualityEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art9_data_governance import ART9DataGovernanceEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art9_registration_engine import Art9RegistrationEngine
     _GROUP_W_AVAILABLE = True
 except ImportError as _e:
     _GROUP_W_AVAILABLE = False
@@ -388,7 +388,7 @@ except ImportError as _e:
 # Group Y imports — CCPA (WQ-UNI-3084)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.ccpa import (
+    from src.protocols.runtime.compliance.ccpa import (
         configure_ccpa_control_writer,
         query_ccpa_regulatory_surface,
         get_applicable_ccpa_frameworks,
@@ -402,14 +402,14 @@ except ImportError as _e:
 # Group Z imports — UK framework bundle (WQ-UNI-470)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.uk.uk_regulatory_surface import (
+    from src.protocols.runtime.compliance.uk.uk_regulatory_surface import (
         query_uk_regulatory_surface,
         get_applicable_frameworks as get_applicable_uk_frameworks,
     )
-    from runtime.compliance.uk.aisi_module import configure_aisi_control_writer
-    from runtime.compliance.uk.fca_module import configure_fca_control_writer
-    from runtime.compliance.uk.pra_module import configure_pra_control_writer
-    from runtime.compliance.uk.uk_gdpr_module import configure_uk_gdpr_control_writer
+    from src.protocols.runtime.compliance.uk.aisi_module import configure_aisi_control_writer
+    from src.protocols.runtime.compliance.uk.fca_module import configure_fca_control_writer
+    from src.protocols.runtime.compliance.uk.pra_module import configure_pra_control_writer
+    from src.protocols.runtime.compliance.uk.uk_gdpr_module import configure_uk_gdpr_control_writer
     _UK_SURFACE_AVAILABLE = True
 except ImportError as _e:
     _UK_SURFACE_AVAILABLE = False
@@ -420,7 +420,7 @@ except ImportError as _e:
 # Group X imports -- FedRAMP cross-reference module (WQ-UNI-3083)
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.fedramp.engine import FedRAMPAssessmentEngine
+    from src.protocols.runtime.compliance.fedramp.engine import FedRAMPAssessmentEngine
     _FEDRAMP_AVAILABLE = True
 except ImportError as _e:
     _FEDRAMP_AVAILABLE = False

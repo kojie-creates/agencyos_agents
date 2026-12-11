@@ -10,7 +10,7 @@ from __future__ import annotations
 import pytest
 from datetime import datetime, timezone, timedelta
 
-from runtime.compliance.uk.schema import (
+from src.protocols.runtime.compliance.uk.schema import (
     UKRegulatoryFramework,
     UK_REGULATORY_FAILURE_TYPES,
     FCAAIRegistrationRecord,
@@ -59,7 +59,7 @@ class TestModulePublicAPI:
 
     def test_fca_module_exports(self):
         """FCA module exports expected functions."""
-        from runtime.compliance.uk import (
+        from src.protocols.runtime.compliance.uk import (
             register_fca_ai_system,
             assess_consumer_duty,
             get_fca_registration,
@@ -72,7 +72,7 @@ class TestModulePublicAPI:
 
     def test_pra_module_exports(self):
         """PRA module exports expected functions."""
-        from runtime.compliance.uk import (
+        from src.protocols.runtime.compliance.uk import (
             update_model_inventory,
             record_model_validation,
             get_model_inventory_entry,
@@ -87,7 +87,7 @@ class TestModulePublicAPI:
 
     def test_uk_gdpr_module_exports(self):
         """UK GDPR module exports expected functions."""
-        from runtime.compliance.uk import (
+        from src.protocols.runtime.compliance.uk import (
             document_divergence,
             lodge_ico_complaint,
             record_ico_response,
@@ -106,7 +106,7 @@ class TestModulePublicAPI:
 
     def test_aisi_module_exports(self):
         """AISI module exports expected functions."""
-        from runtime.compliance.uk import (
+        from src.protocols.runtime.compliance.uk import (
             record_aisi_alignment,
             get_alignment_record,
         )
@@ -115,7 +115,7 @@ class TestModulePublicAPI:
 
     def test_uk_regulatory_surface_exports(self):
         """UK regulatory surface exports expected functions."""
-        from runtime.compliance.uk import (
+        from src.protocols.runtime.compliance.uk import (
             query_uk_regulatory_surface,
             get_applicable_frameworks,
         )
@@ -128,7 +128,7 @@ class TestModuleExceptionExports:
 
     def test_fca_exceptions(self):
         """FCA module exceptions are exported."""
-        from runtime.compliance.uk import (
+        from src.protocols.runtime.compliance.uk import (
             FCAComplianceError,
             FCARegistrationMissing,
             FCAConsumerDutyBreach,
@@ -138,7 +138,7 @@ class TestModuleExceptionExports:
 
     def test_pra_exceptions(self):
         """PRA module exceptions are exported."""
-        from runtime.compliance.uk import (
+        from src.protocols.runtime.compliance.uk import (
             PRAComplianceError,
             PRAModelInventoryIncomplete,
             PRAModelValidationExpired,
@@ -148,7 +148,7 @@ class TestModuleExceptionExports:
 
     def test_uk_gdpr_exceptions(self):
         """UK GDPR module exceptions are exported."""
-        from runtime.compliance.uk import (
+        from src.protocols.runtime.compliance.uk import (
             UKGDPRComplianceError,
             UKGDPRDivergenceUndocumented,
             ICOComplaintUnaddressed,
@@ -160,7 +160,7 @@ class TestModuleExceptionExports:
 
     def test_aisi_exceptions(self):
         """AISI module exceptions are exported."""
-        from runtime.compliance.uk import (
+        from src.protocols.runtime.compliance.uk import (
             AISIComplianceError,
             AISIAlignmentMissing,
         )
@@ -172,7 +172,7 @@ class TestEndToEndWorkflows:
 
     def test_fca_financial_services_workflow(self):
         """Complete FCA workflow for financial services AI system."""
-        from runtime.compliance.uk import (
+        from src.protocols.runtime.compliance.uk import (
             register_fca_ai_system,
             assess_consumer_duty,
             get_fca_registration,
@@ -211,7 +211,7 @@ class TestEndToEndWorkflows:
 
     def test_pra_model_risk_workflow(self):
         """Complete PRA SS1/23 model risk workflow."""
-        from runtime.compliance.uk import (
+        from src.protocols.runtime.compliance.uk import (
             update_model_inventory,
             record_model_validation,
             get_model_inventory_entry,
@@ -257,7 +257,7 @@ class TestEndToEndWorkflows:
 
     def test_uk_gdpr_compliance_workflow(self):
         """Complete UK GDPR compliance workflow."""
-        from runtime.compliance.uk import (
+        from src.protocols.runtime.compliance.uk import (
             document_divergence,
             lodge_ico_complaint,
             record_ico_response,
@@ -302,7 +302,7 @@ class TestEndToEndWorkflows:
 
     def test_uk_regulatory_surface_integration(self):
         """Integrated query across all UK regulatory modules."""
-        from runtime.compliance.uk import (
+        from src.protocols.runtime.compliance.uk import (
             register_fca_ai_system,
             assess_consumer_duty,
             document_divergence,
@@ -374,7 +374,7 @@ class TestImmutableEventLogEventTypes:
 
     def test_uk_event_types_in_enum(self):
         """UK event types are registered in EventType enum."""
-        from runtime.state.immutable_event_log import EventType
+        from src.protocols.runtime.state.immutable_event_log import EventType
 
         assert hasattr(EventType, "uk_fca_ai_registration_recorded")
         assert hasattr(EventType, "uk_fca_consumer_duty_assessed")
@@ -388,7 +388,7 @@ class TestImmutableEventLogEventTypes:
 
     def test_uk_event_types_have_correct_values(self):
         """UK event types have correct string values."""
-        from runtime.state.immutable_event_log import EventType
+        from src.protocols.runtime.state.immutable_event_log import EventType
 
         assert EventType.uk_fca_ai_registration_recorded.value == "uk_fca_ai_registration_recorded"
         assert EventType.uk_fca_consumer_duty_assessed.value == "uk_fca_consumer_duty_assessed"
@@ -402,7 +402,7 @@ class TestImmutableEventLogEventTypes:
 
     def test_uk_event_types_category_is_action(self):
         """UK event types are categorized as 'action'."""
-        from runtime.state.immutable_event_log import EventType
+        from src.protocols.runtime.state.immutable_event_log import EventType
 
         assert EventType.category("uk_fca_ai_registration_recorded") == "action"
         assert EventType.category("uk_fca_consumer_duty_assessed") == "action"

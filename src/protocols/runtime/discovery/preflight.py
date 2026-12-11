@@ -135,7 +135,7 @@ def _probe_local_process() -> ProbeResult:
     """Check HostProcessScanner can observe at least one process."""
     now = _now()
     try:
-        from runtime.discovery.scanners.host_process import HostProcessScanner
+        from src.protocols.runtime.discovery.scanners.host_process import HostProcessScanner
         scanner = HostProcessScanner()
         agents = scanner.scan("preflight")
         if agents:

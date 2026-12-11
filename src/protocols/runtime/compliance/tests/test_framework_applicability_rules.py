@@ -14,7 +14,7 @@ Covers all eight admissibility criteria:
 
 import pytest
 
-from runtime.compliance.framework_applicability_rules import (
+from src.protocols.runtime.compliance.framework_applicability_rules import (
     ApplicabilityCondition,
     ApplicabilityEvaluationError,
     ApplicabilityResult,

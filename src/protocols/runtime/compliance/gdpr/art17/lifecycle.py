@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone, timedelta
 from typing import Dict, Optional
 
-from runtime.compliance.gdpr.art17.schema import (
+from src.protocols.runtime.compliance.gdpr.art17.schema import (
     ErasurePhase,
     ErasureRequestTrigger,
     ErasureRequest,

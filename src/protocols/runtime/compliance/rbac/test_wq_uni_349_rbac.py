@@ -41,26 +41,26 @@ def reset_resolver_singleton():
 
 class TestRuntimeAction:
     def test_all_four_intake_actions_exist(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         assert RuntimeAction.SUBMIT_FIELD_VALUE.value == "submit_field_value"
         assert RuntimeAction.BIND_EVIDENCE.value == "bind_evidence"
         assert RuntimeAction.FINALIZE_SUBMISSION.value == "finalize_submission"
         assert RuntimeAction.RUN_EVALUATION.value == "run_evaluation"
 
     def test_usage_actions_exist(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         assert RuntimeAction.READ_USAGE_METRICS.value == "read_usage_metrics"
         assert RuntimeAction.READ_USAGE_TRENDS.value == "read_usage_trends"
         assert RuntimeAction.READ_USAGE_TIER.value == "read_usage_tier"
 
     def test_is_str_enum(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         assert isinstance(RuntimeAction.SUBMIT_FIELD_VALUE, str)
 
 
 class TestActorContext:
     def test_create_returns_actor_context(self):
-        from runtime.compliance.rbac.models import ActorContext, RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import ActorContext, RuntimeAction
         ctx = ActorContext.create(
             actor="engineering",
             session_id="sess-1",
@@ -72,7 +72,7 @@ class TestActorContext:
         assert ctx.temporal_context  # non-empty string
 
     def test_temporal_context_is_iso8601(self):
-        from runtime.compliance.rbac.models import ActorContext, RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import ActorContext, RuntimeAction
         ctx = ActorContext.create(
             actor="engineering",
             session_id="sess-2",
@@ -82,13 +82,13 @@ class TestActorContext:
         datetime.fromisoformat(ctx.temporal_context)
 
     def test_frozen_dataclass(self):
-        from runtime.compliance.rbac.models import ActorContext, RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import ActorContext, RuntimeAction
         ctx = ActorContext.create("engineering", "sess-3", RuntimeAction.RUN_EVALUATION)
         with pytest.raises((AttributeError, TypeError)):
             ctx.actor = "other"  # type: ignore[misc]
 
     def test_direct_construction(self):
-        from runtime.compliance.rbac.models import ActorContext, RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import ActorContext, RuntimeAction
         ctx = ActorContext(
             actor="architect",
             session_id="s",
@@ -104,7 +104,7 @@ class TestActorContext:
 
 class TestInvalidRoleError:
     def test_is_exception(self):
-        from runtime.compliance.rbac.resolver import InvalidRoleError
+        from src.protocols.runtime.compliance.rbac.resolver import InvalidRoleError
         e = InvalidRoleError("bad role")
         assert isinstance(e, Exception)
         assert str(e) == "bad role"
@@ -112,7 +112,7 @@ class TestInvalidRoleError:
 
 class TestLoadRoleNamesFromCanonical:
     def test_loads_known_roles(self):
-        from runtime.compliance.rbac.resolver import _load_role_names_from_canonical
+        from src.protocols.runtime.compliance.rbac.resolver import _load_role_names_from_canonical
         _resolver_module._cached_role_names = None
         roles = _load_role_names_from_canonical()
         assert "engineering" in roles
@@ -120,14 +120,14 @@ class TestLoadRoleNamesFromCanonical:
         assert "qa-tester" in roles
 
     def test_cache_is_used_on_second_call(self):
-        from runtime.compliance.rbac.resolver import _load_role_names_from_canonical
+        from src.protocols.runtime.compliance.rbac.resolver import _load_role_names_from_canonical
         _resolver_module._cached_role_names = None
         r1 = _load_role_names_from_canonical()
         r2 = _load_role_names_from_canonical()
         assert r1 is r2  # same object from cache
 
     def test_missing_file_raises_runtime_error(self):
-        from runtime.compliance.rbac.resolver import _load_role_names_from_canonical
+        from src.protocols.runtime.compliance.rbac.resolver import _load_role_names_from_canonical
         _resolver_module._cached_role_names = None
         from pathlib import Path
         with patch.object(Path, "exists", return_value=False):
@@ -193,47 +193,47 @@ class TestRuntimeActionPermissions:
     def _make(self):
         _resolver_module.SharedCanonicalRoleResolver._instance = None
         _resolver_module._cached_role_names = None
-        from runtime.compliance.rbac.resolver import SharedCanonicalRoleResolver
-        from runtime.compliance.rbac.permissions import RuntimeActionPermissions
+        from src.protocols.runtime.compliance.rbac.resolver import SharedCanonicalRoleResolver
+        from src.protocols.runtime.compliance.rbac.permissions import RuntimeActionPermissions
         return RuntimeActionPermissions(SharedCanonicalRoleResolver())
 
     def test_engineering_can_submit(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         p = self._make()
         assert p.can_perform("engineering", RuntimeAction.SUBMIT_FIELD_VALUE) is True
 
     def test_architect_can_finalize(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         p = self._make()
         assert p.can_perform("architect", RuntimeAction.FINALIZE_SUBMISSION) is True
 
     def test_qa_tester_cannot_finalize(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         p = self._make()
         assert p.can_perform("qa-tester", RuntimeAction.FINALIZE_SUBMISSION) is False
 
     def test_qa_tester_can_submit(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         p = self._make()
         assert p.can_perform("qa-tester", RuntimeAction.SUBMIT_FIELD_VALUE) is True
 
     def test_qa_tester_can_bind_evidence(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         p = self._make()
         assert p.can_perform("qa-tester", RuntimeAction.BIND_EVIDENCE) is True
 
     def test_qa_tester_cannot_run_evaluation(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         p = self._make()
         assert p.can_perform("qa-tester", RuntimeAction.RUN_EVALUATION) is False
 
     def test_invalid_role_returns_false(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         p = self._make()
         assert p.can_perform("ghost-role-xyz", RuntimeAction.SUBMIT_FIELD_VALUE) is False
 
     def test_get_allowed_roles_submit(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         p = self._make()
         roles = p.get_allowed_roles(RuntimeAction.SUBMIT_FIELD_VALUE)
         assert "engineering" in roles
@@ -241,11 +241,11 @@ class TestRuntimeActionPermissions:
         assert "qa-tester" in roles
 
     def test_get_allowed_roles_unknown_action_returns_empty(self):
-        from runtime.compliance.rbac.models import RuntimeAction
-        from runtime.compliance.rbac.permissions import RuntimeActionPermissions
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.permissions import RuntimeActionPermissions
         _resolver_module.SharedCanonicalRoleResolver._instance = None
         _resolver_module._cached_role_names = None
-        from runtime.compliance.rbac.resolver import SharedCanonicalRoleResolver
+        from src.protocols.runtime.compliance.rbac.resolver import SharedCanonicalRoleResolver
         p = RuntimeActionPermissions(SharedCanonicalRoleResolver())
         # Use a mock action not in the matrix
         fake_action = MagicMock(spec=RuntimeAction)
@@ -253,17 +253,17 @@ class TestRuntimeActionPermissions:
         assert result == frozenset()
 
     def test_product_steward_can_read_metrics(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         p = self._make()
         assert p.can_perform("product_steward", RuntimeAction.READ_USAGE_METRICS) is True
 
     def test_engineering_can_read_trends(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         p = self._make()
         assert p.can_perform("engineering", RuntimeAction.READ_USAGE_TRENDS) is True
 
     def test_engineering_can_read_tier(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         p = self._make()
         assert p.can_perform("engineering", RuntimeAction.READ_USAGE_TIER) is True
 
@@ -274,16 +274,16 @@ class TestRuntimeActionPermissions:
 
 class TestRBACPermissionDenied:
     def test_attributes(self):
-        from runtime.compliance.rbac.enforcer import RBACPermissionDenied
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.enforcer import RBACPermissionDenied
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         e = RBACPermissionDenied(actor="qa-tester", action=RuntimeAction.FINALIZE_SUBMISSION)
         assert e.actor == "qa-tester"
         assert e.action == RuntimeAction.FINALIZE_SUBMISSION
         assert "qa-tester" in str(e)
 
     def test_custom_message(self):
-        from runtime.compliance.rbac.enforcer import RBACPermissionDenied
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.enforcer import RBACPermissionDenied
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         e = RBACPermissionDenied(
             actor="qa-tester",
             action=RuntimeAction.RUN_EVALUATION,
@@ -292,8 +292,8 @@ class TestRBACPermissionDenied:
         assert str(e) == "custom error"
 
     def test_is_exception(self):
-        from runtime.compliance.rbac.enforcer import RBACPermissionDenied
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.enforcer import RBACPermissionDenied
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         e = RBACPermissionDenied("qa-tester", RuntimeAction.FINALIZE_SUBMISSION)
         assert isinstance(e, Exception)
 
@@ -302,7 +302,7 @@ def _fresh_enforcer():
     """Build a fresh RBACEnforcer with a fresh resolver."""
     _resolver_module.SharedCanonicalRoleResolver._instance = None
     _resolver_module._cached_role_names = None
-    from runtime.compliance.rbac.enforcer import RBACEnforcer
+    from src.protocols.runtime.compliance.rbac.enforcer import RBACEnforcer
     return RBACEnforcer()
 
 
@@ -314,16 +314,16 @@ class TestRBACEnforcer:
     def test_explicit_injection(self):
         _resolver_module.SharedCanonicalRoleResolver._instance = None
         _resolver_module._cached_role_names = None
-        from runtime.compliance.rbac.resolver import SharedCanonicalRoleResolver
-        from runtime.compliance.rbac.permissions import RuntimeActionPermissions
-        from runtime.compliance.rbac.enforcer import RBACEnforcer
+        from src.protocols.runtime.compliance.rbac.resolver import SharedCanonicalRoleResolver
+        from src.protocols.runtime.compliance.rbac.permissions import RuntimeActionPermissions
+        from src.protocols.runtime.compliance.rbac.enforcer import RBACEnforcer
         r = SharedCanonicalRoleResolver()
         p = RuntimeActionPermissions(r)
         e = RBACEnforcer(resolver=r, permissions=p)
         assert e is not None
 
     def test_check_allowed(self):
-        from runtime.compliance.rbac.models import RuntimeAction, ActorContext
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction, ActorContext
         enforcer = _fresh_enforcer()
         ctx = enforcer.check("engineering", RuntimeAction.SUBMIT_FIELD_VALUE, "sess-x")
         assert isinstance(ctx, ActorContext)
@@ -332,16 +332,16 @@ class TestRBACEnforcer:
         assert ctx.action == RuntimeAction.SUBMIT_FIELD_VALUE
 
     def test_check_denied_raises_permission_denied(self):
-        from runtime.compliance.rbac.models import RuntimeAction
-        from runtime.compliance.rbac.enforcer import RBACPermissionDenied
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.enforcer import RBACPermissionDenied
         enforcer = _fresh_enforcer()
         with pytest.raises(RBACPermissionDenied) as exc_info:
             enforcer.check("qa-tester", RuntimeAction.FINALIZE_SUBMISSION, "sess-y")
         assert exc_info.value.actor == "qa-tester"
 
     def test_check_invalid_role_raises_invalid_role_error(self):
-        from runtime.compliance.rbac.models import RuntimeAction
-        from runtime.compliance.rbac.resolver import InvalidRoleError
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.resolver import InvalidRoleError
         enforcer = _fresh_enforcer()
         with pytest.raises(InvalidRoleError):
             enforcer.check("ghost-role-xyz", RuntimeAction.SUBMIT_FIELD_VALUE, "s")
@@ -350,44 +350,44 @@ class TestRBACEnforcer:
 
     def test_submit_field_value_integration(self):
         """engineering can submit_field_value — first EVF integration point."""
-        from runtime.compliance.rbac.models import RuntimeAction, ActorContext
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction, ActorContext
         enforcer = _fresh_enforcer()
         ctx = enforcer.check("engineering", RuntimeAction.SUBMIT_FIELD_VALUE, "s1")
         assert ctx.action == RuntimeAction.SUBMIT_FIELD_VALUE
 
     def test_bind_evidence_integration(self):
         """engineering can bind_evidence — second EVF integration point."""
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         enforcer = _fresh_enforcer()
         ctx = enforcer.check("engineering", RuntimeAction.BIND_EVIDENCE, "s2")
         assert ctx.action == RuntimeAction.BIND_EVIDENCE
 
     def test_finalize_submission_integration(self):
         """architect can finalize_submission — third EVF integration point."""
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         enforcer = _fresh_enforcer()
         ctx = enforcer.check("architect", RuntimeAction.FINALIZE_SUBMISSION, "s3")
         assert ctx.action == RuntimeAction.FINALIZE_SUBMISSION
 
     def test_run_evaluation_integration(self):
         """engineering can run_evaluation — fourth EVF integration point."""
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         enforcer = _fresh_enforcer()
         ctx = enforcer.check("engineering", RuntimeAction.RUN_EVALUATION, "s4")
         assert ctx.action == RuntimeAction.RUN_EVALUATION
 
     def test_qa_tester_denied_finalize_submission(self):
         """qa-tester cannot finalize — correct denial at EVF boundary."""
-        from runtime.compliance.rbac.models import RuntimeAction
-        from runtime.compliance.rbac.enforcer import RBACPermissionDenied
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.enforcer import RBACPermissionDenied
         enforcer = _fresh_enforcer()
         with pytest.raises(RBACPermissionDenied):
             enforcer.check("qa-tester", RuntimeAction.FINALIZE_SUBMISSION, "s5")
 
     def test_qa_tester_denied_run_evaluation(self):
         """qa-tester cannot run_evaluation — correct denial at EVF boundary."""
-        from runtime.compliance.rbac.models import RuntimeAction
-        from runtime.compliance.rbac.enforcer import RBACPermissionDenied
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.enforcer import RBACPermissionDenied
         enforcer = _fresh_enforcer()
         with pytest.raises(RBACPermissionDenied):
             enforcer.check("qa-tester", RuntimeAction.RUN_EVALUATION, "s6")
@@ -395,7 +395,7 @@ class TestRBACEnforcer:
     # --- decorate_method ---
 
     def test_decorate_method_success_via_kwargs(self):
-        from runtime.compliance.rbac.models import RuntimeAction, ActorContext
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction, ActorContext
         enforcer = _fresh_enforcer()
 
         @enforcer.decorate_method(RuntimeAction.SUBMIT_FIELD_VALUE)
@@ -409,8 +409,8 @@ class TestRBACEnforcer:
         assert ctx.action == RuntimeAction.SUBMIT_FIELD_VALUE
 
     def test_decorate_method_denied(self):
-        from runtime.compliance.rbac.models import RuntimeAction
-        from runtime.compliance.rbac.enforcer import RBACPermissionDenied
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.enforcer import RBACPermissionDenied
         enforcer = _fresh_enforcer()
 
         @enforcer.decorate_method(RuntimeAction.FINALIZE_SUBMISSION)
@@ -421,7 +421,7 @@ class TestRBACEnforcer:
             finalize(session_id="s", actor="qa-tester")
 
     def test_decorate_method_missing_actor_raises_type_error(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         enforcer = _fresh_enforcer()
 
         @enforcer.decorate_method(RuntimeAction.SUBMIT_FIELD_VALUE)
@@ -433,7 +433,7 @@ class TestRBACEnforcer:
 
     def test_decorate_method_actor_from_positional(self):
         """Actor passed as keyword arg alongside positional session_id."""
-        from runtime.compliance.rbac.models import RuntimeAction, ActorContext
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction, ActorContext
         enforcer = _fresh_enforcer()
 
         @enforcer.decorate_method(RuntimeAction.BIND_EVIDENCE)
@@ -445,7 +445,7 @@ class TestRBACEnforcer:
         assert isinstance(ctx, ActorContext)
 
     def test_decorate_method_preserves_function_name(self):
-        from runtime.compliance.rbac.models import RuntimeAction
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction
         enforcer = _fresh_enforcer()
 
         @enforcer.decorate_method(RuntimeAction.RUN_EVALUATION)
@@ -455,7 +455,7 @@ class TestRBACEnforcer:
         assert run_eval.__name__ == "run_eval"
 
     def test_decorate_method_custom_actor_param(self):
-        from runtime.compliance.rbac.models import RuntimeAction, ActorContext
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction, ActorContext
         enforcer = _fresh_enforcer()
 
         @enforcer.decorate_method(RuntimeAction.RUN_EVALUATION, actor_param="role")
@@ -468,7 +468,7 @@ class TestRBACEnforcer:
 
     def test_decorate_method_no_session_id_in_args(self):
         """session_id falls back to empty string when not resolvable."""
-        from runtime.compliance.rbac.models import RuntimeAction, ActorContext
+        from src.protocols.runtime.compliance.rbac.models import RuntimeAction, ActorContext
         enforcer = _fresh_enforcer()
 
         @enforcer.decorate_method(RuntimeAction.BIND_EVIDENCE)
@@ -486,7 +486,7 @@ class TestRBACEnforcer:
 
 class TestPackageInit:
     def test_all_exports_importable(self):
-        from runtime.compliance import rbac
+        from src.protocols.runtime.compliance import rbac
         assert hasattr(rbac, "ActorContext")
         assert hasattr(rbac, "RuntimeAction")
         assert hasattr(rbac, "InvalidRoleError")

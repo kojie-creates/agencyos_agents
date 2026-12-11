@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 import pytest
 
-from runtime.policy_pack.schema import (
+from src.protocols.runtime.policy_pack.schema import (
     Industry,
     ActionType,
     BoundaryStateKind,

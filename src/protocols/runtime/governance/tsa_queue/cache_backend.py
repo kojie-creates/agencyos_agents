@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional, Protocol, Tuple, runtime_checkable
 
-from runtime.governance.tsa_queue.queue_backend import (
+from src.protocols.runtime.governance.tsa_queue.queue_backend import (
     DEFAULT_QUEUE_ROOT,
     authority_slug,
 )

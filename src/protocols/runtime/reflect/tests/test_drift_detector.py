@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from runtime.reflect.drift_detector import Detector
-from runtime.reflect.reader import WitnessStreamReader
+from src.protocols.runtime.reflect.drift_detector import Detector
+from src.protocols.runtime.reflect.reader import WitnessStreamReader
 
 # -- helpers ----------------------------------------------------------------
 
@@ -128,7 +128,7 @@ class TestDetectorOrchestration:
 
 class TestActionDrift:
     def test_detect(self):
-        from runtime.reflect._action_drift import detect
+        from src.protocols.runtime.reflect._action_drift import detect
 
         events = [
             _make_event("e1", "type_a", "sess-1"),
@@ -142,7 +142,7 @@ class TestActionDrift:
         assert signal.severity >= 0
 
     def test_too_few_events(self):
-        from runtime.reflect._action_drift import detect
+        from src.protocols.runtime.reflect._action_drift import detect
 
         signal = detect([_make_event("e1", "type_a", "sess-1")])
         assert signal is None
@@ -150,7 +150,7 @@ class TestActionDrift:
 
 class TestTargetDrift:
     def test_detect(self):
-        from runtime.reflect._target_drift import detect
+        from src.protocols.runtime.reflect._target_drift import detect
 
         events = [
             _make_event("e1", "type_a", "sess-1", ticket_ref="T1"),
@@ -162,7 +162,7 @@ class TestTargetDrift:
         assert signal.dimension == "target"
 
     def test_too_few_events(self):
-        from runtime.reflect._target_drift import detect
+        from src.protocols.runtime.reflect._target_drift import detect
 
         signal = detect([_make_event("e1", "type_a", "sess-1")])
         assert signal is None
@@ -170,7 +170,7 @@ class TestTargetDrift:
 
 class TestTemporalDrift:
     def test_detect(self):
-        from runtime.reflect._temporal_drift import detect
+        from src.protocols.runtime.reflect._temporal_drift import detect
 
         events = [
             _make_event("e1", "type_a", "sess-1", "2026-04-01T00:00:00+00:00"),
@@ -184,7 +184,7 @@ class TestTemporalDrift:
         assert signal.dimension == "temporal"
 
     def test_too_few_events(self):
-        from runtime.reflect._temporal_drift import detect
+        from src.protocols.runtime.reflect._temporal_drift import detect
 
         signal = detect([
             _make_event("e1", "type_a", "sess-1"),
@@ -195,7 +195,7 @@ class TestTemporalDrift:
 
 class TestOutcomeDrift:
     def test_detect(self):
-        from runtime.reflect._outcome_drift import detect
+        from src.protocols.runtime.reflect._outcome_drift import detect
 
         events = [
             _make_event("e1", "type_a", "sess-1", dashboard_status=200),
@@ -208,7 +208,7 @@ class TestOutcomeDrift:
         assert signal.dimension == "outcome"
 
     def test_all_success_no_drift(self):
-        from runtime.reflect._outcome_drift import detect
+        from src.protocols.runtime.reflect._outcome_drift import detect
 
         events = [
             _make_event("e1", "type_a", "sess-1", dashboard_status=200),
@@ -219,7 +219,7 @@ class TestOutcomeDrift:
         assert signal is None  # No drift in uniform success.
 
     def test_too_few_events(self):
-        from runtime.reflect._outcome_drift import detect
+        from src.protocols.runtime.reflect._outcome_drift import detect
 
         signal = detect([_make_event("e1", "type_a", "sess-1", dashboard_status=200)])
         assert signal is None
@@ -227,7 +227,7 @@ class TestOutcomeDrift:
 
 class TestSemanticDrift:
     def test_detect(self):
-        from runtime.reflect._semantic_drift import detect
+        from src.protocols.runtime.reflect._semantic_drift import detect
 
         # Events with varying payloads.
         events = [
@@ -241,7 +241,7 @@ class TestSemanticDrift:
         assert signal.dimension == "semantic"
 
     def test_too_few_events(self):
-        from runtime.reflect._semantic_drift import detect
+        from src.protocols.runtime.reflect._semantic_drift import detect
 
         signal = detect([_make_event("e1", "type_a", "sess-1")])
         assert signal is None

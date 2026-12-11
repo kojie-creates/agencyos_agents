@@ -9,7 +9,7 @@ import pytest
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.new_zealand.ipps_module import (
+from src.protocols.runtime.compliance.new_zealand.ipps_module import (
     register_ipp_compliance,
     assess_ipp_principle,
     get_ipp_compliance_record,
@@ -21,7 +21,7 @@ from runtime.compliance.new_zealand.ipps_module import (
     _emit_ipps_violation,
     _ipps_control_writer,
 )
-from runtime.compliance.new_zealand.schema import (
+from src.protocols.runtime.compliance.new_zealand.schema import (
     IPPComplianceRecord,
     IPPAssessmentResult,
     NZPrivacyFramework,
@@ -269,7 +269,7 @@ class TestIPPAssessmentEngine:
 
     def test_engine_assess_ipp(self):
         """Engine instance can assess a single IPP."""
-        from runtime.compliance.new_zealand.ipps_module import IPPAssessmentEngine
+        from src.protocols.runtime.compliance.new_zealand.ipps_module import IPPAssessmentEngine
 
         engine = IPPAssessmentEngine()
         record = engine.assess_ipp(
@@ -287,7 +287,7 @@ class TestIPPAssessmentEngine:
 
     def test_engine_full_assessment(self):
         """Engine instance can perform full assessment."""
-        from runtime.compliance.new_zealand.ipps_module import IPPAssessmentEngine
+        from src.protocols.runtime.compliance.new_zealand.ipps_module import IPPAssessmentEngine
 
         engine = IPPAssessmentEngine()
         result = engine.full_assessment(
@@ -304,7 +304,7 @@ class TestIPPAssessmentEngine:
 
     def test_engine_with_control_writer(self):
         """Engine with control_writer emits violations."""
-        from runtime.compliance.new_zealand.ipps_module import IPPAssessmentEngine
+        from src.protocols.runtime.compliance.new_zealand.ipps_module import IPPAssessmentEngine
 
         mock_writer = MagicMock()
         engine = IPPAssessmentEngine(control_writer=mock_writer)

@@ -15,20 +15,20 @@ import uuid
 from datetime import datetime, timezone
 from unittest.mock import MagicMock
 
-from runtime.compliance.invariant.enforcement_gate import EnforcementState
-from runtime.compliance.regulation_version_binding import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import EnforcementState
+from src.protocols.runtime.compliance.regulation_version_binding import (
     RegulationVersionBinding,
     RegulationVersionBindingStore,
 )
-from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
-from runtime.governance.eidas_admission_gate import (
+from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+from src.protocols.runtime.governance.eidas_admission_gate import (
     EidasAdmissionGate,
     _EIDAS_FRAMEWORK_ID,
 )
-from runtime.governance.signature_validation_service import (
+from src.protocols.runtime.governance.signature_validation_service import (
     QualifiedValidationReport,
 )
-from runtime.prism.enforcement_explainer import _derive_regulatory_basis
+from src.protocols.runtime.prism.enforcement_explainer import _derive_regulatory_basis
 
 
 def _invalid_report() -> QualifiedValidationReport:

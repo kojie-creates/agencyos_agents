@@ -19,26 +19,26 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Callable, Optional
 
-from runtime.compliance.eu_ai_act.art25_event_types import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_event_types import (
     ART25_ANCHORS,
     ART25_VALID_DIMENSIONS,
 )
-from runtime.compliance.eu_ai_act.art25_regulatory_events import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_regulatory_events import (
     RegulatoryEvent,
     RegulatoryEventKind,
     annex_iii_reevaluation_queued,
     regulatory_event_ingested,
     regulatory_reclassification_triggered,
 )
-from runtime.compliance.eu_ai_act.art25_regulatory_event_feed import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_regulatory_event_feed import (
     RegulatoryEventStore,
 )
-from runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
     ChangeDescriptor,
     Classification,
     SubstantialModificationDecision,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

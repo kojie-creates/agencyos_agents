@@ -24,8 +24,8 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.invariant.ci_gates.actor_id_gate import ActorIdGate
-from runtime.compliance.invariant.governance_event_contract import (
+from src.protocols.runtime.compliance.invariant.ci_gates.actor_id_gate import ActorIdGate
+from src.protocols.runtime.compliance.invariant.governance_event_contract import (
     ACTIVATION_DATE,
     GovernanceEventContractError,
     GovernedEventContract,

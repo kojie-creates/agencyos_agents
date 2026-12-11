@@ -8,14 +8,14 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.regulatory_engagement import (
+from src.protocols.runtime.regulatory_engagement import (
     EngagementStatus,
     EngagementType,
     EngagementWorkflowService,
     default_engagement_service,
     _reset_default_engagement_service,
 )
-from runtime.regulatory_engagement.audited_workflow import (
+from src.protocols.runtime.regulatory_engagement.audited_workflow import (
     AuditedEngagementWorkflowService,
     WITNESS_LOG_RELPATH,
 )
@@ -54,7 +54,7 @@ def _read_events(witness_path: Path) -> list[dict]:
 
 
 def test_audited_open_advance_link_resolve_emit_events(tmp_path):
-    from runtime.regulatory_engagement.store import (
+    from src.protocols.runtime.regulatory_engagement.store import (
         EngagementStore,
         EngagementArtifactLinkStore,
         EngagementStatusEventStore,
@@ -110,7 +110,7 @@ def test_audited_open_advance_link_resolve_emit_events(tmp_path):
 
 def test_prism_engagement_state_block_empty():
     _reset_default_engagement_service()
-    from runtime.prism.api.engagement_state import build_engagement_state_block
+    from src.protocols.runtime.prism.api.engagement_state import build_engagement_state_block
 
     block = build_engagement_state_block()
     assert block["total"] == 0
@@ -141,7 +141,7 @@ def test_prism_engagement_state_block_with_records():
         to_status=EngagementStatus.in_progress,
         actor="a",
     )
-    from runtime.prism.api.engagement_state import build_engagement_state_block
+    from src.protocols.runtime.prism.api.engagement_state import build_engagement_state_block
 
     block = build_engagement_state_block()
     assert block["total"] == 2
@@ -156,12 +156,12 @@ def test_prism_engagement_state_block_with_records():
 
 
 def test_prism_engagement_state_block_explicit_service():
-    from runtime.regulatory_engagement.store import (
+    from src.protocols.runtime.regulatory_engagement.store import (
         EngagementStore,
         EngagementArtifactLinkStore,
         EngagementStatusEventStore,
     )
-    from runtime.prism.api.engagement_state import build_engagement_state_block
+    from src.protocols.runtime.prism.api.engagement_state import build_engagement_state_block
 
     svc = EngagementWorkflowService(
         engagement_store=EngagementStore(),
@@ -185,7 +185,7 @@ def test_prism_engagement_state_block_explicit_service():
 
 
 def _make_orchestrator(engagement_service=None, regulator=None):
-    from runtime.compliance.orchestrator.compliance_orchestrator import ComplianceOrchestrator
+    from src.protocols.runtime.compliance.orchestrator.compliance_orchestrator import ComplianceOrchestrator
 
     event_log = MagicMock()
     return ComplianceOrchestrator(

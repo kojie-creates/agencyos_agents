@@ -19,9 +19,9 @@ import re
 from pathlib import Path
 from typing import Iterable
 
-from runtime.discovery.redaction import redact_mapping
-from runtime.discovery.schema import DiscoveredAgent
-from runtime.discovery.schema_extensions import ReconciliationDiff
+from src.protocols.runtime.discovery.redaction import redact_mapping
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.schema_extensions import ReconciliationDiff
 
 
 _TENANT_PATTERN = re.compile(r"^[a-zA-Z0-9_\-.]+$")

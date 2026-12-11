@@ -15,7 +15,7 @@ from __future__ import annotations
 import math
 
 import runtime.compliance.invariant.pssi.dsi_derivation as dsi_module
-from runtime.compliance.invariant.pssi.dsi_derivation import (
+from src.protocols.runtime.compliance.invariant.pssi.dsi_derivation import (
     DSISignalVector,
     DSIWeights,
     DSIOutput,

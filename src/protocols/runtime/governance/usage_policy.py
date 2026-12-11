@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from typing import Dict, List
 
-from runtime.governance.data_classification import DataClassification
-from runtime.governance.data_lineage import DataLineageRecord
+from src.protocols.runtime.governance.data_classification import DataClassification
+from src.protocols.runtime.governance.data_lineage import DataLineageRecord
 
 
 # ---------------------------------------------------------------------------

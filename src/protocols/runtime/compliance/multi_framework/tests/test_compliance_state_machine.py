@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.compliance.multi_framework.compliance_state_machine import (
+from src.protocols.runtime.compliance.multi_framework.compliance_state_machine import (
     ComplianceStateMachine,
     MultiFrameworkComplianceContext,
     StateMachineState,

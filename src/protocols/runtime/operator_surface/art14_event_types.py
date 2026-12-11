@@ -13,7 +13,7 @@ WQ-UNI-204: region/jurisdiction binding
 
 from __future__ import annotations
 
-from runtime.state.immutable_event_log import EventType
+from src.protocols.runtime.state.immutable_event_log import EventType
 
 
 # ---------------------------------------------------------------------------

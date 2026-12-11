@@ -24,7 +24,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from runtime.compliance.cfr_part2_redisclosure import (
+from src.protocols.runtime.compliance.cfr_part2_redisclosure import (
     STANDARD_NOTICE_TEXT,
     CFRPart2Notice,
     CFRPart2NoticeGenerator,

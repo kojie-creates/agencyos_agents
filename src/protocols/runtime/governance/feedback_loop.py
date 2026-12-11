@@ -18,8 +18,8 @@ import uuid
 from datetime import datetime, timezone
 from typing import Callable, List, Optional
 
-from runtime.enforcement.outcome_store import OutcomeStore
-from runtime.enforcement.verification_schema import (
+from src.protocols.runtime.enforcement.outcome_store import OutcomeStore
+from src.protocols.runtime.enforcement.verification_schema import (
     ExecutionOutcomeRecord,
     VerificationStatus,
 )

@@ -21,13 +21,13 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.global_standards.schema import (
+from src.protocols.runtime.compliance.global_standards.schema import (
     ControlStatus,
     GlobalStandard,
     GlobalStandardsReport,
     StandardControlMapping,
 )
-from runtime.compliance.global_standards.mapper import GlobalStandardsMapper
+from src.protocols.runtime.compliance.global_standards.mapper import GlobalStandardsMapper
 
 
 # ---------------------------------------------------------------------------

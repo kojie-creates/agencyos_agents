@@ -9,10 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from runtime.ceremony.types import CeremonyRecord
+from src.protocols.runtime.ceremony.types import CeremonyRecord
 
 if TYPE_CHECKING:
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 def write_ceremony_audit(

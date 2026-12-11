@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.control_inventory import (
+from src.protocols.runtime.compliance.control_inventory import (
     ControlEntry,
     ControlInventoryStore,
     ControlInventoryUpdater,

@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
-from runtime.storage.uploads.client import R2Client, r2_client
+from src.protocols.runtime.storage.uploads.client import R2Client, r2_client
 
 
 @dataclass(frozen=True)
@@ -62,7 +62,7 @@ def sweep_expired(
 
     Returns the list of purged object_keys.
     """
-    from runtime.storage.uploads.audit import emit_upload_event, UploadEventKind
+    from src.protocols.runtime.storage.uploads.audit import emit_upload_event, UploadEventKind
 
     cli = client or r2_client()
     cutoff = now or datetime.now(timezone.utc)

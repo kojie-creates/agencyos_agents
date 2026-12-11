@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.monitor import (
+from src.protocols.runtime.monitor import (
     AssuranceClaimRejected,
     AssuranceStatus,
     MonitorRegistry,
@@ -20,7 +20,7 @@ from runtime.monitor import (
     VerificationResult,
     assured_verdict_allowed,
 )
-from runtime.monitor.policy import require_assured
+from src.protocols.runtime.monitor.policy import require_assured
 
 
 def _registry_with(monitor_id: str, target: MonitorTarget, owner: str = "alice"):

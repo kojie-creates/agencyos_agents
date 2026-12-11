@@ -19,8 +19,8 @@ import secrets
 from dataclasses import dataclass
 from typing import Optional
 
-from runtime.auth.authenticator import verify_token
-from runtime.api.errors import (
+from src.protocols.runtime.auth.authenticator import verify_token
+from src.protocols.runtime.api.errors import (
     ExpiredTokenError,
     InvalidAPIKeyError,
     InvalidTokenError,
@@ -171,7 +171,7 @@ class JWTAuthenticator:
     signature check. This class extracts org_id, tier, and roles from
     the token claims.
 
-    Token claims expected (from runtime.auth.authenticator.generate_token):
+    Token claims expected (from src.protocols.runtime.auth.authenticator.generate_token):
         user_id, issued_unix, expires_unix, jti
     """
 

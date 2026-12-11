@@ -6,7 +6,7 @@ Provides SCI event classification, 24-hour notification trigger,
 and immutable record writing (UCL-014) for SEC Reg SCI §242.1002 compliance.
 """
 
-from runtime.compliance.sec_reg_sci.notification_workflow import (
+from src.protocols.runtime.compliance.sec_reg_sci.notification_workflow import (
     ClassificationResult,
     NotificationStatus,
     NotificationWorkflowEngine,

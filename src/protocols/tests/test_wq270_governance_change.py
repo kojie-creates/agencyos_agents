@@ -17,14 +17,14 @@ import tempfile
 import os
 import pytest
 
-from runtime.rule_engine.approval import (
+from src.protocols.runtime.rule_engine.approval import (
     ApprovalRequest,
     ApprovalWorkflow,
     RuleApproverContext,
     build_rule_gate_input_state,
 )
-from runtime.rule_engine.lifecycle import RuleLifecycleState
-from runtime.rule_engine.version_store import RuleVersionStore
+from src.protocols.runtime.rule_engine.lifecycle import RuleLifecycleState
+from src.protocols.runtime.rule_engine.version_store import RuleVersionStore
 
 
 # ---------------------------------------------------------------------------

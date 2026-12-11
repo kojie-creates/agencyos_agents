@@ -2,7 +2,7 @@
 
 import pytest
 
-from runtime.regulatory_discovery.override import (
+from src.protocols.runtime.regulatory_discovery.override import (
     OverrideAuthorVerifierError,
     OverrideLog,
     RegulatoryOverrideRecord,

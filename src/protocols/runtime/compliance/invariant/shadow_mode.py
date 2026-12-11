@@ -44,18 +44,18 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Optional
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementState,
     ResolutionType,
     UnblockingCondition,
     ViolationTier,
 )
-from runtime.compliance.invariant.shadow_control_registry import (
+from src.protocols.runtime.compliance.invariant.shadow_control_registry import (
     EnforcementMode,
     ShadowControlRegistry,
     get_shadow_registry,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog, EventType
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventType
 
 
 # ---------------------------------------------------------------------------

@@ -34,7 +34,7 @@ from typing import List, Tuple
 
 from lxml import etree  # type: ignore[import-untyped]
 
-from runtime.governance.trust_lists.schema import (
+from src.protocols.runtime.governance.trust_lists.schema import (
     ServiceStatus,
     ServiceType,
     TrustAnchor,

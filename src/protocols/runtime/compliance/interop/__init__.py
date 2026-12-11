@@ -13,7 +13,7 @@ Design contract: team/handoffs/WQ-UNI-280_architect_design.md
 
 from __future__ import annotations
 
-from runtime.compliance.interop.schema import (
+from src.protocols.runtime.compliance.interop.schema import (
     SUPPORTED_PROTOCOLS,
     SUPPORTED_ALGORITHMS,
     SUPPORTED_COUNTERPARTY_TYPES,
@@ -27,7 +27,7 @@ from runtime.compliance.interop.schema import (
     compute_bundle_hash,
 )
 
-from runtime.compliance.interop.pqc_test_harness import (
+from src.protocols.runtime.compliance.interop.pqc_test_harness import (
     PQCInteropTestHarness,
 )
 

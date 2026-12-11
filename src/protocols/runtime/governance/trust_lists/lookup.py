@@ -15,12 +15,12 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Callable, Optional
 
-from runtime.governance.trust_lists.schema import (
+from src.protocols.runtime.governance.trust_lists.schema import (
     LOTLStaleEvent,
     ServiceStatus,
     TrustAnchor,
 )
-from runtime.governance.trust_lists.store import TrustListStore
+from src.protocols.runtime.governance.trust_lists.store import TrustListStore
 
 
 EventEmitter = Callable[[object], None]

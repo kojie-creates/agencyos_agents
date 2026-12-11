@@ -26,8 +26,8 @@ from collections import deque
 from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
-    from runtime.metering.metering_models import MeteringEvent
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.metering.metering_models import MeteringEvent
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 logger = logging.getLogger(__name__)
 

@@ -176,7 +176,7 @@ def load_tenant_config(
     inside the loader (canonical name on the dataclass is `enabled_frameworks`).
     """
     if config_dir is None:
-        from runtime.compliance.orchestrator.compliance_orchestrator import (
+        from src.protocols.runtime.compliance.orchestrator.compliance_orchestrator import (
             DEFAULT_TENANT_CONFIG_DIR,
         )
         config_dir = DEFAULT_TENANT_CONFIG_DIR

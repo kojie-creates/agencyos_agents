@@ -23,8 +23,8 @@ Region/jurisdiction binding (WQ-UNI-204):
     UK jurisdiction).
 """
 
-from runtime.storage.uploads.client import R2Client, R2ConfigError, r2_client
-from runtime.storage.uploads.primitives import (
+from src.protocols.runtime.storage.uploads.client import R2Client, R2ConfigError, r2_client
+from src.protocols.runtime.storage.uploads.primitives import (
     IsolationViolation,
     PutResult,
     delete_object,
@@ -32,7 +32,7 @@ from runtime.storage.uploads.primitives import (
     put_object,
     signed_url,
 )
-from runtime.storage.uploads.sanitizer import (
+from src.protocols.runtime.storage.uploads.sanitizer import (
     CorruptPdfError,
     EncryptedPdfError,
     NotPdfError,
@@ -40,18 +40,18 @@ from runtime.storage.uploads.sanitizer import (
     SanitizeResult,
     sanitize_pdf,
 )
-from runtime.storage.uploads.retention import (
+from src.protocols.runtime.storage.uploads.retention import (
     RetentionPolicy,
     register_retention_policy,
     sweep_expired,
 )
-from runtime.storage.uploads.erasure import erase_org
-from runtime.storage.uploads.audit import (
+from src.protocols.runtime.storage.uploads.erasure import erase_org
+from src.protocols.runtime.storage.uploads.audit import (
     UploadEventKind,
     emit_confirmed_event,
     emit_upload_event,
 )
-from runtime.storage.uploads.rate_limit import RateLimitExceeded, check_and_record
+from src.protocols.runtime.storage.uploads.rate_limit import RateLimitExceeded, check_and_record
 
 __all__ = [
     "R2Client",

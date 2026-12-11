@@ -12,7 +12,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.nis2.supply_chain.engine import (
+from src.protocols.runtime.compliance.nis2.supply_chain.engine import (
     NIS2SupplyChainEngine,
     SupplyChainElement,
 )

@@ -28,7 +28,7 @@ import threading
 from dataclasses import dataclass
 from typing import Any, Protocol
 
-from runtime.witness.evf_emitter import (
+from src.protocols.runtime.witness.evf_emitter import (
     WITNESS_GENESIS_HASH,
     ChainVerificationResult,
 )

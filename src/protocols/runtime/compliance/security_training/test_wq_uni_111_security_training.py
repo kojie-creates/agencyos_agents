@@ -23,7 +23,7 @@ from __future__ import annotations
 import pytest
 from datetime import datetime, timezone, timedelta
 
-from runtime.compliance.security_training.schema import (
+from src.protocols.runtime.compliance.security_training.schema import (
     CompletionStatus,
     PersonnelCategory,
     TrainingComplianceReport,
@@ -32,7 +32,7 @@ from runtime.compliance.security_training.schema import (
     TrainingRequirement,
     TrainingType,
 )
-from runtime.compliance.security_training.engine import (
+from src.protocols.runtime.compliance.security_training.engine import (
     SecurityTrainingEngine,
     _DEFAULT_REQUIREMENTS,
     _create_default_program,

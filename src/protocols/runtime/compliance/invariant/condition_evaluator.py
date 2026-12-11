@@ -513,7 +513,7 @@ def _eval_algorithm_compliant(
         return _make_result(condition, False, "algorithm registry not configured", now, now)
 
     try:
-        from runtime.secrets_management.crypto_timeline import AlgorithmPhase
+        from src.protocols.runtime.secrets_management.crypto_timeline import AlgorithmPhase
 
         record = context.algorithm_registry.get(algorithm_id)
 
@@ -583,7 +583,7 @@ def _eval_training_completed(
         )
 
     try:
-        from runtime.compliance.training_gating import TrainingGatingEngine
+        from src.protocols.runtime.compliance.training_gating import TrainingGatingEngine
         engine = TrainingGatingEngine()
         result = engine.check_training_completion(
             personnel_id=personnel_id,

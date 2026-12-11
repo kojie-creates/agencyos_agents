@@ -9,7 +9,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.multi_framework.execution_path_validator import (
+from src.protocols.runtime.compliance.multi_framework.execution_path_validator import (
     ExecutionPathValidator,
     EvidenceSource,
     MAX_EVENT_AGE_SECONDS,

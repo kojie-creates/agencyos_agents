@@ -83,7 +83,7 @@ class PolicyVersionStore:
         Payload must contain policy_id, version, lifecycle_state (as string or
         PolicyLifecycleState), timestamp; author and approver are optional.
         """
-        from runtime.isolation.input_gate import admit
+        from src.protocols.runtime.isolation.input_gate import admit
         payload = admit(envelope, sod_enforcer=sod_enforcer)
         lifecycle_state = payload["lifecycle_state"]
         if not isinstance(lifecycle_state, PolicyLifecycleState):

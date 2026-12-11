@@ -6,8 +6,8 @@ mapping. No classification rules are hardcoded here; callers own the mapping.
 
 Usage
 -----
-    from runtime.incident.classifier import IncidentClassifier, ClassificationRule
-    from runtime.incident.schema import IncidentSeverity, EscalationAction
+    from src.protocols.runtime.incident.classifier import IncidentClassifier, ClassificationRule
+    from src.protocols.runtime.incident.schema import IncidentSeverity, EscalationAction
 
     rules = {
         "rule:consent-required": ClassificationRule(
@@ -29,7 +29,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Protocol
 
-from runtime.incident.schema import (
+from src.protocols.runtime.incident.schema import (
     EscalationAction,
     IncidentRecord,
     IncidentSeverity,

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import dataclasses
 
-from runtime.reporting.chrome._context import ChromeContext, DocType, PdfShiftConfig
+from src.protocols.runtime.reporting.chrome._context import ChromeContext, DocType, PdfShiftConfig
 
 
 class TestDocType:

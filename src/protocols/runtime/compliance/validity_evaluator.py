@@ -30,8 +30,8 @@ from .temporal_validity import (
 
 
 if TYPE_CHECKING:
-    from runtime.compliance.regulatory_framework import RegulatoryFrameworkStore
-    from runtime.secrets_management.crypto_timeline import AlgorithmRegistry, DeprecationEngine
+    from src.protocols.runtime.compliance.regulatory_framework import RegulatoryFrameworkStore
+    from src.protocols.runtime.secrets_management.crypto_timeline import AlgorithmRegistry, DeprecationEngine
 
 
 @dataclass

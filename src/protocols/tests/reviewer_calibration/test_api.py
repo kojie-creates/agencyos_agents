@@ -4,18 +4,18 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.rbac.permissions import RuntimeActionPermissions
-from runtime.compliance.rbac.resolver import SharedCanonicalRoleResolver
-from runtime.evf.reviewer_calibration.api import (
+from src.protocols.runtime.compliance.rbac.permissions import RuntimeActionPermissions
+from src.protocols.runtime.compliance.rbac.resolver import SharedCanonicalRoleResolver
+from src.protocols.runtime.evf.reviewer_calibration.api import (
     CalibrationAuthorizationError,
     CalibrationLedgerAPI,
 )
-from runtime.evf.reviewer_calibration.engine import CalibrationEngine
-from runtime.evf.reviewer_calibration.schema import (
+from src.protocols.runtime.evf.reviewer_calibration.engine import CalibrationEngine
+from src.protocols.runtime.evf.reviewer_calibration.schema import (
     CalibrationState,
     EvidenceKind,
 )
-from runtime.evf.reviewer_calibration.store import ReviewerCalibrationStore
+from src.protocols.runtime.evf.reviewer_calibration.store import ReviewerCalibrationStore
 
 
 @pytest.fixture

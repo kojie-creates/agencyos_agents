@@ -75,7 +75,7 @@ Exports:
     get_prescribed_responsibilities  -- Query PR mappings
 """
 
-from runtime.compliance.uk.schema import (
+from src.protocols.runtime.compliance.uk.schema import (
     UKRegulatoryFramework,
     UK_REGULATORY_FAILURE_TYPES,
     FCAAIRegistrationRecord,
@@ -92,7 +92,7 @@ from runtime.compliance.uk.schema import (
     SMCRQueryResult,
 )
 
-from runtime.compliance.uk.fca_module import (
+from src.protocols.runtime.compliance.uk.fca_module import (
     FCAComplianceError,
     FCARegistrationMissing,
     FCAConsumerDutyBreach,
@@ -102,7 +102,7 @@ from runtime.compliance.uk.fca_module import (
     get_fca_consumer_duty_assessment,
 )
 
-from runtime.compliance.uk.pra_module import (
+from src.protocols.runtime.compliance.uk.pra_module import (
     PRAComplianceError,
     PRAModelInventoryIncomplete,
     PRAModelValidationExpired,
@@ -113,7 +113,7 @@ from runtime.compliance.uk.pra_module import (
     check_validation_expiry,
 )
 
-from runtime.compliance.uk.uk_gdpr_module import (
+from src.protocols.runtime.compliance.uk.uk_gdpr_module import (
     UKGDPRComplianceError,
     UKGDPRDivergenceUndocumented,
     ICOComplaintUnaddressed,
@@ -127,14 +127,14 @@ from runtime.compliance.uk.uk_gdpr_module import (
     get_ico_complaints_by_system,
 )
 
-from runtime.compliance.uk.aisi_module import (
+from src.protocols.runtime.compliance.uk.aisi_module import (
     AISIComplianceError,
     AISIAlignmentMissing,
     record_aisi_alignment,
     get_alignment_record,
 )
 
-from runtime.compliance.uk.smcr_module import (
+from src.protocols.runtime.compliance.uk.smcr_module import (
     SMCRComplianceError,
     SMCRDesignationMissing,
     SMCRDesignationInvalid,
@@ -151,12 +151,12 @@ from runtime.compliance.uk.smcr_module import (
     get_prescribed_responsibilities,
 )
 
-from runtime.compliance.uk.uk_regulatory_surface import (
+from src.protocols.runtime.compliance.uk.uk_regulatory_surface import (
     query_uk_regulatory_surface,
     get_applicable_frameworks,
 )
 
-from runtime.compliance.uk.duaa import (  # WQ-UNI-454
+from src.protocols.runtime.compliance.uk.duaa import (  # WQ-UNI-454
     DecisionType,
     SignificantDecisionType,
     SafeguardType,

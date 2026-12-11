@@ -20,7 +20,7 @@ from dataclasses import dataclass
 # SCHEMA TESTS — runtime/compliance/gdpr/art25/schema.py
 # =============================================================================
 
-from runtime.compliance.gdpr.art25.schema import (
+from src.protocols.runtime.compliance.gdpr.art25.schema import (
     CheckpointResult,
     CheckpointOutcome,
     Art25CheckpointAttestation,
@@ -376,7 +376,7 @@ class TestCheckpointSubmission:
 # CONDITIONS TESTS — runtime/compliance/gdpr/art25/conditions.py
 # =============================================================================
 
-from runtime.compliance.gdpr.art25.conditions import (
+from src.protocols.runtime.compliance.gdpr.art25.conditions import (
     Art25Cp2UnblockedCondition,
     Art25Cp3UnblockedCondition,
     art25_cp2_unblocked,
@@ -522,7 +522,7 @@ class TestGetArt25CheckpointAttestation:
 # CHECKPOINT TESTS — runtime/compliance/gdpr/art25/checkpoints.py
 # =============================================================================
 
-from runtime.compliance.gdpr.art25.checkpoints import (
+from src.protocols.runtime.compliance.gdpr.art25.checkpoints import (
     Cp1Validator,
     Cp2Validator,
     Cp3Validator,
@@ -805,7 +805,7 @@ class TestCheckpointValidationResult:
 # DEFAULT SETTINGS VERIFIER — runtime/compliance/gdpr/art25/default_settings.py
 # =============================================================================
 
-from runtime.compliance.gdpr.art25.default_settings import (
+from src.protocols.runtime.compliance.gdpr.art25.default_settings import (
     DefaultSettingsVerifier,
     PrivacyByDesignSchedule,
     DefaultSettingsComparison,
@@ -866,7 +866,7 @@ class TestDefaultSettingsVerifier:
 # MEASURES / TOMS — runtime/compliance/gdpr/art25/measures.py
 # =============================================================================
 
-from runtime.compliance.gdpr.art25.measures import (
+from src.protocols.runtime.compliance.gdpr.art25.measures import (
     TOMVerifier,
     TOMVerificationResult,
     TechnicalMeasureValidator,
@@ -879,7 +879,7 @@ class TestTOMVerifier:
 
     def test_technical_measure_addresses_risk(self):
         """A technical measure that addresses a DPIA risk passes verification."""
-        from runtime.compliance.gdpr.art35.schema import RiskAssessment, Likelihood, Severity, RiskLevel
+        from src.protocols.runtime.compliance.gdpr.art35.schema import RiskAssessment, Likelihood, Severity, RiskLevel
 
         risk = RiskAssessment(
             risk_id="risk_001",
@@ -926,7 +926,7 @@ class TestTOMVerifier:
 # ENGINE TESTS — runtime/compliance/gdpr/art25/engine.py
 # =============================================================================
 
-from runtime.compliance.gdpr.art25.engine import (
+from src.protocols.runtime.compliance.gdpr.art25.engine import (
     Art25DesignEngine,
     Art25AssessmentResult,
     PrivacyByDesignCheckpoints,

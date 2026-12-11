@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.ccpa.schema import (
+from src.protocols.runtime.compliance.ccpa.schema import (
     CCPARight,
     CCPAComplianceStatus,
     CCPAVerificationMethod,

@@ -4,7 +4,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import sessionmaker
 
-from runtime.compliance.dynamic_frameworks.models import Base, RegulatoryFrameworkModel, FrameworkArticleModel, ArticleVersionModel
+from src.protocols.runtime.compliance.dynamic_frameworks.models import Base, RegulatoryFrameworkModel, FrameworkArticleModel, ArticleVersionModel
 
 
 @pytest.fixture

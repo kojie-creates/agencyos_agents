@@ -5,7 +5,7 @@ Tracks latency (p50/p95/p99), error rate, and throughput for named
 operation labels. All operations are thread-safe; no external dependencies.
 
 Usage:
-    from runtime.metrics.collector import RequestMetricsCollector
+    from src.protocols.runtime.metrics.collector import RequestMetricsCollector
 
     collector = RequestMetricsCollector()
 

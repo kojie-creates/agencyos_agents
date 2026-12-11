@@ -24,7 +24,7 @@ from tests.evf._synthetic_niti_fixture import (
     build_synthetic_niti_pdf,
 )
 
-from runtime.evf.upload_endpoint import (
+from src.protocols.runtime.evf.upload_endpoint import (
     EvfUploadResult,
     STATUS_BAD_REQUEST,
     STATUS_OK,
@@ -33,8 +33,8 @@ from runtime.evf.upload_endpoint import (
     STATUS_UNAUTHORIZED,
     handle_evf_upload,
 )
-from runtime.evf.upload_rate_limit import OrgUploadRateLimiter
-from runtime.upload.sanitizer import (
+from src.protocols.runtime.evf.upload_rate_limit import OrgUploadRateLimiter
+from src.protocols.runtime.upload.sanitizer import (
     CorruptPDFError,
     EncryptedPDFError,
     MissingTextLayerError,
@@ -294,8 +294,8 @@ class TestFailureModes:
 
     def test_case12_isolation_violation_returns_generic_500(self, monkeypatch):
         """Force isolation check to fail; expect generic 500 + isolation_violation event."""
-        from runtime.evf import upload_endpoint as ep
-        from runtime.upload.isolation import OrgScopeError
+        from src.protocols.runtime.evf import upload_endpoint as ep
+        from src.protocols.runtime.upload.isolation import OrgScopeError
 
         def boom(key, org_id):
             raise OrgScopeError("simulated mismatch")
@@ -399,8 +399,8 @@ class TestInvariants:
 
     def test_count_extracted_handles_empty_form(self):
         """_count_extracted gracefully handles a parse_result with empty form."""
-        from runtime.evf.upload_endpoint import _count_extracted
-        from runtime.evf.upload_parser import ParseResult
+        from src.protocols.runtime.evf.upload_endpoint import _count_extracted
+        from src.protocols.runtime.evf.upload_parser import ParseResult
 
         # Failure path — partial_form={}.
         pr = ParseResult(
@@ -413,15 +413,15 @@ class TestInvariants:
 
     def test_err_helper_includes_extras(self):
         """_err merges arbitrary extras into the response body."""
-        from runtime.evf.upload_endpoint import _err
+        from src.protocols.runtime.evf.upload_endpoint import _err
 
         result = _err("bad", 400, "message", code="X42")
         assert result.body == {"error": "message", "code": "X42"}
 
     def test_count_extracted_priority_action_only(self):
         """Cover the priority_action and session_notes branches separately."""
-        from runtime.evf.upload_endpoint import _count_extracted
-        from runtime.evf.upload_parser import ParseResult
+        from src.protocols.runtime.evf.upload_endpoint import _count_extracted
+        from src.protocols.runtime.evf.upload_parser import ParseResult
 
         form = {
             "session": {},
@@ -450,8 +450,8 @@ class TestInvariants:
         assert _count_extracted(pr) == 1
 
     def test_count_extracted_with_populated_form(self):
-        from runtime.evf.upload_endpoint import _count_extracted
-        from runtime.evf.upload_parser import ParseResult
+        from src.protocols.runtime.evf.upload_endpoint import _count_extracted
+        from src.protocols.runtime.evf.upload_parser import ParseResult
 
         form = {
             "session": {
@@ -480,7 +480,7 @@ class TestInvariants:
 
     def test_failed_parse_emits_parsed_event_with_error(self):
         """If parser returns failure ParseResult, parsed event still fires."""
-        from runtime.evf.upload_parser import ParseResult
+        from src.protocols.runtime.evf.upload_parser import ParseResult
 
         events, emit = _audit_collector()
 
@@ -510,7 +510,7 @@ class TestInvariants:
         assert parsed[0]["parse_error"] == "corrupt"
 
     def test_generic_sanitizer_error_maps_to_400_corrupt(self, monkeypatch):
-        from runtime.upload.sanitizer import SanitizerError
+        from src.protocols.runtime.upload.sanitizer import SanitizerError
 
         san = PDFSanitizer()
         monkeypatch.setattr(san, "sanitize", MagicMock(side_effect=SanitizerError("misc")))

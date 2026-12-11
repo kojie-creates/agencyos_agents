@@ -47,7 +47,7 @@ from .schema import (
 
 # Import WQ-UNI-009 vendor catalog for base supplier data
 try:
-    from runtime.vendor_risk import VendorRegistry, VendorRecord, VendorTier
+    from src.protocols.runtime.vendor_risk import VendorRegistry, VendorRecord, VendorTier
     _VENDOR_RISK_AVAILABLE = True
 except ImportError:
     _VENDOR_RISK_AVAILABLE = False
@@ -57,7 +57,7 @@ except ImportError:
 
 # Import WQ-UNI-279 crypto attestation store (coordinate, not duplicate)
 try:
-    from runtime.encryption.crypto_attestation_store import CryptoAttestationStore
+    from src.protocols.runtime.encryption.crypto_attestation_store import CryptoAttestationStore
     _CRYPTO_ATTESTATION_AVAILABLE = True
 except ImportError:
     _CRYPTO_ATTESTATION_AVAILABLE = False

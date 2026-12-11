@@ -12,8 +12,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from runtime.compliance.control_inventory import ControlInventoryStore
-from runtime.compliance.evidence_manifest.frameworks import (
+from src.protocols.runtime.compliance.control_inventory import ControlInventoryStore
+from src.protocols.runtime.compliance.evidence_manifest.frameworks import (
     FrameworkRequirement,
     FRAMEWORK_REGISTRY,
 )

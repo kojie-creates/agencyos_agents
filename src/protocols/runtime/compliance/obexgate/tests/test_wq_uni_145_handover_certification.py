@@ -17,7 +17,7 @@ import uuid
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch, ANY
 
-from runtime.compliance.obexgate.gate2_handover_engine import (
+from src.protocols.runtime.compliance.obexgate.gate2_handover_engine import (
     HandoverCertificationVerdict,
     HandoverCertificationEngine,
     HandoverCriteriaResolver,

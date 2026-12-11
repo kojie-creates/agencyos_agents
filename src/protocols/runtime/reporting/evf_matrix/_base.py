@@ -19,9 +19,9 @@ from abc import ABC, abstractmethod
 from html import escape
 from typing import ClassVar
 
-from runtime.evf.engine._result import EVFResult
-from runtime.reporting.chrome import ChromeContext, DocType, build_pdf
-from runtime.reporting.evf_matrix._models import MatrixRow
+from src.protocols.runtime.evf.engine._result import EVFResult
+from src.protocols.runtime.reporting.chrome import ChromeContext, DocType, build_pdf
+from src.protocols.runtime.reporting.evf_matrix._models import MatrixRow
 
 
 def _natural_sort_key(article_ref: str) -> str:

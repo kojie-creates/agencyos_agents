@@ -9,9 +9,9 @@ Public exports:
   SoDViolationWriter   — append-only violation event writer
 """
 
-from runtime.sod.schema import SoDRole, SoDConstraint, SoDViolationRecord
-from runtime.sod.enforcer import SoDEnforcer
-from runtime.sod.violation_log import SoDViolationWriter
+from src.protocols.runtime.sod.schema import SoDRole, SoDConstraint, SoDViolationRecord
+from src.protocols.runtime.sod.enforcer import SoDEnforcer
+from src.protocols.runtime.sod.violation_log import SoDViolationWriter
 
 __all__ = [
     "SoDRole",

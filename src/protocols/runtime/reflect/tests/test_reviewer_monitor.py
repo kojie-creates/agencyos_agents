@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from runtime.reflect.reader import WitnessStreamReader
-from runtime.reflect.reviewer_monitor import ReviewerMonitor
+from src.protocols.runtime.reflect.reader import WitnessStreamReader
+from src.protocols.runtime.reflect.reviewer_monitor import ReviewerMonitor
 
 
 # -- helpers ----------------------------------------------------------------
@@ -106,7 +106,7 @@ class TestReviewerMonitor:
 
     def test_monitor_returns_list_of_reviewer_drift_signal(self, jsonl_with_reviewer):
         """Each signal should be a ReviewerDriftSignal."""
-        from runtime.reflect.models import ReviewerDriftSignal
+        from src.protocols.runtime.reflect.models import ReviewerDriftSignal
 
         reader = WitnessStreamReader(log_path=jsonl_with_reviewer)
         monitor = ReviewerMonitor(reader, config={"drift_severity_threshold": 0.0})

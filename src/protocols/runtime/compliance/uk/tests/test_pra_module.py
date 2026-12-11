@@ -9,7 +9,7 @@ import pytest
 from datetime import datetime, timezone, timedelta
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.uk.pra_module import (
+from src.protocols.runtime.compliance.uk.pra_module import (
     update_model_inventory,
     record_model_validation,
     get_model_inventory_entry,
@@ -428,7 +428,7 @@ class TestPRAEventEmission:
 
     def test_emit_inventory_event_success(self):
         """_emit_pra_inventory_event emits event when log is available."""
-        from runtime.compliance.uk.schema import PRAModelInventoryEntry
+        from src.protocols.runtime.compliance.uk.schema import PRAModelInventoryEntry
 
         mock_log = MagicMock()
         mock_log.append_event.return_value = "event-pra-inv-001"
@@ -465,7 +465,7 @@ class TestPRAEventEmission:
 
     def test_emit_inventory_event_no_log_returns_empty(self):
         """_emit_pra_inventory_event returns empty string when no log."""
-        from runtime.compliance.uk.schema import PRAModelInventoryEntry
+        from src.protocols.runtime.compliance.uk.schema import PRAModelInventoryEntry
 
         record = PRAModelInventoryEntry(
             model_id="model-no-log-inv",
@@ -495,7 +495,7 @@ class TestPRAEventEmission:
 
     def test_emit_validation_event_success(self):
         """_emit_pra_validation_event emits event when log is available."""
-        from runtime.compliance.uk.schema import PRAModelValidationRecord
+        from src.protocols.runtime.compliance.uk.schema import PRAModelValidationRecord
 
         mock_log = MagicMock()
         mock_log.append_event.return_value = "event-pra-val-001"
@@ -531,7 +531,7 @@ class TestPRAEventEmission:
 
     def test_emit_validation_event_no_log_returns_empty(self):
         """_emit_pra_validation_event returns empty string when no log."""
-        from runtime.compliance.uk.schema import PRAModelValidationRecord
+        from src.protocols.runtime.compliance.uk.schema import PRAModelValidationRecord
 
         record = PRAModelValidationRecord(
             validation_id="val-no-log-002",

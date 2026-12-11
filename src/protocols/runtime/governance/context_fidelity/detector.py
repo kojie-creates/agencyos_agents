@@ -11,8 +11,8 @@ from __future__ import annotations
 import uuid
 from datetime import datetime, timezone
 
-from runtime.governance.context_fidelity.manifest import REQUIRED_FIELDS
-from runtime.governance.context_fidelity.schema import (
+from src.protocols.runtime.governance.context_fidelity.manifest import REQUIRED_FIELDS
+from src.protocols.runtime.governance.context_fidelity.schema import (
     ContextDriftEvent,
     ContextManifest,
     MutatedField,

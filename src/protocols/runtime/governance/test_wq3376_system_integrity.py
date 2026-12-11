@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.governance.system_integrity_assurance import (
+from src.protocols.runtime.governance.system_integrity_assurance import (
     AssuranceStatus, ControlClass, AssuranceFinding,
     ControlAssuranceState, AssuranceTestimony, VerdictBlock,
     SystemIntegrityAssurance,

@@ -11,14 +11,14 @@ import inspect
 
 import pytest
 
-from runtime.governance.resilience import learning_lifecycle as ll
-from runtime.governance.resilience import experience_ledger as el
-from runtime.governance.resilience.experience_ledger import (
+from src.protocols.runtime.governance.resilience import learning_lifecycle as ll
+from src.protocols.runtime.governance.resilience import experience_ledger as el
+from src.protocols.runtime.governance.resilience.experience_ledger import (
     ExperienceLedger,
     Lesson,
 )
-from runtime.governance.resilience.learning_receipt import LearningState
-from runtime.governance.resilience.store import ResilienceStore
+from src.protocols.runtime.governance.resilience.learning_receipt import LearningState
+from src.protocols.runtime.governance.resilience.store import ResilienceStore
 
 
 # ---------------------------------------------------------------- fixtures

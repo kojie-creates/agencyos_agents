@@ -12,9 +12,9 @@ import uuid
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.attribution.schema import ActorAttribution, AttributionRecord
-from runtime.compliance.audit_markers import must_emit
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.attribution.schema import ActorAttribution, AttributionRecord
+from src.protocols.runtime.compliance.audit_markers import must_emit
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 logger = logging.getLogger(__name__)
 

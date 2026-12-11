@@ -1,5 +1,5 @@
 # ============================================================================
-# AGENCYOS COMPLIANCE ENGINE - Production Dockerfile (Simplified Version)
+# AGENCYOS COMPLIANCE ENGINE - Production Dockerfile (with Health Endpoints)
 # Location: C:/Users/felix/Desktop/workspace/agencyos_agents/Dockerfile
 # ============================================================================
 
@@ -25,31 +25,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # ============================================================================
 COPY requirements.txt .
 
-
-
 RUN pip install --no-cache-dir \
   "pika>=1.3.0" \
   asyncpg>=0.29.0 \
   python-dotenv>=1.0.0 \
   requests>=2.31.0 \
-  aiofiles>=0.8.0
-
-RUN pip install --no-cache-dir supabase>=2.0.0
-
-# ============================================================================
-# NOW CREATE NON-ROOT USER (after packages are installed)
-# ============================================================================
-# RUN useradd --create-home --shell /bin/bash agent && chown -R agent:agent /src
-
-# ============================================================================
-# SET OWNERSHIP OF SITE-PACKAGES TO AGENT USER (critical for permissions!)
-# ============================================================================
-# USER root  # Temporarily switch back to root
-# RUN chmod -R u+w /usr/local/lib/python3.11/site-packages \
-#   && chown -R agent:agent /src
-
-# Switch back to non-root user for runtime security
-# USER agent
+  aiofiles>=0.8.0 \
+  supabase>=2.0.0 \
+  flask==3.0.0
 
 # ============================================================================
 # COPY APPLICATION CODE (maintain layer caching)
@@ -67,13 +50,16 @@ ENV RABBITMQ_HOST=localhost \
   VAULT_STAGING_DIR=temp_vault_staging
 
 # ============================================================================
-# HEALTH CHECK (optional)
+# REST HEALTH ENDPOINTS (Port 8080)
+# Enables liveness/readiness probes and external monitoring
 # ============================================================================
+EXPOSE 8080
+
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
   CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')" 2>/dev/null || exit(1)
 
 # ============================================================================
-# ENTRY POINT COMMAND (CRITICAL: Use relative path for cross-platform compatibility!)
+# ENTRY POINT COMMAND
+# Uses health endpoints and ADR-compliant message processing
 # ============================================================================
-# CMD ["python", "-u", "src/services/compliance_engine/runner_service.py"]
-CMD ["python", "main.py"]
+CMD ["python", "src/services/runner_service_entry.py"]

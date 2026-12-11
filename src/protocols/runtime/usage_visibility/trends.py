@@ -11,11 +11,11 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional, Tuple
 
-from runtime.usage_visibility.schemas import (
+from src.protocols.runtime.usage_visibility.schemas import (
     UsageTrend,
     TrendPeriod,
 )
-from runtime.usage_visibility.exceptions import InvalidMetricError
+from src.protocols.runtime.usage_visibility.exceptions import InvalidMetricError
 
 
 # ---------------------------------------------------------------------------
@@ -169,7 +169,7 @@ def get_usage_trends(
         current_values = _get_metric_values(org_id, metric, period_start, period_end)  # pragma: no cover
         previous_values = _get_previous_period_values(org_id, metric, period_start, period_end)  # pragma: no cover
     except Exception as exc:  # pragma: no cover
-        from runtime.usage_visibility.exceptions import MetricsNotAvailableError  # pragma: no cover
+        from src.protocols.runtime.usage_visibility.exceptions import MetricsNotAvailableError  # pragma: no cover
         raise MetricsNotAvailableError(str(exc)) from exc  # pragma: no cover
 
     current_total = sum(current_values) if current_values else 0

@@ -17,8 +17,8 @@ import re
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.discovery.config_parsers.signature import compute_agent_signature
-from runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.config_parsers.signature import compute_agent_signature
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
 
 # Known AI runtime image patterns
 _AI_IMAGE_PATTERNS: tuple[re.Pattern, ...] = (

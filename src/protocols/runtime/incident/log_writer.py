@@ -6,8 +6,8 @@ The log is fully injected; no storage path is hardcoded here.
 
 Usage
 -----
-    from runtime.state.causal_trace_log import ImmutableEventLog  # or your log impl
-    from runtime.incident.log_writer import IncidentLogWriter
+    from src.protocols.runtime.state.causal_trace_log import ImmutableEventLog  # or your log impl
+    from src.protocols.runtime.incident.log_writer import IncidentLogWriter
 
     writer = IncidentLogWriter(log=my_log)
     writer.write_opened(incident)
@@ -20,7 +20,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import Protocol
 
-from runtime.compliance.audit_markers import must_emit
+from src.protocols.runtime.compliance.audit_markers import must_emit
 
 
 # ---------------------------------------------------------------------------

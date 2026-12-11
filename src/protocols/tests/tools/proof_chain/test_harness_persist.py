@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
+from src.protocols.runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
 from tools.proof_chain.harness import DEFAULT_TIMESTAMP, run_chain
 
 

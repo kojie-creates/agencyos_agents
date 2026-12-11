@@ -6,7 +6,7 @@ import copy
 
 import pytest
 
-from runtime.dispatch.ledger.schema import (
+from src.protocols.runtime.dispatch.ledger.schema import (
     ALLOWED_INVARIANT_TYPES,
     ALLOWED_STRATA,
     DispatchInvariantLedgerEntry,

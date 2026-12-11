@@ -10,7 +10,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator, Optional
-from runtime.evasion.detector import EvasionEvent
+from src.protocols.runtime.evasion.detector import EvasionEvent
 
 
 class EvasionLog:

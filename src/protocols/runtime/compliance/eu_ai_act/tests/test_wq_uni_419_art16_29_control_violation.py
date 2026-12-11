@@ -17,10 +17,10 @@ import tempfile
 import pytest
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.eu_ai_act.art16_29_conformity_pack_generator import (
+from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack_generator import (
     Art1629ConformityPackGenerator,
 )
-from runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
     TechnicalDocRef,
     RiskMgmtRef,
     DataGovRef,

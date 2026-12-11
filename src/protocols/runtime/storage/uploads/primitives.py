@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
-from runtime.storage.uploads.client import R2Client, R2ConfigError, r2_client
+from src.protocols.runtime.storage.uploads.client import R2Client, R2ConfigError, r2_client
 
 _PDF_MAGIC = b"%PDF-"
 _PKG_MAGIC = b"PK\x03\x04"  # DOCX / XLSX (Office Open XML)
@@ -92,7 +92,7 @@ def _check_isolation(object_key: str, expected_org_id: str) -> None:
     actual = _key_org_id(object_key)
     if actual != expected_org_id:
         # Emit BEFORE raising so the audit trail records the attempt.
-        from runtime.storage.uploads.audit import emit_upload_event, UploadEventKind
+        from src.protocols.runtime.storage.uploads.audit import emit_upload_event, UploadEventKind
 
         emit_upload_event(
             subsystem=_key_subsystem(object_key),

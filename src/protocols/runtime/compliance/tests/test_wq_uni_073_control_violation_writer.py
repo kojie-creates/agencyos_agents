@@ -13,11 +13,11 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.control_violation_writer import (
+from src.protocols.runtime.compliance.control_violation_writer import (
     ControlViolationRecord,
     ControlViolationWriter,
 )
-from runtime.diagnostics.causal_trace import UCL_CONTROL_VIOLATION
+from src.protocols.runtime.diagnostics.causal_trace import UCL_CONTROL_VIOLATION
 
 
 # ---------------------------------------------------------------------------

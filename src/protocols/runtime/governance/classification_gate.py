@@ -10,12 +10,12 @@ from dataclasses import dataclass
 from typing import Optional
 import hashlib
 
-from runtime.governance.data_classification import (
+from src.protocols.runtime.governance.data_classification import (
     ClassifiedInput,
     DataClassification,
     make_classified_input,
 )
-from runtime.governance.data_lineage import DataLineageRecord
+from src.protocols.runtime.governance.data_lineage import DataLineageRecord
 
 
 @dataclass(frozen=True)

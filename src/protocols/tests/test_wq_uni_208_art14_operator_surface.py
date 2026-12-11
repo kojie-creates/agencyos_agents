@@ -28,15 +28,15 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementState,
     ResolutionType,
     ViolationTier,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
-from runtime.operator_surface import art14_event_types as evt
-from runtime.operator_surface.exceptions import (
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.operator_surface import art14_event_types as evt
+from src.protocols.runtime.operator_surface.exceptions import (
     AlreadyHaltedError,
     Art14SurfaceNotApplicableError,
     DecisionNotFoundError,
@@ -50,13 +50,13 @@ from runtime.operator_surface.exceptions import (
     SystemHaltedError,
     Tier1OverrideRejection,
 )
-from runtime.operator_surface.halt_state_machine import HaltStateMachine
-from runtime.operator_surface.operator_surface_service import (
+from src.protocols.runtime.operator_surface.halt_state_machine import HaltStateMachine
+from src.protocols.runtime.operator_surface.operator_surface_service import (
     OperatorSurfaceService,
     get_enforcement_decision,
     register_enforcement_decision,
 )
-from runtime.operator_surface.schemas import (
+from src.protocols.runtime.operator_surface.schemas import (
     HaltAction,
     HaltResult,
     HandoverAction,
@@ -68,7 +68,7 @@ from runtime.operator_surface.schemas import (
     ResumeAction,
     ResumeResult,
 )
-from runtime.compliance.eu_ai_act import art14_operator_surface as art14_mod
+from src.protocols.runtime.compliance.eu_ai_act import art14_operator_surface as art14_mod
 
 
 # ---------------------------------------------------------------------------
@@ -804,7 +804,7 @@ class _RaisingClassifier:
 
 class _NonHighRiskResult:
     def __init__(self) -> None:
-        from runtime.compliance.eu_ai_act.annex_iii_schema import AnnexIIICategory
+        from src.protocols.runtime.compliance.eu_ai_act.annex_iii_schema import AnnexIIICategory
         # Pick any category not in ANNEX_III_CATEGORIES if possible; otherwise
         # use a simple stand-in with a .value attribute.
         self.category = _NonHighRiskCategoryStub()

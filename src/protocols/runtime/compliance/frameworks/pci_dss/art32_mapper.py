@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from typing import Tuple
 
-from runtime.compliance.frameworks.pci_dss.mapper import PCIDSSMapper
-from runtime.compliance.frameworks.schema import FrameworkControlMapping
+from src.protocols.runtime.compliance.frameworks.pci_dss.mapper import PCIDSSMapper
+from src.protocols.runtime.compliance.frameworks.schema import FrameworkControlMapping
 
 
 class PCIDSSArt32Mapper:

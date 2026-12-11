@@ -6,15 +6,15 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.evf.disputed_evidence.schema import (
+from src.protocols.runtime.evf.disputed_evidence.schema import (
     DisputeRecord,
     DisputeReasonCategory,
     DisputeState,
     ResolutionOutcome,
     ResolutionRequired,
 )
-from runtime.evf.disputed_evidence.store import DisputeNotFoundError, DisputeStore
-from runtime.evf.disputed_evidence.workflow import IllegalDisputeTransitionError
+from src.protocols.runtime.evf.disputed_evidence.store import DisputeNotFoundError, DisputeStore
+from src.protocols.runtime.evf.disputed_evidence.workflow import IllegalDisputeTransitionError
 
 
 def _make(**kwargs) -> DisputeRecord:

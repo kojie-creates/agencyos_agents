@@ -4,7 +4,7 @@ import importlib
 
 import pytest
 
-from runtime.admissibility import gate_status_provider as gsp
+from src.protocols.runtime.admissibility import gate_status_provider as gsp
 
 
 def test_registry_has_seven_real_gates():

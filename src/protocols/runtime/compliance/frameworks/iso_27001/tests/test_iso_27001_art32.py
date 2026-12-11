@@ -8,7 +8,7 @@ by ISO 27001 Annex A controls.
 
 import pytest
 
-from runtime.compliance.frameworks.iso_27001.mapper import ISO27001Mapper
+from src.protocols.runtime.compliance.frameworks.iso_27001.mapper import ISO27001Mapper
 
 
 class TestISO27001Art32Coverage:

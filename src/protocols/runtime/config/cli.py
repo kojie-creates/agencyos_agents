@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from pydantic_settings import SettingsConfigDict
-from runtime.config.env_settings import OrinSettings
+from src.protocols.runtime.config.env_settings import OrinSettings
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -130,7 +130,7 @@ def cmd_diff(args: Any) -> int:
         sys.stderr.write(f"FAIL: {env_path.name} not found at {env_path.parent}\n")
         return 2
 
-    from runtime.config.drift import compute_drift
+    from src.protocols.runtime.config.drift import compute_drift
 
     prior: dict[str, str] = {}
     with open(env_path) as f:

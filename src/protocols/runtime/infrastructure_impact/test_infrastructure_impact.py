@@ -14,11 +14,11 @@ Coverage:
 
 import pytest
 
-from runtime.infrastructure_impact.schema import (
+from src.protocols.runtime.infrastructure_impact.schema import (
     InfrastructureImpactInput,
     InfrastructureImpactViolation,
 )
-from runtime.infrastructure_impact.engine import InfrastructureImpactEngine
+from src.protocols.runtime.infrastructure_impact.engine import InfrastructureImpactEngine
 
 
 EVALUATED_AT = "2026-04-14T12:00:00Z"

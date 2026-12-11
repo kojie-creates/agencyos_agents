@@ -38,12 +38,12 @@ from typing import List, Optional
 
 # Import control violation writer from WQ-UNI-169
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
     )
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _CONTROL_VIOLATION_AVAILABLE = True
 except ImportError:
     _CONTROL_VIOLATION_AVAILABLE = False
@@ -288,7 +288,7 @@ class CRAComplianceEngine:
 
     Usage::
 
-        from runtime.compliance.cra_compliance import (
+        from src.protocols.runtime.compliance.cra_compliance import (
             CRAComplianceEngine,
             SecurityControl,
             VulnerabilityRecord,

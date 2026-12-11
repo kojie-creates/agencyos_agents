@@ -21,7 +21,7 @@ Success:
 
 import os
 import pytest
-from runtime.governance.role_completeness.validator import (
+from src.protocols.runtime.governance.role_completeness.validator import (
     GovernanceRole,
     RoleDefinition,
     RoleCompletenessRecord,
@@ -59,7 +59,7 @@ class TestGovernanceRoleEnum:
 
     def test_governance_roles_frozenset(self):
         """GOVERNANCE_ROLES is a frozenset."""
-        from runtime.governance.role_completeness.validator import GOVERNANCE_ROLES
+        from src.protocols.runtime.governance.role_completeness.validator import GOVERNANCE_ROLES
         assert isinstance(GOVERNANCE_ROLES, frozenset)
         assert len(GOVERNANCE_ROLES) == 5
 
@@ -234,7 +234,7 @@ class TestRoleCompletenessReport:
 
     def test_action_ids(self):
         """action_ids() returns tuple of action IDs."""
-        from runtime.governance.role_completeness.validator import RoleCompletenessRecord
+        from src.protocols.runtime.governance.role_completeness.validator import RoleCompletenessRecord
         record = RoleCompletenessRecord(
             action_id="action-123",
             action_type="policy_change",

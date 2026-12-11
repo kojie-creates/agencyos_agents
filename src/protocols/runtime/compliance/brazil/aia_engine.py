@@ -35,12 +35,12 @@ from typing import Any, Dict, List, Optional, Tuple
 
 # Import control violation writer from WQ-UNI-073
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
     )
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _CONTROL_VIOLATION_AVAILABLE = True
 except ImportError:  # pragma: no cover
     _CONTROL_VIOLATION_AVAILABLE = False
@@ -48,7 +48,7 @@ except ImportError:  # pragma: no cover
     ControlViolationRecord = None  # type: ignore
     IncidentResponseEngine = None  # type: ignore
 
-from runtime.compliance.brazil.aia_schema import (
+from src.protocols.runtime.compliance.brazil.aia_schema import (
     AIAExportResult,
     AIAReport,
     AIAReportStatus,
@@ -60,7 +60,7 @@ from runtime.compliance.brazil.aia_schema import (
     SupervisionType,
     ValidationMetrics,
 )
-from runtime.compliance.brazil.schema import BrazilClassificationResult
+from src.protocols.runtime.compliance.brazil.schema import BrazilClassificationResult
 
 
 # ---------------------------------------------------------------------------
@@ -86,7 +86,7 @@ class AIAEngine:
 
     Usage::
 
-        from runtime.compliance.brazil import AIAEngine
+        from src.protocols.runtime.compliance.brazil import AIAEngine
 
         engine = AIAEngine()
 

@@ -10,7 +10,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
-from runtime.secrets_management.key_schema import (
+from src.protocols.runtime.secrets_management.key_schema import (
     KeyState,
     SecretKey,
     KeyRotationPlan,

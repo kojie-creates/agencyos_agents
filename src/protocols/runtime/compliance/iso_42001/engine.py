@@ -4,69 +4,69 @@ from __future__ import annotations
 
 from typing import Optional
 
-from runtime.compliance.iso_42001.ai_objectives import (
+from src.protocols.runtime.compliance.iso_42001.ai_objectives import (
     AIObjectivesEngine,
     AIObjectivesStore,
 )
-from runtime.compliance.iso_42001.change_planning import (
+from src.protocols.runtime.compliance.iso_42001.change_planning import (
     ChangePlanningEngine,
     ChangePlanningStore,
 )
-from runtime.compliance.iso_42001.communication import (
+from src.protocols.runtime.compliance.iso_42001.communication import (
     CommunicationEngine,
     CommunicationStore,
 )
-from runtime.compliance.iso_42001.documented_info import (
+from src.protocols.runtime.compliance.iso_42001.documented_info import (
     DocumentInfoEngine,
     DocumentInfoStore,
 )
-from runtime.compliance.iso_42001.impact_assessment import (
+from src.protocols.runtime.compliance.iso_42001.impact_assessment import (
     ImpactAssessmentEngine,
     ImpactAssessmentStore,
 )
-from runtime.compliance.iso_42001.improvement import (
+from src.protocols.runtime.compliance.iso_42001.improvement import (
     ImprovementEngine,
     ImprovementStore,
     NonconformityStore,
 )
-from runtime.compliance.iso_42001.internal_audit import (
+from src.protocols.runtime.compliance.iso_42001.internal_audit import (
     InternalAuditEngine,
     InternalAuditStore,
 )
-from runtime.compliance.iso_42001.lifecycle_documentation import (
+from src.protocols.runtime.compliance.iso_42001.lifecycle_documentation import (
     LifecycleDocumentationEngine,
 )
-from runtime.compliance.iso_42001.management_review import (
+from src.protocols.runtime.compliance.iso_42001.management_review import (
     ManagementReviewEngine,
     ManagementReviewStore,
 )
-from runtime.compliance.iso_42001.monitoring import (
+from src.protocols.runtime.compliance.iso_42001.monitoring import (
     MonitoringEngine,
     MonitoringStore,
 )
-from runtime.compliance.iso_42001.operational_controls import (
+from src.protocols.runtime.compliance.iso_42001.operational_controls import (
     OperationalControlsEngine,
     OperationalControlsStore,
 )
-from runtime.compliance.iso_42001.personnel_competence import (
+from src.protocols.runtime.compliance.iso_42001.personnel_competence import (
     PersonnelCompetenceEngine,
     PersonnelCompetenceStore,
 )
-from runtime.compliance.iso_42001.requirement_matrix import (
+from src.protocols.runtime.compliance.iso_42001.requirement_matrix import (
     ApplicabilityRegister,
     register,
 )
-from runtime.compliance.iso_42001.resources import (
+from src.protocols.runtime.compliance.iso_42001.resources import (
     ResourcesEngine,
     ResourcesStore,
 )
-from runtime.compliance.iso_42001.risk_assessment import (
+from src.protocols.runtime.compliance.iso_42001.risk_assessment import (
     RiskAssessmentEngine,
     RiskAssessmentStore,
 )
 
 try:
-    from runtime.compliance.control_violation_writer import ControlViolationWriter
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationWriter
 except ImportError:  # pragma: no cover
     ControlViolationWriter = None  # type: ignore
 

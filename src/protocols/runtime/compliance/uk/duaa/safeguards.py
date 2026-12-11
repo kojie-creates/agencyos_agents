@@ -15,17 +15,17 @@ from __future__ import annotations
 
 from typing import Union
 
-from runtime.compliance.gdpr.art13.engine import (
+from src.protocols.runtime.compliance.gdpr.art13.engine import (
     Art13TransparencyPackage,
     Art13Record,
     Art13Element,
 )
-from runtime.compliance.gdpr.art14.engine import (
+from src.protocols.runtime.compliance.gdpr.art14.engine import (
     Art14TransparencyPackage,
     Art14Record,
     Art14Element,
 )
-from runtime.compliance.uk.duaa.schema import (
+from src.protocols.runtime.compliance.uk.duaa.schema import (
     SafeguardAssessment,
     SafeguardStatus,
     SafeguardType,

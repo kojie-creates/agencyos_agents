@@ -32,10 +32,10 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from runtime.compliance.invariant.role_to_human_escalation import (
+from src.protocols.runtime.compliance.invariant.role_to_human_escalation import (
     EscalationTriggerEvent,
 )
-from runtime.compliance.invariant.triggered_report_events import (
+from src.protocols.runtime.compliance.invariant.triggered_report_events import (
     is_triggered_report_event,
     is_tier1_event,
     is_tier2_event,

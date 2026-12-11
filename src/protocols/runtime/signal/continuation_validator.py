@@ -34,7 +34,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
 
-from runtime.signal_runtime.signal_engine import SignalContext
+from src.protocols.runtime.signal_runtime.signal_engine import SignalContext
 
 
 # ---------------------------------------------------------------------------

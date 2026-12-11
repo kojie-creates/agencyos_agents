@@ -124,7 +124,7 @@ claim_store = ClaimStore()
 # treat the claims package as one acceptance-and-claim surface.
 # ---------------------------------------------------------------------------
 
-from runtime.claims.vocab_drift import (  # noqa: E402 (intentional late import)
+from src.protocols.runtime.claims.vocab_drift import (  # noqa: E402 (intentional late import)
     MissingAcceptanceError,
     VocabAcceptance,
     VocabAcceptanceStore,

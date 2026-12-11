@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.sec_reg_sci.notification_workflow import (
+from src.protocols.runtime.compliance.sec_reg_sci.notification_workflow import (
     ClassificationResult,
     NotificationWorkflowEngine,
     NotificationStatus,
@@ -34,7 +34,7 @@ from runtime.compliance.sec_reg_sci.notification_workflow import (
     SLAComplianceResult,
     classify_control_violation_as_sci,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog, EventRecord
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventRecord
 
 
 # ---------------------------------------------------------------------------

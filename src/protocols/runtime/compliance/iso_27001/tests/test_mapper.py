@@ -13,7 +13,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.iso_27001.mapper import ISO27001Mapper
+from src.protocols.runtime.compliance.iso_27001.mapper import ISO27001Mapper
 
 
 class TestISO27001ControlViolationIntegration:

@@ -8,21 +8,21 @@ import uuid
 
 import pytest
 
-from runtime.compliance.dynamic_frameworks import factory
-from runtime.compliance.dynamic_frameworks import tier_resolver
-from runtime.compliance.dynamic_frameworks.tier_resolver import (
+from src.protocols.runtime.compliance.dynamic_frameworks import factory
+from src.protocols.runtime.compliance.dynamic_frameworks import tier_resolver
+from src.protocols.runtime.compliance.dynamic_frameworks.tier_resolver import (
     derive_control_id,
     install_dynamic_resolver,
     make_resolver,
     severity_to_tier,
 )
-from runtime.compliance.invariant import ucl_criticality_registry
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant import ucl_criticality_registry
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     CriticalityTier,
     get_tier,
     register_dynamic_resolver,
 )
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementState,
     ResolutionType,

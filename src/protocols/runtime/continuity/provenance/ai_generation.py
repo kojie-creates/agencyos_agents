@@ -10,7 +10,7 @@ Source:
 """
 from __future__ import annotations
 
-from runtime.decision_artifact.claim_provenance import (  # noqa: F401
+from src.protocols.runtime.decision_artifact.claim_provenance import (  # noqa: F401
     ClaimOrigin,
     ClaimSupportStatus,
     DiscourseSourceType,

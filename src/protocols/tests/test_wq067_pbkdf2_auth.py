@@ -14,7 +14,7 @@ Success criteria (from WQ-UNI-067 / CBOM-017):
 
 from __future__ import annotations
 
-from runtime.auth.authenticator import Authenticator  # WQ-UNI-067
+from src.protocols.runtime.auth.authenticator import Authenticator  # WQ-UNI-067
 
 
 # ---------------------------------------------------------------------------

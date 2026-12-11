@@ -22,9 +22,9 @@ from __future__ import annotations
 
 from typing import Optional
 
-from runtime.compliance.dynamic_frameworks.factory import get_framework_store
-from runtime.compliance.dynamic_frameworks.interfaces import DynamicArticle
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.dynamic_frameworks.factory import get_framework_store
+from src.protocols.runtime.compliance.dynamic_frameworks.interfaces import DynamicArticle
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     CriticalityTier,
     register_dynamic_resolver,
 )

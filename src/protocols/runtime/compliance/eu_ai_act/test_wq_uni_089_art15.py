@@ -23,7 +23,7 @@ from datetime import timezone
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art15_accuracy_robustness import (
+from src.protocols.runtime.compliance.eu_ai_act.art15_accuracy_robustness import (
     ART15ComplianceReport,
     ART15Control,
     ART15Engine,
@@ -378,7 +378,7 @@ class TestART15EngineGenerateReport:
             article_ref="ART-15(1)",
         )
         # Build a minimal engine with just one control
-        from runtime.compliance.eu_ai_act.art15_accuracy_robustness import ART15Engine as _E
+        from src.protocols.runtime.compliance.eu_ai_act.art15_accuracy_robustness import ART15Engine as _E
         from unittest.mock import patch
         with patch(
             "runtime.compliance.eu_ai_act.art15_accuracy_robustness._build_default_controls",
@@ -463,12 +463,12 @@ class TestART15ControlViolationWriterIntegration:
     def test_non_compliant_report_emits_violation(self) -> None:
         """generate_report with non-compliant controls calls control_writer.write with UCL-018."""
         from unittest.mock import MagicMock, patch
-        from runtime.compliance.eu_ai_act.art15_accuracy_robustness import (
+        from src.protocols.runtime.compliance.eu_ai_act.art15_accuracy_robustness import (
             ART15Engine,
             ART15Control,
             ControlDomain,
         )
-        from runtime.compliance.control_violation_writer import ControlViolationRecord
+        from src.protocols.runtime.compliance.control_violation_writer import ControlViolationRecord
 
         mock_writer = MagicMock()
         non_compliant = ART15Control(
@@ -503,7 +503,7 @@ class TestART15ControlViolationWriterIntegration:
     def test_all_compliant_report_does_not_emit_violation(self) -> None:
         """generate_report with all-compliant controls does NOT call control_writer.write."""
         from unittest.mock import MagicMock
-        from runtime.compliance.eu_ai_act.art15_accuracy_robustness import (
+        from src.protocols.runtime.compliance.eu_ai_act.art15_accuracy_robustness import (
             ART15Engine,
             ART15Control,
             ControlDomain,
@@ -535,7 +535,7 @@ class TestART15ControlViolationWriterIntegration:
     def test_violation_contains_correct_trace_context(self) -> None:
         """The emitted violation carries a trace_id and sequence from write()."""
         from unittest.mock import MagicMock
-        from runtime.compliance.eu_ai_act.art15_accuracy_robustness import (
+        from src.protocols.runtime.compliance.eu_ai_act.art15_accuracy_robustness import (
             ART15Engine,
             ART15Control,
             ControlDomain,
@@ -569,7 +569,7 @@ class TestART15ControlViolationWriterIntegration:
 
     def test_no_writer_configured_does_not_raise(self) -> None:
         """Engine without control_writer does not raise when non-compliant."""
-        from runtime.compliance.eu_ai_act.art15_accuracy_robustness import (
+        from src.protocols.runtime.compliance.eu_ai_act.art15_accuracy_robustness import (
             ART15Engine,
             ART15Control,
             ControlDomain,

@@ -38,7 +38,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 # Import control violation writer from WQ-UNI-073
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -51,7 +51,7 @@ except ImportError:
 
 # IncidentResponseEngine for canonical incident promotion (WQ-UNI-3171)
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _INCIDENT_ENGINE_AVAILABLE = True
 except ImportError:
     _INCIDENT_ENGINE_AVAILABLE = False

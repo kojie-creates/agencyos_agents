@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.storage.uploads.client import R2ConfigError, r2_client
+from src.protocols.runtime.storage.uploads.client import R2ConfigError, r2_client
 
 
 def test_r2_client_reads_env_and_returns_bundle(fake_boto):

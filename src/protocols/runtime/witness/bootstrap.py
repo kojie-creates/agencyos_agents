@@ -24,8 +24,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Callable, Optional
 
-from runtime.compliance.invariant.enforcement_gate import set_witness_verifier
-from runtime.witness.verifier import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import set_witness_verifier
+from src.protocols.runtime.witness.verifier import (
     emit_witness_verdict,
     verify_chain_independently,
 )

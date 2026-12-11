@@ -10,18 +10,18 @@ from pathlib import Path
 
 import pytest
 
-from runtime.governance.infrastructure.receipt_archival import (
+from src.protocols.runtime.governance.infrastructure.receipt_archival import (
     archive_window,
 )
-from runtime.governance.infrastructure.retention_policy import RetentionPolicy
-from runtime.governance.infrastructure.store import InfrastructureStore
-from runtime.risk import RiskLevel
-from runtime.risk.drift_alert_receipt_adapter import (
+from src.protocols.runtime.governance.infrastructure.retention_policy import RetentionPolicy
+from src.protocols.runtime.governance.infrastructure.store import InfrastructureStore
+from src.protocols.runtime.risk import RiskLevel
+from src.protocols.runtime.risk.drift_alert_receipt_adapter import (
     DRIFT_ALERT_KIND,
     archive_drift_alerts,
     drift_alert_to_receipt,
 )
-from runtime.risk.drift_detector import DriftAlert, DriftDetector, DriftType
+from src.protocols.runtime.risk.drift_detector import DriftAlert, DriftDetector, DriftType
 
 
 # ---------------------------------------------------------------------------

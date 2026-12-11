@@ -25,7 +25,7 @@ from __future__ import annotations
 import pytest
 from datetime import datetime, timezone
 
-from runtime.compliance.sec_reg_sci.capacity_testing import (
+from src.protocols.runtime.compliance.sec_reg_sci.capacity_testing import (
     AvailabilityRecord,
     AvailabilityStatus,
     CapacityStatus,

@@ -21,7 +21,7 @@ from typing import Any
 
 import pytest
 
-from runtime.evidence.gap_detector import (
+from src.protocols.runtime.evidence.gap_detector import (
     CoverageImpact,
     GapCategory,
     GapDetector,

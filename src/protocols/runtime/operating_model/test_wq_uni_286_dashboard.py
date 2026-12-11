@@ -10,7 +10,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.operating_model.dashboard import (
+from src.protocols.runtime.operating_model.dashboard import (
     _cryptographic_agility,
     _discovery_operations,
     _incident_response,

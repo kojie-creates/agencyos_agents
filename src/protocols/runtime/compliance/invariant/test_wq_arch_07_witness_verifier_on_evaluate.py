@@ -24,15 +24,15 @@ import json
 
 import pytest
 
-from runtime.compliance.invariant import enforcement_gate as eg
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant import enforcement_gate as eg
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementState,
     ResolutionType,
     set_witness_verifier,
 )
-from runtime.compliance.invariant.condition_evaluator import ConditionContext
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionContext
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 def _trace_ctx():
@@ -247,7 +247,7 @@ class _ChainAdapter:
 
     def verify_chain(self):
         from dataclasses import asdict
-        from runtime.state.chain_verifier import verify_chain as _recompute
+        from src.protocols.runtime.state.chain_verifier import verify_chain as _recompute
 
         records = [asdict(r) for r in self._log.get_events()]
         ok, failures_by_seq = _recompute(records)
@@ -265,7 +265,7 @@ def test_real_verify_chain_path_emits_witness_verdict(event_log, tmp_path):
     """End-to-end: registering the REAL ARCH-01 verify_chain_independently +
     emit_witness_verdict (via a store adapter) emits a witness.verdict JSONL
     line over the chain evaluate() just wrote. Proves a verdict path ran."""
-    from runtime.witness.verifier import (
+    from src.protocols.runtime.witness.verifier import (
         verify_chain_independently,
         emit_witness_verdict,
     )

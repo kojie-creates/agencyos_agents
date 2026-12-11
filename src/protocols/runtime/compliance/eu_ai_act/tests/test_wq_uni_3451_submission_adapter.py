@@ -19,11 +19,11 @@ from unittest.mock import patch
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art6_3_filter_schema import Art63FilterCondition
-from runtime.compliance.eu_ai_act.art6_4_self_assessment import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_3_filter_schema import Art63FilterCondition
+from src.protocols.runtime.compliance.eu_ai_act.art6_4_self_assessment import (
     Art49RegistrationPayload,
 )
-from runtime.compliance.eu_ai_act.eu_db_submission_adapter import (
+from src.protocols.runtime.compliance.eu_ai_act.eu_db_submission_adapter import (
     SubmissionStatus,
     SubmissionResult,
     SubmissionAdapter,

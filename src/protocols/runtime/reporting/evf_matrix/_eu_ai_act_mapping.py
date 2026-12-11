@@ -7,12 +7,12 @@ have no domain match emit a "NOT_MAPPED" row (honest gap surfacing).
 """
 from __future__ import annotations
 
-from runtime.evf.engine._result import EVFResult
-from runtime.reporting.chrome import DocType
-from runtime.reporting.evf_matrix._base import MatrixRendererBase
-from runtime.reporting.evf_matrix._eu_ai_act_articles import EU_AI_ACT_ARTICLES
-from runtime.reporting.evf_matrix._matrix import _DOMAIN_ARTICLE_MAP
-from runtime.reporting.evf_matrix._models import MatrixRow
+from src.protocols.runtime.evf.engine._result import EVFResult
+from src.protocols.runtime.reporting.chrome import DocType
+from src.protocols.runtime.reporting.evf_matrix._base import MatrixRendererBase
+from src.protocols.runtime.reporting.evf_matrix._eu_ai_act_articles import EU_AI_ACT_ARTICLES
+from src.protocols.runtime.reporting.evf_matrix._matrix import _DOMAIN_ARTICLE_MAP
+from src.protocols.runtime.reporting.evf_matrix._models import MatrixRow
 
 _NOT_MAPPED_STATUS = "NOT_MAPPED"
 

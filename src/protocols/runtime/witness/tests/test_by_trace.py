@@ -14,7 +14,7 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 from fastapi.testclient import TestClient
 
-from runtime.witness.rest_api import (
+from src.protocols.runtime.witness.rest_api import (
     register_witness_routes,
     ERR_WITNESS_NOT_AUTHORIZED,
     ERR_WITNESS_PERSISTENCE_UNAVAILABLE,

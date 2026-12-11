@@ -13,11 +13,11 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.gdpr.art20.engine import (
+from src.protocols.runtime.compliance.gdpr.art20.engine import (
     Art20Engine,
     ConsentContractGatingError,
 )
-from runtime.compliance.gdpr.art20.schema import (
+from src.protocols.runtime.compliance.gdpr.art20.schema import (
     ProcessingBasis,
     VerificationMethod,
     ControllerIdentity,

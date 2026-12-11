@@ -21,7 +21,7 @@ Semantics:
 from __future__ import annotations
 from typing import Dict, List
 
-from runtime.authorization.schema import (
+from src.protocols.runtime.authorization.schema import (
     AuthorizationAction,
     AuthorizationRole,
     PermissionRule,

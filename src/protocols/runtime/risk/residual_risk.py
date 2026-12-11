@@ -29,7 +29,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.risk import RiskLevel, RiskScore
+from src.protocols.runtime.risk import RiskLevel, RiskScore
 
 # Weighting constants
 W_EFFECTIVENESS = 0.35
@@ -183,7 +183,7 @@ class ResidualRiskCalculator:
         list[RiskScore]
             One score per control-framework pair.
         """
-        from runtime.compliance.evidence_manifest.frameworks import FRAMEWORK_REGISTRY  # noqa: PLC0415
+        from src.protocols.runtime.compliance.evidence_manifest.frameworks import FRAMEWORK_REGISTRY  # noqa: PLC0415
 
         controls = self._store.list_all()
         scores: list[RiskScore] = []
@@ -234,7 +234,7 @@ class ResidualRiskCalculator:
             mapper = getattr(self._store, "_mapper", None)
             if mapper is None:
                 # Fallback: compute from coverage_mapper
-                from runtime.compliance.ai_cbom.coverage_mapper import CoverageMapper  # noqa: PLC0415, F811
+                from src.protocols.runtime.compliance.ai_cbom.coverage_mapper import CoverageMapper  # noqa: PLC0415, F811
                 mapper = CoverageMapper(store=self._store)
 
             gaps = mapper.get_gap_analysis()

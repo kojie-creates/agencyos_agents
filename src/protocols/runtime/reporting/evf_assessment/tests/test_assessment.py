@@ -5,8 +5,8 @@ from unittest.mock import ANY, patch
 
 import pytest
 
-from runtime.reporting.evf_assessment import AssessmentRenderer, _build_assessment_body
-from runtime.reporting.chrome import DocType
+from src.protocols.runtime.reporting.evf_assessment import AssessmentRenderer, _build_assessment_body
+from src.protocols.runtime.reporting.chrome import DocType
 
 
 class TestAssessmentRenderer:
@@ -92,7 +92,7 @@ class TestAssessmentRenderer:
     @patch("runtime.reporting.evf_assessment.build_pdf")
     def test_html_escaping(self, mock_build_pdf, chrome_context):
         """Malicious input is HTML-escaped."""
-        from runtime.evf.engine._result import (
+        from src.protocols.runtime.evf.engine._result import (
             AISystem,
             ArchetypeHit,
             CompositeIndicators,

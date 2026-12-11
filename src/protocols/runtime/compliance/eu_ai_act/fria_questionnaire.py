@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 try:
-    from runtime.reporting.bucket_registry import (
+    from src.protocols.runtime.reporting.bucket_registry import (
         AssessmentQuestion,
         AssessmentSection,
         Bucket2Assessment,

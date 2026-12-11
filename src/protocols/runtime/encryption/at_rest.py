@@ -18,9 +18,9 @@ from typing import Optional
 from cryptography.hazmat.primitives.hashes import SHA256
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
-from runtime.secrets_management.key_schema import SecretKey, KeyState, KeyUsageEvent
-from runtime.secrets_management.key_store import KeyStore
-from runtime.secrets_management.key_lifecycle import KeyLifecycleManager
+from src.protocols.runtime.secrets_management.key_schema import SecretKey, KeyState, KeyUsageEvent
+from src.protocols.runtime.secrets_management.key_store import KeyStore
+from src.protocols.runtime.secrets_management.key_lifecycle import KeyLifecycleManager
 
 
 class EncryptionError(Exception):

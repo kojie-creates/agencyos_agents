@@ -10,12 +10,12 @@ Tests verify:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.jurisdiction_conflict_engine import (
+from src.protocols.runtime.compliance.jurisdiction_conflict_engine import (
     JurisdictionConflictEngine,
     JurisdictionConflict,
 )
-from runtime.compliance.compliance_schema import ComplianceLevel
-from runtime.compliance.jurisdiction_compliance import JurisdictionComplianceState
+from src.protocols.runtime.compliance.compliance_schema import ComplianceLevel
+from src.protocols.runtime.compliance.jurisdiction_compliance import JurisdictionComplianceState
 
 
 class TestJurisdictionConflictControlViolationIntegration:

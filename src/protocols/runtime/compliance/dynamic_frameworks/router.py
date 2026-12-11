@@ -22,13 +22,13 @@ from fastapi import APIRouter, Header, HTTPException, Request, status
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from runtime.compliance.dynamic_frameworks.exceptions import (
+from src.protocols.runtime.compliance.dynamic_frameworks.exceptions import (
     DynamicFrameworkError,
     FrameworkNotFoundError,
     ArticleNotFoundError,
 )
-from runtime.compliance.dynamic_frameworks.tier_resolver import severity_to_tier
-from runtime.compliance.invariant.ucl_criticality_registry import CriticalityTier
+from src.protocols.runtime.compliance.dynamic_frameworks.tier_resolver import severity_to_tier
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import CriticalityTier
 
 
 # WQ-ARCH-08: elevated scope a caller's API key must hold to mint a T1
@@ -120,7 +120,7 @@ def create_router(t1_authorizer: Optional[T1Authorizer] = None) -> APIRouter:
         X-Org-Id. The ``org_id`` arg is ignored here (kept for signature
         stability); the store is always fetched for ``GLOBAL_ORG_ID``.
         """
-        from runtime.compliance.dynamic_frameworks.factory import (
+        from src.protocols.runtime.compliance.dynamic_frameworks.factory import (
             GLOBAL_ORG_ID,
             get_framework_store,
         )
@@ -432,7 +432,7 @@ def create_router(t1_authorizer: Optional[T1Authorizer] = None) -> APIRouter:
         persistence flag ONLY — never the connection string or credentials.
         Authed (mounted under the same X-API-Key dependency as the rest of the
         router)."""
-        from runtime.compliance.dynamic_frameworks.factory import (
+        from src.protocols.runtime.compliance.dynamic_frameworks.factory import (
             GLOBAL_ORG_ID,
             resolve_backend,
         )

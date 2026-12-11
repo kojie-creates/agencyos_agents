@@ -4,9 +4,9 @@ ReasoningAPI - WQ-277.
 from __future__ import annotations
 from typing import Any
 
-from runtime.reasoning.store import ReasoningStore
-from runtime.reasoning.config import ReasoningConfig
-from runtime.reasoning.redactor import ReasoningRedactor
+from src.protocols.runtime.reasoning.store import ReasoningStore
+from src.protocols.runtime.reasoning.config import ReasoningConfig
+from src.protocols.runtime.reasoning.redactor import ReasoningRedactor
 
 
 class ReasoningAPI:

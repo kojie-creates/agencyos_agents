@@ -9,7 +9,7 @@ import pytest
 from datetime import datetime, timezone, timedelta
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.uk.uk_gdpr_module import (
+from src.protocols.runtime.compliance.uk.uk_gdpr_module import (
     document_divergence,
     lodge_ico_complaint,
     record_ico_response,
@@ -291,7 +291,7 @@ class TestUKGDPREventEmission:
 
     def test_emit_divergence_event_success(self):
         """_emit_divergence_event emits event when log is available."""
-        from runtime.compliance.uk.schema import UKGDPRDivergenceRecord
+        from src.protocols.runtime.compliance.uk.schema import UKGDPRDivergenceRecord
 
         mock_log = MagicMock()
         mock_log.append_event.return_value = "event-gdpr-div-001"
@@ -325,7 +325,7 @@ class TestUKGDPREventEmission:
 
     def test_emit_divergence_event_no_log_returns_empty(self):
         """_emit_divergence_event returns empty string when no log."""
-        from runtime.compliance.uk.schema import UKGDPRDivergenceRecord
+        from src.protocols.runtime.compliance.uk.schema import UKGDPRDivergenceRecord
 
         record = UKGDPRDivergenceRecord(
             divergence_id="div-no-log-001",
@@ -353,7 +353,7 @@ class TestUKGDPREventEmission:
 
     def test_emit_ico_complaint_event_success(self):
         """_emit_ico_complaint_event emits event when log is available."""
-        from runtime.compliance.uk.schema import ICOComplaintRecord
+        from src.protocols.runtime.compliance.uk.schema import ICOComplaintRecord
 
         mock_log = MagicMock()
         mock_log.append_event.return_value = "event-ico-001"
@@ -385,7 +385,7 @@ class TestUKGDPREventEmission:
 
     def test_emit_ico_complaint_event_no_log_returns_empty(self):
         """_emit_ico_complaint_event returns empty string when no log."""
-        from runtime.compliance.uk.schema import ICOComplaintRecord
+        from src.protocols.runtime.compliance.uk.schema import ICOComplaintRecord
 
         record = ICOComplaintRecord(
             complaint_ref="ICO-no-log-001",
@@ -411,7 +411,7 @@ class TestUKGDPREventEmission:
 
     def test_emit_ico_response_event_success(self):
         """_emit_ico_response_event emits event when log is available."""
-        from runtime.compliance.uk.schema import ICOComplaintRecord
+        from src.protocols.runtime.compliance.uk.schema import ICOComplaintRecord
 
         mock_log = MagicMock()
         mock_log.append_event.return_value = "event-ico-resp-001"
@@ -444,7 +444,7 @@ class TestUKGDPREventEmission:
 
     def test_emit_ico_response_event_no_log_returns_empty(self):
         """_emit_ico_response_event returns empty string when no log."""
-        from runtime.compliance.uk.schema import ICOComplaintRecord
+        from src.protocols.runtime.compliance.uk.schema import ICOComplaintRecord
 
         record = ICOComplaintRecord(
             complaint_ref="ICO-resp-no-log-001",

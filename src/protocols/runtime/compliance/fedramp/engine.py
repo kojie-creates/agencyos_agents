@@ -16,15 +16,15 @@ import uuid
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Tuple
 
-from runtime.compliance.fedramp.controls import (
+from src.protocols.runtime.compliance.fedramp.controls import (
     CONTROLS_BY_ID,
     get_controls_for_baseline,
 )
-from runtime.compliance.fedramp.cross_reference import (
+from src.protocols.runtime.compliance.fedramp.cross_reference import (
     ALL_CROSS_REFERENCES,
     FedRAMPCrossReferenceEngine,
 )
-from runtime.compliance.fedramp.schema import (
+from src.protocols.runtime.compliance.fedramp.schema import (
     FedRAMPAssessmentResult,
     FedRAMPBaseline,
     FedRAMPControl,
@@ -35,7 +35,7 @@ from runtime.compliance.fedramp.schema import (
 # Attempt to import ControlViolationWriter for integration.
 # Graceful degradation if the dependency path is unavailable (e.g. in tests).
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationRecord,
         ControlViolationWriter,
         canonical_incident_emit,

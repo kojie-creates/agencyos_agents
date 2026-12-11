@@ -7,17 +7,17 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.orchestrator.compliance_orchestrator import (
+from src.protocols.runtime.compliance.orchestrator.compliance_orchestrator import (
     ComplianceOrchestrator,
 )
-from runtime.compliance.orchestrator.decision_context import (
+from src.protocols.runtime.compliance.orchestrator.decision_context import (
     ComplianceDecisionContext,
     FrameworkDecision,
     FrameworkVerdict,
     TenantComplianceConfig,
 )
-from runtime.compliance.orchestrator.engine_selector import EngineDescriptor
-from runtime.witness.governed_action_emitter import (
+from src.protocols.runtime.compliance.orchestrator.engine_selector import EngineDescriptor
+from src.protocols.runtime.witness.governed_action_emitter import (
     GovernedActionEmitter,
     InMemoryWitnessGovernedActionPersistence,
 )

@@ -13,12 +13,12 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import Callable
 
-from runtime.reflect.models import (
+from src.protocols.runtime.reflect.models import (
     DriftSignal,
     IncidentRetrospective,
     ReviewerDriftSignal,
 )
-from runtime.reflect.witness_bridge import emit_reflect_event
+from src.protocols.runtime.reflect.witness_bridge import emit_reflect_event
 
 logger = logging.getLogger(__name__)
 

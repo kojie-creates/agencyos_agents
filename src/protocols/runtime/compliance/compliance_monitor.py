@@ -23,7 +23,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Callable, Dict, List, Optional
 
-from runtime.compliance.compliance_schema import (
+from src.protocols.runtime.compliance.compliance_schema import (
     ComplianceLevel,
     ComplianceProcedure,
     ComplianceScore,
@@ -31,9 +31,9 @@ from runtime.compliance.compliance_schema import (
     ComplianceViolationEvent,
     ViolationKind,
 )
-from runtime.compliance.procedure_registry import ProcedureRegistry
-from runtime.enforcement.outcome_store import OutcomeStore
-from runtime.enforcement.verification_schema import ExecutionOutcomeRecord
+from src.protocols.runtime.compliance.procedure_registry import ProcedureRegistry
+from src.protocols.runtime.enforcement.outcome_store import OutcomeStore
+from src.protocols.runtime.enforcement.verification_schema import ExecutionOutcomeRecord
 
 
 def _utc_now() -> str:

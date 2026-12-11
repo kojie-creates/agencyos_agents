@@ -26,9 +26,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
 
-from runtime.discovery.scanner import ScannerProvider
-from runtime.discovery.schema import DiscoveredAgent
-from runtime.discovery.scanners.signatures import (
+from src.protocols.runtime.discovery.scanner import ScannerProvider
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.scanners.signatures import (
     SIGNATURES,
     Signature,
     make_sbom_host_id,

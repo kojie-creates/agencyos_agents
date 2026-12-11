@@ -24,14 +24,14 @@ from unittest.mock import MagicMock, patch
 import pytest
 from fastapi.testclient import TestClient
 
-from runtime.snapshot.schema import (
+from src.protocols.runtime.snapshot.schema import (
     RuleVersionEntry,
     SnapshotKind,
     SystemStateSnapshot,
 )
-from runtime.snapshot.snapshot_store import InMemorySnapshotStore
-from runtime.snapshot.capturer import SnapshotCapturer
-from runtime.snapshot.reconstructor import SnapshotReconstructor
+from src.protocols.runtime.snapshot.snapshot_store import InMemorySnapshotStore
+from src.protocols.runtime.snapshot.capturer import SnapshotCapturer
+from src.protocols.runtime.snapshot.reconstructor import SnapshotReconstructor
 
 
 # ---------------------------------------------------------------------------
@@ -221,8 +221,8 @@ class TestListRuleIds:
     def test_distinct_ids(self):
         """list_rule_ids() must not return duplicates even if same rule has
         multiple lifecycle entries."""
-        from runtime.rule_engine.version_store import RuleVersionStore, RuleVersionEntry as VEntry
-        from runtime.rule_engine.lifecycle import RuleLifecycleState
+        from src.protocols.runtime.rule_engine.version_store import RuleVersionStore, RuleVersionEntry as VEntry
+        from src.protocols.runtime.rule_engine.lifecycle import RuleLifecycleState
 
         # Use a temp path so tests don't pollute disk state
         import tempfile, os

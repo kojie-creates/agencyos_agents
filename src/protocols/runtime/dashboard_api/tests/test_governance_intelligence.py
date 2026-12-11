@@ -12,15 +12,15 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from runtime.dashboard_api.governance_intelligence import build_governance_intelligence
-from runtime.dashboard_api.pipeline import DashboardPipeline
-from runtime.governance.intelligence.envelope import GovernedActionAssessment
-from runtime.governance.intelligence.store import AssessmentStore
-from runtime.governance.resilience.learning_lifecycle import (
+from src.protocols.runtime.dashboard_api.governance_intelligence import build_governance_intelligence
+from src.protocols.runtime.dashboard_api.pipeline import DashboardPipeline
+from src.protocols.runtime.governance.intelligence.envelope import GovernedActionAssessment
+from src.protocols.runtime.governance.intelligence.store import AssessmentStore
+from src.protocols.runtime.governance.resilience.learning_lifecycle import (
     LearningReceiptLedger, submit_observation, promote_to_recommendation, promote_to_proposal,
 )
-from runtime.governance.resilience.learning_receipt import LearningState
-from runtime.governance.resilience.store import ResilienceStore
+from src.protocols.runtime.governance.resilience.learning_receipt import LearningState
+from src.protocols.runtime.governance.resilience.store import ResilienceStore
 
 
 def _assessment(action_id, *, org_id=None, anomaly=None, conflict=None, severity="none"):
@@ -99,7 +99,7 @@ class TestRoute:
         pipe = MagicMock(spec=DashboardPipeline)
         pipe.get_governance_intelligence.return_value = {"org_id": "org-A", "counts": {"pending_proposals": 1}}
         with patch("runtime.dashboard_api.router.get_pipeline", return_value=pipe):
-            from runtime.dashboard_api.router import router
+            from src.protocols.runtime.dashboard_api.router import router
             app = FastAPI()
             app.include_router(router)
             yield TestClient(app), pipe
@@ -124,8 +124,8 @@ class TestRoute:
 
 
 # --------------------------------------------------------------------------- B2: ratification
-from runtime.dashboard_api.governance_intelligence import ratify_proposal as _ratify_proposal
-from runtime.governance.resilience.learning_receipt import AuthorityConflictError
+from src.protocols.runtime.dashboard_api.governance_intelligence import ratify_proposal as _ratify_proposal
+from src.protocols.runtime.governance.resilience.learning_receipt import AuthorityConflictError
 
 
 class TestRatify:
@@ -162,7 +162,7 @@ class TestRatifyRoutes:
     def client(self):
         pipe = MagicMock(spec=DashboardPipeline)
         with patch("runtime.dashboard_api.router.get_pipeline", return_value=pipe):
-            from runtime.dashboard_api.router import router
+            from src.protocols.runtime.dashboard_api.router import router
             app = FastAPI()
             app.include_router(router)
             yield TestClient(app), pipe

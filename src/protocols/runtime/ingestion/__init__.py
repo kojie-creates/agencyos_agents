@@ -6,13 +6,13 @@ Provides schema, normalization, and storage for compliance records
 ingested from external systems (e.g. JIRA, ServiceNow, GRC platforms).
 """
 
-from runtime.ingestion.schema import (
+from src.protocols.runtime.ingestion.schema import (
     IngestionStatus,
     ExternalComplianceRecord,
     IngestionResult,
 )
-from runtime.ingestion.normalizer import ExternalRecordNormalizer
-from runtime.ingestion.store import ExternalComplianceStore
+from src.protocols.runtime.ingestion.normalizer import ExternalRecordNormalizer
+from src.protocols.runtime.ingestion.store import ExternalComplianceStore
 
 __all__ = [
     "IngestionStatus",

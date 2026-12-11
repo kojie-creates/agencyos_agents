@@ -29,14 +29,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Optional
 
-from runtime.evf.submission_validator import EVFSubmission, EVFSubmissionResult
-from runtime.evf.schema import EVFSchema
-from runtime.evf.domain_completion import DomainCompletion
-from runtime.compliance.gdpr.art5.domain_completion import (
+from src.protocols.runtime.evf.submission_validator import EVFSubmission, EVFSubmissionResult
+from src.protocols.runtime.evf.schema import EVFSchema
+from src.protocols.runtime.evf.domain_completion import DomainCompletion
+from src.protocols.runtime.compliance.gdpr.art5.domain_completion import (
     Art5DomainCompletionEngine,
 )
-from runtime.compliance.gdpr.art5.engine import Art5PrinciplesEngine, Art5AssessmentResult
-from runtime.compliance.gdpr.art5.schema import Art5PrinciplesSchema as Art5Schema
+from src.protocols.runtime.compliance.gdpr.art5.engine import Art5PrinciplesEngine, Art5AssessmentResult
+from src.protocols.runtime.compliance.gdpr.art5.schema import Art5PrinciplesSchema as Art5Schema
 
 
 @dataclass(frozen=True)

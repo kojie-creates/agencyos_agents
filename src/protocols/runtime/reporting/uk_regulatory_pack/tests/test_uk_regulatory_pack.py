@@ -5,14 +5,14 @@ from unittest.mock import ANY, patch
 
 import pytest
 
-from runtime.evf.engine._result import (
+from src.protocols.runtime.evf.engine._result import (
     CompositeIndicators,
     DomainResult,
     EVFResult,
     RiskSignal,
 )
-from runtime.reporting.chrome import DocType
-from runtime.reporting.uk_regulatory_pack import UkRegulatoryPackRenderer
+from src.protocols.runtime.reporting.chrome import DocType
+from src.protocols.runtime.reporting.uk_regulatory_pack import UkRegulatoryPackRenderer
 
 
 class TestUkRegulatoryPackRenderer:

@@ -19,8 +19,8 @@ import platform
 
 import pytest
 
-from runtime.determinism import EnvironmentRecorder
-from runtime.determinism.environment_recorder import EnvironmentRecorder as DirectImport
+from src.protocols.runtime.determinism import EnvironmentRecorder
+from src.protocols.runtime.determinism.environment_recorder import EnvironmentRecorder as DirectImport
 
 
 # ---------------------------------------------------------------------------

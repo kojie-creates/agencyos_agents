@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.reporting.section3_report_generator import (
+from src.protocols.runtime.reporting.section3_report_generator import (
     Section3ReportBuilder,
     Section3ReportConfig,
 )
@@ -50,7 +50,7 @@ def config_path() -> str:
 @pytest.fixture
 def engine(config_path: str):
     """Section3DescriptionEngine with sample data."""
-    from runtime.compliance.soc2.section3_system_description import (
+    from src.protocols.runtime.compliance.soc2.section3_system_description import (
         Section3DescriptionEngine,
     )
     eng = Section3DescriptionEngine(config_path=config_path)
@@ -134,7 +134,7 @@ class TestBuildReportText:
 
     def test_build_report_empty_body(self, builder: Section3ReportBuilder, config_path: str):
         """Empty elements render without error."""
-        from runtime.compliance.soc2.section3_system_description import (
+        from src.protocols.runtime.compliance.soc2.section3_system_description import (
             Section3DescriptionEngine,
         )
         eng = Section3DescriptionEngine(config_path=config_path)
@@ -145,7 +145,7 @@ class TestBuildReportText:
 
     def test_build_report_with_metadata(self, builder: Section3ReportBuilder, engine):
         """Custom metadata passed to build_report."""
-        from runtime.reporting.shared_chrome import ReportMetadata
+        from src.protocols.runtime.reporting.shared_chrome import ReportMetadata
         meta = ReportMetadata(
             report_id="test-123",
             title="Custom Title",

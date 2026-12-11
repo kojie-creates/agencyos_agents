@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -25,7 +25,7 @@ except ImportError:
     ControlViolationWriter = None  # type: ignore
     ControlViolationRecord = None  # type: ignore
 
-from runtime.compliance.canada.ontario.bill_194.schema import OntarioApplicabilityContext
+from src.protocols.runtime.compliance.canada.ontario.bill_194.schema import OntarioApplicabilityContext
 
 PENDING_PROCLAMATION: bool = True
 
@@ -59,7 +59,7 @@ class OntarioAIAccountabilityDisclosure:
         self._control_writer = control_writer
         self._incident_engine = incident_engine
 
-        from runtime.compliance.eu_ai_act.art52_transparency import Art52TransparencyEngine
+        from src.protocols.runtime.compliance.eu_ai_act.art52_transparency import Art52TransparencyEngine
         self._art52_engine = Art52TransparencyEngine(control_writer=control_writer)
 
     def evaluate(

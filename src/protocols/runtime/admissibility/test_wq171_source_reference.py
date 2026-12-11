@@ -16,7 +16,7 @@ Cases:
 
 import pytest
 
-from runtime.admissibility.construction_gates import (
+from src.protocols.runtime.admissibility.construction_gates import (
     CandidateConstructionGate,
     QueueItemConstructionGate,
     MISSING_SOURCE_REFERENCE,

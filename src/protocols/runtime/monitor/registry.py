@@ -33,12 +33,12 @@ from enum import Enum
 from pathlib import Path
 from typing import Iterable, Iterator, Optional
 
-from runtime.monitor.backpressure import (
+from src.protocols.runtime.monitor.backpressure import (
     BackpressureConfig,
     BackpressurePolicy,
     SaturationEvent,
 )
-from runtime.monitor.verification import AssuranceStatus, VerificationResult
+from src.protocols.runtime.monitor.verification import AssuranceStatus, VerificationResult
 
 _SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 

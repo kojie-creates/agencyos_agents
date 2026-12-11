@@ -9,7 +9,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import Iterable, Protocol, runtime_checkable
 
-from runtime.cross_layer.envelope import Envelope, Layer
+from src.protocols.runtime.cross_layer.envelope import Envelope, Layer
 
 
 class BackfillState(str, Enum):

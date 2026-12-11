@@ -31,19 +31,19 @@ from enum import Enum
 from pathlib import Path
 from typing import Optional
 
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     CriticalityTier,
     BypassQuestion,
     UCL_CRITICALITY_REGISTRY,
     validate_control_id_or_raise,
 )
-from runtime.compliance.invariant.exception_registry import (
+from src.protocols.runtime.compliance.invariant.exception_registry import (
     ExceptionEscalationState,
 )
-from runtime.compliance.invariant.concurrent_registry_error import (
+from src.protocols.runtime.compliance.invariant.concurrent_registry_error import (
     ConcurrentRegistryMutationError,
 )
-from runtime.admissibility.role_resolver import validate_role
+from src.protocols.runtime.admissibility.role_resolver import validate_role
 
 
 # ---------------------------------------------------------------------------
@@ -260,7 +260,7 @@ class CriticalityReviewQueue:
             ) from exc
 
         # Gate 2: Get current tier (raises KeyError if control not in registry)
-        from runtime.compliance.invariant.ucl_criticality_registry import get_tier
+        from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import get_tier
         try:
             current_tier = get_tier(control_id)
         except KeyError:

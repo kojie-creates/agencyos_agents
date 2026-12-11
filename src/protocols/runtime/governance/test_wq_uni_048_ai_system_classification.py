@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 from unittest.mock import Mock
 
-from runtime.governance.ai_system_classification_schema import (
+from src.protocols.runtime.governance.ai_system_classification_schema import (
     AISystemType,
     AISystemClassification,
     ClassificationControlMapping,
@@ -22,7 +22,7 @@ from runtime.governance.ai_system_classification_schema import (
     ClassificationAmbiguityError,
     AI_SYSTEM_TYPES,
 )
-from runtime.governance.ai_system_classification_store import (
+from src.protocols.runtime.governance.ai_system_classification_store import (
     AISystemClassificationStore,
     ClassificationControlMappingStore,
     ClassificationAmbiguityErrorStore,
@@ -30,7 +30,7 @@ from runtime.governance.ai_system_classification_store import (
     get_classification_control_mapping_store,
     get_classification_ambiguity_error_store,
 )
-from runtime.governance.ai_system_classification_engine import (
+from src.protocols.runtime.governance.ai_system_classification_engine import (
     AISystemClassificationEngine,
     ClassificationError,
     create_ai_system_classification_engine,

@@ -7,16 +7,16 @@ Public API surface for Arbiter key ceremony operations:
   - Stub triggers for rotate / revoke / expand (deferred)
 """
 
-from runtime.ceremony.shamir import generate_shares, reconstruct_secret
-from runtime.ceremony.audit import write_ceremony_audit
-from runtime.ceremony.ceremony import (
+from src.protocols.runtime.ceremony.shamir import generate_shares, reconstruct_secret
+from src.protocols.runtime.ceremony.audit import write_ceremony_audit
+from src.protocols.runtime.ceremony.ceremony import (
     bootstrap,
     expand,
     revoke,
     rotate,
     verify_reconstruction,
 )
-from runtime.ceremony.types import (
+from src.protocols.runtime.ceremony.types import (
     CeremonyConfig,
     CeremonyRecord,
     CeremonyShare,

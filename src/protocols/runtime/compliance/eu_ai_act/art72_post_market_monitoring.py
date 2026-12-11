@@ -41,7 +41,7 @@ from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from typing import Callable, Optional, TYPE_CHECKING
 
-from runtime.compliance.eu_ai_act.art72_post_market_monitoring_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_monitoring_schema import (
     ART72MonitoringPackage,
     IncidentSeverity,
     MonitoringPlan,
@@ -50,21 +50,21 @@ from runtime.compliance.eu_ai_act.art72_post_market_monitoring_schema import (
     TelemetryRecord,
     TelemetrySourceKind,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 if TYPE_CHECKING:
-    from runtime.compliance.eu_ai_act.art9_risk_management import (
+    from src.protocols.runtime.compliance.eu_ai_act.art9_risk_management import (
         ART9RiskManagementEngine,
     )
-    from runtime.compliance.eu_ai_act.art9_risk_management_schema import (
+    from src.protocols.runtime.compliance.eu_ai_act.art9_risk_management_schema import (
         RiskEntry,
     )
-    from runtime.compliance.invariant.exception_analytics import ViolationPattern
-    from runtime.diagnostics.drift_events import DriftReport
+    from src.protocols.runtime.compliance.invariant.exception_analytics import ViolationPattern
+    from src.protocols.runtime.diagnostics.drift_events import DriftReport
 
 # Import control violation writer from WQ-UNI-169
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -76,7 +76,7 @@ except ImportError:
     ControlViolationRecord = None  # type: ignore
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 

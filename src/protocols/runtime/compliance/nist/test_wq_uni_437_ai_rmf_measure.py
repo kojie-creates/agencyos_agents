@@ -10,7 +10,7 @@ Tests verify:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.nist.ai_rmf_measure import (
+from src.protocols.runtime.compliance.nist.ai_rmf_measure import (
     AIRMFSMeasureEngine,
     MeasureRecord,
     MeasureElement,
@@ -85,7 +85,7 @@ class TestAIRMFSMeasureControlViolationIntegration:
 # ---------------------------------------------------------------------------
 
 import warnings as _warnings
-from runtime.compliance.nist.ai_rmf_measure import (  # noqa: E402
+from src.protocols.runtime.compliance.nist.ai_rmf_measure import (  # noqa: E402
     MeasureCompliancePackage, MeasureSchemaError,
 )
 

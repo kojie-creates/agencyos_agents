@@ -4,14 +4,14 @@ Tests for usage_visibility/auth.py — WQ-UNI-219.
 
 import pytest
 
-from runtime.usage_visibility.auth import (
+from src.protocols.runtime.usage_visibility.auth import (
     extract_bearer_token,
     decode_token,
     authenticate,
     AuthenticatedPrincipal,
     enforce_tenant_scope,
 )
-from runtime.usage_visibility.exceptions import (
+from src.protocols.runtime.usage_visibility.exceptions import (
     UnauthorizedError,
     TenantScopeMismatchError,
 )

@@ -23,12 +23,12 @@ import uuid
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 
-from runtime.evf.schema import EVFDomain, EVFFieldType, EVFField
-from runtime.evf.intake.engine import EVFIntakeEngine
-from runtime.evf.intake.session import IntakeSession, IntakeStatus
-from runtime.evf.intake.ui_shell import EVFIntakeUIConfig, EVFIntakeUIShell
-from runtime.evf.intake.governance_connector import GovernanceMonitorConnector
-from runtime.evf.schema import EVFSchemaEngine
+from src.protocols.runtime.evf.schema import EVFDomain, EVFFieldType, EVFField
+from src.protocols.runtime.evf.intake.engine import EVFIntakeEngine
+from src.protocols.runtime.evf.intake.session import IntakeSession, IntakeStatus
+from src.protocols.runtime.evf.intake.ui_shell import EVFIntakeUIConfig, EVFIntakeUIShell
+from src.protocols.runtime.evf.intake.governance_connector import GovernanceMonitorConnector
+from src.protocols.runtime.evf.schema import EVFSchemaEngine
 
 
 # ---------------------------------------------------------------------------
@@ -47,19 +47,19 @@ class TestNewEVFFields:
 
     def test_expectations_accepted_not_in_schema(self) -> None:
         """gov_onboarding_expectations_accepted is NOT in the 10-domain schema."""
-        from runtime.evf.schema import default_engine
+        from src.protocols.runtime.evf.schema import default_engine
         with pytest.raises(KeyError):
             default_engine.get_field("gov_onboarding_expectations_accepted")
 
     def test_expectations_version_not_in_schema(self) -> None:
         """gov_onboarding_expectations_version is NOT in the 10-domain schema."""
-        from runtime.evf.schema import default_engine
+        from src.protocols.runtime.evf.schema import default_engine
         with pytest.raises(KeyError):
             default_engine.get_field("gov_onboarding_expectations_version")
 
     def test_expectations_ref_not_in_schema(self) -> None:
         """gov_onboarding_expectations_ref is NOT in the 10-domain schema."""
-        from runtime.evf.schema import default_engine
+        from src.protocols.runtime.evf.schema import default_engine
         with pytest.raises(KeyError):
             default_engine.get_field("gov_onboarding_expectations_ref")
 
@@ -72,15 +72,15 @@ class TestNewEVFFields:
         not schema-registry-based — the field lives in evf_session_metadata but the
         gate logic still activates on the known field ID string.
         """
-        from runtime.evf.intake.session import IntakeSessionStore
-        from runtime.evf.schema import default_engine as schema_engine
-        from runtime.evf.field_validator import EVFValidationEngine
-        from runtime.evf.evidence_binding import EVFEvidenceBindingEngine
-        from runtime.evf.domain_completion import EVFDomainCompletionEngine
-        from runtime.evf.intake.prism_connector import PRISMConnector
-        from runtime.evf.intake.governance_connector import GovernanceMonitorConnector
-        from runtime.evf.intake.capability_registry_impl import EVFCapabilityRegistryImpl
-        from runtime.evf.intake.engine import EVFIntakeEngine
+        from src.protocols.runtime.evf.intake.session import IntakeSessionStore
+        from src.protocols.runtime.evf.schema import default_engine as schema_engine
+        from src.protocols.runtime.evf.field_validator import EVFValidationEngine
+        from src.protocols.runtime.evf.evidence_binding import EVFEvidenceBindingEngine
+        from src.protocols.runtime.evf.domain_completion import EVFDomainCompletionEngine
+        from src.protocols.runtime.evf.intake.prism_connector import PRISMConnector
+        from src.protocols.runtime.evf.intake.governance_connector import GovernanceMonitorConnector
+        from src.protocols.runtime.evf.intake.capability_registry_impl import EVFCapabilityRegistryImpl
+        from src.protocols.runtime.evf.intake.engine import EVFIntakeEngine
 
         store = IntakeSessionStore()
         engine = EVFIntakeEngine(
@@ -115,14 +115,14 @@ class TestDraftGateEnforcement:
     @pytest.fixture
     def engine_components(self):
         """Build a minimal engine with in-memory session store."""
-        from runtime.evf.intake.session import IntakeSessionStore
-        from runtime.evf.schema import default_engine
-        from runtime.evf.field_validator import EVFValidationEngine
-        from runtime.evf.evidence_binding import EVFEvidenceBindingEngine
-        from runtime.evf.domain_completion import EVFDomainCompletionEngine
-        from runtime.evf.intake.prism_connector import PRISMConnector
-        from runtime.evf.intake.governance_connector import GovernanceMonitorConnector
-        from runtime.evf.intake.capability_registry_impl import EVFCapabilityRegistryImpl
+        from src.protocols.runtime.evf.intake.session import IntakeSessionStore
+        from src.protocols.runtime.evf.schema import default_engine
+        from src.protocols.runtime.evf.field_validator import EVFValidationEngine
+        from src.protocols.runtime.evf.evidence_binding import EVFEvidenceBindingEngine
+        from src.protocols.runtime.evf.domain_completion import EVFDomainCompletionEngine
+        from src.protocols.runtime.evf.intake.prism_connector import PRISMConnector
+        from src.protocols.runtime.evf.intake.governance_connector import GovernanceMonitorConnector
+        from src.protocols.runtime.evf.intake.capability_registry_impl import EVFCapabilityRegistryImpl
 
         store = IntakeSessionStore()
         schema_engine = default_engine

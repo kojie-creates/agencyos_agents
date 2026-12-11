@@ -15,11 +15,11 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-from runtime.compliance.invariant.redaction_layer import (
+from src.protocols.runtime.compliance.invariant.redaction_layer import (
     RedactionLayer,
     RedactionResult,
 )
-from runtime.compliance.invariant.data_classification_registry import (
+from src.protocols.runtime.compliance.invariant.data_classification_registry import (
     UnclassifiedPayloadFieldError,
 )
 

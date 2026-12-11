@@ -16,7 +16,7 @@ import sys
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(_PROJECT_ROOT))
 
-from runtime.governance_control import (
+from src.protocols.runtime.governance_control import (
     GovernanceControlPlane,
     OrgRiskLevel,
     ViolationSeverity,
@@ -25,7 +25,7 @@ from runtime.governance_control import (
 
 def test_schema_frozen():
     """OrgPostureSummary.to_dict() returns a plain dict."""
-    from runtime.governance_control.schema import OrgPostureSummary
+    from src.protocols.runtime.governance_control.schema import OrgPostureSummary
     from datetime import datetime, timezone
 
     summary = OrgPostureSummary(
@@ -71,7 +71,7 @@ def test_control_plane_empty_org():
 
 def test_risk_level_computation():
     """Risk level is computed correctly from violation counts."""
-    from runtime.governance_control.aggregator import _compute_org_risk_level
+    from src.protocols.runtime.governance_control.aggregator import _compute_org_risk_level
 
     assert _compute_org_risk_level(0, 0, 0, 0, 0) == OrgRiskLevel.COMPLIANT
     assert _compute_org_risk_level(1, 0, 0, 0, 0) == OrgRiskLevel.LOW
@@ -102,7 +102,7 @@ def test_workflow_summaries_from_snapshots():
 
     class FakeAlert:
         def __init__(self, severity):
-            from runtime.governance_monitor.schema import AlertSeverity
+            from src.protocols.runtime.governance_monitor.schema import AlertSeverity
             self.severity = AlertSeverity(severity)
             self.alert_id = "alert1"
             self.workflow_name = "wf1"

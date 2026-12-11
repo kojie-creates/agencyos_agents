@@ -8,7 +8,7 @@ UnregisteredEventTypeError.
 
 import pytest
 
-from runtime.diagnostics.causal_trace import (
+from src.protocols.runtime.diagnostics.causal_trace import (
     EVENT_TYPES,
     TraceEmitter,
     UnregisteredEventTypeError,
@@ -90,7 +90,7 @@ def test_unregistered_event_type_error_message_includes_type():
 def test_sequence_not_incremented_on_rejected_event():
     emitter = TraceEmitter()
     # Emit one valid event first.
-    from runtime.diagnostics.causal_trace import INGRESS_EVENT
+    from src.protocols.runtime.diagnostics.causal_trace import INGRESS_EVENT
     emitter.emit(
         event_type=INGRESS_EVENT,
         actor="test_actor",

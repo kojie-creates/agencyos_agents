@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.transaction import (
+from src.protocols.runtime.transaction import (
     TransactionBoundary,
     TransactionRecord,
     TransactionStatus,

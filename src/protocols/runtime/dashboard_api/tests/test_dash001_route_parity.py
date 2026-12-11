@@ -9,7 +9,7 @@ the router's served paths must be a superset of the frontend-called set
 """
 from __future__ import annotations
 
-from runtime.dashboard_api.router import router
+from src.protocols.runtime.dashboard_api.router import router
 
 # Paths the frontend calls (dashboard-api.ts), with {param} for path variables.
 # These are the routes the former :7070 stdlib server also served (parity set),

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.decision_artifact.trust_receipt import (
+from src.protocols.runtime.decision_artifact.trust_receipt import (
     BoundaryState,
     compute_receipt_hash,
     generate_trust_receipt,

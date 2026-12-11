@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Set, Tuple
 
-from runtime.compliance.singapore.schema import (
+from src.protocols.runtime.compliance.singapore.schema import (
     SingaporeRegulatoryFramework,
     PDPAComplianceRecord,
     MASGovernanceRecord,
@@ -119,7 +119,7 @@ def query_singapore_regulatory_surface(
     Returns:
         SingaporeRegulatorySurfaceQueryResult with all applicable records
     """
-    from runtime.compliance.singapore import pdpa_module, mas_module, ai_verify_module
+    from src.protocols.runtime.compliance.singapore import pdpa_module, mas_module, ai_verify_module
 
     # Query each module
     pdpa_compliance = pdpa_module.get_pdpa_compliance_record(entity_id)
@@ -203,7 +203,7 @@ def _emit_surface_access_event(
     jurisdiction: str,
 ) -> str:
     """Emit sg_regulatory_surface_accessed to ImmutableEventLog."""
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     event_log = _get_event_log()
     if event_log is None:
@@ -231,7 +231,7 @@ def _emit_surface_access_event(
 def _get_event_log():
     """Get the ImmutableEventLog instance if available."""
     try:
-        from runtime.state.immutable_event_log import ImmutableEventLog
+        from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
         from pathlib import Path
         import os

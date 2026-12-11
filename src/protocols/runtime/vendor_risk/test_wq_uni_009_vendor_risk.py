@@ -12,14 +12,14 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.vendor_risk.schema import (
+from src.protocols.runtime.vendor_risk.schema import (
     VendorDependency,
     VendorRecord,
     VendorRiskAssessment,
     VendorTier,
 )
-from runtime.vendor_risk.registry import VendorRegistry
-from runtime.vendor_risk.assessor import (
+from src.protocols.runtime.vendor_risk.registry import VendorRegistry
+from src.protocols.runtime.vendor_risk.assessor import (
     HIGH_RISK_THRESHOLD,
     VendorRiskAssessor,
 )

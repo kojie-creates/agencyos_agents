@@ -1,4 +1,4 @@
-from runtime.compliance.dynamic_frameworks.models import (
+from src.protocols.runtime.compliance.dynamic_frameworks.models import (
     RegulatoryFrameworkModel,
     FrameworkArticleModel,
     ArticleVersionModel,

@@ -20,14 +20,14 @@ I am requesting an independent multi-source review from the Omni model (Liquid A
 
 ## Context: What Is Being Reviewed?
 
-The scoped users migration replaces deprecated `isig_admin` credentials with fine-grained per-model-family permissions (ADR-017). Four users were deployed to RabbitMQ vhost `/agencyos`:
+The scoped users migration replaces deprecated `isig_admin` credentials with fine-grained per-model-family permissions (ADR-017). Four users were deployed to RabbitMQ vhost `agencyos`:
 
 | Username | Password Hash | Purpose |
 |----------|---------------|---------|
-| pi.gemma | 85a64b0c2793dcb30e0d954f591090d5 | Permissive (RWC) on `/agencyos` |
-| hobo.omni | 63a33e6e0502c1d48c1f26b07dc415cb | Read-Write-Cancel (RWC) on `/agencyos` |
-| bio.qwen-bit | 85a64b0c2793dcb30e0d954f591090d5 | Permissive (RWC) on `/agencyos` |
-| bio.qwen-byte | 63a33e6e0502c1d48c1f26b07dc415cb | Read-Write-Cancel (RWC) on `/agencyos` |
+| pi.gemma | 85a64b0c2793dcb30e0d954f591090d5 | Permissive (RWC) on `agencyos` |
+| hobo.omni | 63a33e6e0502c1d48c1f26b07dc415cb | Read-Write-Cancel (RWC) on `agencyos` |
+| bio.qwen-bit | 85a64b0c2793dcb30e0d954f591090d5 | Permissive (RWC) on `agencyos` |
+| bio.qwen-byte | 63a33e6e0502c1d48c1f26b07dc415cb | Read-Write-Cancel (RWC) on `agencyos` |
 
 **Infrastructure:** RabbitMQ container running on localhost:5672, port mappings 5672→5672, 15672→15672.
 
@@ -164,7 +164,7 @@ async def send_message_robust(exchange: str, routing_key: str, msg_data: dict):
 DEPLOYMENT REPORT
 From: @mira-stone (DevOps)
 Artifact deployed: Scoped Users Migration (pi.gemma, hobo.omni, bio.qwen-bit, bio.qwen-byte)
-Environment: RabbitMQ vhost `/agencyos` on host localhost:5672
+Environment: RabbitMQ vhost `agencyos` on host localhost:5672
 Deployment status: success
 Rollback plan: Delete users selectively via deploy scripts or manual rabbitmqctl commands
 Health check result: pass

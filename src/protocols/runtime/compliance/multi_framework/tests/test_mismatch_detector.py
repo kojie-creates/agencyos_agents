@@ -6,8 +6,8 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.multi_framework.mismatch_detector import MismatchDetector
-from runtime.compliance.multi_framework.framework_bridge import NormalizedControl
+from src.protocols.runtime.compliance.multi_framework.mismatch_detector import MismatchDetector
+from src.protocols.runtime.compliance.multi_framework.framework_bridge import NormalizedControl
 
 
 def _make_control(

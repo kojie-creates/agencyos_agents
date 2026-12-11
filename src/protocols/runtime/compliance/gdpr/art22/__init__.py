@@ -18,32 +18,32 @@ EVF instrument: gdpr-art22-v1
 Regulatory basis: GDPR Regulation (EU) 2016/679, Art 22
 """
 
-from runtime.compliance.gdpr.art22.schema import (
+from src.protocols.runtime.compliance.gdpr.art22.schema import (
     GateVerdict,
     ExceptionType,
     ExceptionResult,
     Art22Attestation,
     Art22Schema,
 )
-from runtime.compliance.gdpr.art22.scope import is_art22_in_scope, ScopeDetermination
-from runtime.compliance.gdpr.art22.exceptions import (
+from src.protocols.runtime.compliance.gdpr.art22.scope import is_art22_in_scope, ScopeDetermination
+from src.protocols.runtime.compliance.gdpr.art22.exceptions import (
     ConsentExceptionEvaluator,
     ContractPerformanceExceptionEvaluator,
     LegalAuthorityExceptionEvaluator,
     VitalInterestsExceptionEvaluator,
     ALL_EXCEPTION_EVALUATORS,
 )
-from runtime.compliance.gdpr.art22.gate import Art22Gate, GateVerdictResult
-from runtime.compliance.gdpr.art22.human_review import (
+from src.protocols.runtime.compliance.gdpr.art22.gate import Art22Gate, GateVerdictResult
+from src.protocols.runtime.compliance.gdpr.art22.human_review import (
     HumanReviewRequired,
     HumanReviewSubmission,
     human_review_required_event,
 )
-from runtime.compliance.gdpr.art22.conditions import (
+from src.protocols.runtime.compliance.gdpr.art22.conditions import (
     Art22ScopeUnblockedCondition,
     get_art22_attestation,
 )
-from runtime.compliance.gdpr.art22.engine import Art22Engine, Art22AssessmentResult
+from src.protocols.runtime.compliance.gdpr.art22.engine import Art22Engine, Art22AssessmentResult
 
 __all__ = [
     # Schema

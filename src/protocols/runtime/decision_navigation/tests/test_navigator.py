@@ -1,7 +1,7 @@
 """Tests for WQ-UNI-040 Decision Navigation Layer."""
 
 import pytest
-from runtime.decision_navigation.navigator import (
+from src.protocols.runtime.decision_navigation.navigator import (
     DecisionNavigationResult,
     NavigationContext,
     NavigationError,

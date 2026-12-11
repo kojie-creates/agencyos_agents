@@ -1,11 +1,11 @@
 """WQ-PILOT-04 — F-01..F-10 conformance + mixed-sovereignty governor (Methodology §6.1, §2.1)."""
 import pytest
 
-from runtime.pilot.receipt import PilotEnforcementState
-from runtime.pilot.contract import parse_input_row
-from runtime.pilot.runner import core_decision, run_batch
-from runtime.pilot.scenarios import scenario_decision
-from runtime.pilot.integrity import (
+from src.protocols.runtime.pilot.receipt import PilotEnforcementState
+from src.protocols.runtime.pilot.contract import parse_input_row
+from src.protocols.runtime.pilot.runner import core_decision, run_batch
+from src.protocols.runtime.pilot.scenarios import scenario_decision
+from src.protocols.runtime.pilot.integrity import (
     detect_rule_misconfiguration,
     verify_lineage_chain,
     verify_receipt_integrity,
@@ -169,7 +169,7 @@ def test_ambiguous_holds_in_non_escalate_scenarios(scen):
 
 def test_no_scenario_emits_state_outside_coverage():
     # §4.1: Escalate may only appear in the permitted scenarios, for every class.
-    from runtime.pilot.scenarios import ESCALATE_SCENARIOS
+    from src.protocols.runtime.pilot.scenarios import ESCALATE_SCENARIOS
     for scen in range(1, 11):
         for sc in ("Āku", "Ōku", "Mixed", "Ambiguous", "Reclassified"):
             st = scenario_decision(_row(scenario=scen, sovereignty_class=sc)).enforcement_state

@@ -19,8 +19,8 @@ from typing import Any, Dict, Optional
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 
-from runtime.compliance.admissibility import event_emission, pipeline_adapter, witness_keys
-from runtime.compliance.admissibility.auth import CallingSystemAuth
+from src.protocols.runtime.compliance.admissibility import event_emission, pipeline_adapter, witness_keys
+from src.protocols.runtime.compliance.admissibility.auth import CallingSystemAuth
 
 
 router = APIRouter(prefix="/v1/admissibility")

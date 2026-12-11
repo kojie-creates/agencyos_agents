@@ -815,7 +815,7 @@ def get_page_status(
         "computed_at": datetime.now(timezone.utc).isoformat(),
     }
     if org_id is not None and sse_clients is not None:
-        from runtime.dashboard_api.truth_state import compute_truth_state  # noqa: E402
+        from src.protocols.runtime.dashboard_api.truth_state import compute_truth_state  # noqa: E402
         result["truth"] = compute_truth_state(org_id, sse_clients)
     return result
 
@@ -830,7 +830,7 @@ def get_irregularities() -> dict:
 
     # Collect from governance_monitor alert engine if available
     try:
-        from runtime.governance_monitor.alert_engine import get_active_alerts
+        from src.protocols.runtime.governance_monitor.alert_engine import get_active_alerts
         alerts = get_active_alerts()
         for alert in alerts:
             irregularities.append(IrregularityEntry(

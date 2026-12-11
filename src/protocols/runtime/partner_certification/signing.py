@@ -18,8 +18,8 @@ import json
 import uuid
 from datetime import datetime, timezone
 
-from runtime.partner_certification.exceptions import SigningError
-from runtime.partner_certification.schema import Credential, Partner, PartnerCertification
+from src.protocols.runtime.partner_certification.exceptions import SigningError
+from src.protocols.runtime.partner_certification.schema import Credential, Partner, PartnerCertification
 
 
 class PartnerCredentialSigner:

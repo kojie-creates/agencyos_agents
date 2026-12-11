@@ -31,7 +31,7 @@ import uuid
 from datetime import datetime, timezone, timedelta
 from typing import Any, Iterator, Optional
 
-from runtime.compliance.invariant.pssi.storage_schema import (
+from src.protocols.runtime.compliance.invariant.pssi.storage_schema import (
     DSIAccessAuditEntry,
     DSIAccessRole,
     DSIComplianceFramework,

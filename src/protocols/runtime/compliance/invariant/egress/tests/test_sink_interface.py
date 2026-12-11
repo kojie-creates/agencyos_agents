@@ -4,7 +4,7 @@ Tests: Sink Interface — WQ-UNI-202
 """
 
 import pytest
-from runtime.compliance.invariant.egress.sink_interface import (
+from src.protocols.runtime.compliance.invariant.egress.sink_interface import (
     EgressEvent,
     EgressResult,
     OutputFormat,

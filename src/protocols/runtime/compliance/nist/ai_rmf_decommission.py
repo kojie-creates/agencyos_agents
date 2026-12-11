@@ -24,15 +24,15 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Callable, Iterable, List, Optional
 
-from runtime.governance.kill_switch import KillSwitchEvent
-from runtime.compliance.nist.ai_rmf_manage import (
+from src.protocols.runtime.governance.kill_switch import KillSwitchEvent
+from src.protocols.runtime.compliance.nist.ai_rmf_manage import (
     AIRMFSManageEngine,
     ManageElement,
     ManageRecord,
 )
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,

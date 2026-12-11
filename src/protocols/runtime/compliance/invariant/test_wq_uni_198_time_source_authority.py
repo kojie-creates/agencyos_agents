@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.invariant.time_source_authority import (
+from src.protocols.runtime.compliance.invariant.time_source_authority import (
     ClockRollbackError,
     ClockSkewError,
     TimeSourceRecord,

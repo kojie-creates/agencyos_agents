@@ -16,8 +16,8 @@ from __future__ import annotations
 import re
 from datetime import datetime, timezone
 
-from runtime.discovery.config_parsers.signature import compute_agent_signature
-from runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.config_parsers.signature import compute_agent_signature
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
 
 # Ansible module patterns indicating AI agent deployments
 _AI_MODULE_PATTERNS: tuple[re.Pattern, ...] = (

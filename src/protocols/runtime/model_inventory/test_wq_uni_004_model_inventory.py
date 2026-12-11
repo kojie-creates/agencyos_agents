@@ -12,9 +12,9 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.model_inventory.schema import ModelRecord, ModelStatus, RiskTier
-from runtime.model_inventory.store import ModelInventoryStore
-from runtime.model_inventory.version_tracker import ModelVersionTracker
+from src.protocols.runtime.model_inventory.schema import ModelRecord, ModelStatus, RiskTier
+from src.protocols.runtime.model_inventory.store import ModelInventoryStore
+from src.protocols.runtime.model_inventory.version_tracker import ModelVersionTracker
 
 # ---------------------------------------------------------------------------
 # Fixtures

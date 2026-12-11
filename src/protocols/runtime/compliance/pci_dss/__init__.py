@@ -21,7 +21,7 @@ Exports:
     get_requirement          — Lookup helper
 """
 
-from runtime.compliance.pci_dss.schema import (
+from src.protocols.runtime.compliance.pci_dss.schema import (
     CDEScope,
     CDEScopeStatus,
     ControlObjective,
@@ -33,7 +33,7 @@ from runtime.compliance.pci_dss.schema import (
     PCI_DSS_REQUIREMENTS,
     get_requirement,
 )
-from runtime.compliance.pci_dss.mapper import PCIDSSEngine
+from src.protocols.runtime.compliance.pci_dss.mapper import PCIDSSEngine
 
 __all__ = [
     "PCIDSSEngine",

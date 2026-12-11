@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from runtime.compliance.gdpr.art35.schema import (
+from src.protocols.runtime.compliance.gdpr.art35.schema import (
     Likelihood,
     Severity,
     RiskLevel,

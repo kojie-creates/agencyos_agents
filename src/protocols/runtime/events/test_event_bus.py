@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import time
 from queue import Empty
-from runtime.events.event_bus import EventBus
+from src.protocols.runtime.events.event_bus import EventBus
 
 
 def test_publish_delivers_to_all_subscribers():

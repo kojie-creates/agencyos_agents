@@ -29,7 +29,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Optional
 
-from runtime.compliance.canada.pipeda.data_subject_rights_schema import (
+from src.protocols.runtime.compliance.canada.pipeda.data_subject_rights_schema import (
     PIPEDADSARStatus,
     PIPEDADataSubjectAccessRequest,
     PIPEDAFulfillmentResult,
@@ -37,7 +37,7 @@ from runtime.compliance.canada.pipeda.data_subject_rights_schema import (
 )
 
 if TYPE_CHECKING:
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

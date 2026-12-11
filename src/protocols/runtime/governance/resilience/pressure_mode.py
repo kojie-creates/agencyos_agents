@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Mapping
 
-from runtime.governance.intelligence.consequence_classifier import Severity
+from src.protocols.runtime.governance.intelligence.consequence_classifier import Severity
 
 from .pressure_signal import (
     PressureSignal,

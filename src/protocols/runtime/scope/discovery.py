@@ -14,8 +14,8 @@ or an external inventory API), callers may subclass DiscoverySource directly.
 
 from __future__ import annotations
 
-from runtime.scope.gap_detector import DiscoverySource
-from runtime.scope.registry import ScopeRegistry
+from src.protocols.runtime.scope.gap_detector import DiscoverySource
+from src.protocols.runtime.scope.registry import ScopeRegistry
 
 
 class RuntimeRegistryDiscoverySource(DiscoverySource):

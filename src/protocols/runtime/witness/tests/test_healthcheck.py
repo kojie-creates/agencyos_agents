@@ -10,10 +10,10 @@ from pathlib import Path
 
 import pytest
 
-from runtime.witness import daemon as D
-from runtime.witness import healthcheck as H
-from runtime.witness import protocol as P
-from runtime.witness.observer import WitnessObserver
+from src.protocols.runtime.witness import daemon as D
+from src.protocols.runtime.witness import healthcheck as H
+from src.protocols.runtime.witness import protocol as P
+from src.protocols.runtime.witness.observer import WitnessObserver
 
 
 def _free_port() -> int:

@@ -34,19 +34,19 @@ from typing import Dict, Optional
 
 # ControlViolationWriter integration
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
     )
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _CONTROL_VIOLATION_AVAILABLE = True
 except ImportError:
     _CONTROL_VIOLATION_AVAILABLE = False
     ControlViolationWriter = None  # type: ignore
     ControlViolationRecord = None  # type: ignore
 
-from runtime.compliance.new_zealand.schema import (
+from src.protocols.runtime.compliance.new_zealand.schema import (
     IPPComplianceRecord,
     IPPAssessmentResult,
     NZ_FAILURE_TYPES,
@@ -89,7 +89,7 @@ _incident_engine = None
 def _get_incident_engine():
     global _incident_engine
     if _incident_engine is None:
-        from runtime.compliance.incident_response.engine import IncidentResponseEngine
+        from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
         _incident_engine = IncidentResponseEngine()
     return _incident_engine
 
@@ -583,7 +583,7 @@ def _emit_ipps_assessment_event(
 def _get_event_log():
     """Get the ImmutableEventLog instance if available."""
     try:
-        from runtime.state.immutable_event_log import ImmutableEventLog
+        from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
         from pathlib import Path
         import os

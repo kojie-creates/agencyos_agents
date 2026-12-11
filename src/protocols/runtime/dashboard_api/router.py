@@ -16,7 +16,7 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from runtime.dashboard_api.pipeline import get_pipeline
+from src.protocols.runtime.dashboard_api.pipeline import get_pipeline
 
 router = APIRouter(prefix="/api/v1/dashboard")
 
@@ -162,7 +162,7 @@ def get_governance_intelligence(org_id: str | None = None):
 
 def _ratify(proposal_id: str, *, decision: str, actor_id: str, reason: str, delta: dict):
     """WQ-INTEL-B2: shared ratification call. Author/transition conflicts → 409."""
-    from runtime.governance.resilience.learning_receipt import (
+    from src.protocols.runtime.governance.resilience.learning_receipt import (
         AuthorityConflictError, IllegalTransitionError, ProposalNotFoundError, PayloadMutationError,
     )
     try:

@@ -11,7 +11,7 @@ from __future__ import annotations
 import runtime.admissibility.external_action_hold as _eah
 import runtime.compliance.control_violation_writer as _cvw
 import runtime.compliance.invariant.role_to_human_escalation as _rhe
-from runtime.admissibility.speculative_language import SPECULATIVE_PATTERNS
+from src.protocols.runtime.admissibility.speculative_language import SPECULATIVE_PATTERNS
 
 
 def test_canonical_constant_is_tuple_of_nine_entries() -> None:

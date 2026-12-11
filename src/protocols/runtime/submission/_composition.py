@@ -17,7 +17,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Optional
 
-from runtime.submission.schema import SectionRecord
+from src.protocols.runtime.submission.schema import SectionRecord
 
 
 # ---------------------------------------------------------------------------
@@ -78,7 +78,7 @@ def build_auditor_bundle(out: Path, source: Any) -> Optional[SectionRecord]:
     if access_layer is None or query is None:
         return None
 
-    from runtime.audit.bundle_export import export_audit_bundle
+    from src.protocols.runtime.audit.bundle_export import export_audit_bundle
 
     out.mkdir(parents=True, exist_ok=True)
     export_audit_bundle(access_layer=access_layer, query=query, output_dir=out)
@@ -105,7 +105,7 @@ def build_regulator_proofs(out: Path, source: Any) -> Optional[SectionRecord]:
     if not proofs:
         return None
 
-    from runtime.regulator_proof.exporter import export_proof
+    from src.protocols.runtime.regulator_proof.exporter import export_proof
 
     out.mkdir(parents=True, exist_ok=True)
     for proof in proofs:
@@ -132,7 +132,7 @@ def build_compliance_reports(out: Path, source: Any) -> Optional[SectionRecord]:
     if not reports:
         return None
 
-    from runtime.audit.compliance_report import export_report_json
+    from src.protocols.runtime.audit.compliance_report import export_report_json
 
     out.mkdir(parents=True, exist_ok=True)
     for report in reports:

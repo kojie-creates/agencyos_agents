@@ -14,7 +14,7 @@ from __future__ import annotations
 import hashlib
 import secrets
 
-from runtime.ceremony.types import CeremonyShare, SHAMIR_PRIME
+from src.protocols.runtime.ceremony.types import CeremonyShare, SHAMIR_PRIME
 
 
 def generate_shares(

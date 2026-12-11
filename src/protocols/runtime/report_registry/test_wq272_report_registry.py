@@ -38,15 +38,15 @@ if str(REPO_ROOT) not in sys.path:
 
 from fastapi.testclient import TestClient
 
-from runtime.report_registry.schema import ReportRecord
-from runtime.report_registry.registry import ReportRegistry, _record_to_dict, _record_from_dict
-from runtime.report_registry.reproducer import (
+from src.protocols.runtime.report_registry.schema import ReportRecord
+from src.protocols.runtime.report_registry.registry import ReportRegistry, _record_to_dict, _record_from_dict
+from src.protocols.runtime.report_registry.reproducer import (
     ReportReproducer,
     ReproductionResult,
     compute_report_hash,
     _canonical_report_dict,
 )
-from runtime.determinism.hasher import ExecutionHasher
+from src.protocols.runtime.determinism.hasher import ExecutionHasher
 
 
 # ---------------------------------------------------------------------------

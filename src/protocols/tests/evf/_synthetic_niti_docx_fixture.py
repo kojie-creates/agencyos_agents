@@ -22,7 +22,7 @@ from __future__ import annotations
 import io
 import zipfile
 
-from runtime.evf._evf_domain_meta import (
+from src.protocols.runtime.evf._evf_domain_meta import (
     DOMAINS,
     DOMAIN_META,
     NITI_INSTRUMENT_ID,

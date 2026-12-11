@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from runtime.decision_artifact.storage import fde_probe
+from src.protocols.runtime.decision_artifact.storage import fde_probe
 
 
 @pytest.fixture(autouse=True)

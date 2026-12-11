@@ -10,7 +10,7 @@ import json
 
 from unittest.mock import patch
 
-from runtime.discovery.scanners.api_key_inventory import ApiKeyInventoryScanner
+from src.protocols.runtime.discovery.scanners.api_key_inventory import ApiKeyInventoryScanner
 
 
 # Synthetic test fixture — NOT a real API key. Random hex.

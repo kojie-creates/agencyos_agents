@@ -21,7 +21,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, Dict
 
 if TYPE_CHECKING:
-    from runtime.compliance.invariant.alert_delivery_transport import (
+    from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
         AlertDeliveryTransport,
         EscalationTriggerEvent,
         TransportConfig,
@@ -78,7 +78,7 @@ class PagerDutyAdapter:
         )
 
     def send(self, event: "EscalationTriggerEvent") -> "TransportSendHandle":  # pragma: no cover
-        from runtime.compliance.invariant.alert_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
             TransportSendError,
         )
         raise TransportSendError(
@@ -93,7 +93,7 @@ class PagerDutyAdapter:
         *,
         timeout_seconds: float,
     ) -> "TransportConfirmation":
-        from runtime.compliance.invariant.alert_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
             TransportConfirmError,
         )
         raise TransportConfirmError(
@@ -102,7 +102,7 @@ class PagerDutyAdapter:
         )
 
     def describe(self) -> "TransportDescriptor":
-        from runtime.compliance.invariant.alert_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
             TransportDescriptor,
         )
         return TransportDescriptor(

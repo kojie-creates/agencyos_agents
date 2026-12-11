@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import Optional
 
-from runtime.auth.session_resolver import SessionResolver
-from runtime.auth.user_tombstones import UserTombstoneLog
-from runtime.decommission.ceremony_record import PhaseName, PhaseResult
+from src.protocols.runtime.auth.session_resolver import SessionResolver
+from src.protocols.runtime.auth.user_tombstones import UserTombstoneLog
+from src.protocols.runtime.decommission.ceremony_record import PhaseName, PhaseResult
 
 
 def remove_agent_access(

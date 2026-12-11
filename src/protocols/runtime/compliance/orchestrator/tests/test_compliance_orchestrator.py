@@ -11,20 +11,20 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.orchestrator.compliance_orchestrator import (
+from src.protocols.runtime.compliance.orchestrator.compliance_orchestrator import (
     ComplianceOrchestrator,
     TimeoutExceeded,
     _inline_executor,
 )
-from runtime.compliance.orchestrator.decision_context import (
+from src.protocols.runtime.compliance.orchestrator.decision_context import (
     AggregatedComplianceResult,
     ComplianceDecisionContext,
     FrameworkDecision,
     FrameworkVerdict,
     TenantComplianceConfig,
 )
-from runtime.compliance.orchestrator.engine_selector import EngineDescriptor
-from runtime.compliance.orchestrator.orchestration_event import (
+from src.protocols.runtime.compliance.orchestrator.engine_selector import EngineDescriptor
+from src.protocols.runtime.compliance.orchestrator.orchestration_event import (
     ORCHESTRATION_EVENT_TYPE,
     UCL_050_CONTROL_ID,
 )
@@ -301,7 +301,7 @@ def test_precedence_t1_t3_mix():
     # check using two contexts. Here just verify precedence_key directly:
     # the orchestrator orders blocked_by via precedence_key, regardless of
     # selection.
-    from runtime.compliance.orchestrator.decision_context import precedence_key
+    from src.protocols.runtime.compliance.orchestrator.decision_context import precedence_key
     ranked = sorted(["ftc_section5", "eu_ai_act_art5"], key=precedence_key)
     assert ranked == ["eu_ai_act_art5", "ftc_section5"]
 
@@ -314,7 +314,7 @@ def test_precedence_two_unlisted_alphabetical_tiebreak():
     )
     # Run them via two separate orchestrations to exercise selection in their
     # own jurisdictions, then assert via precedence_key:
-    from runtime.compliance.orchestrator.decision_context import precedence_key
+    from src.protocols.runtime.compliance.orchestrator.decision_context import precedence_key
     out = sorted(["nz_ipps", "au_app"], key=precedence_key)
     assert out == ["au_app", "nz_ipps"]
 

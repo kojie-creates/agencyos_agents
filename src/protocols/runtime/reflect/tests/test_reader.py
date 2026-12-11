@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.reflect.reader import WitnessStreamReader
+from src.protocols.runtime.reflect.reader import WitnessStreamReader
 
 
 # -- fixtures ----------------------------------------------------------------

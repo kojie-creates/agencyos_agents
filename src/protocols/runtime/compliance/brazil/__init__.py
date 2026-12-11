@@ -29,25 +29,25 @@ Design constraints:
     - Temporal validity context on all outputs
 """
 
-from runtime.compliance.brazil.classification import (
+from src.protocols.runtime.compliance.brazil.classification import (
     BrazilRiskLevel,
     BrazilClassificationResult,
     BrazilPublicAssessment,
     AIAWorkflowTrigger,
 )
-from runtime.compliance.brazil.engine import BrazilRiskClassificationEngine
-from runtime.compliance.brazil.schema import (
+from src.protocols.runtime.compliance.brazil.engine import BrazilRiskClassificationEngine
+from src.protocols.runtime.compliance.brazil.schema import (
     BrazilClassificationError,
     BrazilTaxonomyExtensionError,
 )
-from runtime.compliance.brazil.aia_workflow import (
+from src.protocols.runtime.compliance.brazil.aia_workflow import (
     AIAWorkflowEngine,
     AIAWorkflowStatus,
     AIAWorkflowRecord,
     AIAArtifact,
     AIAArtifactType,
 )
-from runtime.compliance.brazil.aia_schema import (
+from src.protocols.runtime.compliance.brazil.aia_schema import (
     AIAReport,
     AIAReportStatus,
     AIAReportType,
@@ -59,14 +59,14 @@ from runtime.compliance.brazil.aia_schema import (
     SupervisionSummary,
     SupervisionType,
 )
-from runtime.compliance.brazil.aia_engine import AIAEngine
-from runtime.compliance.brazil.publication import (
+from src.protocols.runtime.compliance.brazil.aia_engine import AIAEngine
+from src.protocols.runtime.compliance.brazil.publication import (
     BrazilPublicationEngine,
     BrazilPublicationRecord,
     PublicationStatus,
     PublicationRegistryEntry,
 )
-from runtime.compliance.brazil.anpd_package_schema import (
+from src.protocols.runtime.compliance.brazil.anpd_package_schema import (
     ANPDCompliancePackage,
     PackageType,
     PackageStatus,
@@ -79,7 +79,7 @@ from runtime.compliance.brazil.anpd_package_schema import (
     ANPDExportResult,
     ExportFormat as ANPDExportFormat,
 )
-from runtime.compliance.brazil.anpd_package_generator import ANPDPackageGenerator
+from src.protocols.runtime.compliance.brazil.anpd_package_generator import ANPDPackageGenerator
 
 __all__ = [
     # Core types

@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from runtime.secrets_management.key_schema import SecretKey, KeyState, KeyMetadata, KeyUsageEvent
+from src.protocols.runtime.secrets_management.key_schema import SecretKey, KeyState, KeyMetadata, KeyUsageEvent
 
 
 class KeyStoreError(Exception):

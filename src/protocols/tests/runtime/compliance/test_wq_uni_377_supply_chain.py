@@ -22,7 +22,7 @@ import pytest
 from datetime import datetime, timezone, timedelta
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.supply_chain.schema import (
+from src.protocols.runtime.compliance.supply_chain.schema import (
     ComplianceResult,
     DependencyChainDepth,
     IncidentStatus,
@@ -38,7 +38,7 @@ from runtime.compliance.supply_chain.schema import (
     SupplyChainIncidentEscalation,
     SupplyChainRiskRegisterEntry,
 )
-from runtime.compliance.supply_chain.engine import (
+from src.protocols.runtime.compliance.supply_chain.engine import (
     SupplyChainRiskEngine,
     SecurityRequirementsCatalogEngine,
     SubcontractorChainMapper,

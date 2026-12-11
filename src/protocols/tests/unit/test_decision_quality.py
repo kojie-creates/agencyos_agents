@@ -838,7 +838,7 @@ class TestEmitDecisionQualityEvent:
     """Tests for emit_decision_quality_event in runtime/witness/emitter.py."""
 
     def _import_emitter_fn(self):
-        from runtime.witness.emitter import emit_decision_quality_event
+        from src.protocols.runtime.witness.emitter import emit_decision_quality_event
         return emit_decision_quality_event
 
     def test_event_written_to_jsonl(self, tmp_path):

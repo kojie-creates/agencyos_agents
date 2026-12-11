@@ -11,13 +11,13 @@ import threading
 
 import pytest
 
-from runtime.agencyos_local import onboarding as ob
-from runtime.agencyos_local.onboarding import (
+from src.protocols.runtime.agencyos_local import onboarding as ob
+from src.protocols.runtime.agencyos_local.onboarding import (
     eligibility,
     modes as modes_mod,
     selection as selection_mod,
 )
-from runtime.agencyos_local.onboarding.modes import (
+from src.protocols.runtime.agencyos_local.onboarding.modes import (
     DEFAULT_MODE,
     MODE_BINDINGS,
     AuthorityLayer,
@@ -27,7 +27,7 @@ from runtime.agencyos_local.onboarding.modes import (
     PreflightTolerance,
     StrengthProfile,
 )
-from runtime.agencyos_local.onboarding.selection import (
+from src.protocols.runtime.agencyos_local.onboarding.selection import (
     ModeSelectionError,
     set_enterprise_enrolment,
 )

@@ -1,0 +1,17 @@
+# Docker Compose Override for Windows Path Bug Workaround
+services:
+  message_bus_client:
+    environment:
+      RABBITMQ_VHOST: agencyos
+
+  trace_consumer:
+    environment:
+      RABBITMQ_VHOST: agencyos
+
+  knowledge_linker:
+    environment:
+      RABBITMQ_VHOST: agencyos
+
+  runner_service:
+    environment:
+      RABBITMQ_VHOST: agencyos

@@ -10,15 +10,15 @@ Exports:
     SessionResolver                                       (session_resolver)
 """
 
-from runtime.auth.schema import (
+from src.protocols.runtime.auth.schema import (
     AuthenticationError,
     AuthToken,
     OrgMembership,
     User,
 )
-from runtime.auth.authenticator import Authenticator
-from runtime.auth.session_resolver import SessionResolver
-from runtime.auth.user_store import UserStore
+from src.protocols.runtime.auth.authenticator import Authenticator
+from src.protocols.runtime.auth.session_resolver import SessionResolver
+from src.protocols.runtime.auth.user_store import UserStore
 
 __all__ = [
     "AuthenticationError",

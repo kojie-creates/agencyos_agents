@@ -16,8 +16,8 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable
 
-from runtime.compliance.evidence_manifest.manifest import ManifestEngine
-from runtime.reporting.evidence_packager.bundle_schema import (
+from src.protocols.runtime.compliance.evidence_manifest.manifest import ManifestEngine
+from src.protocols.runtime.reporting.evidence_packager.bundle_schema import (
     EvidenceBundle,
     _compute_bundle_hash,
     _categorize_receipts_by_mode,
@@ -27,7 +27,7 @@ from runtime.reporting.evidence_packager.bundle_schema import (
 )
 
 try:
-    from runtime.reporting.remediation.remediation_section_builder import (
+    from src.protocols.runtime.reporting.remediation.remediation_section_builder import (
         build_remediation_sections,
     )
     _REMEDIATION_AVAILABLE = True
@@ -520,7 +520,7 @@ class EvidenceBundleExporter:
 def _get_tenant_scope_class():
     """Lazy import of TenantReportScope to avoid circular imports."""
     try:
-        from runtime.reporting.schemas import TenantReportScope
+        from src.protocols.runtime.reporting.schemas import TenantReportScope
         return TenantReportScope
     except ImportError:
         return None

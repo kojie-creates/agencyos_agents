@@ -15,7 +15,7 @@ from __future__ import annotations
 import hashlib
 from typing import Optional
 
-from runtime.decision_artifact.storage.local_receipt import (
+from src.protocols.runtime.decision_artifact.storage.local_receipt import (
     LocalReceipt,
     ReceiptStatus,
 )

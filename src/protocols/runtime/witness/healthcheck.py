@@ -18,7 +18,7 @@ import sys
 import uuid
 from pathlib import Path
 
-from runtime.witness.daemon import (
+from src.protocols.runtime.witness.daemon import (
     DEFAULT_SOCKET_PATH,
     DEFAULT_TCP_HOST,
     DEFAULT_TCP_PORT,
@@ -26,7 +26,7 @@ from runtime.witness.daemon import (
     LOOPBACK_HOSTS,
     _detect_default_transport,
 )
-from runtime.witness.protocol import (
+from src.protocols.runtime.witness.protocol import (
     KIND_ERROR,
     KIND_PONG,
     PingRequest,

@@ -10,7 +10,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 from fastapi.testclient import TestClient
 
-from runtime.dashboard_api.pipeline import DashboardPipeline
+from src.protocols.runtime.dashboard_api.pipeline import DashboardPipeline
 
 
 # ---------------------------------------------------------------------------
@@ -60,7 +60,7 @@ def client(mock_pipeline):
     """TestClient with mocked pipeline."""
     with patch("runtime.dashboard_api.router.get_pipeline", return_value=mock_pipeline):
         # Import here to pick up patched get_pipeline
-        from runtime.dashboard_api.router import router
+        from src.protocols.runtime.dashboard_api.router import router
         from fastapi import FastAPI
 
         app = FastAPI()

@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.deployment.preflight_gate import CBOMOutput, DeployabilityVerdict, PreFlightGate
+from src.protocols.runtime.deployment.preflight_gate import CBOMOutput, DeployabilityVerdict, PreFlightGate
 
 
 # ---------------------------------------------------------------------------

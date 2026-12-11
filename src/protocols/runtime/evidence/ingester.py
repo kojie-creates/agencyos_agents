@@ -12,7 +12,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.evidence.schema import ExternalEvidenceRecord, ExternalEventKind
+from src.protocols.runtime.evidence.schema import ExternalEvidenceRecord, ExternalEventKind
 
 _log = logging.getLogger(__name__)
 

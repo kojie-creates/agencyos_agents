@@ -35,7 +35,7 @@ from .external_action_schema import ExternalActionType, ExternalActionRecord
 from .external_action_inventory import record_external_action
 
 if TYPE_CHECKING:
-    from runtime.diagnostics.causal_trace import TraceEmitter
+    from src.protocols.runtime.diagnostics.causal_trace import TraceEmitter
 
 logger = logging.getLogger(__name__)
 
@@ -143,7 +143,7 @@ class ExternalActionLogger:
 
         try:
             # Import here to avoid circular dependency
-            from runtime.diagnostics.causal_trace import VALIDITY_EVALUATION, DRIFT_DETECTED
+            from src.protocols.runtime.diagnostics.causal_trace import VALIDITY_EVALUATION, DRIFT_DETECTED
 
             self._trace_emitter.emit(
                 event_type="external_action_executed",

@@ -14,14 +14,14 @@ Covers:
 
 from __future__ import annotations
 
-from runtime.evf.bandwidth_classifier import (
+from src.protocols.runtime.evf.bandwidth_classifier import (
     AdmissionPolicy,
     BandwidthClass,
     ClassificationSource,
     ReversibilityClass,
     VelocityClass,
 )
-from runtime.state.witness_bandwidth import (
+from src.protocols.runtime.state.witness_bandwidth import (
     DEFAULT_LATENCY_BOUNDS,
     BandwidthWitnessMetadata,
     LatencyVerificationResult,

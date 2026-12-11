@@ -14,7 +14,7 @@ from __future__ import annotations
 import threading
 from typing import Any, Optional
 
-from runtime.compliance.eu_ai_act.art25_regulatory_events import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_regulatory_events import (
     RegulatoryEvent,
     RegulatoryEventKind,
 )

@@ -10,7 +10,7 @@ Tests verify:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.gdpr.art14.engine import (
+from src.protocols.runtime.compliance.gdpr.art14.engine import (
     GDPRArt14Engine,
     Art14Record,
     Art14Element,
@@ -82,7 +82,7 @@ class TestGDPRArt14ControlViolationIntegration:
 # WQ-ATTEST-12: GDPRArt14Engine coverage 79% -> >=90% — real behavior.
 # ---------------------------------------------------------------------------
 
-from runtime.compliance.gdpr.art14.engine import (  # noqa: E402
+from src.protocols.runtime.compliance.gdpr.art14.engine import (  # noqa: E402
     Art14TransparencyPackage, Art14SchemaError,
 )
 

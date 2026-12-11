@@ -15,7 +15,7 @@ import pytest
 from unittest.mock import Mock
 from datetime import datetime, timezone
 
-from runtime.governance.adversarial_schema import (
+from src.protocols.runtime.governance.adversarial_schema import (
     AdversarialTestType,
     StressLevel,
     TestOutcome,
@@ -28,11 +28,11 @@ from runtime.governance.adversarial_schema import (
     TEST_OUTCOMES,
     FAILURE_CONDITIONS,
 )
-from runtime.governance.adversarial_store import (
+from src.protocols.runtime.governance.adversarial_store import (
     AdversarialTestStore,
     get_adversarial_test_store,
 )
-from runtime.governance.adversarial_engine import (
+from src.protocols.runtime.governance.adversarial_engine import (
     AdversarialTestEngine,
     get_adversarial_test_engine,
     _STRESS_PARAMETERS,

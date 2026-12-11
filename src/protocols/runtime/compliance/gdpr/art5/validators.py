@@ -35,12 +35,12 @@ from __future__ import annotations
 
 from typing import Optional
 
-from runtime.compliance.gdpr.art5.schema import (
+from src.protocols.runtime.compliance.gdpr.art5.schema import (
     PrincipleResult,
     PrincipleStatus,
     RiskSignal,
 )
-from runtime.compliance.gdpr.art5.events import emit_storage_limitation_breach
+from src.protocols.runtime.compliance.gdpr.art5.events import emit_storage_limitation_breach
 
 
 # ---------------------------------------------------------------------------

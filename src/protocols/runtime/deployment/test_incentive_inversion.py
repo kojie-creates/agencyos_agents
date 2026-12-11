@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.deployment.incentive_inversion import (
+from src.protocols.runtime.deployment.incentive_inversion import (
     IncentiveInversionDetector,
     InversionInspectionContext,
 )

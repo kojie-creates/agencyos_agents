@@ -15,13 +15,13 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.config.schema import FIELD_DEFINITIONS, ConfigSchema
-from runtime.config.validator import (
+from src.protocols.runtime.config.schema import FIELD_DEFINITIONS, ConfigSchema
+from src.protocols.runtime.config.validator import (
     ConfigurationError,
     _validate_cross_field,
     load_config,
 )
-from runtime.config.test_data_guard import TestDataGuard, TestDataInProductionError
+from src.protocols.runtime.config.test_data_guard import TestDataGuard, TestDataInProductionError
 
 
 # ---------------------------------------------------------------------------
@@ -210,7 +210,7 @@ class TestTestDataGuardFromConfig:
         monkeypatch.setenv("INNERLIGHT_ENV_TIER", "staging")
         monkeypatch.delenv("INNERLIGHT_ENV_ID", raising=False)
         monkeypatch.delenv("INNERLIGHT_DEPLOYMENT_MODE", raising=False)
-        from runtime.config.validator import load_config
+        from src.protocols.runtime.config.validator import load_config
         config = load_config()
         guard = TestDataGuard.from_config(config)
         assert guard.env_tier == "staging"
@@ -219,7 +219,7 @@ class TestTestDataGuardFromConfig:
         monkeypatch.setenv("INNERLIGHT_ENV_TIER", "prod")
         monkeypatch.setenv("INNERLIGHT_ENV_ID", "prod-eu-west-1")
         monkeypatch.delenv("INNERLIGHT_DEPLOYMENT_MODE", raising=False)
-        from runtime.config.validator import load_config
+        from src.protocols.runtime.config.validator import load_config
         config = load_config()
         guard = TestDataGuard.from_config(config)
         with pytest.raises(TestDataInProductionError):

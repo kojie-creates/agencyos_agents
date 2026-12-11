@@ -8,8 +8,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.reflect.jester_loop import JesterLoop, ACCUMULATION_THRESHOLD
-from runtime.reflect.models import DriftSignal
+from src.protocols.runtime.reflect.jester_loop import JesterLoop, ACCUMULATION_THRESHOLD
+from src.protocols.runtime.reflect.models import DriftSignal
 
 
 # -- helpers ----------------------------------------------------------------

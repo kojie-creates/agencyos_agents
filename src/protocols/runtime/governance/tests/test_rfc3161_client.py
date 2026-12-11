@@ -38,7 +38,7 @@ from rfc3161ng.types import (
     TimeStampResp,
 )
 
-from runtime.governance.rfc3161_client import (
+from src.protocols.runtime.governance.rfc3161_client import (
     RFC3161Provider,
     _build_timestamp_request,
     _decode_tsr,
@@ -50,13 +50,13 @@ from runtime.governance.rfc3161_client import (
     _hex_to_bytes,
     _decode_tst_info,
 )
-from runtime.governance.rfc3161_transport import HttpResponse, HttpTransport
-from runtime.governance.signature_schema import (
+from src.protocols.runtime.governance.rfc3161_transport import HttpResponse, HttpTransport
+from src.protocols.runtime.governance.signature_schema import (
     TimestampProviderError,
     TimestampToken,
     TimestampProvider,
 )
-from runtime.governance.signature_validator import (
+from src.protocols.runtime.governance.signature_validator import (
     CertificateChainValidator,
     ChainValidationResult,
     ChainValidationStatus,
@@ -366,7 +366,7 @@ class TestRFC3161ProviderConstruction:
         assert p._cert_bundle == b"-----BEGIN CERTIFICATE-----\n"
 
     def test_default_transport_is_requests_transport(self) -> None:
-        from runtime.governance.rfc3161_transport import RequestsTransport
+        from src.protocols.runtime.governance.rfc3161_transport import RequestsTransport
         p = RFC3161Provider()
         assert isinstance(p._transport, RequestsTransport)
 
@@ -652,13 +652,13 @@ class TestQESIntegration:
     legally_binding=True."""
 
     def test_qes_sign_and_validate_legally_binding(self) -> None:
-        from runtime.governance.signature_engine import QualifiedSignatureEngine
-        from runtime.governance.signature_schema import (
+        from src.protocols.runtime.governance.signature_engine import QualifiedSignatureEngine
+        from src.protocols.runtime.governance.signature_schema import (
             SignatureType,
             KeyType,
             HashAlgorithm,
         )
-        from runtime.governance.signature_store import SignatureStore
+        from src.protocols.runtime.governance.signature_store import SignatureStore
 
         tst_info = _build_tst_info(_HASH_BYTES)
         body = _build_fake_tsr_with_mock_tst_info(_HASH_BYTES)

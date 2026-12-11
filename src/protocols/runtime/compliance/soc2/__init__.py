@@ -10,7 +10,7 @@ Modules:
     section3_system_description: SOC 2 Section III system description engine.
 """
 
-from runtime.compliance.soc2.section3_system_description import (
+from src.protocols.runtime.compliance.soc2.section3_system_description import (
     Section3DescriptionEngine,
     Section3Element,
     Section3DescriptionResult,

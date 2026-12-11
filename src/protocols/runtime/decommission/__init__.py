@@ -10,9 +10,9 @@ Public API:
 
 from __future__ import annotations
 
-from runtime.decommission.ceremony_record import CeremonyRecord, CeremonyStatus
-from runtime.decommission.ceremony_store import CeremonyStore
-from runtime.decommission.orchestrator import execute_ceremony
+from src.protocols.runtime.decommission.ceremony_record import CeremonyRecord, CeremonyStatus
+from src.protocols.runtime.decommission.ceremony_store import CeremonyStore
+from src.protocols.runtime.decommission.orchestrator import execute_ceremony
 
 DEFAULT_STORE: CeremonyStore | None = None
 

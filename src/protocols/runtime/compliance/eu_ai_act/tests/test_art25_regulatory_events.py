@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art25_regulatory_events import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_regulatory_events import (
     RegulatoryEvent,
     RegulatoryEventKind,
     annex_iii_reevaluation_queued,

@@ -6,13 +6,13 @@ CrossMappingSurface.coverage_report() method — WQ-UNI-3208.
 
 import pytest
 
-from runtime.compliance.cross_mapping.schema import (
+from src.protocols.runtime.compliance.cross_mapping.schema import (
     CrossMappingCoverageEntry,
     CrossMappingCoverageReport,
 )
-from runtime.compliance.cross_mapping.surface import CrossMappingSurface
-from runtime.compliance.frameworks.catalog import FrameworkCatalog
-from runtime.compliance.frameworks.schema import ComplianceFramework
+from src.protocols.runtime.compliance.cross_mapping.surface import CrossMappingSurface
+from src.protocols.runtime.compliance.frameworks.catalog import FrameworkCatalog
+from src.protocols.runtime.compliance.frameworks.schema import ComplianceFramework
 
 
 class TestSOC2CrossMapping:

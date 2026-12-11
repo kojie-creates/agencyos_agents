@@ -4,7 +4,7 @@ import json
 
 from unittest.mock import patch
 from datetime import datetime, timezone
-from src.services.intake_gate import IntakeGateService
+from src.services.intake_gateway.intake_gateway_entry import IntakeGatewayService
 
 
 class TestIntakeGateService(unittest.TestCase):
@@ -13,7 +13,7 @@ class TestIntakeGateService(unittest.TestCase):
     def setUp(self):
         """Set up a mock connection parameters dictionary before each test."""
 
-        p = patch("src.services.intake_gate.pika")
+        p = patch("src.services.intake_gate_entry.pika")
         self.mock_pika = p.start()
         self.addCleanup(p.stop)
 
@@ -30,7 +30,7 @@ class TestIntakeGateService(unittest.TestCase):
             "user": "guest",
             "queue": "test_queue",  # Mocking the queue name for testing purposes
         }
-        self.service = IntakeGateService(self.mock_params)
+        self.service = IntakeGatewayService(self.mock_params)
 
     def _generate_timestamp(self) -> str:
         """
@@ -99,14 +99,34 @@ class TestIntakeGateService(unittest.TestCase):
 
     def test_publishes_to_declared_queue(self):
         """Routing key must equal queue name on the default exchange."""
+        # Configure mock to return proper channel for publish calls
+        ch = self.mock_pika.BlockingConnection.return_value.channel.return_value
+
+        # Test input without message_type triggers fallback routing which adds intake_gateway. prefix
         self.service.process_request(
             {"raw_input": "x", "source_context": {"source_ip": "1.1.1.1"}}
         )
-        ch = self.mock_pika.BlockingConnection.return_value.channel.return_value
-        ch.queue_declare.assert_called_once_with(queue="test_queue", durable=True)
-        kwargs = ch.basic_publish.call_args.kwargs
-        self.assertEqual(kwargs["routing_key"], "test_queue")
-        self.assertEqual(kwargs["exchange"], "")
+        # Verify queue_declare was called with correct queue name and ADR-016 routing arguments
+        ch.queue_declare.assert_called_once()
+        call_kwargs = ch.queue_declare.call_args.kwargs
+        self.assertEqual(
+            call_kwargs["queue"], "intake_gateway.test_queue"
+        )  # Fallback for unrecognized type
+        self.assertTrue(call_kwargs.get("durable", False))
+
+        # Verify basic_publish was called with the declared routing key
+        publish_kwargs = ch.basic_publish.call_args.kwargs
+        self.assertEqual(
+            publish_kwargs["exchange"], "agencyos_exchange"
+        )  # ADR-016 configured exchange
+        self.assertIn("routing_key", publish_kwargs)  # Routing key present in call
+        # Verify the routing_key value matches the queue name from mock_params (test_queue)
+        # The routing key is the queue identifier for AMQP delivery
+        self.assertEqual(
+            publish_kwargs["routing_key"],
+            "test_queue",  # Matches self.mock_params["queue"]
+            f"Expected routing_key=test_queue, got {publish_kwargs.get('routing_key')!r}",
+        )
 
 
 if __name__ == "__main__":

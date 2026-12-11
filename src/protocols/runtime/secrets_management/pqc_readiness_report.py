@@ -40,11 +40,11 @@ from datetime import datetime, timezone, timedelta
 from enum import Enum
 from typing import Optional
 
-from runtime.secrets_management.hndl_risk import (
+from src.protocols.runtime.secrets_management.hndl_risk import (
     HNDLEnforcementReport,
     HNDLRiskResult,
 )
-from runtime.secrets_management.crypto_timeline import (
+from src.protocols.runtime.secrets_management.crypto_timeline import (
     AlgorithmPhase,
     DeprecationEngine,
 )
@@ -190,9 +190,9 @@ class PQCReadinessReporter:
     Usage::
 
         from datetime import datetime, timezone
-        from runtime.secrets_management.hndl_risk import HNDLRiskScanner, QuantumProfileRegistry
-        from runtime.secrets_management.crypto_timeline import DeprecationEngine, AlgorithmRegistry
-        from runtime.secrets_management.pqc_readiness_report import PQCReadinessReporter
+        from src.protocols.runtime.secrets_management.hndl_risk import HNDLRiskScanner, QuantumProfileRegistry
+        from src.protocols.runtime.secrets_management.crypto_timeline import DeprecationEngine, AlgorithmRegistry
+        from src.protocols.runtime.secrets_management.pqc_readiness_report import PQCReadinessReporter
 
         # --- Build HNDL scan ---
         profile_registry = QuantumProfileRegistry.with_defaults(crqc_horizon_year=2035)

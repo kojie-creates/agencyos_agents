@@ -7,7 +7,7 @@ Coverage target: 100% of schema.py lines.
 import pytest
 from dataclasses import FrozenInstanceError
 
-from runtime.discovery.activation.schema import (
+from src.protocols.runtime.discovery.activation.schema import (
     SCAN_MODE_ACTIVE,
     SCAN_MODE_PASSIVE,
     CLOUD_PROVIDER_AWS,

@@ -5,7 +5,7 @@ Tests for runtime/upload/r2_keying.py
 import hashlib
 import pytest
 
-from runtime.upload.r2_keying import (
+from src.protocols.runtime.upload.r2_keying import (
     UploadKey,
     build_upload_key,
     parse_upload_key,
@@ -185,13 +185,13 @@ class TestUploadKey:
 class TestParseEdgeCases:
     def test_empty_key_raises(self):
         # Covers r2_keying.py line 109: empty key short-circuit.
-        from runtime.upload.r2_keying import parse_upload_key, InvalidKeyError
+        from src.protocols.runtime.upload.r2_keying import parse_upload_key, InvalidKeyError
         with pytest.raises(InvalidKeyError) as exc_info:
             parse_upload_key("")
         assert "empty" in str(exc_info.value)
 
     def test_whitespace_only_key_raises(self):
-        from runtime.upload.r2_keying import parse_upload_key, InvalidKeyError
+        from src.protocols.runtime.upload.r2_keying import parse_upload_key, InvalidKeyError
         with pytest.raises(InvalidKeyError):
             parse_upload_key("   ")
 
@@ -199,7 +199,7 @@ class TestParseEdgeCases:
 class TestExtractKeyComponents:
     def test_extract_returns_tuple(self):
         # Covers r2_keying.py lines 136-137: extract_key_components body.
-        from runtime.upload.r2_keying import extract_key_components
+        from src.protocols.runtime.upload.r2_keying import extract_key_components
         sha = hashlib.sha256(b"payload").hexdigest()
         key = f"evf-uploads/org_a/sess_1/{sha}.pdf"
         result = extract_key_components(key)
@@ -207,14 +207,14 @@ class TestExtractKeyComponents:
         assert isinstance(result, tuple)
 
     def test_extract_with_docx_extension(self):
-        from runtime.upload.r2_keying import extract_key_components
+        from src.protocols.runtime.upload.r2_keying import extract_key_components
         sha = hashlib.sha256(b"doc content").hexdigest()
         key = f"evf-uploads/org_a/sess_1/{sha}.docx"
         result = extract_key_components(key)
         assert result == ("evf", "org_a", "sess_1", sha, "docx")
 
     def test_extract_with_xlsx_extension(self):
-        from runtime.upload.r2_keying import extract_key_components
+        from src.protocols.runtime.upload.r2_keying import extract_key_components
         sha = hashlib.sha256(b"xls content").hexdigest()
         key = f"evf-uploads/org_a/sess_1/{sha}.xlsx"
         result = extract_key_components(key)

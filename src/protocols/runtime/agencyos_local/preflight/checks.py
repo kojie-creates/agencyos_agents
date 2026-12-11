@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from typing import Callable, Iterable, Optional, Protocol
 
-from runtime.agencyos_local.endpoint_agent.health import HealthPayload, HealthStatus
-from runtime.agencyos_local.onboarding.modes import (
+from src.protocols.runtime.agencyos_local.endpoint_agent.health import HealthPayload, HealthStatus
+from src.protocols.runtime.agencyos_local.onboarding.modes import (
     MODE_BINDINGS,
     Mode,
     PreflightTolerance,
 )
-from runtime.agencyos_local.preflight.packet import ComponentStatus
-from runtime.agencyos_local.preflight.remediation import (
+from src.protocols.runtime.agencyos_local.preflight.packet import ComponentStatus
+from src.protocols.runtime.agencyos_local.preflight.remediation import (
     FailureReason,
     remediation_for,
 )

@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from unittest.mock import MagicMock
 import pytest
 
-from runtime.upload.retention import (
+from src.protocols.runtime.upload.retention import (
     RetentionPolicy,
     UploadRetentionRecord,
     RetentionSweeper,

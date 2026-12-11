@@ -12,12 +12,12 @@ from unittest.mock import patch
 
 import pytest
 
-from runtime.compliance.aku_oku.ucl013_bridge import (
+from src.protocols.runtime.compliance.aku_oku.ucl013_bridge import (
     AkuOkuBridgeResult,
     ConsentContext,
     DataElementInput,
 )
-from runtime.dispatch import enforcement_bridge as eb
+from src.protocols.runtime.dispatch import enforcement_bridge as eb
 
 
 @pytest.fixture(autouse=True)
@@ -124,7 +124,7 @@ def test_pregate_passes_tenant_context_to_bridge():
 def test_pregate_uses_caller_supplied_event_log():
     """When caller supplies an event_log, the helper must not create a
     temp-file log."""
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
     import tempfile
     from pathlib import Path
 

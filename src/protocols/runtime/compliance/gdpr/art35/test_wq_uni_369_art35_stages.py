@@ -16,7 +16,7 @@ Seven-stage linear workflow:
 import pytest
 from dataclasses import FrozenInstanceError
 
-from runtime.compliance.gdpr.art35.stages import (
+from src.protocols.runtime.compliance.gdpr.art35.stages import (
     describe_processing,
     assess_necessity_proportionality,
     identify_risks,
@@ -105,7 +105,7 @@ class TestStage2AssessNecessityProportionality:
     """Stage 2: ASSESS_NECESSITY_PROPORTIONALITY."""
 
     def test_satisfied_verdict_allows_transition(self):
-        from runtime.compliance.gdpr.art35.schema import ProcessingDescription
+        from src.protocols.runtime.compliance.gdpr.art35.schema import ProcessingDescription
 
         desc = ProcessingDescription(
             processing_activity_id="act_001",
@@ -124,7 +124,7 @@ class TestStage2AssessNecessityProportionality:
         assert result.output["verdict"] == NecessityVerdict.SATISFIED
 
     def test_not_satisfied_blocks_transition(self):
-        from runtime.compliance.gdpr.art35.schema import ProcessingDescription
+        from src.protocols.runtime.compliance.gdpr.art35.schema import ProcessingDescription
 
         desc = ProcessingDescription(
             processing_activity_id="act_002",
@@ -142,7 +142,7 @@ class TestStage2AssessNecessityProportionality:
         assert result.status == StageStatus.BLOCKED
 
     def test_conditional_proceed_with_warning(self):
-        from runtime.compliance.gdpr.art35.schema import ProcessingDescription
+        from src.protocols.runtime.compliance.gdpr.art35.schema import ProcessingDescription
 
         desc = ProcessingDescription(
             processing_activity_id="act_003",
@@ -166,7 +166,7 @@ class TestStage3IdentifyRisks:
     """Stage 3: IDENTIFY_RISKS."""
 
     def test_single_risk_identified(self):
-        from runtime.compliance.gdpr.art35.schema import ProcessingDescription
+        from src.protocols.runtime.compliance.gdpr.art35.schema import ProcessingDescription
 
         desc = ProcessingDescription(
             processing_activity_id="act_001",
@@ -186,7 +186,7 @@ class TestStage3IdentifyRisks:
         assert len(risks) >= 1
 
     def test_formal_no_risk_determination(self):
-        from runtime.compliance.gdpr.art35.schema import ProcessingDescription
+        from src.protocols.runtime.compliance.gdpr.art35.schema import ProcessingDescription
 
         desc = ProcessingDescription(
             processing_activity_id="act_002",
@@ -206,7 +206,7 @@ class TestStage3IdentifyRisks:
 
     def test_no_risks_auto_generated_from_processing(self):
         """Processing with storage/collection operations auto-generates at least one risk."""
-        from runtime.compliance.gdpr.art35.schema import ProcessingDescription
+        from src.protocols.runtime.compliance.gdpr.art35.schema import ProcessingDescription
 
         desc = ProcessingDescription(
             processing_activity_id="act_003",
@@ -229,7 +229,7 @@ class TestStage4EvaluateRisks:
     """Stage 4: EVALUATE_RISKS — assign likelihood/severity to each risk."""
 
     def test_evaluates_all_risks(self):
-        from runtime.compliance.gdpr.art35.schema import ProcessingDescription, Risk, Likelihood, Severity
+        from src.protocols.runtime.compliance.gdpr.art35.schema import ProcessingDescription, Risk, Likelihood, Severity
 
         desc = ProcessingDescription(
             processing_activity_id="act_001",
@@ -269,7 +269,7 @@ class TestStage4EvaluateRisks:
 
     def test_risks_without_explicit_likelihood_get_defaults(self):
         """Risk without explicit likelihood/severity gets engine defaults (POSSIBLE/CONSIDERABLE)."""
-        from runtime.compliance.gdpr.art35.schema import ProcessingDescription, Risk
+        from src.protocols.runtime.compliance.gdpr.art35.schema import ProcessingDescription, Risk
 
         desc = ProcessingDescription(
             processing_activity_id="act_002",
@@ -302,7 +302,7 @@ class TestStage5DefineMitigation:
     """Stage 5: DEFINE_MITIGATION_MEASURES."""
 
     def test_all_non_low_risks_have_measure(self):
-        from runtime.compliance.gdpr.art35.schema import ProcessingDescription, RiskAssessment, MitigationMeasure, RiskLevel, Likelihood, Severity
+        from src.protocols.runtime.compliance.gdpr.art35.schema import ProcessingDescription, RiskAssessment, MitigationMeasure, RiskLevel, Likelihood, Severity
 
         desc = ProcessingDescription(
             processing_activity_id="act_001",
@@ -353,7 +353,7 @@ class TestStage5DefineMitigation:
         assert len(output_measures) >= 1
 
     def test_high_risk_without_mitigation_blocked(self):
-        from runtime.compliance.gdpr.art35.schema import ProcessingDescription, RiskAssessment, MitigationMeasure, RiskLevel, Likelihood, Severity
+        from src.protocols.runtime.compliance.gdpr.art35.schema import ProcessingDescription, RiskAssessment, MitigationMeasure, RiskLevel, Likelihood, Severity
 
         desc = ProcessingDescription(
             processing_activity_id="act_002",
@@ -383,7 +383,7 @@ class TestStage5DefineMitigation:
         assert result.status == StageStatus.BLOCKED
 
     def test_measure_requires_owner_and_evidence(self):
-        from runtime.compliance.gdpr.art35.schema import ProcessingDescription, RiskAssessment, MitigationMeasure, RiskLevel, Likelihood, Severity
+        from src.protocols.runtime.compliance.gdpr.art35.schema import ProcessingDescription, RiskAssessment, MitigationMeasure, RiskLevel, Likelihood, Severity
 
         desc = ProcessingDescription(
             processing_activity_id="act_003",
@@ -429,7 +429,7 @@ class TestStage6ReEvaluateResidualRisk:
     """Stage 6: RE_EVALUATE_RESIDUAL_RISK."""
 
     def test_residual_evaluated_after_mitigation(self):
-        from runtime.compliance.gdpr.art35.schema import ProcessingDescription, RiskAssessment, MitigationMeasure, RiskLevel, Likelihood, Severity
+        from src.protocols.runtime.compliance.gdpr.art35.schema import ProcessingDescription, RiskAssessment, MitigationMeasure, RiskLevel, Likelihood, Severity
 
         desc = ProcessingDescription(
             processing_activity_id="act_001",
@@ -473,7 +473,7 @@ class TestStage6ReEvaluateResidualRisk:
         assert residual[0].residual_risk_level is not None
 
     def test_critical_residual_requires_dpo_consultation(self):
-        from runtime.compliance.gdpr.art35.schema import ProcessingDescription, RiskAssessment, MitigationMeasure, RiskLevel, Likelihood, Severity
+        from src.protocols.runtime.compliance.gdpr.art35.schema import ProcessingDescription, RiskAssessment, MitigationMeasure, RiskLevel, Likelihood, Severity
 
         desc = ProcessingDescription(
             processing_activity_id="act_002",
@@ -522,7 +522,7 @@ class TestStage7And8Attest:
     """Stage 7 is DPO consultation (tested in dpo.py), Stage 8 is ATTEST."""
 
     def test_attest_complete_workflow(self):
-        from runtime.compliance.gdpr.art35.schema import StageResult, DPIAStage, StageStatus
+        from src.protocols.runtime.compliance.gdpr.art35.schema import StageResult, DPIAStage, StageStatus
 
         stages = {
             DPIAStage.DESCRIBE_PROCESSING: StageResult(
@@ -584,7 +584,7 @@ class TestStage7And8Attest:
 
     def test_incomplete_stage_blocks_attest(self):
         """If any prior stage is not COMPLETED, attest is blocked."""
-        from runtime.compliance.gdpr.art35.schema import StageResult, DPIAStage, StageStatus
+        from src.protocols.runtime.compliance.gdpr.art35.schema import StageResult, DPIAStage, StageStatus
 
         stages = {
             DPIAStage.DESCRIBE_PROCESSING: StageResult(

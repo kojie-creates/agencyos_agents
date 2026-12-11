@@ -40,7 +40,7 @@ from .autonomy_ladder_store import (
 )
 
 if TYPE_CHECKING:
-    from runtime.diagnostics.causal_trace import TraceEmitter
+    from src.protocols.runtime.diagnostics.causal_trace import TraceEmitter
 
 logger = logging.getLogger(__name__)
 

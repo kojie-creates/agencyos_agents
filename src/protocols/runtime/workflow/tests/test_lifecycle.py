@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.workflow import (
+from src.protocols.runtime.workflow import (
     WorkflowState,
     WorkflowLifecycleTransitionError,
     validate_transition,

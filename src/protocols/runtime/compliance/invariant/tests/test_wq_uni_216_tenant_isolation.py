@@ -24,9 +24,9 @@ import uuid
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 
-from runtime.tenants.resolver import TenantResolver
-from runtime.tenants.context import ContextType, TenantContext
-from runtime.tenants.violations import (
+from src.protocols.runtime.tenants.resolver import TenantResolver
+from src.protocols.runtime.tenants.context import ContextType, TenantContext
+from src.protocols.runtime.tenants.violations import (
     CrossTenantIsolationViolation,
     TenantResolutionError,
     CROSS_TENANT_ISOLATION_VIOLATION,
@@ -34,14 +34,14 @@ from runtime.tenants.violations import (
     OperationType,
     ResourceType,
 )
-from runtime.compliance.tenant_surface_registry import (
+from src.protocols.runtime.compliance.tenant_surface_registry import (
     TENANT_SURFACES,
     SHARED_SURFACES,
     is_tenant_isolated_surface,
     is_shared_surface,
     get_isolation_category,
 )
-from runtime.state.immutable_event_log import EventType
+from src.protocols.runtime.state.immutable_event_log import EventType
 
 
 # ---------------------------------------------------------------------------

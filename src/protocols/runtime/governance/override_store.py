@@ -18,7 +18,7 @@ import threading
 from pathlib import Path
 from typing import Optional
 
-from runtime.governance.override_request import (
+from src.protocols.runtime.governance.override_request import (
     ApproverAuthorityContext,
     OverrideClassification,
     OverrideRequest,
@@ -93,7 +93,7 @@ class OverrideStore:
         serialized OverrideRequest dict (same shape as _override_to_dict
         produces). Returns the same validation-error list as create().
         """
-        from runtime.isolation.input_gate import admit
+        from src.protocols.runtime.isolation.input_gate import admit
         payload = admit(envelope, sod_enforcer=sod_enforcer)
         request = _dict_to_override(payload)
         return self.create(request)

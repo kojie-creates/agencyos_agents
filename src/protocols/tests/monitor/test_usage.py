@@ -298,7 +298,7 @@ def _minimal_pdf(text: str = "") -> bytes:
 
 def test_upload_endpoint_writes_usage_count(tmp_path, monkeypatch):
     """Successful handle_workflow_upload writes upload_count=1."""
-    from runtime.workflow.upload_endpoint import handle_workflow_upload
+    from src.protocols.runtime.workflow.upload_endpoint import handle_workflow_upload
 
     metering_file = tmp_path / "usage_records.json"
     monkeypatch.setattr("monitor.usage._METERING_RECORDS_PATH", str(metering_file))
@@ -327,8 +327,8 @@ def test_upload_endpoint_writes_usage_count(tmp_path, monkeypatch):
 
 def test_upload_endpoint_rate_limited_does_not_write_usage(tmp_path, monkeypatch):
     """Rate-limited upload does not increment usage counter."""
-    from runtime.workflow.upload_endpoint import handle_workflow_upload
-    from runtime.storage.uploads.rate_limit import RateLimitExceeded
+    from src.protocols.runtime.workflow.upload_endpoint import handle_workflow_upload
+    from src.protocols.runtime.storage.uploads.rate_limit import RateLimitExceeded
 
     metering_file = tmp_path / "usage_records.json"
     monkeypatch.setattr("monitor.usage._METERING_RECORDS_PATH", str(metering_file))
@@ -353,8 +353,8 @@ def test_upload_endpoint_rate_limited_does_not_write_usage(tmp_path, monkeypatch
 
 def test_evf_submit_writes_evaluation_and_sdk_counters(tmp_path, monkeypatch):
     """Successful EVF submit via REST API writes evaluation_count + sdk_invocations=1."""
-    from runtime.evf.rest_api import create_app
-    from runtime.evf.test_wq_uni_251_evf_api import _ALL_REQUIRED_10_DOMAIN_FIELDS
+    from src.protocols.runtime.evf.rest_api import create_app
+    from src.protocols.runtime.evf.test_wq_uni_251_evf_api import _ALL_REQUIRED_10_DOMAIN_FIELDS
     from fastapi.testclient import TestClient
     from monitor.org import Organization, PlanTier
 
@@ -417,7 +417,7 @@ def test_evf_submit_writes_evaluation_and_sdk_counters(tmp_path, monkeypatch):
 
 def test_put_object_writes_storage_bytes(tmp_path, monkeypatch):
     """put_object() writes storage_bytes counter via lazy import."""
-    from runtime.storage.uploads.primitives import put_object
+    from src.protocols.runtime.storage.uploads.primitives import put_object
 
     metering_file = tmp_path / "usage_records.json"
     monkeypatch.setattr("monitor.usage._METERING_RECORDS_PATH", str(metering_file))

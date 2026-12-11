@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.compliance.nis2.supply_chain.engine import NIS2SupplyChainEngine
+from src.protocols.runtime.compliance.nis2.supply_chain.engine import NIS2SupplyChainEngine
 
 
 @dataclass(frozen=True)

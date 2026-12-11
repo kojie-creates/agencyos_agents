@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from runtime.evasion.detector import EvasionEvent
+from src.protocols.runtime.evasion.detector import EvasionEvent
 
 EVASION_GENESIS_HASH: str = "0" * 64
 

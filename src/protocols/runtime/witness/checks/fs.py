@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from runtime.witness.checks import Check
+    from src.protocols.runtime.witness.checks import Check
 
 
 class FilesystemPathCheck:

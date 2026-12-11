@@ -7,18 +7,18 @@ Pluggable sink interface for SIEM egress (Splunk, Datadog, SentinelOne, Elastic)
 Downstream of ImmutableEventLog; backpressure-safe; enforces WQ-UNI-194 PII discipline.
 """
 
-from runtime.compliance.invariant.egress.sink_interface import (
+from src.protocols.runtime.compliance.invariant.egress.sink_interface import (
     SinkInterface,
     EgressEvent,
     EgressResult,
     OutputFormat,
 )
-from runtime.compliance.invariant.egress.exceptions import (
+from src.protocols.runtime.compliance.invariant.egress.exceptions import (
     SIEMEgressUnconfirmedError,
 )
-from runtime.compliance.invariant.egress.egress_layer import EgressLayer
-from runtime.compliance.invariant.egress.egress_filter import EgressFilter
-from runtime.compliance.invariant.egress.format_mapper import FormatMapper
+from src.protocols.runtime.compliance.invariant.egress.egress_layer import EgressLayer
+from src.protocols.runtime.compliance.invariant.egress.egress_filter import EgressFilter
+from src.protocols.runtime.compliance.invariant.egress.format_mapper import FormatMapper
 
 __all__ = [
     "SinkInterface",

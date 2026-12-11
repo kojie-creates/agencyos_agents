@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from runtime.compliance.dora._373_resilience import (
+from src.protocols.runtime.compliance.dora._373_resilience import (
     TestingLevel,
     FindingSeverity,
     FindingStatus,

@@ -8,13 +8,13 @@ import pytest
 from uuid import UUID, uuid4
 from datetime import datetime, timezone, timedelta
 
-from runtime.governance.negotiation.receipt import (
+from src.protocols.runtime.governance.negotiation.receipt import (
     NegotiationReceipt,
     query_negotiations,
     _record_receipt,
     _receipts,
 )
-from runtime.governance.negotiation.protocol import (
+from src.protocols.runtime.governance.negotiation.protocol import (
     Layer,
     NegotiationOutcome,
     ImpasseReason,
@@ -26,7 +26,7 @@ from runtime.governance.negotiation.protocol import (
     respond_to_proposal,
     _sessions,
 )
-from runtime.governance.negotiation.terms import (
+from src.protocols.runtime.governance.negotiation.terms import (
     NegotiationTerms,
     RuleStrength,
 )

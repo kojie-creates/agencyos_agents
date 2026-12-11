@@ -1,7 +1,7 @@
 """Tests for runtime.availability.capability -- WQ-UNI-3507."""
 
 import pytest
-from runtime.availability.capability import (
+from src.protocols.runtime.availability.capability import (
     CapabilityState,
     capability_state_from_string,
 )

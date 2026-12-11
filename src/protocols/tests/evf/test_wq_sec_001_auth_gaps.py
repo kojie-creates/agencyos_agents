@@ -18,8 +18,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 try:
-    from runtime.evf.rest_api import create_app
-    from runtime.evf.intake_instrument import EVFIntakeInstrument
+    from src.protocols.runtime.evf.rest_api import create_app
+    from src.protocols.runtime.evf.intake_instrument import EVFIntakeInstrument
 except ImportError as exc:
     pytest.fail(f"Failed to import EVF REST modules: {exc}")
 

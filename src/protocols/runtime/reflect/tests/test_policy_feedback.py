@@ -6,8 +6,8 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.reflect.models import DriftSignal, IncidentRetrospective, PolicyFeedback
-from runtime.reflect.policy_feedback import PolicyFeedbackLoop
+from src.protocols.runtime.reflect.models import DriftSignal, IncidentRetrospective, PolicyFeedback
+from src.protocols.runtime.reflect.policy_feedback import PolicyFeedbackLoop
 
 
 # -- helpers ----------------------------------------------------------------

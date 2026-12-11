@@ -37,7 +37,7 @@ from typing import List, Optional
 
 # WQ-UNI-421: Import control violation writer
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -49,15 +49,15 @@ except ImportError:
     ControlViolationRecord = None  # type: ignore
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 
-from runtime.compliance.gdpr.art5.schema import (
+from src.protocols.runtime.compliance.gdpr.art5.schema import (
     Art5Attestation,
     PrincipleResult,
 )
-from runtime.compliance.gdpr.art5.validators import (
+from src.protocols.runtime.compliance.gdpr.art5.validators import (
     LawfulnessValidator,
     PurposeLimitationValidator,
     DataMinimisationValidator,
@@ -66,7 +66,7 @@ from runtime.compliance.gdpr.art5.validators import (
     IntegrityValidator,
     AccountabilityValidator,
 )
-from runtime.compliance.gdpr.art5.aggregator import Art5PrinciplesAggregator
+from src.protocols.runtime.compliance.gdpr.art5.aggregator import Art5PrinciplesAggregator
 
 
 # ---------------------------------------------------------------------------

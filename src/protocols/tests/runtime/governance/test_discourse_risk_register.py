@@ -14,8 +14,8 @@ from pathlib import Path
 
 import pytest
 
-from runtime.claims.store import ClaimStore, UnknownClaimError
-from runtime.governance.discourse_risk_register import (
+from src.protocols.runtime.claims.store import ClaimStore, UnknownClaimError
+from src.protocols.runtime.governance.discourse_risk_register import (
     DiscourseRiskEntry,
     DiscourseRiskRegister,
     EntryNotFoundError,

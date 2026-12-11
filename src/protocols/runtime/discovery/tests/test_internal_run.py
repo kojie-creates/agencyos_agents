@@ -10,14 +10,14 @@ import json
 
 import pytest
 
-from runtime.discovery.harness.internal_run import (
+from src.protocols.runtime.discovery.harness.internal_run import (
     check_acceptance,
     file_resolver_for,
     load_agent_outputs,
     run_internal,
 )
-from runtime.discovery.schema import DiscoveredAgent, ScanResult, ScanSummary
-from runtime.discovery.verification import EvidenceRef
+from src.protocols.runtime.discovery.schema import DiscoveredAgent, ScanResult, ScanSummary
+from src.protocols.runtime.discovery.verification import EvidenceRef
 
 
 def _scan(agents=()):
@@ -204,7 +204,7 @@ class TestLiveScanRedaction:
 
     def test_planted_secret_redacted_end_to_end(self, tmp_path, monkeypatch):
         import runtime.discovery.scanners.host_process as hp
-        from runtime.discovery.harness.internal_run import live_host_scan
+        from src.protocols.runtime.discovery.harness.internal_run import live_host_scan
 
         # Real ACTION_CLASS_SIGNALS text — action_classifier rejects unknown
         # signal keys, so the secret rides in the value.
@@ -242,14 +242,14 @@ class TestLiveScanRedaction:
 class TestLiveScanAndCli:
     def test_live_host_scan_shape(self):
         # real psutil pass over this machine — read-only by construction
-        from runtime.discovery.harness.internal_run import live_host_scan
+        from src.protocols.runtime.discovery.harness.internal_run import live_host_scan
         sr = live_host_scan()
         assert sr.providers_used == ("host_process",)
         assert sr.provider_statuses["aws_cloud"] == "not_scanned"
         assert sr.summary.total_agents_found == len(sr.discovered_agents)
 
     def test_cli_check_pass_and_fail(self, tmp_path):
-        from runtime.discovery.harness.internal_run import main
+        from src.protocols.runtime.discovery.harness.internal_run import main
         repo = tmp_path / "repo"; repo.mkdir()
         (repo / "sample.txt").write_text("hello evidence\n", encoding="utf-8")
         outdir = tmp_path / "agent_out"; outdir.mkdir()
@@ -269,7 +269,7 @@ class TestLiveScanAndCli:
         assert rc2 == 0
 
     def test_cli_check_fail_exit_code(self, tmp_path):
-        from runtime.discovery.harness.internal_run import main
+        from src.protocols.runtime.discovery.harness.internal_run import main
         repo = tmp_path / "repo"; repo.mkdir()
         (repo / "sample.txt").write_text("hello evidence\n", encoding="utf-8")
         outdir = tmp_path / "agent_out"; outdir.mkdir()

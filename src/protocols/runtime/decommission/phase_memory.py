@@ -9,11 +9,11 @@ from __future__ import annotations
 
 from typing import Optional
 
-from runtime.compliance.gdpr.art17.erasure_engine import CascadingErasureEngine
-from runtime.compliance.gdpr.art17.schema import StoreErasureStatus
-from runtime.decommission.ceremony_record import PhaseName, PhaseResult
-from runtime.retention.deletion_engine import DeletionEngine
-from runtime.storage.uploads.erasure import erase_org
+from src.protocols.runtime.compliance.gdpr.art17.erasure_engine import CascadingErasureEngine
+from src.protocols.runtime.compliance.gdpr.art17.schema import StoreErasureStatus
+from src.protocols.runtime.decommission.ceremony_record import PhaseName, PhaseResult
+from src.protocols.runtime.retention.deletion_engine import DeletionEngine
+from src.protocols.runtime.storage.uploads.erasure import erase_org
 
 
 def purge_agent_data(
@@ -43,7 +43,7 @@ def purge_agent_data(
     # 2. Retention deletion (optional — requires explicit DeletionEngine)
     if deletion_engine is not None:
         try:
-            from runtime.retention.schema import DataCategory
+            from src.protocols.runtime.retention.schema import DataCategory
 
             de = deletion_engine
             de.soft_delete(

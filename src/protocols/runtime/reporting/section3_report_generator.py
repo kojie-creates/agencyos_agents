@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from typing import Any, Optional
 
 try:
-    from runtime.reporting.shared_chrome import (
+    from src.protocols.runtime.reporting.shared_chrome import (
         ChromeConfig,
         ChromeGenerationResult,
         ChromePalette,
@@ -36,21 +36,21 @@ except ImportError:
     ChromeGenerationResult = None  # type: ignore
 
 try:
-    from runtime.reporting.bucket_registry import Bucket3FixedFormat
+    from src.protocols.runtime.reporting.bucket_registry import Bucket3FixedFormat
     _BUCKET_AVAILABLE = True
 except ImportError:
     _BUCKET_AVAILABLE = False
     Bucket3FixedFormat = None  # type: ignore
 
 try:
-    from runtime.compliance.attestation import AttestationEngine
+    from src.protocols.runtime.compliance.attestation import AttestationEngine
     _ATTESTATION_AVAILABLE = True
 except ImportError:
     _ATTESTATION_AVAILABLE = False
     AttestationEngine = None  # type: ignore
 
 try:
-    from runtime.reporting.remediation.remediation_section_builder import (
+    from src.protocols.runtime.reporting.remediation.remediation_section_builder import (
         build_remediation_sections,
     )
     _REMEDIATION_AVAILABLE = True
@@ -222,7 +222,7 @@ class Section3ReportBuilder:
 
     def _build_metadata(self, fixed_format: Any) -> Any:
         """Build ReportMetadata from a Bucket3FixedFormat."""
-        from runtime.reporting.shared_chrome import ReportMetadata
+        from src.protocols.runtime.reporting.shared_chrome import ReportMetadata
 
         return ReportMetadata(
             report_id=getattr(fixed_format, "format_id", ""),
@@ -237,7 +237,7 @@ class Section3ReportBuilder:
 
     def _build_chrome_config(self, metadata: Any) -> Any:
         """Build ChromeConfig with cover sheet."""
-        from runtime.reporting.shared_chrome import ChromeConfig, CoverSheet
+        from src.protocols.runtime.reporting.shared_chrome import ChromeConfig, CoverSheet
 
         cfg = self._config.chrome_config
         if self._config.show_cover:
@@ -265,7 +265,7 @@ class Section3ReportBuilder:
         if hasattr(fixed_format, "to_sections"):
             return list(fixed_format.to_sections())
 
-        from runtime.reporting.shared_chrome import ReportSection
+        from src.protocols.runtime.reporting.shared_chrome import ReportSection
 
         sections: list[ReportSection] = []
         sections.append(ReportSection(

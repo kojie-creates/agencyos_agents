@@ -1,8 +1,8 @@
 """Resolution / de-escalation loop tests — Methodology v6.0 §Phase 5b (WQ-PILOT-17)."""
 from __future__ import annotations
 
-from runtime.pilot.contract import PilotInputRow
-from runtime.pilot.resolution import Attestation, resolve
+from src.protocols.runtime.pilot.contract import PilotInputRow
+from src.protocols.runtime.pilot.resolution import Attestation, resolve
 
 
 def _row(**overrides) -> PilotInputRow:

@@ -13,7 +13,7 @@ Instrument: gdpr-art17-v1
 Regulatory basis: GDPR Regulation (EU) 2016/679, Art 17
 """
 
-from runtime.compliance.gdpr.art17.schema import (
+from src.protocols.runtime.compliance.gdpr.art17.schema import (
     ErasurePhase,
     ErasureRequestTrigger,
     StoreErasureStatus,
@@ -25,7 +25,7 @@ from runtime.compliance.gdpr.art17.schema import (
     LateErasureAlert,
     Art17Schema,
 )
-from runtime.compliance.gdpr.art17.request import (
+from src.protocols.runtime.compliance.gdpr.art17.request import (
     IdentityVerificationError,
     ActorNotFoundError,
     ActorDeactivatedError,
@@ -33,7 +33,7 @@ from runtime.compliance.gdpr.art17.request import (
     create_erasure_request,
     verify_data_subject_identity,
 )
-from runtime.compliance.gdpr.art17.grounds import (
+from src.protocols.runtime.compliance.gdpr.art17.grounds import (
     RefusalGroundEvaluator,
     FreedomOfExpressionEvaluator,
     LegalObligationEvaluator,
@@ -43,19 +43,19 @@ from runtime.compliance.gdpr.art17.grounds import (
     ALL_GROUND_EVALUATORS,
     evaluate_all_grounds,
 )
-from runtime.compliance.gdpr.art17.erasure_engine import (
+from src.protocols.runtime.compliance.gdpr.art17.erasure_engine import (
     CascadingErasureEngine,
     CascadingErasureResult,
     StoreErasureCommand,
 )
-from runtime.compliance.gdpr.art17.lifecycle import (
+from src.protocols.runtime.compliance.gdpr.art17.lifecycle import (
     Art17LifecycleStateMachine,
     LifecycleTransitionError,
 )
-from runtime.compliance.gdpr.art17.event_handlers import (
+from src.protocols.runtime.compliance.gdpr.art17.event_handlers import (
     StorageLimitationBreachHandler,
 )
-from runtime.compliance.gdpr.art17.engine import (
+from src.protocols.runtime.compliance.gdpr.art17.engine import (
     Art17Engine,
     Art17EngineResult,
 )

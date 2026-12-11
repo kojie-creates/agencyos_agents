@@ -25,7 +25,7 @@ import threading
 import time
 from datetime import datetime, timezone, timedelta
 
-from runtime.compliance.financial.wsp_documentation import (
+from src.protocols.runtime.compliance.financial.wsp_documentation import (
     # Enums
     ProcedureCategory,
     ReviewCadence,
@@ -1191,7 +1191,7 @@ class TestModuleExports:
 
     def test_all_public_exports_available(self):
         """Verify all public exports are available."""
-        from runtime.compliance.financial.wsp_documentation import (
+        from src.protocols.runtime.compliance.financial.wsp_documentation import (
             ProcedureCategory,
             ReviewCadence,
             DocumentStatus,

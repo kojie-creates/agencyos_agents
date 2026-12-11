@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.reflect.agent_registry import AgentRegistry
-from runtime.reflect import api as reflect_api
+from src.protocols.runtime.reflect.agent_registry import AgentRegistry
+from src.protocols.runtime.reflect import api as reflect_api
 
 
 @pytest.fixture(autouse=True)

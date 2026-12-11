@@ -39,7 +39,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
-from runtime.compliance.prism_trace_schema import (
+from src.protocols.runtime.compliance.prism_trace_schema import (
     PRISM_TRACE_SCHEMA_VERSION,
     PrismTraceRecord,
 )

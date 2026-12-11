@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.admissibility.self_proof_detector import (
+from src.protocols.runtime.admissibility.self_proof_detector import (
     EvidenceRef,
     SelfProofCategory,
     SelfProofConfig,

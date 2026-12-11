@@ -8,7 +8,7 @@ TDD: write tests before implementation.
 
 import pytest
 
-from runtime.compliance.gdpr.art35.risk_matrix import (
+from src.protocols.runtime.compliance.gdpr.art35.risk_matrix import (
     RiskAssessmentEngine,
     compute_risk_level,
     compute_residual_risk_level,
@@ -98,7 +98,7 @@ class TestRiskAssessmentEngine:
     """RiskAssessmentEngine — full assessment workflow."""
 
     def test_initial_assessment_from_risks(self):
-        from runtime.compliance.gdpr.art35.schema import Risk, Likelihood, Severity, RiskLevel
+        from src.protocols.runtime.compliance.gdpr.art35.schema import Risk, Likelihood, Severity, RiskLevel
 
         engine = RiskAssessmentEngine()
         risks = [
@@ -120,7 +120,7 @@ class TestRiskAssessmentEngine:
         assert assessments[1].risk_id == "r2"
 
     def test_assess_initial_preserves_likelihood_and_severity(self):
-        from runtime.compliance.gdpr.art35.schema import Risk, Likelihood, Severity, RiskLevel
+        from src.protocols.runtime.compliance.gdpr.art35.schema import Risk, Likelihood, Severity, RiskLevel
 
         engine = RiskAssessmentEngine()
         risks = [
@@ -138,7 +138,7 @@ class TestRiskAssessmentEngine:
         assert assessments[0].initial_risk_level == RiskLevel.CRITICAL
 
     def test_residual_from_mitigation(self):
-        from runtime.compliance.gdpr.art35.schema import (
+        from src.protocols.runtime.compliance.gdpr.art35.schema import (
             RiskAssessment, RiskLevel, MitigationMeasure
         )
 
@@ -169,7 +169,7 @@ class TestRiskAssessmentEngine:
 
     def test_residual_critical_requires_dpo(self):
         """When residual is critical, DPO consultation is mandatory."""
-        from runtime.compliance.gdpr.art35.schema import (
+        from src.protocols.runtime.compliance.gdpr.art35.schema import (
             RiskAssessment, RiskLevel, Likelihood, Severity, MitigationMeasure
         )
 
@@ -202,7 +202,7 @@ class TestRiskAssessmentEngine:
 
     def test_complete_assessment_workflow(self):
         """Full workflow: initial → mitigation → residual."""
-        from runtime.compliance.gdpr.art35.schema import (
+        from src.protocols.runtime.compliance.gdpr.art35.schema import (
             Risk, RiskAssessment, MitigationMeasure, RiskLevel, Likelihood, Severity
         )
 
@@ -253,7 +253,7 @@ class TestRiskAssessmentEngine:
 
     def test_no_mitigation_leaves_risk_unchanged(self):
         """Low risk items without mitigation remain at initial level (no residual set)."""
-        from runtime.compliance.gdpr.art35.schema import (
+        from src.protocols.runtime.compliance.gdpr.art35.schema import (
             Risk, RiskAssessment, RiskLevel, Likelihood, Severity
         )
 

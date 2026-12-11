@@ -31,7 +31,7 @@ from __future__ import annotations
 import hashlib
 from typing import Dict, List, Optional, Tuple
 
-from runtime.infrastructure_impact.schema import (
+from src.protocols.runtime.infrastructure_impact.schema import (
     ELEVATION_SECTORS,
     VALID_COMPUTE_SCALES,
     VALID_ENERGY_TIERS,

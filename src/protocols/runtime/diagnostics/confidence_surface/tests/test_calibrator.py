@@ -3,7 +3,7 @@ WQ-UNI-060 Confidence vs Accuracy Surface: Test Suite.
 """
 
 import pytest
-from runtime.diagnostics.confidence_surface.schema import (
+from src.protocols.runtime.diagnostics.confidence_surface.schema import (
     ConfidenceLevel,
     ConfidenceRecord,
     ConfidenceCalibrationReport,
@@ -11,7 +11,7 @@ from runtime.diagnostics.confidence_surface.schema import (
     CONFIDENCE_LEVELS,
     _score_to_level,
 )
-from runtime.diagnostics.confidence_surface.calibrator import (
+from src.protocols.runtime.diagnostics.confidence_surface.calibrator import (
     compute_confidence_surface,
     aggregate_calibration_report,
 )

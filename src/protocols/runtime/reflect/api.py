@@ -3,7 +3,7 @@
 WQ-UNI-3124 (3114-B). Thin binder around a default ``AgentRegistry`` instance
 so external callers can do::
 
-    from runtime.reflect import api as Reflect
+    from src.protocols.runtime.reflect import api as Reflect
     Reflect.register_agent("agent-007")
 
 The default registry is bound once at runtime startup by
@@ -14,7 +14,7 @@ mask misconfiguration.
 
 from __future__ import annotations
 
-from runtime.reflect.agent_registry import AgentRegistry
+from src.protocols.runtime.reflect.agent_registry import AgentRegistry
 
 _default_registry: AgentRegistry | None = None
 

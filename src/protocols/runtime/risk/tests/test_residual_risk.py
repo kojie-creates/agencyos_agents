@@ -12,8 +12,8 @@ from typing import Any
 
 import pytest
 
-from runtime.risk import RiskLevel, RiskScore
-from runtime.risk.residual_risk import ResidualRiskCalculator
+from src.protocols.runtime.risk import RiskLevel, RiskScore
+from src.protocols.runtime.risk.residual_risk import ResidualRiskCalculator
 
 
 # ---------------------------------------------------------------------------

@@ -19,7 +19,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.eu_ai_act.art72_post_market_assessment import (
+from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_assessment import (
     ART72PostMarketAssessmentEngine,
     ART72PostMarketAssessmentInput,
 )

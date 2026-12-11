@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
 
-from runtime.agencyos_local.onboarding.modes import Mode
+from src.protocols.runtime.agencyos_local.onboarding.modes import Mode
 
 
 class DenialReason(str, Enum):

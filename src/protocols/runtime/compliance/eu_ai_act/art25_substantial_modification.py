@@ -33,7 +33,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from typing import Callable, Optional, TYPE_CHECKING
 
-from runtime.compliance.eu_ai_act.art25_event_types import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_event_types import (
     ART25_ANCHORS,
     ART25_VALID_DIMENSIONS,
     art25_change_classified,
@@ -41,7 +41,7 @@ from runtime.compliance.eu_ai_act.art25_event_types import (
     art25_gate_response_recorded,
     art25_reclassification_emitted,
 )
-from runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
     Art25ReclassificationPackage,
     Band,
     ChangeDescriptor,
@@ -52,13 +52,13 @@ from runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
     SubstantialModificationDecision,
     SubstantialModificationThresholds,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 if TYPE_CHECKING:
-    from runtime.compliance.control_violation_writer import ControlViolationWriter, canonical_incident_emit
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationWriter, canonical_incident_emit
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 
@@ -481,7 +481,7 @@ class Art25SubstantialModificationEngine:
     ) -> None:
         """Emit ControlViolationRecord for an Art-25 conformity void."""
         try:
-            from runtime.compliance.control_violation_writer import (
+            from src.protocols.runtime.compliance.control_violation_writer import (
                 ControlViolationRecord,
                 canonical_incident_emit,
             )

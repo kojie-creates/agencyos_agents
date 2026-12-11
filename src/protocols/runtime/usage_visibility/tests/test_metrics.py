@@ -5,11 +5,11 @@ Tests for usage_visibility/metrics.py — WQ-UNI-219.
 import pytest
 from datetime import datetime, timezone
 
-from runtime.usage_visibility.metrics import (
+from src.protocols.runtime.usage_visibility.metrics import (
     get_usage_events,
     get_usage_summary,
 )
-from runtime.usage_visibility.schemas import (
+from src.protocols.runtime.usage_visibility.schemas import (
     UsageEventCounts,
     UsagePeriodSummary,
 )

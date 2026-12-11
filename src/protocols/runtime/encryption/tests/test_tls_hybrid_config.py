@@ -20,7 +20,7 @@ Success:
 
 import os
 import pytest
-from runtime.encryption.tls_hybrid_config import (
+from src.protocols.runtime.encryption.tls_hybrid_config import (
     HybridTLSConfig,
     HybridTLSUnavailableError,
     build_hybrid_context,
@@ -361,7 +361,7 @@ class TestVersionHelpers:
 
     def test_parse_version(self):
         """Version string parsed to tuple."""
-        from runtime.encryption.tls_hybrid_config import _parse_version
+        from src.protocols.runtime.encryption.tls_hybrid_config import _parse_version
 
         assert _parse_version("3.0.0") == (3, 0, 0)
         assert _parse_version("0.6.0") == (0, 6, 0)
@@ -369,7 +369,7 @@ class TestVersionHelpers:
 
     def test_check_version(self):
         """Version comparison works correctly."""
-        from runtime.encryption.tls_hybrid_config import _check_version
+        from src.protocols.runtime.encryption.tls_hybrid_config import _check_version
 
         assert _check_version("3.0.0", "3.0.0") is True
         assert _check_version("3.1.0", "3.0.0") is True

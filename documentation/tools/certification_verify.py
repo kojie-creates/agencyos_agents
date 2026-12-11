@@ -44,8 +44,8 @@ def verify_chain_file(chain_path: Path) -> tuple[bool, list[str]]:
     if not chain_path.exists():
         return False, [f"Chain file not found: {chain_path}"]
 
-    from runtime.certification.hash_chain import HashChain
-    from runtime.certification.schema import CertifiedRecord
+    from src.protocols.runtime.certification.hash_chain import HashChain
+    from src.protocols.runtime.certification.schema import CertifiedRecord
 
     records = []
     try:
@@ -97,8 +97,8 @@ def verify_manifest_file(manifest_path: Path) -> tuple[bool, list[str]]:
     if not sig or not pub_pem:
         return False, ["Manifest is unsigned — no signature or public_key_pem"]
 
-    from runtime.certification.signer import ExportSigner
-    from runtime.certification.schema import ExportManifest
+    from src.protocols.runtime.certification.signer import ExportSigner
+    from src.protocols.runtime.certification.schema import ExportManifest
 
     manifest = ExportManifest(
         export_id=data.get("export_id", ""),
@@ -126,7 +126,7 @@ def verify_bundle_dir(bundle_dir: Path) -> tuple[bool, list[str]]:
     if not bundle_dir.exists() or not bundle_dir.is_dir():
         return False, [f"Bundle directory not found: {bundle_dir}"]
 
-    from runtime.submission.verifier import verify_certification_package  # pragma: no cover
+    from src.protocols.runtime.submission.verifier import verify_certification_package  # pragma: no cover
 
     try:  # pragma: no cover
         result = verify_certification_package(bundle_dir)  # pragma: no cover

@@ -23,7 +23,7 @@ import pytest
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementState,
     EnforcementDecision,
@@ -31,14 +31,14 @@ from runtime.compliance.invariant.enforcement_gate import (
     ViolationTier,
     UnknownControlError,
 )
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionEvaluator,
     ConditionContext,
     ConditionType,
     UnblockingCondition,
     ConditionEvaluationResult,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog, EventType
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventType
 
 
 # ---------------------------------------------------------------------------

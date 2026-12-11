@@ -1,8 +1,8 @@
 from __future__ import annotations
 from datetime import datetime, timezone
 import pytest
-from runtime.trust.schema import DependencyRecord, DependencyRegistry, DependencyType, TrustLevel
-from runtime.trust.dependency_store import DependencyStore
+from src.protocols.runtime.trust.schema import DependencyRecord, DependencyRegistry, DependencyType, TrustLevel
+from src.protocols.runtime.trust.dependency_store import DependencyStore
 _NOW = datetime.now(timezone.utc)
 
 def mkr(dep_id, name, tl=None, dt=None, ack=True, ok=True, rat=None):

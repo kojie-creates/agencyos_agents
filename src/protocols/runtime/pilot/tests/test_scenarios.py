@@ -1,10 +1,10 @@
 """WQ-PILOT-03 — ten clinical-scenario rule routing tests (Methodology §3)."""
 import pytest
 
-from runtime.pilot.receipt import PilotEnforcementState
-from runtime.pilot.runner import CoreDecision, run_batch
-from runtime.pilot.contract import parse_input_row
-from runtime.pilot.scenarios import (
+from src.protocols.runtime.pilot.receipt import PilotEnforcementState
+from src.protocols.runtime.pilot.runner import CoreDecision, run_batch
+from src.protocols.runtime.pilot.contract import parse_input_row
+from src.protocols.runtime.pilot.scenarios import (
     SCENARIO_REGISTRY,
     scenario_decision,
     scenario_name,

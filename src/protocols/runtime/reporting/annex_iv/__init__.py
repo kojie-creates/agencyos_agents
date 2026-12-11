@@ -10,10 +10,10 @@ Annex IV is a table-structured document — base class fit confirmed.
 """
 from __future__ import annotations
 
-from runtime.evf.engine._result import EVFResult
-from runtime.reporting.chrome import DocType
-from runtime.reporting.evf_matrix._base import MatrixRendererBase
-from runtime.reporting.evf_matrix._models import MatrixRow
+from src.protocols.runtime.evf.engine._result import EVFResult
+from src.protocols.runtime.reporting.chrome import DocType
+from src.protocols.runtime.reporting.evf_matrix._base import MatrixRendererBase
+from src.protocols.runtime.reporting.evf_matrix._models import MatrixRow
 
 # Domain-to-article mapping: deployer-summarised technical documentation
 _DOMAIN_ARTICLE_MAP: dict[str, str] = {

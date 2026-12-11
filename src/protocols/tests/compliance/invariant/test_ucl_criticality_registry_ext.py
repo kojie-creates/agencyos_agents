@@ -6,7 +6,7 @@ REQ-1000-002: UCL-037 through UCL-045 registered with assigned tiers.
 
 import pytest
 
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     CriticalityTier,
     get_tier,
     is_exception_eligible,

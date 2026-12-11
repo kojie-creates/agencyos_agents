@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from runtime.dispatch.ledger.schema import SchemaError, validate_entry
+from src.protocols.runtime.dispatch.ledger.schema import SchemaError, validate_entry
 
 
 # WQ-UNI-295.3 §2.2 — ledger audit report dataclass.

@@ -14,7 +14,7 @@ from typing import Optional
 
 import pytest
 
-from runtime.compliance.regulatory_surface_factory import (
+from src.protocols.runtime.compliance.regulatory_surface_factory import (
     build_regulatory_surface,
     RegulatorySurface,
     _AIDA_ACTIVE,
@@ -94,7 +94,7 @@ def test_group_ef_engines_all_present(surface: RegulatorySurface) -> None:
 # ---------------------------------------------------------------------------
 
 def test_nist_govern_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.nist.ai_rmf_govern import AIRMFSGovernEngine
+    from src.protocols.runtime.compliance.nist.ai_rmf_govern import AIRMFSGovernEngine
     assert isinstance(surface.nist_govern, AIRMFSGovernEngine)
 
 
@@ -104,7 +104,7 @@ def test_nist_govern_incomplete_on_fresh_engine(surface: RegulatorySurface) -> N
 
 
 def test_nist_govern_complete_when_all_elements_added(surface: RegulatorySurface) -> None:
-    from runtime.compliance.nist.ai_rmf_govern import GovernRecord, GovernElement
+    from src.protocols.runtime.compliance.nist.ai_rmf_govern import GovernRecord, GovernElement
     for element in GovernElement:
         surface.nist_govern.add_record(
             GovernRecord(
@@ -118,7 +118,7 @@ def test_nist_govern_complete_when_all_elements_added(surface: RegulatorySurface
 
 
 def test_nist_map_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.nist.ai_rmf_map import AIRMFSMapEngine
+    from src.protocols.runtime.compliance.nist.ai_rmf_map import AIRMFSMapEngine
     assert isinstance(surface.nist_map, AIRMFSMapEngine)
 
 
@@ -127,7 +127,7 @@ def test_nist_map_incomplete_on_fresh_engine(surface: RegulatorySurface) -> None
 
 
 def test_nist_measure_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.nist.ai_rmf_measure import AIRMFSMeasureEngine
+    from src.protocols.runtime.compliance.nist.ai_rmf_measure import AIRMFSMeasureEngine
     assert isinstance(surface.nist_measure, AIRMFSMeasureEngine)
 
 
@@ -136,7 +136,7 @@ def test_nist_measure_incomplete_on_fresh_engine(surface: RegulatorySurface) -> 
 
 
 def test_nist_manage_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.nist.ai_rmf_manage import AIRMFSManageEngine
+    from src.protocols.runtime.compliance.nist.ai_rmf_manage import AIRMFSManageEngine
     assert isinstance(surface.nist_manage, AIRMFSManageEngine)
 
 
@@ -149,7 +149,7 @@ def test_nist_manage_incomplete_on_fresh_engine(surface: RegulatorySurface) -> N
 # ---------------------------------------------------------------------------
 
 def test_pipeda_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.canada.pipeda.consent_framework import PIPEDAConsentFramework
+    from src.protocols.runtime.compliance.canada.pipeda.consent_framework import PIPEDAConsentFramework
     assert isinstance(surface.pipeda, PIPEDAConsentFramework)
 
 
@@ -164,7 +164,7 @@ def test_pipeda_no_consent_record_initially(surface: RegulatorySurface) -> None:
 
 @_aida_skip
 def test_aida_accuracy_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.canada.aida.accuracy_obligation import AIDAAccuracyObligationEngine
+    from src.protocols.runtime.compliance.canada.aida.accuracy_obligation import AIDAAccuracyObligationEngine
     assert isinstance(surface.aida_accuracy, AIDAAccuracyObligationEngine)
 
 
@@ -183,7 +183,7 @@ def test_aida_accuracy_assess_bias_returns_result(surface: RegulatorySurface) ->
 
 @_aida_skip
 def test_aida_transparency_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.canada.aida.transparency_obligations import AIDATransparencyObligationsEngine
+    from src.protocols.runtime.compliance.canada.aida.transparency_obligations import AIDATransparencyObligationsEngine
     assert isinstance(surface.aida_transparency, AIDATransparencyObligationsEngine)
 
 

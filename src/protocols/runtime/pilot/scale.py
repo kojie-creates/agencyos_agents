@@ -16,9 +16,9 @@ import statistics
 from dataclasses import dataclass, field
 from typing import Callable, Iterator
 
-from runtime.pilot.contract import PilotInputRow, parse_input_row
-from runtime.pilot.runner import CoreDecision, run_batch
-from runtime.pilot.scenarios import scenario_decision
+from src.protocols.runtime.pilot.contract import PilotInputRow, parse_input_row
+from src.protocols.runtime.pilot.runner import CoreDecision, run_batch
+from src.protocols.runtime.pilot.scenarios import scenario_decision
 
 #: §9.1 Tier 1–4 AI-action counts.
 SCALE_TIERS: tuple[int, ...] = (10_000, 100_000, 500_000, 1_000_000)

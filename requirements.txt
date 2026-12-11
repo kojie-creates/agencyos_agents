@@ -32,3 +32,9 @@ python-multipart>=0.0.6
 # Database and State Management
 supabase>=2.0.0  # Latest stable version for Python > 3.8
 python-dotenv>=1.0.0  # For environment variable management
+
+anyio
+pytest-asyncio
+pytest-tornasync
+pytest-trio
+pytest-twisted

@@ -15,19 +15,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Optional, Union
 
-from runtime.decision_artifact.storage.local_receipt import (
+from src.protocols.runtime.decision_artifact.storage.local_receipt import (
     LocalReceipt,
     ReceiptDecision,
     ReceiptStatus,
 )
-from runtime.governance.infrastructure.pattern_signature import (
+from src.protocols.runtime.governance.infrastructure.pattern_signature import (
     PatternKind,
     PatternSignature,
     compute_dimension_key,
 )
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
-    from runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
+    from src.protocols.runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
 
 
 def classify_kind(receipt: LocalReceipt) -> PatternKind:

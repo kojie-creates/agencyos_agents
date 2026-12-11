@@ -2,16 +2,16 @@
 
 from __future__ import annotations
 
-from runtime.compliance.orchestrator.dashboard_queries import (
+from src.protocols.runtime.compliance.orchestrator.dashboard_queries import (
     _scope_tier_for,
     get_decision,
     list_decisions,
     list_frameworks,
 )
-from runtime.compliance.orchestrator.decision_context import (
+from src.protocols.runtime.compliance.orchestrator.decision_context import (
     TenantComplianceConfig,
 )
-from runtime.compliance.orchestrator.orchestration_event import (
+from src.protocols.runtime.compliance.orchestrator.orchestration_event import (
     ORCHESTRATION_EVENT_TYPE,
 )
 
@@ -67,7 +67,7 @@ def test_list_frameworks_with_explicit_config():
 
 
 def test_list_frameworks_default_loader_when_no_config(tmp_path, monkeypatch):
-    from runtime.compliance.orchestrator import compliance_orchestrator as co
+    from src.protocols.runtime.compliance.orchestrator import compliance_orchestrator as co
     monkeypatch.setattr(co, "DEFAULT_TENANT_CONFIG_DIR", tmp_path)
     log = _FakeLog([])
     out = list_frameworks(event_log=log, tenant_id="ghost")

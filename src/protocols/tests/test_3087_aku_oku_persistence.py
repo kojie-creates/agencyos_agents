@@ -14,14 +14,14 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.compliance.aku_oku.schema import (
+from src.protocols.runtime.compliance.aku_oku.schema import (
     AkuOkuCategory,
     AkuOkuClassificationResult,
     AkuOkuTraceRecord,
     AuthorityValidationResult,
     SplitHandlingDirective,
 )
-from runtime.compliance.aku_oku.supabase_persistence import (
+from src.protocols.runtime.compliance.aku_oku.supabase_persistence import (
     AkuOkuSupabasePersistence,
 )
 

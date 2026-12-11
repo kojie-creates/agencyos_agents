@@ -32,7 +32,7 @@ from typing import Dict, Optional
 
 # ControlViolationWriter integration
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -43,8 +43,8 @@ except ImportError:  # pragma: no cover
     ControlViolationWriter = None  # type: ignore
     ControlViolationRecord = None  # type: ignore
 
-from runtime.compliance.incident_response.engine import IncidentResponseEngine
-from runtime.compliance.singapore.schema import (
+from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
+from src.protocols.runtime.compliance.singapore.schema import (
     MASGovernanceRecord,
     SINGAPORE_FAILURE_TYPES,
 )
@@ -432,7 +432,7 @@ def _emit_mas_accountability_event(entity_id: str, result: str) -> str:
 def _get_event_log():
     """Get the ImmutableEventLog instance if available."""
     try:
-        from runtime.state.immutable_event_log import ImmutableEventLog
+        from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
         from pathlib import Path
         import os

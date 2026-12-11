@@ -10,8 +10,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Optional
 
-from runtime.evasion.detector import EvasionEvent
-from runtime.evasion.scorer import (
+from src.protocols.runtime.evasion.detector import EvasionEvent
+from src.protocols.runtime.evasion.scorer import (
     SEVERITY_THRESHOLD_LOW,
     severity_from_event,
 )
@@ -47,7 +47,7 @@ class EvasionWitnessBridge:
 
         try:
             # Lazy import to avoid triggering full runtime.witness chain at module load
-            from runtime.witness.emitter import emit_evasion_event as _emit
+            from src.protocols.runtime.witness.emitter import emit_evasion_event as _emit
 
             event_id = _emit(
                 actor_id=event.actor_id,

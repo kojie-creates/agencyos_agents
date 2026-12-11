@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from runtime.witness.checks import Check
+    from src.protocols.runtime.witness.checks import Check
 
 
 class CheckRegistry:
@@ -55,7 +55,7 @@ def default_registry() -> CheckRegistry:
     Convenience for callers that want the full set without manually calling
     :func:`register_builtins`.
     """
-    from runtime.witness.checks import register_builtins
+    from src.protocols.runtime.witness.checks import register_builtins
 
     reg = CheckRegistry()
     register_builtins(reg)

@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.invariant.pssi.signal_capture import (
+from src.protocols.runtime.compliance.invariant.pssi.signal_capture import (
     HesitationSignal,
     RevisionSignal,
     ConfidenceSignal,
@@ -33,7 +33,7 @@ from runtime.compliance.invariant.pssi.signal_capture import (
     ConfidenceCapture,
     SignalType,
 )
-from runtime.compliance.invariant.pssi.dsi_signal_vector import (
+from src.protocols.runtime.compliance.invariant.pssi.dsi_signal_vector import (
     DSISignalVector,
     DSISignalForAssess,
     SignalVectorDerivation,
@@ -42,11 +42,11 @@ from runtime.compliance.invariant.pssi.dsi_signal_vector import (
     AssessConfig,
     derive_dsi,
 )
-from runtime.compliance.invariant.pssi.assess_gateway import (
+from src.protocols.runtime.compliance.invariant.pssi.assess_gateway import (
     DSISignalOutputPort,
     AssessGatewayAdapter,
 )
-from runtime.compliance.invariant.pssi.lia_documentation import (
+from src.protocols.runtime.compliance.invariant.pssi.lia_documentation import (
     LIADocumentation,
     LIADocumentBuilder,
     LIAStatus,

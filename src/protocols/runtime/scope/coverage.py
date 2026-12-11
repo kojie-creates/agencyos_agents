@@ -41,9 +41,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional
 
-from runtime.scope.gap_detector import ScopeGapDetector
-from runtime.scope.registry import ScopeRegistry
-from runtime.scope.tracker import WorkflowScopeTracker
+from src.protocols.runtime.scope.gap_detector import ScopeGapDetector
+from src.protocols.runtime.scope.registry import ScopeRegistry
+from src.protocols.runtime.scope.tracker import WorkflowScopeTracker
 
 
 # ---------------------------------------------------------------------------

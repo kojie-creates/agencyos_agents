@@ -19,8 +19,8 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from runtime.router.host_router import HostRouter
-from runtime.router.app_state import IntegrityResult, IntegritySnapshot
+from src.protocols.runtime.router.host_router import HostRouter
+from src.protocols.runtime.router.app_state import IntegrityResult, IntegritySnapshot
 
 
 # ---------------------------------------------------------------------------

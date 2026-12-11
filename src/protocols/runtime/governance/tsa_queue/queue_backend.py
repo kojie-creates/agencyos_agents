@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Optional, Protocol, runtime_checkable
 
-from runtime.governance.signature_schema import TimestampProviderError
+from src.protocols.runtime.governance.signature_schema import TimestampProviderError
 
 
 DEFAULT_QUEUE_ROOT = Path("knowledge") / "memory" / "tsa_queue"

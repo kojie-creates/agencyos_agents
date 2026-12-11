@@ -31,7 +31,7 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Optional, Protocol, runtime_checkable
 
-from runtime.secrets_management.crypto_timeline import (  # WQ-UNI-115
+from src.protocols.runtime.secrets_management.crypto_timeline import (  # WQ-UNI-115
     AlgorithmPhase,
     AlgorithmRegistry,
     DeprecationEngine,

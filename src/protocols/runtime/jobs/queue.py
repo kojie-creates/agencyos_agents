@@ -21,7 +21,7 @@ Thread safety: not thread-safe. Callers must serialize access when shared
 across threads (wrap in a threading.Lock or use a dedicated worker thread).
 
 Usage:
-    from runtime.jobs import JobQueue
+    from src.protocols.runtime.jobs import JobQueue
 
     queue = JobQueue(db_backend=postgres_backend)
 
@@ -45,7 +45,7 @@ from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional
 from .schema import Job, JobResult, JobStatus
 
 if TYPE_CHECKING:
-    from runtime.persistence.backend import Backend
+    from src.protocols.runtime.persistence.backend import Backend
 
 logger = logging.getLogger(__name__)
 

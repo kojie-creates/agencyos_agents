@@ -12,9 +12,9 @@ from __future__ import annotations
 
 from html import escape
 
-from runtime.evf.engine._result import EVFResult
-from runtime.reporting.chrome import ChromeContext, DocType, build_pdf
-from runtime.reporting.dpia import DPIARenderer
+from src.protocols.runtime.evf.engine._result import EVFResult
+from src.protocols.runtime.reporting.chrome import ChromeContext, DocType, build_pdf
+from src.protocols.runtime.reporting.dpia import DPIARenderer
 
 _FRIA_DOMAIN_KEY = "fria"
 

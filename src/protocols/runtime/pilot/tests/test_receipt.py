@@ -4,9 +4,9 @@ import json
 
 import pytest
 
-from runtime.compliance.invariant.enforcement_gate import EnforcementState
-from runtime.pilot.internal_bridge import to_pilot_enforcement_state
-from runtime.pilot.receipt import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import EnforcementState
+from src.protocols.runtime.pilot.internal_bridge import to_pilot_enforcement_state
+from src.protocols.runtime.pilot.receipt import (
     CANONICAL_FIELD_ORDER,
     PilotEnforcementState,
     PilotTrustReceipt,

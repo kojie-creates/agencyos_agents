@@ -9,7 +9,7 @@ Surface re-exported verbatim; no behavior duplication.
 """
 from __future__ import annotations
 
-from runtime.claims.drift_monitor import (  # noqa: F401
+from src.protocols.runtime.claims.drift_monitor import (  # noqa: F401
     ClaimEvaluator,
     CorrectionDraftQueue,
     EvaluationResult,
@@ -19,7 +19,7 @@ from runtime.claims.drift_monitor import (  # noqa: F401
     register_resolver,
     resolver_for,
 )
-from runtime.claims.store import (  # noqa: F401
+from src.protocols.runtime.claims.store import (  # noqa: F401
     Claim,
     ClaimStore,
     claim_store,

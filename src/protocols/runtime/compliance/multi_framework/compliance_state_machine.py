@@ -105,7 +105,7 @@ class ComplianceStateMachine:
 
     Usage::
 
-        from runtime.compliance.invariant.writers.rtk_cross_framework_violation_writer import (
+        from src.protocols.runtime.compliance.invariant.writers.rtk_cross_framework_violation_writer import (
             RTKCrossFrameworkViolationWriter,
         )
         writer = RTKCrossFrameworkViolationWriter()

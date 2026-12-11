@@ -8,7 +8,7 @@ Public API:
   - register_all_authorities() — register authority declarations at startup
 """
 
-from runtime.compliance.authority.schema import (
+from src.protocols.runtime.compliance.authority.schema import (
     AuthorityConflict,
     AuthorityDeclaration,
     RuleAuthority,
@@ -17,10 +17,10 @@ from runtime.compliance.authority.schema import (
     OWNERSHIP_BASIS_ORGANISATIONAL,
 )
 
-from runtime.compliance.authority.registry import AuthorityRegistry
-from runtime.compliance.authority.conflict_resolver import ConflictResolver
-from runtime.compliance.authority.rest_api import create_router
-from runtime.compliance.authority.authority_registration import (
+from src.protocols.runtime.compliance.authority.registry import AuthorityRegistry
+from src.protocols.runtime.compliance.authority.conflict_resolver import ConflictResolver
+from src.protocols.runtime.compliance.authority.rest_api import create_router
+from src.protocols.runtime.compliance.authority.authority_registration import (
     register_all_authorities,
 )
 

@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from runtime.trust.schema import (
+from src.protocols.runtime.trust.schema import (
     DependencyRecord,
     DependencyRegistry,
     DependencyType,

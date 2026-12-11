@@ -27,8 +27,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Callable, List, Optional
 
-from runtime.compliance.gdpr.art17.schema import StoreErasureStatus
-from runtime.storage.uploads.audit import UploadEventKind, emit_upload_event
+from src.protocols.runtime.compliance.gdpr.art17.schema import StoreErasureStatus
+from src.protocols.runtime.storage.uploads.audit import UploadEventKind, emit_upload_event
 
 
 # Stable store-id used by the Art17 engine to identify the workflow upload store

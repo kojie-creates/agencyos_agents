@@ -46,9 +46,9 @@ from __future__ import annotations
 
 from typing import Any, Callable, Collection, Optional, TypeVar
 
-from runtime.authorization.authorizer import ActionAuthorizer
-from runtime.authorization.log import AuthorizationLog
-from runtime.authorization.schema import (
+from src.protocols.runtime.authorization.authorizer import ActionAuthorizer
+from src.protocols.runtime.authorization.log import AuthorizationLog
+from src.protocols.runtime.authorization.schema import (
     AuthorizationAction,
     AuthorizationDecision,
     AuthorizationError,

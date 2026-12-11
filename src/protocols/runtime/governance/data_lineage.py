@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from typing import List, Optional
 import uuid
 
-from runtime.governance.data_classification import DataClassification
+from src.protocols.runtime.governance.data_classification import DataClassification
 
 
 @dataclass

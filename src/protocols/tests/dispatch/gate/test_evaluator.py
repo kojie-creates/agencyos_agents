@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.dispatch.gate.brief import Brief
-from runtime.dispatch.gate.evaluator import (
+from src.protocols.runtime.dispatch.gate.brief import Brief
+from src.protocols.runtime.dispatch.gate.evaluator import (
     EVALUATORS,
     evaluate_must_contain_field,
     evaluate_must_contain_section,
@@ -17,7 +17,7 @@ from runtime.dispatch.gate.evaluator import (
     evaluate_must_equal_numeric,
     evaluate_must_not_contain_term,
 )
-from runtime.dispatch.ledger.schema import ALLOWED_PREDICATE_KINDS
+from src.protocols.runtime.dispatch.ledger.schema import ALLOWED_PREDICATE_KINDS
 
 
 def _brief(markdown: str = "", **fields) -> Brief:

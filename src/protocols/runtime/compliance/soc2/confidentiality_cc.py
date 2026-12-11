@@ -20,9 +20,9 @@ Design constraints:
 
 Usage::
 
-    from runtime.compliance.soc2.confidentiality_c1 import ConfidentialityC1Engine
-    from runtime.compliance.soc2.confidentiality_cc import ConfidentialityCC
-    from runtime.compliance.secure_disposal.engine import DisposalEngine
+    from src.protocols.runtime.compliance.soc2.confidentiality_c1 import ConfidentialityC1Engine
+    from src.protocols.runtime.compliance.soc2.confidentiality_cc import ConfidentialityCC
+    from src.protocols.runtime.compliance.secure_disposal.engine import DisposalEngine
 
     c1 = ConfidentialityC1Engine(control_writer=writer)
     cc = ConfidentialityCC(c1_engine=c1, disposal_engine=disposal_engine)
@@ -43,21 +43,21 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import List, Optional
 
-from runtime.compliance.soc2.confidentiality_c1 import (
+from src.protocols.runtime.compliance.soc2.confidentiality_c1 import (
     ComplianceResult,
     ConfidentialityC1Engine,
     C1EvaluationRecord,
 )
 
 try:
-    from runtime.compliance.secure_disposal.engine import DisposalEngine
+    from src.protocols.runtime.compliance.secure_disposal.engine import DisposalEngine
     _DISPOSAL_AVAILABLE = True
 except ImportError:  # pragma: no cover
     _DISPOSAL_AVAILABLE = False
     DisposalEngine = None  # type: ignore
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,

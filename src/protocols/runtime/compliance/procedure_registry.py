@@ -14,7 +14,7 @@ import threading
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
-from runtime.compliance.compliance_schema import (
+from src.protocols.runtime.compliance.compliance_schema import (
     ComplianceProcedure,
     ProcedureStep,
 )

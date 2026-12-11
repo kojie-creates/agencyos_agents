@@ -9,7 +9,7 @@ from typing import List
 import pytest
 import yaml
 
-from runtime.claims.expiry_policy import (
+from src.protocols.runtime.claims.expiry_policy import (
     ExpiryPolicy,
     ExpiryPolicyStore,
     ExpiryRule,
@@ -17,7 +17,7 @@ from runtime.claims.expiry_policy import (
     ValidationError,
     load_policy,
 )
-from runtime.claims.expiry_sweeper import (
+from src.protocols.runtime.claims.expiry_sweeper import (
     Claim,
     ClaimEscalatedEvent,
     ClaimExpiredEvent,
@@ -70,7 +70,7 @@ def test_load_policy_happy_path(tmp_path):
 
 
 def test_default_policy_path_resolves_to_repo_root():
-    from runtime.claims.expiry_policy import _default_policy_path
+    from src.protocols.runtime.claims.expiry_policy import _default_policy_path
     p = _default_policy_path()
     assert p.endswith(os.path.join("context", "governance", "expiry_policy.yaml"))
 

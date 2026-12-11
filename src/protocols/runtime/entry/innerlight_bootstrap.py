@@ -48,18 +48,18 @@ def _load_runtime_handler(host: str | None = None) -> tuple[Callable[[str], str]
     """
     resolved_host = (host or os.environ.get("INNERLIGHT_HOST", "")).strip().lower()
 
-    from runtime.entry.runtime_entrypoint_wired import handle_user_turn
+    from src.protocols.runtime.entry.runtime_entrypoint_wired import handle_user_turn
 
     if resolved_host == "grok":
         os.environ["INNERLIGHT_HOST"] = "grok"
-        from runtime.host_shims.grok.grok_host_wrapper import process_user_turn
+        from src.protocols.runtime.host_shims.grok.grok_host_wrapper import process_user_turn
 
         return process_user_turn, "grok_host_wrapper.process_user_turn"
 
     if resolved_host == "claude":
         os.environ["INNERLIGHT_HOST"] = "claude"
         try:
-            from runtime.host_shims.claude.claude_host_wrapper import process_user_turn
+            from src.protocols.runtime.host_shims.claude.claude_host_wrapper import process_user_turn
 
             return process_user_turn, "claude_host_wrapper.process_user_turn"
         except Exception:
@@ -71,7 +71,7 @@ def _load_runtime_handler(host: str | None = None) -> tuple[Callable[[str], str]
     if resolved_host == "gpt" or not resolved_host:
         os.environ["INNERLIGHT_HOST"] = "gpt"
         try:
-            from runtime.host_shims.gpt.gpt_host_wrapper import process_user_turn
+            from src.protocols.runtime.host_shims.gpt.gpt_host_wrapper import process_user_turn
 
             return process_user_turn, "gpt_host_wrapper.process_user_turn"
         except Exception:

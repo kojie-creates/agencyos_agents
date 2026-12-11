@@ -15,7 +15,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Iterable
 
-from runtime.governance.context_fidelity.schema import (
+from src.protocols.runtime.governance.context_fidelity.schema import (
     ContextManifest,
     LastVerifiedGroundTruth,
     RequiredFields,

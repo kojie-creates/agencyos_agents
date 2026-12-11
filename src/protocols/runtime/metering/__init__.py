@@ -38,7 +38,7 @@ Governing Rule:
 
 from __future__ import annotations
 
-from runtime.metering.metering_models import (
+from src.protocols.runtime.metering.metering_models import (
     MeteringEvent,
     MeteringExport,
     MeteringCaptureError,
@@ -57,9 +57,9 @@ from runtime.metering.metering_models import (
     METERING_CATEGORIES,
     METERING_EVENT_TYPES,
 )
-from runtime.metering.metering_service import MeteringService
-from runtime.metering.store import MeteringStore, MeteringStoreError
-from runtime.metering.buffer import MeteringBuffer
+from src.protocols.runtime.metering.metering_service import MeteringService
+from src.protocols.runtime.metering.store import MeteringStore, MeteringStoreError
+from src.protocols.runtime.metering.buffer import MeteringBuffer
 
 
 # Re-export for convenience

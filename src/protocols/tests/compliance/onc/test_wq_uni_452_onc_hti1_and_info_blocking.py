@@ -17,7 +17,7 @@ from unittest.mock import MagicMock, patch
 # ---------------------------------------------------------------------------
 # Import extended HTI-1 engine
 # ---------------------------------------------------------------------------
-from runtime.compliance.onc_hti1_dsi_transparency import (
+from src.protocols.runtime.compliance.onc_hti1_dsi_transparency import (
     ONCHTI1TransparencyEngine,
     DSITransparencyLabel,
     DSIType,
@@ -35,7 +35,7 @@ from runtime.compliance.onc_hti1_dsi_transparency import (
 # ---------------------------------------------------------------------------
 # Import ONC Information Blocking engine
 # ---------------------------------------------------------------------------
-from runtime.compliance.onc.information_blocking import (
+from src.protocols.runtime.compliance.onc.information_blocking import (
     ONCInformationBlockingEngine,
     ComplianceResult as ONCComplianceResult,
     _VALID_ACTOR_TYPES,
@@ -876,8 +876,8 @@ class TestRegulatoryFactoryWiring:
         """Verify that build_regulatory_surface produces onc_hti1 and onc_ib."""
         from unittest.mock import MagicMock
         try:
-            from runtime.compliance.regulatory_surface_factory import build_regulatory_surface
-            from runtime.state.immutable_event_log import ImmutableEventLog
+            from src.protocols.runtime.compliance.regulatory_surface_factory import build_regulatory_surface
+            from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
         except ImportError:
             pytest.skip("regulatory_surface_factory or ImmutableEventLog not importable in this env")
 

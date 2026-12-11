@@ -28,7 +28,7 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from runtime.regulatory_interpretation.schema import (
+from src.protocols.runtime.regulatory_interpretation.schema import (
     DisputeStatus,
     InterpretationArtifactRef,
     InterpretationDispute,
@@ -38,7 +38,7 @@ from runtime.regulatory_interpretation.schema import (
     new_id,
     now_iso,
 )
-from runtime.regulatory_interpretation.store import DisputeStore, InterpretationStore
+from src.protocols.runtime.regulatory_interpretation.store import DisputeStore, InterpretationStore
 
 
 # ---------------------------------------------------------------------------

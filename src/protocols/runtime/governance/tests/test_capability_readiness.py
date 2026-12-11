@@ -15,7 +15,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import Mock
 
-from runtime.governance.capability_readiness_schema import (
+from src.protocols.runtime.governance.capability_readiness_schema import (
     CapabilityRiskLevel,
     GovernanceMaturityLevel,
     ReadinessVerdict,
@@ -25,11 +25,11 @@ from runtime.governance.capability_readiness_schema import (
     GOVERNANCE_MATURITY_LEVELS,
     READINESS_VERDICTS,
 )
-from runtime.governance.capability_readiness_store import (
+from src.protocols.runtime.governance.capability_readiness_store import (
     CapabilityReadinessStore,
     get_capability_readiness_store,
 )
-from runtime.governance.capability_readiness_evaluator import (
+from src.protocols.runtime.governance.capability_readiness_evaluator import (
     CapabilityReadinessEvaluator,
     ReadinessEvaluationError,
     ReadinessMissingDataError,

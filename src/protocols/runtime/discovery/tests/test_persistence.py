@@ -6,15 +6,15 @@ import json
 
 import pytest
 
-from runtime.discovery.persistence import (
+from src.protocols.runtime.discovery.persistence import (
     TenantIsolationError,
     read_latest_diff,
     tenant_dir,
     write_diff,
     write_inventory,
 )
-from runtime.discovery.schema import DiscoveredAgent
-from runtime.discovery.schema_extensions import ReconciliationDiff
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.schema_extensions import ReconciliationDiff
 
 
 def _agent(agent_id: str = "a1") -> DiscoveredAgent:

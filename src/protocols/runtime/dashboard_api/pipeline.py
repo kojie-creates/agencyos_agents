@@ -11,11 +11,11 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.compliance.ai_cbom.coverage_mapper import CoverageMapper
-from runtime.compliance.control_inventory import ControlInventoryStore
-from runtime.compliance.evidence_manifest.frameworks import FRAMEWORK_REGISTRY
-from runtime.compliance.evidence_manifest.manifest import ManifestEngine
-from runtime.risk import (
+from src.protocols.runtime.compliance.ai_cbom.coverage_mapper import CoverageMapper
+from src.protocols.runtime.compliance.control_inventory import ControlInventoryStore
+from src.protocols.runtime.compliance.evidence_manifest.frameworks import FRAMEWORK_REGISTRY
+from src.protocols.runtime.compliance.evidence_manifest.manifest import ManifestEngine
+from src.protocols.runtime.risk import (
     DriftDetector,
     RegulatoryLandscapeMonitor,
     ResidualRiskCalculator,
@@ -450,7 +450,7 @@ class DashboardPipeline:
             return cached  # type: ignore[return-value]
 
         if self._regulatory_event_store is not None:
-            from runtime.compliance.eu_ai_act.art25_regulatory_event_feed import (
+            from src.protocols.runtime.compliance.eu_ai_act.art25_regulatory_event_feed import (
                 get_regulatory_event_feed,
             )
             result = get_regulatory_event_feed(
@@ -482,9 +482,9 @@ class DashboardPipeline:
         """WQ-INTEL-B1: curated, read-only governance-intelligence view for a tenant.
         Surfaces anomalies + conflicts + pending policy-refinement proposals to a human
         authority. NEVER approves/applies a proposal or touches the enforcement floor."""
-        from runtime.dashboard_api.governance_intelligence import build_governance_intelligence
-        from runtime.governance.intelligence.store import AssessmentStore
-        from runtime.governance.resilience.store import ResilienceStore
+        from src.protocols.runtime.dashboard_api.governance_intelligence import build_governance_intelligence
+        from src.protocols.runtime.governance.intelligence.store import AssessmentStore
+        from src.protocols.runtime.governance.resilience.store import ResilienceStore
         astore = assessment_store if assessment_store is not None else AssessmentStore()
         rstore = resilience_store if resilience_store is not None else ResilienceStore()
         return build_governance_intelligence(astore, rstore, org_id)
@@ -502,8 +502,8 @@ class DashboardPipeline:
         """WQ-INTEL-B2: human accept/reject of a pending policy-refinement proposal.
         Transitions the learning ledger only (proposal→approved/rejected); never applies to
         or mutates the enforcement floor."""
-        from runtime.dashboard_api.governance_intelligence import ratify_proposal
-        from runtime.governance.resilience.store import ResilienceStore
+        from src.protocols.runtime.dashboard_api.governance_intelligence import ratify_proposal
+        from src.protocols.runtime.governance.resilience.store import ResilienceStore
         rstore = resilience_store if resilience_store is not None else ResilienceStore()
         return ratify_proposal(rstore, proposal_id, decision=decision, actor_id=actor_id,
                                reason=reason, proposed_policy_delta=proposed_policy_delta)

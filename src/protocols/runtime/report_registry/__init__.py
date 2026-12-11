@@ -7,9 +7,9 @@ Exports:
   - ReportReproducer — re-runs a report from stored inputs and verifies hash
 """
 
-from runtime.report_registry.schema import ReportRecord
-from runtime.report_registry.registry import ReportRegistry
-from runtime.report_registry.reproducer import ReportReproducer, ReproductionResult, compute_report_hash
+from src.protocols.runtime.report_registry.schema import ReportRecord
+from src.protocols.runtime.report_registry.registry import ReportRegistry
+from src.protocols.runtime.report_registry.reproducer import ReportReproducer, ReproductionResult, compute_report_hash
 
 __all__ = [
     "ReportRecord",

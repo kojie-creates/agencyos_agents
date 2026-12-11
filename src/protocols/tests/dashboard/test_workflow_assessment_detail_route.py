@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import dashboard.server as ds
-from runtime.workflow import WorkflowEvaluation, WorkflowRecord
+from src.protocols.runtime.workflow import WorkflowEvaluation, WorkflowRecord
 
 
 class _Store:

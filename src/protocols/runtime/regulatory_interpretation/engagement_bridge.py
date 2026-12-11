@@ -23,16 +23,16 @@ import threading
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from runtime.regulatory_engagement import (
+from src.protocols.runtime.regulatory_engagement import (
     EngagementType,
     EngagementWorkflowService,
     default_engagement_service,
 )
-from runtime.regulatory_interpretation.dispute_service import (
+from src.protocols.runtime.regulatory_interpretation.dispute_service import (
     DisputeRevalidationService,
 )
-from runtime.regulatory_interpretation.store import DisputeStore, InterpretationStore
-from runtime.witness.emitter import emit_dispute_event
+from src.protocols.runtime.regulatory_interpretation.store import DisputeStore, InterpretationStore
+from src.protocols.runtime.witness.emitter import emit_dispute_event
 
 
 class DisputeEngagementBridge:

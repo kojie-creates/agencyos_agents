@@ -7,11 +7,11 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.substrate.completeness import CompletenessChecker
-from runtime.substrate.epistemic import EpistemicChecker, SourceVerifierProtocol
-from runtime.substrate.fidelity import FidelityChecker
-from runtime.substrate.gate import SubstrateGate, SubstrateGateConfig
-from runtime.substrate.schema import (
+from src.protocols.runtime.substrate.completeness import CompletenessChecker
+from src.protocols.runtime.substrate.epistemic import EpistemicChecker, SourceVerifierProtocol
+from src.protocols.runtime.substrate.fidelity import FidelityChecker
+from src.protocols.runtime.substrate.gate import SubstrateGate, SubstrateGateConfig
+from src.protocols.runtime.substrate.schema import (
     EpistemicContext,
     GateVerdict,
     IntegrityReport,

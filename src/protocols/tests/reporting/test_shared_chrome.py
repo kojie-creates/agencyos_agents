@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.reporting.shared_chrome import (
+from src.protocols.runtime.reporting.shared_chrome import (
     ChromeConfig,
     ChromeGenerationResult,
     ChromePalette,

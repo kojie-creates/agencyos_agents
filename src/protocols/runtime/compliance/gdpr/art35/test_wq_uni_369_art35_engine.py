@@ -8,14 +8,14 @@ DPIAWorkflowEngine — orchestrates all 7 stages + attestation.
 import pytest
 from datetime import datetime, timezone
 
-from runtime.compliance.gdpr.art35.engine import (
+from src.protocols.runtime.compliance.gdpr.art35.engine import (
     DPIAWorkflowEngine,
     DPIAWorkflowStatus,
     DPIAWorkflowError,
     StartDPIAError,
     AdvanceDPIAError,
 )
-from runtime.compliance.gdpr.art35.triggers import (
+from src.protocols.runtime.compliance.gdpr.art35.triggers import (
     DPIARequirementResult,
     DPIARequirementStatus,
     TriggerCriterion,
@@ -30,7 +30,7 @@ class TestDPIAWorkflowEngine:
         assert engine.get_workflow_status("nonexistent") is None
 
     def test_start_dpia_from_trigger(self):
-        from runtime.compliance.gdpr.art35.triggers import DPIARequirementResult, DPIARequirementStatus, TriggerCriterion
+        from src.protocols.runtime.compliance.gdpr.art35.triggers import DPIARequirementResult, DPIARequirementStatus, TriggerCriterion
 
         engine = DPIAWorkflowEngine()
         trigger_result = DPIARequirementResult(
@@ -49,7 +49,7 @@ class TestDPIAWorkflowEngine:
         assert status == DPIAWorkflowStatus.INITIATED
 
     def test_start_dpia_not_required_raises(self):
-        from runtime.compliance.gdpr.art35.triggers import DPIARequirementResult, DPIARequirementStatus
+        from src.protocols.runtime.compliance.gdpr.art35.triggers import DPIARequirementResult, DPIARequirementStatus
 
         engine = DPIAWorkflowEngine()
         trigger_result = DPIARequirementResult(
@@ -65,7 +65,7 @@ class TestDPIAWorkflowEngine:
             )
 
     def test_advance_stage_1(self):
-        from runtime.compliance.gdpr.art35.stages import Stage1Input
+        from src.protocols.runtime.compliance.gdpr.art35.stages import Stage1Input
 
         engine = DPIAWorkflowEngine()
         trigger_result = DPIARequirementResult(
@@ -91,7 +91,7 @@ class TestDPIAWorkflowEngine:
 
     def test_advance_accepts_any_stage_input_based_on_state(self):
         """Engine accepts stage input if it's the next expected stage."""
-        from runtime.compliance.gdpr.art35.stages import Stage1Input, Stage3Input
+        from src.protocols.runtime.compliance.gdpr.art35.stages import Stage1Input, Stage3Input
 
         engine = DPIAWorkflowEngine()
         trigger_result = DPIARequirementResult(
@@ -117,8 +117,8 @@ class TestDPIAWorkflowEngine:
         assert result.status.value == "completed"
 
     def test_get_workflow_returns_record(self):
-        from runtime.compliance.gdpr.art35.stages import Stage1Input, Stage2Input
-        from runtime.compliance.gdpr.art35.schema import ProcessingDescription
+        from src.protocols.runtime.compliance.gdpr.art35.stages import Stage1Input, Stage2Input
+        from src.protocols.runtime.compliance.gdpr.art35.schema import ProcessingDescription
 
         engine = DPIAWorkflowEngine()
         trigger_result = DPIARequirementResult(
@@ -158,7 +158,7 @@ class TestDPIAWorkflowEngine:
         assert result.status.value == "completed"
 
     def test_blocked_stage_returns_blocked_result(self):
-        from runtime.compliance.gdpr.art35.stages import Stage1Input
+        from src.protocols.runtime.compliance.gdpr.art35.stages import Stage1Input
 
         engine = DPIAWorkflowEngine()
         trigger_result = DPIARequirementResult(
@@ -184,11 +184,11 @@ class TestDPIAWorkflowEngine:
 
     def test_complete_all_stages_produces_attestation(self):
         """Full workflow: stages 1-8 with all required mitigations."""
-        from runtime.compliance.gdpr.art35.stages import (
+        from src.protocols.runtime.compliance.gdpr.art35.stages import (
             Stage1Input, Stage2Input, Stage3Input, Stage4Input,
             Stage5Input, Stage6Input, Stage8Input,
         )
-        from runtime.compliance.gdpr.art35.schema import (
+        from src.protocols.runtime.compliance.gdpr.art35.schema import (
             ProcessingDescription, Risk, RiskAssessment,
             MitigationMeasure, DPIAStage, StageStatus, StageResult,
             RiskLevel, Likelihood, Severity, DPOOpinion,
@@ -293,7 +293,7 @@ class TestDPIAWorkflowEngine:
         assert s8.status.value == "completed", f"Stage 8 blocked: {s8.block_reason}"
 
     def test_get_workflow_returns_record(self):
-        from runtime.compliance.gdpr.art35.triggers import DPIARequirementResult, DPIARequirementStatus, TriggerCriterion
+        from src.protocols.runtime.compliance.gdpr.art35.triggers import DPIARequirementResult, DPIARequirementStatus, TriggerCriterion
 
         engine = DPIAWorkflowEngine()
         trigger_result = DPIARequirementResult(

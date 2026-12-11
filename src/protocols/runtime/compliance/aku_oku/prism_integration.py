@@ -19,14 +19,14 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-from runtime.compliance.aku_oku.schema import (
+from src.protocols.runtime.compliance.aku_oku.schema import (
     AkuOkuCategory,
     AkuOkuClassificationResult,
     AkuOkuTraceRecord,
     AuthorityValidationResult,
     AKU_OKU_FRAMEWORK_ORIGIN,
 )
-from runtime.compliance.aku_oku.escalation import (
+from src.protocols.runtime.compliance.aku_oku.escalation import (
     EscalationResult,
     GovernanceEscalationLevel,
 )

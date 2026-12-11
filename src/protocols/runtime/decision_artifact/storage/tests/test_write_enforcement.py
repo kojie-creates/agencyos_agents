@@ -9,16 +9,16 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.decision_artifact.storage.exhaustion import (
+from src.protocols.runtime.decision_artifact.storage.exhaustion import (
     StorageExhaustedError,
     StorageExhaustionMonitor,
 )
-from runtime.decision_artifact.storage.local_receipt import (
+from src.protocols.runtime.decision_artifact.storage.local_receipt import (
     LocalReceipt,
     ReceiptDecision,
     ReceiptStatus,
 )
-from runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
+from src.protocols.runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
 
 
 def _receipt(rid, *, decision=ReceiptDecision.allow, user_override=False,

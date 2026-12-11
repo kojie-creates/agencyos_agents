@@ -1,6 +1,6 @@
 """Tests for audit body HTML builder."""
 
-from runtime.reporting.chrome._audit_body import build_audit_body
+from src.protocols.runtime.reporting.chrome._audit_body import build_audit_body
 
 
 def test_build_audit_body_clean_report():

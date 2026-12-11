@@ -9,7 +9,7 @@ Rules:
 """
 from __future__ import annotations
 
-from runtime.cross_layer.envelope import Layer, RegulatoryAttention
+from src.protocols.runtime.cross_layer.envelope import Layer, RegulatoryAttention
 
 
 class DowngradeNotAllowed(ValueError):

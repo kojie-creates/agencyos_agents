@@ -12,7 +12,7 @@ Public surface:
 
 Usage::
 
-    from runtime.snapshot import (
+    from src.protocols.runtime.snapshot import (
         SnapshotCapturer,
         SnapshotReconstructor,
         InMemorySnapshotStore,

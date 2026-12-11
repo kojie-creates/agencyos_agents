@@ -10,7 +10,7 @@ Tests verify:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.posture_engine import (
+from src.protocols.runtime.compliance.posture_engine import (
     generate_posture_report,
     FrameworkMissingError,
 )

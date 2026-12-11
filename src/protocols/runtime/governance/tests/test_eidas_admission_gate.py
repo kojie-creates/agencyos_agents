@@ -10,13 +10,13 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementState,
     ResolutionType,
     ViolationTier,
 )
-from runtime.governance.signature_validation_service import QualifiedValidationReport
+from src.protocols.runtime.governance.signature_validation_service import QualifiedValidationReport
 
 
 def _make_report(
@@ -41,7 +41,7 @@ def _make_report(
 
 def _make_gate(service_report: QualifiedValidationReport, bridge_return=None):
     """Build a gate with all dependencies mocked."""
-    from runtime.governance.eidas_admission_gate import EidasAdmissionGate
+    from src.protocols.runtime.governance.eidas_admission_gate import EidasAdmissionGate
 
     mock_service = MagicMock()
     mock_service.validate_qualified_signature.return_value = service_report
@@ -225,7 +225,7 @@ def test_ocsp_unavailable_routes_ucl038_t2():
 
 def test_unknown_signature_id_propagates():
     """ValueError from QualifiedValidationService propagates — no emission, no gate call."""
-    from runtime.governance.eidas_admission_gate import EidasAdmissionGate
+    from src.protocols.runtime.governance.eidas_admission_gate import EidasAdmissionGate
 
     mock_service = MagicMock()
     mock_service.validate_qualified_signature.side_effect = ValueError(
@@ -249,7 +249,7 @@ def test_unknown_signature_id_propagates():
 
 def test_violation_writer_failure_propagates():
     """If ControlViolationWriter.write() raises, the exception propagates (not swallowed)."""
-    from runtime.governance.eidas_admission_gate import EidasAdmissionGate
+    from src.protocols.runtime.governance.eidas_admission_gate import EidasAdmissionGate
 
     report = _make_report(valid=False, certificate_status="valid")
 

@@ -18,14 +18,14 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import List
 
-from runtime.controls.registry import ControlRegistry
-from runtime.controls.schema import Control
-from runtime.lifecycle.schema import (
+from src.protocols.runtime.controls.registry import ControlRegistry
+from src.protocols.runtime.controls.schema import Control
+from src.protocols.runtime.lifecycle.schema import (
     LifecycleDocumentationArtifact,
     LifecyclePhase,
     PhaseControlMapping,
 )
-from runtime.model_inventory.schema import ModelRecord
+from src.protocols.runtime.model_inventory.schema import ModelRecord
 
 # The ISO 42001 framework identifier used for UCL registry lookups.
 _ISO_42001_A84 = "ISO-42001-A.8.4"

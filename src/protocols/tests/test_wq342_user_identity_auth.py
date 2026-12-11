@@ -17,16 +17,16 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.auth.schema import (
+from src.protocols.runtime.auth.schema import (
     AuthenticationError,
     AuthToken,
     OrgMembership,
     User,
 )
-from runtime.auth.authenticator import Authenticator
-from runtime.auth.session_resolver import SessionResolver
-from runtime.auth.user_store import UserStore
-from runtime.authorization.schema import AuthorizationRole as AR
+from src.protocols.runtime.auth.authenticator import Authenticator
+from src.protocols.runtime.auth.session_resolver import SessionResolver
+from src.protocols.runtime.auth.user_store import UserStore
+from src.protocols.runtime.authorization.schema import AuthorizationRole as AR
 
 
 # ---------------------------------------------------------------------------

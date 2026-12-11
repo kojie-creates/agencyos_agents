@@ -22,13 +22,13 @@ from datetime import datetime, timezone
 from typing import Any, Optional
 from uuid import uuid4
 
-from runtime.compliance.aku_oku.schema import (
+from src.protocols.runtime.compliance.aku_oku.schema import (
     AkuOkuCategory,
     AkuOkuClassificationResult,
     AkuOkuTraceRecord,
     AuthorityValidationResult,
 )
-from runtime.compliance.escalation_protocol import (
+from src.protocols.runtime.compliance.escalation_protocol import (
     AuthorityResult,
     ClassificationProtocol,
     DecisionRule,
@@ -192,7 +192,7 @@ def _get_verify_attestation():
     if _verify_attestation_fn is not None:
         return _verify_attestation_fn
     try:
-        from runtime.witness.signing import verify_attestation
+        from src.protocols.runtime.witness.signing import verify_attestation
         _verify_attestation_fn = verify_attestation
     except ImportError:
         def _stub_verify(**kwargs: Any) -> bool:

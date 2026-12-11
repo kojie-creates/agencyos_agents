@@ -56,7 +56,7 @@ def test_startup_with_env_vars_wires_client(monkeypatch, caplog):
     fake_s3 = object()
 
     def _fake_factory():
-        from runtime.storage.uploads.client import R2Client
+        from src.protocols.runtime.storage.uploads.client import R2Client
 
         return R2Client(bucket="evf-uploads-prod", region="wnam", s3=fake_s3)
 

@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.governance.context_fidelity.manifest import (
+from src.protocols.runtime.governance.context_fidelity.manifest import (
     REQUIRED_FIELDS,
     ManifestSelfCheckError,
     build_manifest,
     manifest_self_check,
 )
-from runtime.governance.context_fidelity.schema import LastVerifiedGroundTruth
+from src.protocols.runtime.governance.context_fidelity.schema import LastVerifiedGroundTruth
 
 
 GOOD_GT = LastVerifiedGroundTruth(

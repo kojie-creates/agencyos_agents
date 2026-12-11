@@ -2,8 +2,8 @@
 ReasoningRedactor - WQ-277.
 """
 from __future__ import annotations
-from runtime.reasoning.schema import ModelReasoning
-from runtime.reasoning.config import ReasoningConfig
+from src.protocols.runtime.reasoning.schema import ModelReasoning
+from src.protocols.runtime.reasoning.config import ReasoningConfig
 
 
 class ReasoningRedactor:

@@ -9,19 +9,19 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.rbac.permissions import RuntimeActionPermissions
-from runtime.compliance.rbac.resolver import SharedCanonicalRoleResolver
-from runtime.evf.disputed_evidence.api import (
+from src.protocols.runtime.compliance.rbac.permissions import RuntimeActionPermissions
+from src.protocols.runtime.compliance.rbac.resolver import SharedCanonicalRoleResolver
+from src.protocols.runtime.evf.disputed_evidence.api import (
     DisputeAPI,
     DisputeAPIAuthorizationError,
 )
-from runtime.evf.disputed_evidence.schema import (
+from src.protocols.runtime.evf.disputed_evidence.schema import (
     DisputeReasonCategory,
     DisputeState,
     ResolutionOutcome,
     ResolutionRequired,
 )
-from runtime.evf.disputed_evidence.store import DisputeStore
+from src.protocols.runtime.evf.disputed_evidence.store import DisputeStore
 
 
 @pytest.fixture()

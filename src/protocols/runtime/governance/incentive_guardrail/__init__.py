@@ -6,14 +6,14 @@ more green checks, lower visible risk, or fewer escalations at the
 expense of honesty. Observe-only.
 """
 
-from runtime.governance.incentive_guardrail.schema import (
+from src.protocols.runtime.governance.incentive_guardrail.schema import (
     GuardrailMetric,
     IncentiveDriftAlert,
     MetricId,
     Severity,
 )
-from runtime.governance.incentive_guardrail.store import GuardrailMetricStore
-from runtime.governance.incentive_guardrail.detector import (
+from src.protocols.runtime.governance.incentive_guardrail.store import GuardrailMetricStore
+from src.protocols.runtime.governance.incentive_guardrail.detector import (
     DriftPattern,
     detect_drift,
 )

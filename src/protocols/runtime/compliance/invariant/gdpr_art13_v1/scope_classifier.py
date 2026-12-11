@@ -21,7 +21,7 @@ from __future__ import annotations
 import hashlib
 from dataclasses import dataclass
 
-from runtime.compliance.invariant.gdpr_art13_v1.schema import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.schema import (
     ArtScopeResult,
     new_uuid,
     now_iso,

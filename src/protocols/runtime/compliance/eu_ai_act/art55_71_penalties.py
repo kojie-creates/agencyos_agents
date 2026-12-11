@@ -34,25 +34,25 @@ import uuid
 from datetime import datetime, timezone
 from typing import Optional, TYPE_CHECKING
 
-from runtime.compliance.eu_ai_act.art55_71_penalties_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art55_71_penalties_schema import (
     EnforcementAction,
     GovernanceOversight,
     PenaltyRecord,
     VALID_ARTICLE_REFS,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 if TYPE_CHECKING:
-    from runtime.compliance.control_violation_writer import ControlViolationWriter, canonical_incident_emit
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationWriter, canonical_incident_emit
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 
 # Import control violation writer (graceful fallback per project pattern)
 try:
-    from runtime.compliance.control_violation_writer import ControlViolationRecord, canonical_incident_emit
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationRecord, canonical_incident_emit
     _CONTROL_VIOLATION_AVAILABLE = True
 except ImportError:  # pragma: no cover — unreachable in test env; import always succeeds
     _CONTROL_VIOLATION_AVAILABLE = False

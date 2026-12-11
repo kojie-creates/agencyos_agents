@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.cross_layer.custody import CustodyChain, CustodyHop, Transport
-from runtime.cross_layer.envelope import Layer
+from src.protocols.runtime.cross_layer.custody import CustodyChain, CustodyHop, Transport
+from src.protocols.runtime.cross_layer.envelope import Layer
 
 
 def _hop(

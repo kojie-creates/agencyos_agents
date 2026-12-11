@@ -47,7 +47,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone, timedelta
 from typing import Dict, List, Optional, Tuple
 
-from runtime.compliance.brazil.ripd_schema import (
+from src.protocols.runtime.compliance.brazil.ripd_schema import (
     RIPDReport,
     RIPDStatus,
     RIPDReportType,
@@ -59,7 +59,7 @@ from runtime.compliance.brazil.ripd_schema import (
     RIPDRiskLevel,
     MitigationStatus,
 )
-from runtime.compliance.invariant.data_classification_registry import DataClass
+from src.protocols.runtime.compliance.invariant.data_classification_registry import DataClass
 
 
 # ---------------------------------------------------------------------------
@@ -75,7 +75,7 @@ class RIPDWorkflowEngine:
 
     Usage::
 
-        from runtime.compliance.brazil.ripd_engine import RIPDWorkflowEngine
+        from src.protocols.runtime.compliance.brazil.ripd_engine import RIPDWorkflowEngine
 
         engine = RIPDWorkflowEngine(
             system_id="hr-system-001",
@@ -104,7 +104,7 @@ class RIPDWorkflowEngine:
         engine.dpo_approve(dpo_reviewed_at="2026-04-16T10:00:00Z")
 
         # Export package
-        from runtime.compliance.brazil.ripd_package_builder import RIPDPackageBuilder
+        from src.protocols.runtime.compliance.brazil.ripd_package_builder import RIPDPackageBuilder
         builder = RIPDPackageBuilder()
         package = builder.assemble(report)
 

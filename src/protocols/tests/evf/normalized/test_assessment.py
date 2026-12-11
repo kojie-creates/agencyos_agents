@@ -13,7 +13,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.evf.normalized.assessment import (
+from src.protocols.runtime.evf.normalized.assessment import (
     ArticleAssessment,
     build_article_assessment,
     build_eu_ai_act_assessment,

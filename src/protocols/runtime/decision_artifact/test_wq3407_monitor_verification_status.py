@@ -8,7 +8,7 @@ No adapter wiring, no MonitorRegistry import, no consumer changes.
 """
 from __future__ import annotations
 
-from runtime.decision_artifact.trust_receipt import (
+from src.protocols.runtime.decision_artifact.trust_receipt import (
     BoundaryState,
     TrustReceipt,
     compute_receipt_hash,

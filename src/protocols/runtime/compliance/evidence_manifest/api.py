@@ -21,7 +21,7 @@ from __future__ import annotations
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import JSONResponse
 
-from runtime.compliance.evidence_manifest.manifest import ManifestEngine
+from src.protocols.runtime.compliance.evidence_manifest.manifest import ManifestEngine
 
 
 app = FastAPI(

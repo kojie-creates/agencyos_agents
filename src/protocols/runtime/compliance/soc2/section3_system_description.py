@@ -37,7 +37,7 @@ except ImportError:  # pragma: no cover
     _UUID_AVAILABLE = False
 
 try:
-    from runtime.reporting.bucket_registry import Bucket3FixedFormat, FixedSection
+    from src.protocols.runtime.reporting.bucket_registry import Bucket3FixedFormat, FixedSection
     _BUCKET_AVAILABLE = True
 except ImportError:
     _BUCKET_AVAILABLE = False
@@ -45,7 +45,7 @@ except ImportError:
     FixedSection = None  # type: ignore
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,

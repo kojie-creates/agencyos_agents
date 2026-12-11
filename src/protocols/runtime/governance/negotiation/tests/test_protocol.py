@@ -8,7 +8,7 @@ import pytest
 from uuid import UUID, uuid4
 from datetime import datetime, timezone, timedelta
 
-from runtime.governance.negotiation.protocol import (
+from src.protocols.runtime.governance.negotiation.protocol import (
     Layer,
     SessionState,
     MessageKind,
@@ -32,7 +32,7 @@ from runtime.governance.negotiation.protocol import (
     _sessions,
     _GLOBAL_HARD_CAP_S,
 )
-from runtime.governance.negotiation.terms import (
+from src.protocols.runtime.governance.negotiation.terms import (
     NegotiationTerms,
     RuleStrength,
     ConsentLevel,
@@ -497,28 +497,28 @@ class TestLayerOrdinal:
 class TestPairingDefaultsError:
     def test_invalid_pair_raises(self):
         with pytest.raises(ValueError):
-            from runtime.governance.negotiation.protocol import _get_paired_defaults
+            from src.protocols.runtime.governance.negotiation.protocol import _get_paired_defaults
             _get_paired_defaults(Layer.LOCAL, Layer.DISCOVERY)
 
 
 class TestEscalatePair:
     def test_escalate_local_lan_to_lan_enterprise(self):
-        from runtime.governance.negotiation.protocol import _escalate_pair
+        from src.protocols.runtime.governance.negotiation.protocol import _escalate_pair
         result = _escalate_pair((Layer.LOCAL, Layer.LAN))
         assert result == (Layer.LAN, Layer.ENTERPRISE)
 
     def test_escalate_lan_enterprise_to_enterprise_discovery(self):
-        from runtime.governance.negotiation.protocol import _escalate_pair
+        from src.protocols.runtime.governance.negotiation.protocol import _escalate_pair
         result = _escalate_pair((Layer.LAN, Layer.ENTERPRISE))
         assert result == (Layer.ENTERPRISE, Layer.DISCOVERY)
 
     def test_escalate_enterprise_discovery_returns_none(self):
-        from runtime.governance.negotiation.protocol import _escalate_pair
+        from src.protocols.runtime.governance.negotiation.protocol import _escalate_pair
         result = _escalate_pair((Layer.ENTERPRISE, Layer.DISCOVERY))
         assert result is None
 
     def test_escalate_unknown_pair_returns_none(self):
-        from runtime.governance.negotiation.protocol import _escalate_pair
+        from src.protocols.runtime.governance.negotiation.protocol import _escalate_pair
         result = _escalate_pair((Layer.DISCOVERY, Layer.LOCAL))
         assert result is None
 
@@ -526,7 +526,7 @@ class TestEscalatePair:
 class TestNegotiationMessageRaw:
     def test_direct_construction_raises(self):
         """Constructing NegotiationMessage without a subclass fails."""
-        from runtime.governance.negotiation.protocol import NegotiationMessage
+        from src.protocols.runtime.governance.negotiation.protocol import NegotiationMessage
         with pytest.raises(TypeError):
             NegotiationMessage(
                 session_id=uuid4(),
@@ -735,7 +735,7 @@ class TestRespondWithImpasseNotification:
 class TestProposalDefaultTerms:
     def test_proposal_without_terms_defaults(self):
         """Constructing Proposal without proposed_terms defaults to empty."""
-        from runtime.governance.negotiation.protocol import Proposal
+        from src.protocols.runtime.governance.negotiation.protocol import Proposal
         msg = Proposal(
             session_id=uuid4(),
             sequence_number=1,
@@ -753,7 +753,7 @@ class TestProposalDefaultTerms:
 class TestCounterProposalDefaultTerms:
     def test_counter_proposal_without_terms_defaults(self):
         """Constructing CounterProposal without proposed_terms defaults to empty."""
-        from runtime.governance.negotiation.protocol import CounterProposal
+        from src.protocols.runtime.governance.negotiation.protocol import CounterProposal
         msg = CounterProposal(
             session_id=uuid4(),
             sequence_number=1,

@@ -25,25 +25,25 @@ from unittest.mock import patch
 
 import pytest
 
-from runtime.rule_engine.registry import GAP_TAXONOMY_RULES
-from runtime.rule_engine.evaluation import evaluate_rule
-from runtime.compliance.invariant.violation_control_map import (
+from src.protocols.runtime.rule_engine.registry import GAP_TAXONOMY_RULES
+from src.protocols.runtime.rule_engine.evaluation import evaluate_rule
+from src.protocols.runtime.compliance.invariant.violation_control_map import (
     VIOLATION_CONTROL_MAP,
     get_mapping,
 )
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     ConditionType,
     EnforcementGate,
     EnforcementState,
     ResolutionType,
     UnblockingCondition,
 )
-from runtime.compliance.invariant.shadow_mode import (
+from src.protocols.runtime.compliance.invariant.shadow_mode import (
     ShadowMode,
     ShadowDecisionStore,
     build_shadow_record,
 )
-from runtime.router.host_router import _build_unblocking_conditions
+from src.protocols.runtime.router.host_router import _build_unblocking_conditions
 
 
 # ---------------------------------------------------------------------------
@@ -420,7 +420,7 @@ class TestPQCDisabledSuppression:
     def test_pqc_disabled_env_validate_hybrid_capabilities_does_not_raise(self):
         """When INNERLIGHT_PQC_TLS=disabled, validate_hybrid_capabilities() must not
         raise HybridTLSUnavailableError and must return a result dict."""
-        from runtime.encryption.tls_hybrid_config import validate_hybrid_capabilities
+        from src.protocols.runtime.encryption.tls_hybrid_config import validate_hybrid_capabilities
 
         with patch.dict(os.environ, {"INNERLIGHT_PQC_TLS": "disabled"}):
             result = validate_hybrid_capabilities()
@@ -429,7 +429,7 @@ class TestPQCDisabledSuppression:
 
     def test_pqc_disabled_env_status_disabled(self):
         """get_hybrid_status() returns hybrid_enabled=False when INNERLIGHT_PQC_TLS=disabled."""
-        from runtime.encryption.tls_hybrid_config import get_hybrid_status
+        from src.protocols.runtime.encryption.tls_hybrid_config import get_hybrid_status
 
         with patch.dict(os.environ, {"INNERLIGHT_PQC_TLS": "disabled"}):
             status = get_hybrid_status()

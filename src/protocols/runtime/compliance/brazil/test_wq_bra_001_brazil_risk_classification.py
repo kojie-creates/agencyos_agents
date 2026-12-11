@@ -21,7 +21,7 @@ from __future__ import annotations
 import pytest
 from datetime import datetime, timezone, timedelta
 
-from runtime.compliance.brazil import (
+from src.protocols.runtime.compliance.brazil import (
     BrazilRiskLevel,
     BrazilClassificationResult,
     BrazilPublicAssessment,
@@ -37,7 +37,7 @@ from runtime.compliance.brazil import (
     BrazilPublicationRecord,
     PublicationStatus,
 )
-from runtime.compliance.brazil.engine import BrazilClassificationInput
+from src.protocols.runtime.compliance.brazil.engine import BrazilClassificationInput
 
 
 # ---------------------------------------------------------------------------
@@ -508,7 +508,7 @@ class TestAdditiveImplementation:
         """Test that Brazil module does not import global classification."""
         # This is a static verification - the Brazil module should not
         # modify or import from global classification engines
-        from runtime.compliance.brazil import BrazilRiskClassificationEngine
+        from src.protocols.runtime.compliance.brazil import BrazilRiskClassificationEngine
 
         # Verify the module exists and is importable
         assert BrazilRiskClassificationEngine is not None

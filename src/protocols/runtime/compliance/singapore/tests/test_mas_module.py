@@ -8,7 +8,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.singapore.mas_module import (
+from src.protocols.runtime.compliance.singapore.mas_module import (
     record_mas_governance,
     assess_fairness,
     assess_explainability,
@@ -21,7 +21,7 @@ from runtime.compliance.singapore.mas_module import (
     configure_mas_control_writer,
     _emit_mas_violation,
 )
-from runtime.compliance.singapore.schema import MASGovernanceRecord
+from src.protocols.runtime.compliance.singapore.schema import MASGovernanceRecord
 
 
 class TestMASGovernanceRegistration:

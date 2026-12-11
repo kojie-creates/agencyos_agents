@@ -15,7 +15,7 @@ from typing import Optional
 
 import pytest
 
-from runtime.compliance.regulatory_surface_factory import (
+from src.protocols.runtime.compliance.regulatory_surface_factory import (
     build_regulatory_surface,
     RegulatorySurface,
 )
@@ -107,7 +107,7 @@ _PASSING_ACTIVITY = {
 
 
 def test_art5_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.gdpr.art5.engine import Art5PrinciplesEngine
+    from src.protocols.runtime.compliance.gdpr.art5.engine import Art5PrinciplesEngine
     assert isinstance(surface.gdpr_art5, Art5PrinciplesEngine)
 
 
@@ -126,7 +126,7 @@ def test_art5_compliant_on_valid_activity(surface: RegulatorySurface) -> None:
 # ---------------------------------------------------------------------------
 
 def test_art13_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.gdpr.art13.engine import GDPRArt13Engine
+    from src.protocols.runtime.compliance.gdpr.art13.engine import GDPRArt13Engine
     assert isinstance(surface.gdpr_art13, GDPRArt13Engine)
 
 
@@ -136,7 +136,7 @@ def test_art13_incomplete_on_fresh_engine(surface: RegulatorySurface) -> None:
 
 
 def test_art13_complete_when_all_elements_provided(surface: RegulatorySurface) -> None:
-    from runtime.compliance.gdpr.art13.engine import Art13Record, Art13Element
+    from src.protocols.runtime.compliance.gdpr.art13.engine import Art13Record, Art13Element
     for element in Art13Element:
         surface.gdpr_art13.add_record(
             Art13Record(
@@ -154,7 +154,7 @@ def test_art13_complete_when_all_elements_provided(surface: RegulatorySurface) -
 # ---------------------------------------------------------------------------
 
 def test_art14_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.gdpr.art14.engine import GDPRArt14Engine
+    from src.protocols.runtime.compliance.gdpr.art14.engine import GDPRArt14Engine
     assert isinstance(surface.gdpr_art14, GDPRArt14Engine)
 
 
@@ -167,7 +167,7 @@ def test_art14_incomplete_on_fresh_engine(surface: RegulatorySurface) -> None:
 # ---------------------------------------------------------------------------
 
 def test_art17_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.gdpr.art17.engine import Art17Engine
+    from src.protocols.runtime.compliance.gdpr.art17.engine import Art17Engine
     assert isinstance(surface.gdpr_art17, Art17Engine)
 
 
@@ -182,7 +182,7 @@ def test_art17_list_requests_empty(surface: RegulatorySurface) -> None:
 # ---------------------------------------------------------------------------
 
 def test_art20_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.gdpr.art20.engine import Art20Engine
+    from src.protocols.runtime.compliance.gdpr.art20.engine import Art20Engine
     assert isinstance(surface.gdpr_art20, Art20Engine)
 
 
@@ -197,7 +197,7 @@ def test_art20_list_requests_empty(surface: RegulatorySurface) -> None:
 # ---------------------------------------------------------------------------
 
 def test_art22_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.gdpr.art22.engine import Art22Engine
+    from src.protocols.runtime.compliance.gdpr.art22.engine import Art22Engine
     assert isinstance(surface.gdpr_art22, Art22Engine)
 
 
@@ -220,12 +220,12 @@ def test_art22_run_assessment_returns_result(surface: RegulatorySurface) -> None
 # ---------------------------------------------------------------------------
 
 def test_art35_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.gdpr.art35.engine import DPIAWorkflowEngine
+    from src.protocols.runtime.compliance.gdpr.art35.engine import DPIAWorkflowEngine
     assert isinstance(surface.gdpr_art35, DPIAWorkflowEngine)
 
 
 def test_art35_start_workflow(surface: RegulatorySurface) -> None:
-    from runtime.compliance.gdpr.art35.triggers import (
+    from src.protocols.runtime.compliance.gdpr.art35.triggers import (
         DPIARequirementResult,
         DPIARequirementStatus,
     )
@@ -243,7 +243,7 @@ def test_art35_start_workflow(surface: RegulatorySurface) -> None:
 # ---------------------------------------------------------------------------
 
 def test_ai_act_art12_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.eu_ai_act.art12_transparency_engine import Art12TransparencyEngine
+    from src.protocols.runtime.compliance.eu_ai_act.art12_transparency_engine import Art12TransparencyEngine
     assert isinstance(surface.ai_act_art12, Art12TransparencyEngine)
 
 
@@ -258,7 +258,7 @@ def test_ai_act_art12_completeness_report(surface: RegulatorySurface) -> None:
 # ---------------------------------------------------------------------------
 
 def test_dora_ict_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.dora._371_ict_risk import ICTRiskEngine
+    from src.protocols.runtime.compliance.dora._371_ict_risk import ICTRiskEngine
     assert isinstance(surface.dora_ict, ICTRiskEngine)
 
 
@@ -278,7 +278,7 @@ def test_dora_ict_identify_risk(surface: RegulatorySurface) -> None:
 # ---------------------------------------------------------------------------
 
 def test_dora_incident_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.dora._372_incident import DORAIncidentEngine
+    from src.protocols.runtime.compliance.dora._372_incident import DORAIncidentEngine
     assert isinstance(surface.dora_incident, DORAIncidentEngine)
 
 
@@ -299,7 +299,7 @@ def test_dora_incident_create_incident(surface: RegulatorySurface) -> None:
 # ---------------------------------------------------------------------------
 
 def test_dora_resilience_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.dora._373_resilience import ResilienceTestingEngine
+    from src.protocols.runtime.compliance.dora._373_resilience import ResilienceTestingEngine
     assert isinstance(surface.dora_resilience, ResilienceTestingEngine)
 
 

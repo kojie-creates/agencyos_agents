@@ -37,19 +37,19 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
 # Independent re-verification path — receipt hash recompute (NOT build_pilot_receipt).
-from runtime.pilot.receipt import (
+from src.protocols.runtime.pilot.receipt import (
     PilotTrustReceipt,
     _evidence_hash,
     _lineage_hash,
 )
 
 # Separate authority source — the witness keypair, distinct from the gate.
-from runtime.compliance.admissibility.witness_keys import (
+from src.protocols.runtime.compliance.admissibility.witness_keys import (
     WITNESS_KEY_ID,
     canonicalise,
     payload_hash,
 )
-from runtime.substrate.schema import GateVerdict
+from src.protocols.runtime.substrate.schema import GateVerdict
 
 logger = logging.getLogger(__name__)
 

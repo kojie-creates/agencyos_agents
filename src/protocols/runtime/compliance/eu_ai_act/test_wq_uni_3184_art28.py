@@ -18,7 +18,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.eu_ai_act.art28_deployer_obligations import (
+from src.protocols.runtime.compliance.eu_ai_act.art28_deployer_obligations import (
     ART28DeployerObligationsEngine,
     ART28DeployerObligationsInput,
     ART28DeployerObligationsAssessment,

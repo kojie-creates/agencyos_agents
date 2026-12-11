@@ -25,7 +25,7 @@ Exports:
   - get_procedure_definition: Get default procedure definition
 """
 
-from runtime.compliance.incident_response.schema import (
+from src.protocols.runtime.compliance.incident_response.schema import (
     IncidentPhase,
     IncidentSeverity,
     IncidentCategory,
@@ -41,7 +41,7 @@ from runtime.compliance.incident_response.schema import (
     IRProcedure,
     IncidentReport,
 )
-from runtime.compliance.incident_response.engine import (
+from src.protocols.runtime.compliance.incident_response.engine import (
     IncidentResponseEngine,
     create_hitrust_compliant_engine,
     get_procedure_definition,

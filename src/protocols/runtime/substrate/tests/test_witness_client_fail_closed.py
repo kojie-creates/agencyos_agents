@@ -19,13 +19,13 @@ from typing import Any
 
 import pytest
 
-from runtime.substrate.schema import GateVerdict
-from runtime.substrate.witness_client import (
+from src.protocols.runtime.substrate.schema import GateVerdict
+from src.protocols.runtime.substrate.witness_client import (
     ClientBlockReason,
     WitnessClient,
     WitnessClientConfig,
 )
-from runtime.witness.protocol import (
+from src.protocols.runtime.witness.protocol import (
     PROTOCOL_VERSION,
     ErrorCode,
     ErrorFrame,
@@ -37,7 +37,7 @@ from runtime.witness.protocol import (
     write_frame,
 )
 
-from runtime.substrate.tests.conftest import MockDaemon
+from src.protocols.runtime.substrate.tests.conftest import MockDaemon
 
 
 # --------------------------------------------------------------------------- #

@@ -14,8 +14,8 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.regulatory_framework import RegulatoryFramework, RegulatoryFrameworkStore
-from runtime.compliance.regulatory_drift import (
+from src.protocols.runtime.compliance.regulatory_framework import RegulatoryFramework, RegulatoryFrameworkStore
+from src.protocols.runtime.compliance.regulatory_drift import (
     StaleFramework,
     get_stale_frameworks,
     trigger_revalidation,

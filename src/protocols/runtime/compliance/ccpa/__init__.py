@@ -15,7 +15,7 @@ Instrument: ccpa-v1
 Regulatory basis: California Civil Code 1798.100 - 1798.199.100
 """
 
-from runtime.compliance.ccpa.schema import (
+from src.protocols.runtime.compliance.ccpa.schema import (
     CCPARight,
     CCPAComplianceStatus,
     CCPAVerificationMethod,
@@ -26,19 +26,19 @@ from runtime.compliance.ccpa.schema import (
     CCPAAssessmentResult,
     CCPA_FAILURE_TYPES,
 )
-from runtime.compliance.ccpa.engine import CCPAComplianceEngine
-from runtime.compliance.ccpa.right_to_know import check_right_to_know, assess_right_to_know_request
-from runtime.compliance.ccpa.right_to_delete import check_right_to_delete, assess_right_to_delete_request
-from runtime.compliance.ccpa.right_to_opt_out import check_right_to_opt_out, assess_opt_out_signal
-from runtime.compliance.ccpa.right_to_correct import check_right_to_correct, assess_right_to_correct_request
-from runtime.compliance.ccpa.right_to_limit_use import check_right_to_limit_use, assess_sensitive_pi_use
-from runtime.compliance.ccpa.right_to_non_discrimination import check_non_discrimination
-from runtime.compliance.ccpa.regulatory_surface import (
+from src.protocols.runtime.compliance.ccpa.engine import CCPAComplianceEngine
+from src.protocols.runtime.compliance.ccpa.right_to_know import check_right_to_know, assess_right_to_know_request
+from src.protocols.runtime.compliance.ccpa.right_to_delete import check_right_to_delete, assess_right_to_delete_request
+from src.protocols.runtime.compliance.ccpa.right_to_opt_out import check_right_to_opt_out, assess_opt_out_signal
+from src.protocols.runtime.compliance.ccpa.right_to_correct import check_right_to_correct, assess_right_to_correct_request
+from src.protocols.runtime.compliance.ccpa.right_to_limit_use import check_right_to_limit_use, assess_sensitive_pi_use
+from src.protocols.runtime.compliance.ccpa.right_to_non_discrimination import check_non_discrimination
+from src.protocols.runtime.compliance.ccpa.regulatory_surface import (
     query_ccpa_regulatory_surface,
     get_applicable_ccpa_frameworks,
     CCPAApplicabilityCheck,
 )
-from runtime.compliance.ccpa.regulatory_surface import (
+from src.protocols.runtime.compliance.ccpa.regulatory_surface import (
     configure_ccpa_control_writer,
 )
 

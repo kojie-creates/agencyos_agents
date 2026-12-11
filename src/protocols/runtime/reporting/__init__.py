@@ -14,7 +14,7 @@ Public exports:
   load_scheduled_report_registry, save_scheduled_report_registry
 """
 
-from runtime.reporting.schemas import (
+from src.protocols.runtime.reporting.schemas import (
     ReportType,
     CadenceType,
     ReportCadence,
@@ -39,26 +39,26 @@ from runtime.reporting.schemas import (
     OwnershipCoverageScheduledReport,
     ScheduledReportSubscription,
 )
-from runtime.reporting.scheduler import (
+from src.protocols.runtime.reporting.scheduler import (
     ReportScheduler,
     load_scheduled_report_registry,
     save_scheduled_report_registry,
     RegistryLoadError,
     SchedulerError,
 )
-from runtime.reporting.aggregator import ReportAggregator
-from runtime.reporting.redaction_pipeline import RedactionPipeline
-from runtime.reporting.delivery_dispatcher import (
+from src.protocols.runtime.reporting.aggregator import ReportAggregator
+from src.protocols.runtime.reporting.redaction_pipeline import RedactionPipeline
+from src.protocols.runtime.reporting.delivery_dispatcher import (
     DeliveryDispatcher,
     DeliveryError,
     ApiPullStorageError,
 )
-from runtime.reporting.event_emitter import (
+from src.protocols.runtime.reporting.event_emitter import (
     ReportEventEmitter,
     ExecutiveSummaryEventEmitter,
 )
-from runtime.reporting.cadence import should_fire_now, get_window
-from runtime.reporting.executive_summary import (
+from src.protocols.runtime.reporting.cadence import should_fire_now, get_window
+from src.protocols.runtime.reporting.executive_summary import (
     ExecutiveSummaryReport,
     TopViolation as ExecutiveTopViolation,
     ExecutiveSummaryGenerator,
@@ -72,32 +72,32 @@ from runtime.reporting.executive_summary import (
     ExecutiveSummaryDeliveryError,
     compute_content_hash,
 )
-from runtime.reporting.executive_summary_scheduler import (
+from src.protocols.runtime.reporting.executive_summary_scheduler import (
     ExecutiveSummaryScheduler,
     ExecutiveSummarySubscription,
     load_executive_summary_registry,
 )
 
 # Phase 2 — FRIA report builder
-from runtime.reporting.fria_report_builder import (
+from src.protocols.runtime.reporting.fria_report_builder import (
     FriaReportBuilder,
     FriaReportConfig,
 )
 
 # Phase 3A — SOC 2 Section III report builder
-from runtime.reporting.section3_report_generator import (
+from src.protocols.runtime.reporting.section3_report_generator import (
     Section3ReportBuilder,
     Section3ReportConfig,
 )
 
 # Phase 3C — VPAT/ACR report builder
-from runtime.reporting.acr_report_generator import (
+from src.protocols.runtime.reporting.acr_report_generator import (
     AcrReportBuilder,
     AcrReportConfig,
 )
 
 # Phase 1 — Shared chrome and bucket template architecture
-from runtime.reporting.shared_chrome import (
+from src.protocols.runtime.reporting.shared_chrome import (
     ChromePalette,
     ChromeTypography,
     ChromeConfig,
@@ -107,7 +107,7 @@ from runtime.reporting.shared_chrome import (
     SharedChromeRenderer,
     ChromeGenerationResult,
 )
-from runtime.reporting.bucket_registry import (
+from src.protocols.runtime.reporting.bucket_registry import (
     Bucket1Matrix,
     Bucket2Assessment,
     Bucket3FixedFormat,

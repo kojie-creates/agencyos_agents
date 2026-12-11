@@ -20,12 +20,12 @@ from __future__ import annotations
 
 from typing import Iterable, Optional
 
-from runtime.governance.infrastructure.receipt_archival import (
+from src.protocols.runtime.governance.infrastructure.receipt_archival import (
     archive_window,
 )
-from runtime.governance.infrastructure.retention_policy import RetentionPolicy
-from runtime.governance.infrastructure.store import InfrastructureStore
-from runtime.risk.drift_detector import DriftAlert
+from src.protocols.runtime.governance.infrastructure.retention_policy import RetentionPolicy
+from src.protocols.runtime.governance.infrastructure.store import InfrastructureStore
+from src.protocols.runtime.risk.drift_detector import DriftAlert
 
 
 DRIFT_ALERT_KIND = "drift_alert"

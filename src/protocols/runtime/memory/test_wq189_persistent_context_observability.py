@@ -11,7 +11,7 @@ from unittest import mock
 
 import pytest
 
-from runtime.memory import persistent_context as pc
+from src.protocols.runtime.memory import persistent_context as pc
 
 LOGGER_NAME = "runtime.memory.persistent_context"
 

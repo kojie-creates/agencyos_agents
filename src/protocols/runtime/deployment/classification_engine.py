@@ -31,7 +31,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Literal
 
-from runtime.deployment.preflight_gate import CBOMOutput
+from src.protocols.runtime.deployment.preflight_gate import CBOMOutput
 
 
 # ---------------------------------------------------------------------------

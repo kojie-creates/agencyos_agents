@@ -14,7 +14,7 @@ from typing import Generator
 
 import pytest
 
-from runtime.compliance.admissibility.deprecation import (
+from src.protocols.runtime.compliance.admissibility.deprecation import (
     compute_sunset_date,
     get_deprecation_headers,
     get_deprecation_phase,

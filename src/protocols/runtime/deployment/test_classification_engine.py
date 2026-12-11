@@ -20,12 +20,12 @@ from __future__ import annotations
 import pytest
 from datetime import datetime, timezone
 
-from runtime.deployment.classification_engine import (
+from src.protocols.runtime.deployment.classification_engine import (
     DeployabilityClassificationEngine,
     DeployabilityClassification,
     CriterionTrace,
 )
-from runtime.deployment.preflight_gate import CBOMOutput
+from src.protocols.runtime.deployment.preflight_gate import CBOMOutput
 
 
 # ---------------------------------------------------------------------------

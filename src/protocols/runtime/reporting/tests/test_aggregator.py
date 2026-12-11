@@ -9,15 +9,15 @@ from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 import pytest
 
-from runtime.reporting.aggregator import ReportAggregator
-from runtime.reporting.schemas import (
+from src.protocols.runtime.reporting.aggregator import ReportAggregator
+from src.protocols.runtime.reporting.schemas import (
     ReportType,
     ReportCadence,
     ReportDeliveryConfig,
     TenantReportScope,
     DeliveryMechanism,
 )
-from runtime.state.immutable_event_log import EventRecord
+from src.protocols.runtime.state.immutable_event_log import EventRecord
 
 
 class TestTenantIsolation:

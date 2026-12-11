@@ -32,15 +32,15 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementGate,
     ResolutionType,
     ViolationTier,
     UnblockingCondition,
 )
-from runtime.compliance.invariant.condition_evaluator import ConditionContext
-from runtime.compliance.control_violation_writer import ControlViolationRecord
+from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionContext
+from src.protocols.runtime.compliance.control_violation_writer import ControlViolationRecord
 
 
 # ---------------------------------------------------------------------------
@@ -321,8 +321,8 @@ def _deserialize_conditions(
     result = []
     for c in conditions:
         if isinstance(c, dict) and "condition_id" in c:
-            from runtime.compliance.invariant.enforcement_gate import UnblockingCondition
-            from runtime.compliance.invariant.condition_evaluator import ConditionType
+            from src.protocols.runtime.compliance.invariant.enforcement_gate import UnblockingCondition
+            from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionType
 
             result.append(
                 UnblockingCondition(

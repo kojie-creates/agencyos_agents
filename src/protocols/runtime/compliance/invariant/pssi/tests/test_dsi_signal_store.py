@@ -145,10 +145,10 @@ class MockImmutableEventLog:
 # Import after mock defined
 # ---------------------------------------------------------------------------
 
-from runtime.compliance.invariant.pssi.dsi_signal_store import (
+from src.protocols.runtime.compliance.invariant.pssi.dsi_signal_store import (
     DSISignalStore,
 )
-from runtime.compliance.invariant.pssi.storage_schema import (
+from src.protocols.runtime.compliance.invariant.pssi.storage_schema import (
     DSIAccessRole,
     DSILogType,
     DSIKeyStoreLinkage,

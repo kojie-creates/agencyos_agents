@@ -13,9 +13,9 @@ import pytest
 
 os.environ["INNERLIGHT_MASTER_KEY"] = "qa-master-key-wq349-only"
 
-from runtime.encryption.at_rest import AtRestEncryptor, DataEncryptionKey
-from runtime.secrets_management.key_store import KeyStore
-from runtime.secrets_management.key_lifecycle import KeyLifecycleManager
+from src.protocols.runtime.encryption.at_rest import AtRestEncryptor, DataEncryptionKey
+from src.protocols.runtime.secrets_management.key_store import KeyStore
+from src.protocols.runtime.secrets_management.key_lifecycle import KeyLifecycleManager
 
 
 @pytest.fixture
@@ -67,7 +67,7 @@ class TestWQ349SuccessCriterion:
 
         # The raw DB contains encrypted DEK blobs — not the raw DEK
         # Attempting to decrypt with a wrong master key fails
-        from runtime.encryption.at_rest import DekManager
+        from src.protocols.runtime.encryption.at_rest import DekManager
         wrong_key_manager = DekManager(store, lifecycle, master_key=b"wrong" * 8)
         with pytest.raises(Exception):
             wrong_key_manager.get_active_dek("workflow-data")

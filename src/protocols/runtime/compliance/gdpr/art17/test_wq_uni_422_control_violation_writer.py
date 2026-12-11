@@ -13,8 +13,8 @@ import pytest
 from unittest.mock import MagicMock
 from datetime import datetime, timezone
 
-from runtime.compliance.gdpr.art17.engine import Art17Engine
-from runtime.compliance.gdpr.art17.schema import (
+from src.protocols.runtime.compliance.gdpr.art17.engine import Art17Engine
+from src.protocols.runtime.compliance.gdpr.art17.schema import (
     ErasureRequestTrigger,
     RefusalGround,
     GroundEvaluationResult,
@@ -132,7 +132,7 @@ class TestArt17ControlViolationWriter:
 # accessors, properties, not-found errors.
 # ---------------------------------------------------------------------------
 
-from runtime.compliance.gdpr.art5.events import StorageLimitationBreach  # noqa: E402
+from src.protocols.runtime.compliance.gdpr.art5.events import StorageLimitationBreach  # noqa: E402
 
 
 class TestArt17EngineAttest:

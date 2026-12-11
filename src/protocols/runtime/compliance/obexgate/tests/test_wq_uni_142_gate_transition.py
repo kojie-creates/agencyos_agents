@@ -18,7 +18,7 @@ import uuid
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.obexgate.gate_transition_engine import (
+from src.protocols.runtime.compliance.obexgate.gate_transition_engine import (
     GateTransitionEngine,
     TransitionState,
     VerdictLogEntry,

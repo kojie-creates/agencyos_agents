@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 from typing import Iterable, Optional
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -35,7 +35,7 @@ except ImportError:
     ControlViolationRecord = None  # type: ignore
 
 try:
-    from runtime.compliance.gdpr.art35.triggers import (
+    from src.protocols.runtime.compliance.gdpr.art35.triggers import (
         is_dpia_required,
         ProcessingActivity,
         DPIARequirementStatus,

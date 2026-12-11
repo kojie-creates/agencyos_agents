@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import List, Optional
 
-from runtime.storage.uploads.client import R2Client, r2_client
+from src.protocols.runtime.storage.uploads.client import R2Client, r2_client
 
 
 def erase_org(org_id: str, *, client: Optional[R2Client] = None) -> int:
@@ -25,7 +25,7 @@ def erase_org(org_id: str, *, client: Optional[R2Client] = None) -> int:
 
     Returns the count of deleted objects.
     """
-    from runtime.storage.uploads.audit import emit_upload_event, UploadEventKind
+    from src.protocols.runtime.storage.uploads.audit import emit_upload_event, UploadEventKind
 
     if not org_id:
         raise ValueError("org_id must be a non-empty string")

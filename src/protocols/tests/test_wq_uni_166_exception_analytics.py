@@ -25,13 +25,13 @@ import pytest
 from datetime import datetime, timezone, timedelta
 from unittest.mock import patch, MagicMock
 
-from runtime.compliance.invariant.exception_registry import (
+from src.protocols.runtime.compliance.invariant.exception_registry import (
     ExceptionRegistry,
     JustificationType,
     ExceptionEscalationState,
 )
-from runtime.compliance.invariant.enforcement_gate import ResolutionType
-from runtime.compliance.invariant.exception_analytics import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import ResolutionType
+from src.protocols.runtime.compliance.invariant.exception_analytics import (
     ExceptionAnalyticsEngine,
     ExceptionAnalyticsReport,
     PatternFlag,

@@ -18,7 +18,7 @@ import uuid
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.obexgate.compliance_bridge import (
+from src.protocols.runtime.compliance.obexgate.compliance_bridge import (
     ComplianceVerdict,
     OBEXGateVerdict,
     TranslationAudit,

@@ -22,8 +22,8 @@ import json
 import os
 from typing import Dict, Optional
 
-from runtime.auth.schema import AuthToken, OrgMembership, User
-from runtime.authorization.schema import AuthorizationRole
+from src.protocols.runtime.auth.schema import AuthToken, OrgMembership, User
+from src.protocols.runtime.authorization.schema import AuthorizationRole
 
 
 # ---------- serialization helpers ----------

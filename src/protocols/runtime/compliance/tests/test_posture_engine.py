@@ -6,7 +6,7 @@ Validates all success criteria and admissibility constraints defined in the tick
 
 import pytest
 
-from runtime.compliance.posture_engine import (
+from src.protocols.runtime.compliance.posture_engine import (
     CompliancePostureReport,
     FrameworkMissingError,
     FrameworkPosture,

@@ -23,14 +23,14 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from runtime.sod import (
+from src.protocols.runtime.sod import (
     SoDConstraint,
     SoDEnforcer,
     SoDRole,
     SoDViolationRecord,
     SoDViolationWriter,
 )
-from runtime.sod.enforcer import SoDViolationError
+from src.protocols.runtime.sod.enforcer import SoDViolationError
 
 
 # ---------------------------------------------------------------------------

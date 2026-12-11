@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.compliance.risk_mgmt.schema import (
+from src.protocols.runtime.compliance.risk_mgmt.schema import (
     ALL_ART21_RISK_CATEGORIES,
     BCMMetadata,
     GovernedSystemStatus,
@@ -38,7 +38,7 @@ from runtime.compliance.risk_mgmt.schema import (
     SecurityTestFinding,
     TestFindingStatus,
 )
-from runtime.compliance.risk_mgmt.engine import (
+from src.protocols.runtime.compliance.risk_mgmt.engine import (
     ALL_ART21_RISK_CATEGORIES as ENGINE_ART21_CATEGORIES,
     RiskManagementEngine,
     RiskRegisterMutationWriter,

@@ -18,7 +18,7 @@ dispute behavior; it only re-exports symbols.
 """
 from __future__ import annotations
 
-from runtime.continuity.correction import (  # noqa: F401
+from src.protocols.runtime.continuity.correction import (  # noqa: F401
     claim_retraction,
     dispute_state,
 )

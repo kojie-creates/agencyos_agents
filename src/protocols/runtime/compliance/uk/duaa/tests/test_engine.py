@@ -8,8 +8,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.uk.duaa.engine import DUAAEngine
-from runtime.compliance.uk.duaa.schema import (
+from src.protocols.runtime.compliance.uk.duaa.engine import DUAAEngine
+from src.protocols.runtime.compliance.uk.duaa.schema import (
     DUAAAssessmentVerdict,
     DUAAError,
 )
@@ -174,7 +174,7 @@ class TestDUAAEngineRegulationSafeguards:
     def test_missing_si_safeguard_with_only_baseline_triggers_non_compliant(self, monkeypatch):
         """When SI mandates a safeguard not in system_context, verdict is non_compliant."""
         import runtime.compliance.uk.duaa.engine as engine_mod
-        from runtime.compliance.uk.duaa import secretary_powers as sp
+        from src.protocols.runtime.compliance.uk.duaa import secretary_powers as sp
 
         # Simulate an active SI with an additional safeguard
         fake_reg = sp.SecretaryOfStateRegulations(
@@ -210,7 +210,7 @@ class TestDUAAEngineRegulationSafeguards:
     def test_si_safeguard_present_allows_compliant(self, monkeypatch):
         """When SI safeguard IS present, verdict can be compliant."""
         import runtime.compliance.uk.duaa.engine as engine_mod
-        from runtime.compliance.uk.duaa import secretary_powers as sp
+        from src.protocols.runtime.compliance.uk.duaa import secretary_powers as sp
 
         fake_reg = sp.SecretaryOfStateRegulations(
             instrument_reference="SI 2026/9999",
@@ -243,7 +243,7 @@ class TestDUAAEngineRegulationSafeguards:
     def test_si_multiple_safeguards_partial_missing(self, monkeypatch):
         """With multiple SI safeguards, missing any one triggers non_compliant."""
         import runtime.compliance.uk.duaa.engine as engine_mod
-        from runtime.compliance.uk.duaa import secretary_powers as sp
+        from src.protocols.runtime.compliance.uk.duaa import secretary_powers as sp
 
         fake_reg = sp.SecretaryOfStateRegulations(
             instrument_reference="SI 2026/9999",
@@ -279,7 +279,7 @@ class TestDUAAEngineRegulationSafeguards:
     def test_si_no_safeguard_specifications_no_impact(self, monkeypatch):
         """SI with no safeguard_specifications does not affect verdict."""
         import runtime.compliance.uk.duaa.engine as engine_mod
-        from runtime.compliance.uk.duaa import secretary_powers as sp
+        from src.protocols.runtime.compliance.uk.duaa import secretary_powers as sp
 
         fake_reg = sp.SecretaryOfStateRegulations(
             instrument_reference="SI 2026/9999",

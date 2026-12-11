@@ -3,7 +3,7 @@ and PDFShift rendering for all OBEXGATE document renderers.
 
 Usage::
 
-    from runtime.reporting.chrome import ChromeContext, DocType, build_pdf
+    from src.protocols.runtime.reporting.chrome import ChromeContext, DocType, build_pdf
 
     context = ChromeContext(
         doc_type=DocType.MATRIX,
@@ -26,13 +26,13 @@ import dataclasses
 import logging
 import os
 
-from runtime.reporting.chrome._assembler import assemble_html
-from runtime.reporting.chrome._audit_body import build_audit_body
-from runtime.reporting.chrome._context import ChromeContext, DocType, PdfShiftConfig
-from runtime.reporting.chrome._filename import generate_filename
-from runtime.reporting.chrome._hasher import compute_html_hash
-from runtime.reporting.chrome._gotenberg import _render_to_gotenberg
-from runtime.reporting.chrome._pdfshift import _render_to_pdfshift
+from src.protocols.runtime.reporting.chrome._assembler import assemble_html
+from src.protocols.runtime.reporting.chrome._audit_body import build_audit_body
+from src.protocols.runtime.reporting.chrome._context import ChromeContext, DocType, PdfShiftConfig
+from src.protocols.runtime.reporting.chrome._filename import generate_filename
+from src.protocols.runtime.reporting.chrome._hasher import compute_html_hash
+from src.protocols.runtime.reporting.chrome._gotenberg import _render_to_gotenberg
+from src.protocols.runtime.reporting.chrome._pdfshift import _render_to_pdfshift
 
 _log = logging.getLogger("runtime.reporting.chrome")
 

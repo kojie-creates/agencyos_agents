@@ -9,9 +9,9 @@ Components:
   JSONExporter / CSVExporter — format-specific export serializers
   evidence_api          — FastAPI REST endpoints for bundle retrieval
 """
-from runtime.reporting.evidence_packager.bundle_schema import EvidenceBundle
-from runtime.reporting.evidence_packager.packager import EvidenceBundleExporter
-from runtime.reporting.evidence_packager.export_formats import (
+from src.protocols.runtime.reporting.evidence_packager.bundle_schema import EvidenceBundle
+from src.protocols.runtime.reporting.evidence_packager.packager import EvidenceBundleExporter
+from src.protocols.runtime.reporting.evidence_packager.export_formats import (
     EvidenceExporter,
     JSONExporter,
     CSVExporter,

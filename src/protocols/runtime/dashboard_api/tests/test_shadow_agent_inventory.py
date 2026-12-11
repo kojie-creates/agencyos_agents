@@ -6,10 +6,10 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from runtime.dashboard_api import shadow_agent_inventory as endpoint
-from runtime.discovery.persistence import write_diff
-from runtime.discovery.schema import DiscoveredAgent
-from runtime.discovery.schema_extensions import ReconciliationDiff
+from src.protocols.runtime.dashboard_api import shadow_agent_inventory as endpoint
+from src.protocols.runtime.discovery.persistence import write_diff
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.schema_extensions import ReconciliationDiff
 
 
 @pytest.fixture

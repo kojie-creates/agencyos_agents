@@ -4,7 +4,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from runtime.adapters.schema import (
+from src.protocols.runtime.adapters.schema import (
     AdapterContract,
     AdapterContractManifest,
     AdapterIndustry,

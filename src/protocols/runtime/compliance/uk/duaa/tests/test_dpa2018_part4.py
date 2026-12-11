@@ -8,8 +8,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.uk.duaa.dpa2018_part4 import DPA2018Part4Engine
-from runtime.compliance.uk.duaa.schema import (
+from src.protocols.runtime.compliance.uk.duaa.dpa2018_part4 import DPA2018Part4Engine
+from src.protocols.runtime.compliance.uk.duaa.schema import (
     DUAAAssessmentVerdict,
     IntelligenceService,
 )

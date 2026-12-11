@@ -20,13 +20,13 @@ import signal
 import time
 from pathlib import Path
 
-from runtime.discovery.agent_registry import AgentRegistry
-from runtime.discovery.persistence import write_diff, write_inventory
-from runtime.discovery.reconciliation import Reconciler
-from runtime.discovery.scanner import ScannerEngine
-from runtime.discovery.scanners.api_key_inventory import ApiKeyInventoryScanner
-from runtime.discovery.scanners.host_process import HostProcessScanner
-from runtime.discovery.schema_extensions import ReconciliationDiff
+from src.protocols.runtime.discovery.agent_registry import AgentRegistry
+from src.protocols.runtime.discovery.persistence import write_diff, write_inventory
+from src.protocols.runtime.discovery.reconciliation import Reconciler
+from src.protocols.runtime.discovery.scanner import ScannerEngine
+from src.protocols.runtime.discovery.scanners.api_key_inventory import ApiKeyInventoryScanner
+from src.protocols.runtime.discovery.scanners.host_process import HostProcessScanner
+from src.protocols.runtime.discovery.schema_extensions import ReconciliationDiff
 
 
 logger = logging.getLogger(__name__)

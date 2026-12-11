@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from runtime.dispatch.ledger.schema import SchemaError
-from runtime.dispatch.ledger import store as store_module
-from runtime.dispatch.ledger.store import DispatchLedgerStore
+from src.protocols.runtime.dispatch.ledger.schema import SchemaError
+from src.protocols.runtime.dispatch.ledger import store as store_module
+from src.protocols.runtime.dispatch.ledger.store import DispatchLedgerStore
 
 
 def _entry(invariant_id: str = "G1") -> dict:

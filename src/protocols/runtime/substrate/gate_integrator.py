@@ -16,21 +16,21 @@ import logging
 import os
 from typing import Any
 
-from runtime.substrate.gate import SubstrateGate, SubstrateGateConfig
-from runtime.substrate.schema import (
+from src.protocols.runtime.substrate.gate import SubstrateGate, SubstrateGateConfig
+from src.protocols.runtime.substrate.schema import (
     EpistemicContext,
     GateVerdict,
     SubstrateIntegrityResult,
     SubstrateManifest,
     WitnessObservation,
 )
-from runtime.substrate.witness import emit_substrate_integrity_event
-from runtime.substrate.witness_client import (
+from src.protocols.runtime.substrate.witness import emit_substrate_integrity_event
+from src.protocols.runtime.substrate.witness_client import (
     ClientBlockReason,
     WitnessClient,
     WitnessClientConfig,
 )
-from runtime.witness.observer import WitnessObserver
+from src.protocols.runtime.witness.observer import WitnessObserver
 
 logger = logging.getLogger(__name__)
 
@@ -145,7 +145,7 @@ class GateIntegrator:
             )
             return result
         except Exception as exc:
-            from runtime.substrate.schema import SubstrateIntegrityError
+            from src.protocols.runtime.substrate.schema import SubstrateIntegrityError
             if isinstance(exc, SubstrateIntegrityError):
                 report = exc.report
                 return SubstrateIntegrityResult(

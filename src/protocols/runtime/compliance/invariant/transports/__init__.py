@@ -31,9 +31,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Callable, Dict
 
-from runtime.compliance.invariant.transports.opsgenie import OpsgenieAdapter
-from runtime.compliance.invariant.transports.pagerduty import PagerDutyAdapter
-from runtime.compliance.invariant.transports.webhook import WebhookAdapter
+from src.protocols.runtime.compliance.invariant.transports.opsgenie import OpsgenieAdapter
+from src.protocols.runtime.compliance.invariant.transports.pagerduty import PagerDutyAdapter
+from src.protocols.runtime.compliance.invariant.transports.webhook import WebhookAdapter
 
 # WQ-UNI-223: ReportDeliveryTransport is an alias of AlertDeliveryTransport
 # for the reports use case. The same transport adapters are used for both
@@ -43,7 +43,7 @@ from runtime.compliance.invariant.transports.webhook import WebhookAdapter
 # alert_delivery_transport via transports/__init__).
 
 if TYPE_CHECKING:
-    from runtime.compliance.invariant.alert_delivery_transport import (
+    from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
         AlertDeliveryTransport,
         TransportConfig,
     )
@@ -55,7 +55,7 @@ def __getattr__(name: str):
         # alert_delivery_transport imports from this module,
         # which previously imported from report_delivery_transport,
         # which imported from alert_delivery_transport.
-        from runtime.compliance.invariant.report_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.report_delivery_transport import (
             ReportDeliveryTransport,
         )
         return ReportDeliveryTransport

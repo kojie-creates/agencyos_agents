@@ -32,10 +32,10 @@ import uuid
 from datetime import date, datetime, timezone
 from typing import Optional
 
-from runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
     EUDatabaseRegistrationPayload,
 )
-from runtime.compliance.eu_ai_act.art9_registration_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art9_registration_schema import (
     Art9Registration,
     Art9RegistrationError,
     ActivationPrerequisitesNotMetError,
@@ -44,10 +44,10 @@ from runtime.compliance.eu_ai_act.art9_registration_schema import (
     RegistrationNotFoundError,
     RegistrationState,
 )
-from runtime.compliance.eu_ai_act.art9_registration_store import (
+from src.protocols.runtime.compliance.eu_ai_act.art9_registration_store import (
     Art9RegistrationStore,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------
@@ -503,7 +503,7 @@ class Art9RegistrationEngine:
         # Build ProviderJurisdiction when domicile is provided
         pj = None
         if provider_domicile:
-            from runtime.compliance.eu_ai_act.provider_jurisdiction import (
+            from src.protocols.runtime.compliance.eu_ai_act.provider_jurisdiction import (
                 ProviderJurisdiction,
             )
             pj = ProviderJurisdiction(

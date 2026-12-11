@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from runtime.retention.schema import DataCategory, RetentionPolicy, RetentionUnit
+from src.protocols.runtime.retention.schema import DataCategory, RetentionPolicy, RetentionUnit
 
 
 # ---------------------------------------------------------------------------

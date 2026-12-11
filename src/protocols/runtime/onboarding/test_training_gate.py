@@ -19,7 +19,7 @@ from __future__ import annotations
 import pytest
 from dataclasses import FrozenInstanceError
 
-from runtime.onboarding.training_gate import (
+from src.protocols.runtime.onboarding.training_gate import (
     TrainingCompletionGate,
     TrainingGateResult,
     TrainingModuleRegistry,

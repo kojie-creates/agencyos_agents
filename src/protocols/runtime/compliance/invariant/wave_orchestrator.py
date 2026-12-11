@@ -31,7 +31,7 @@ from typing import Callable, Optional
 # Optional CBOM import — degrade gracefully if WQ-UNI-277 not yet landed
 # ---------------------------------------------------------------------------
 try:
-    from runtime.compliance.invariant.cbom import CBOMEntry  # type: ignore
+    from src.protocols.runtime.compliance.invariant.cbom import CBOMEntry  # type: ignore
     _CBOM_AVAILABLE = True  # pragma: no cover — unreachable until WQ-UNI-277 lands
 except ImportError:
     CBOMEntry = None  # type: ignore[assignment,misc]

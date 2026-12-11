@@ -1,7 +1,7 @@
 """WQ-PILOT-08 — inline-enforcement proof: in-process fail-closed chokepoint."""
 import pytest
 
-from runtime.pilot.inline_gate import ActionDenied, GateResult, enforce
+from src.protocols.runtime.pilot.inline_gate import ActionDenied, GateResult, enforce
 
 
 def _row(**over):
@@ -113,15 +113,15 @@ def test_receipt_emitted_on_allow_and_deny():
 
 
 def test_accepts_already_parsed_row():
-    from runtime.pilot.contract import parse_input_row
+    from src.protocols.runtime.pilot.contract import parse_input_row
     spy = Spy()
     res = enforce(parse_input_row(_row()), spy, timestamp=TS)
     assert res.allowed is True and spy.calls == 1
 
 
 def test_custom_decider_can_force_block(monkeypatch):
-    from runtime.pilot.runner import CoreDecision
-    from runtime.pilot.receipt import PilotEnforcementState
+    from src.protocols.runtime.pilot.runner import CoreDecision
+    from src.protocols.runtime.pilot.receipt import PilotEnforcementState
     spy = Spy()
     def always_block(row):
         return CoreDecision(PilotEnforcementState.BLOCK, None, False, "forced")

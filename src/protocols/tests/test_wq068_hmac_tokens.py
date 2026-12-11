@@ -20,15 +20,15 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.auth.authenticator import (
+from src.protocols.runtime.auth.authenticator import (
     InvalidTokenError,
     generate_token,
     verify_token,
     Authenticator,
 )
-from runtime.auth.schema import AuthenticationError, AuthToken
-from runtime.auth.user_store import UserStore
-from runtime.authorization.schema import AuthorizationRole
+from src.protocols.runtime.auth.schema import AuthenticationError, AuthToken
+from src.protocols.runtime.auth.user_store import UserStore
+from src.protocols.runtime.authorization.schema import AuthorizationRole
 
 
 # ---------------------------------------------------------------------------
@@ -36,7 +36,7 @@ from runtime.authorization.schema import AuthorizationRole
 # ---------------------------------------------------------------------------
 
 def _make_user(raw_credential: str = "secret-pass"):
-    from runtime.auth.schema import User
+    from src.protocols.runtime.auth.schema import User
     hashed = Authenticator.hash_credential(raw_credential)
     return User(
         user_id=str(uuid.uuid4()),

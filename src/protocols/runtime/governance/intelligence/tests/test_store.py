@@ -4,8 +4,8 @@ from __future__ import annotations
 import json
 import pytest
 
-from runtime.governance.intelligence.envelope import GovernedActionAssessment
-from runtime.governance.intelligence.store import AssessmentStore, get_default_store
+from src.protocols.runtime.governance.intelligence.envelope import GovernedActionAssessment
+from src.protocols.runtime.governance.intelligence.store import AssessmentStore, get_default_store
 
 
 def _a(action_id: str, assessed_at: str, sev: str = "low") -> GovernedActionAssessment:

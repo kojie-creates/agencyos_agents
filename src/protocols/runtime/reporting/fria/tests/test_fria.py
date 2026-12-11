@@ -5,14 +5,14 @@ from unittest.mock import ANY, patch
 
 import pytest
 
-from runtime.evf.engine._result import (
+from src.protocols.runtime.evf.engine._result import (
     CompositeIndicators,
     DomainResult,
     EVFResult,
     RiskSignal,
 )
-from runtime.reporting.chrome import DocType
-from runtime.reporting.fria import (
+from src.protocols.runtime.reporting.chrome import DocType
+from src.protocols.runtime.reporting.fria import (
     FRIARenderer,
     _FRIA_FIELD_IDS,
     _build_fria_body,
@@ -282,8 +282,8 @@ class TestFRIAGoldenPDF:
         sealed_html = captured["sealed"]
         # Re-derive: assemble canonical HTML with empty seal, hash, compare.
         import dataclasses
-        from runtime.reporting.chrome import compute_html_hash
-        from runtime.reporting.chrome._assembler import assemble_html
+        from src.protocols.runtime.reporting.chrome import compute_html_hash
+        from src.protocols.runtime.reporting.chrome._assembler import assemble_html
 
         body_html = FRIARenderer().build_body(fria_evf_result)
         prehash_ctx = dataclasses.replace(fria_chrome_context, sha256_hash="")

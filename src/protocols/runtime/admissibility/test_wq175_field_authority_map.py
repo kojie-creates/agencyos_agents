@@ -18,7 +18,7 @@ Testability requirements from section 9:
 
 import pytest
 
-from runtime.admissibility.construction_gates import (
+from src.protocols.runtime.admissibility.construction_gates import (
     CandidateConstructionGate,
     MISSING_FIELD_AUTHORITY_MAP,
     FIELD_AUTHORITY_DANGLING_REFERENCE,

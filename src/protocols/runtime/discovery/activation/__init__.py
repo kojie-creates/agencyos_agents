@@ -7,7 +7,7 @@ in runtime.evf.intake_commit — practitioner confirmation is MANDATORY
 and enforced fail-closed before any config is returned.
 """
 
-from runtime.discovery.activation.schema import (
+from src.protocols.runtime.discovery.activation.schema import (
     EnvironmentScope,
     AIRuntimeInventory,
     ScanAuthorization,
@@ -17,7 +17,7 @@ from runtime.discovery.activation.schema import (
     DeploymentContext,
     DiscoveryActivationConfig,
 )
-from runtime.discovery.activation.intake import submit_activation
+from src.protocols.runtime.discovery.activation.intake import submit_activation
 
 __all__ = [
     "EnvironmentScope",

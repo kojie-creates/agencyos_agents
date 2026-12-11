@@ -17,7 +17,7 @@ from typing import Optional
 # Re-exported for convenience
 # ---------------------------------------------------------------------------
 
-from runtime.compliance.invariant.governance_event_contract import (
+from src.protocols.runtime.compliance.invariant.governance_event_contract import (
     WaiverEntry,
     WaiverRegistry,
     get_waiver_registry,

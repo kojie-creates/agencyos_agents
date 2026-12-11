@@ -21,15 +21,15 @@ from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
-    from runtime.compliance.control_violation_writer import ControlViolationWriter, canonical_incident_emit
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationWriter, canonical_incident_emit
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 
-from runtime.compliance.eu_ai_act.art42_49_conformity_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art42_49_conformity_schema import (
     CertificateOfCompliance,
     ConformityAssessment,
     NotifiedBodyDesignation,
@@ -319,7 +319,7 @@ class ART4249ConformityEngine:
             return
 
         try:
-            from runtime.compliance.control_violation_writer import (
+            from src.protocols.runtime.compliance.control_violation_writer import (
                 ControlViolationRecord,
                 canonical_incident_emit,
             )

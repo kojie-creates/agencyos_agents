@@ -9,7 +9,7 @@ here.
 from __future__ import annotations
 
 import runtime.continuity.consequence as facade
-from runtime.compliance import incidents as src_incidents
+from src.protocols.runtime.compliance import incidents as src_incidents
 
 
 INCIDENT_EXPORTS = [
@@ -29,7 +29,7 @@ SPECULATIVE_NAMES = ["IncidentRecord", "IncidentHandle", "record_incident"]
 
 
 def test_package_import():
-    from runtime.continuity import consequence as imported
+    from src.protocols.runtime.continuity import consequence as imported
 
     assert imported is facade
 
@@ -69,4 +69,4 @@ def test_no_runtime_memory_path_used():
     for name in INCIDENT_EXPORTS:
         obj = getattr(facade, name)
         mod = getattr(obj, "__module__", "")
-        assert not mod.startswith("runtime.memory"), f"{name} sourced from runtime.memory"
+        assert not mod.startswith("runtime.memory"), f"{name} sourced from src.protocols.runtime.memory"

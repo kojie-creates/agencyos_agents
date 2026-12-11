@@ -10,7 +10,7 @@ from typing import Any
 
 import pytest
 
-from runtime.witness import protocol as P
+from src.protocols.runtime.witness import protocol as P
 
 
 # --------------------------------------------------------------------------- #

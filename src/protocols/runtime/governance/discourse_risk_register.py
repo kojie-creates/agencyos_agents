@@ -33,7 +33,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
-from runtime.claims.store import (
+from src.protocols.runtime.claims.store import (
     ClaimStore,
     UnknownClaimError,
     claim_store as _default_claim_store,

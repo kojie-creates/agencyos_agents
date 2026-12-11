@@ -9,7 +9,7 @@ import dataclasses
 
 import pytest
 
-from runtime.discovery.action_taxonomy import (
+from src.protocols.runtime.discovery.action_taxonomy import (
     ACTION_CLASS_SIGNALS,
     ActionClass,
     ActionClassSpec,

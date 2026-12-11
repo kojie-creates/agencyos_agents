@@ -1,11 +1,11 @@
 """Tests for WQ-277: Model Reasoning Introspection Layer."""
 import pytest
-from runtime.reasoning.schema import ModelReasoning
-from runtime.reasoning.config import ReasoningConfig
-from runtime.reasoning.capturer import ReasoningCapturer
-from runtime.reasoning.redactor import ReasoningRedactor
-from runtime.reasoning.store import ReasoningStore
-from runtime.reasoning.api import ReasoningAPI
+from src.protocols.runtime.reasoning.schema import ModelReasoning
+from src.protocols.runtime.reasoning.config import ReasoningConfig
+from src.protocols.runtime.reasoning.capturer import ReasoningCapturer
+from src.protocols.runtime.reasoning.redactor import ReasoningRedactor
+from src.protocols.runtime.reasoning.store import ReasoningStore
+from src.protocols.runtime.reasoning.api import ReasoningAPI
 
 
 def make_capturer(enabled=True, redact=True):

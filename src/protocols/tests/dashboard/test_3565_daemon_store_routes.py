@@ -16,9 +16,9 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import dashboard.server as ds
-from runtime.discovery.persistence import write_diff, write_inventory
-from runtime.discovery.schema import DiscoveredAgent
-from runtime.discovery.schema_extensions import ReconciliationDiff
+from src.protocols.runtime.discovery.persistence import write_diff, write_inventory
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.schema_extensions import ReconciliationDiff
 
 
 class _FakeHeaders(dict):

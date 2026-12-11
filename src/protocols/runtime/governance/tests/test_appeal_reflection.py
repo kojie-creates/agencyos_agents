@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import pytest
 
-from runtime.governance.appeal import (
+from src.protocols.runtime.governance.appeal import (
     APPEAL_ELIGIBLE_OUTCOMES,
     Appeal,
     AppealResolution,
@@ -17,12 +17,12 @@ from runtime.governance.appeal import (
     DecisionRef,
     InMemoryAppealStore,
 )
-from runtime.governance.reflection_gate import (
+from src.protocols.runtime.governance.reflection_gate import (
     ReflectionVerdict,
 )
-from runtime.monitor.registry import MonitorRegistry
-from runtime.monitor.verification import AssuranceStatus, VerificationResult
-from runtime.monitor import MonitorTarget
+from src.protocols.runtime.monitor.registry import MonitorRegistry
+from src.protocols.runtime.monitor.verification import AssuranceStatus, VerificationResult
+from src.protocols.runtime.monitor import MonitorTarget
 
 
 # --------------------------------------------------------------------------- helpers

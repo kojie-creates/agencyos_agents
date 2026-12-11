@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.incidents.state_machine import (
+from src.protocols.runtime.compliance.incidents.state_machine import (
     IncidentState,
     can_transition,
     transition,

@@ -19,14 +19,14 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.audit.compliance_report import (
+from src.protocols.runtime.audit.compliance_report import (
     ComplianceReportInput,
     ComplianceReport,
     generate_compliance_report,
 )
-from runtime.determinism.hasher import ExecutionHasher
-from runtime.report_registry.registry import ReportRegistry
-from runtime.report_registry.schema import ReportRecord
+from src.protocols.runtime.determinism.hasher import ExecutionHasher
+from src.protocols.runtime.report_registry.registry import ReportRegistry
+from src.protocols.runtime.report_registry.schema import ReportRecord
 
 logger = logging.getLogger(__name__)
 

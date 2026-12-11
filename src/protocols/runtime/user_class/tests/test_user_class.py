@@ -18,17 +18,17 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.user_class.schema import (
+from src.protocols.runtime.user_class.schema import (
     UserClass,
     UserClassification,
     UserClassificationError,
 )
-from runtime.user_class.classifier import (
+from src.protocols.runtime.user_class.classifier import (
     ClassificationInput,
     ClassificationRule,
     UserClassSensitivityEngine,
 )
-from runtime.user_class.control_selector import ControlProfile, ControlSelector
+from src.protocols.runtime.user_class.control_selector import ControlProfile, ControlSelector
 
 
 # ---------------------------------------------------------------------------

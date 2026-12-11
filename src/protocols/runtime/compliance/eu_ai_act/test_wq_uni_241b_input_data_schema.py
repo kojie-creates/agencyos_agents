@@ -27,7 +27,7 @@ import dataclasses
 
 import pytest
 
-from runtime.compliance.eu_ai_act.input_data_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.input_data_schema import (
     InputDataSchema,
     InputDataSchemaError,
     enforce_input_data_schema,

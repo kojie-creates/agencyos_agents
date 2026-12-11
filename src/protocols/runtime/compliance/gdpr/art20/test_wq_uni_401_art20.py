@@ -22,7 +22,7 @@ from typing import Optional
 
 import pytest
 
-from runtime.compliance.gdpr.art20.schema import (
+from src.protocols.runtime.compliance.gdpr.art20.schema import (
     ControllerIdentity,
     DataCategory,
     DataScope,
@@ -42,26 +42,26 @@ from runtime.compliance.gdpr.art20.schema import (
     VerificationMethod,
     VerificationRecord,
 )
-from runtime.compliance.gdpr.art20.state_machine import (
+from src.protocols.runtime.compliance.gdpr.art20.state_machine import (
     PortabilityRequestLifecycle,
     InvalidStateTransitionError,
 )
-from runtime.compliance.gdpr.art20.exclusion_filter import (
+from src.protocols.runtime.compliance.gdpr.art20.exclusion_filter import (
     apply_art20_3_exclusions,
     OtherSubjectDataExclusionError,
 )
-from runtime.compliance.gdpr.art20.export_formats import (
+from src.protocols.runtime.compliance.gdpr.art20.export_formats import (
     generate_json_export,
     generate_xml_export,
     verify_field_mapping_parity,
     compute_export_digest,
     verify_digest,
 )
-from runtime.compliance.gdpr.art20.attestation import (
+from src.protocols.runtime.compliance.gdpr.art20.attestation import (
     PortabilityAttestationBuilder,
     HMACVerificationError,
 )
-from runtime.compliance.gdpr.art20.engine import (
+from src.protocols.runtime.compliance.gdpr.art20.engine import (
     Art20Engine,
     ConsentContractGatingError,
     DigestMismatchError,
@@ -1336,7 +1336,7 @@ class TestPortabilityAttestation:
         )
 
         # Tamper with the attestation
-        from runtime.compliance.gdpr.art20.schema import PortabilityAttestation
+        from src.protocols.runtime.compliance.gdpr.art20.schema import PortabilityAttestation
         tampered = PortabilityAttestation(
             attestation_id=attestation.attestation_id,
             request_id=attestation.request_id,

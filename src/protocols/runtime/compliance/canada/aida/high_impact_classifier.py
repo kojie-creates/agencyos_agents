@@ -43,12 +43,12 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-from runtime.compliance.canada.aida.high_impact_classifier_schema import (
+from src.protocols.runtime.compliance.canada.aida.high_impact_classifier_schema import (
     AIDAImpactTier,
     AIDAImpactClassificationResult,
     AIDAProhibitionSection,
 )
-from runtime.compliance.canada.aida.prohibited_practices import (
+from src.protocols.runtime.compliance.canada.aida.prohibited_practices import (
     AIDAProhibitedPracticesEngine,
 )
 

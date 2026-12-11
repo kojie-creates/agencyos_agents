@@ -17,13 +17,13 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import List, Optional
 
-from runtime.boundary.schema import BoundaryCheckRecord, BoundaryVerdict
-from runtime.boundary.vendor_crypto_attestation import (
+from src.protocols.runtime.boundary.schema import BoundaryCheckRecord, BoundaryVerdict
+from src.protocols.runtime.boundary.vendor_crypto_attestation import (
     VendorAttestationRegistry,
     VendorCryptoDriftEvent,
 )
-from runtime.compliance.audit_markers import must_emit
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.compliance.audit_markers import must_emit
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 _log = logging.getLogger(__name__)
 

@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.state.immutable_event_log import (
+from src.protocols.runtime.state.immutable_event_log import (
     EventRecord,
     MissingSessionContext,
 )

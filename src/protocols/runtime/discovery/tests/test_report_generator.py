@@ -11,14 +11,14 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.discovery.schema import (
+from src.protocols.runtime.discovery.schema import (
     AgentRiskLevel,
     DiscoveredAgent,
     RiskClassification,
     ScanResult,
     ScanSummary,
 )
-from runtime.discovery.report_generator import ReportGenerator
+from src.protocols.runtime.discovery.report_generator import ReportGenerator
 
 
 def _make_agent(agent_id: str) -> DiscoveredAgent:
@@ -241,7 +241,7 @@ class TestConvenienceAPI:
 
     def test_run_scan_convenience(self):
         """run_scan() convenience function returns a classified ScanResult."""
-        from runtime.discovery import run_scan
+        from src.protocols.runtime.discovery import run_scan
 
         result = run_scan("test_env")
         assert result.scan_id is not None
@@ -251,7 +251,7 @@ class TestConvenienceAPI:
 
     def test_format_report_convenience(self):
         """format_report() convenience function returns a report."""
-        from runtime.discovery import format_report, run_scan
+        from src.protocols.runtime.discovery import format_report, run_scan
 
         result = run_scan("test_env")
         report = format_report(result, environment_name="Test Environment")

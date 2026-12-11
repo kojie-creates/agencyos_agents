@@ -15,11 +15,11 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.evidence.conflict_detector import ConflictDetector, ConflictReport
-from runtime.evidence.gap_detector import GapDetector, GapRecord
-from runtime.evidence.idempotency import EnterpriseIdempotencyLayer
-from runtime.evidence.regulatory_propagator import RegulatoryAttentionPropagator
-from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+from src.protocols.runtime.evidence.conflict_detector import ConflictDetector, ConflictReport
+from src.protocols.runtime.evidence.gap_detector import GapDetector, GapRecord
+from src.protocols.runtime.evidence.idempotency import EnterpriseIdempotencyLayer
+from src.protocols.runtime.evidence.regulatory_propagator import RegulatoryAttentionPropagator
+from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
 
 
 # ---------------------------------------------------------------------------

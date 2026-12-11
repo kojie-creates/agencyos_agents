@@ -10,7 +10,7 @@ from __future__ import annotations
 import threading
 from collections import defaultdict
 
-from runtime.governance.incentive_guardrail.schema import (
+from src.protocols.runtime.governance.incentive_guardrail.schema import (
     GuardrailMetric,
     MetricId,
 )

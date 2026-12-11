@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.interop.schema import (
+from src.protocols.runtime.compliance.interop.schema import (
     SUPPORTED_PROTOCOLS,
     SUPPORTED_ALGORITHMS,
     SUPPORTED_COUNTERPARTY_TYPES,

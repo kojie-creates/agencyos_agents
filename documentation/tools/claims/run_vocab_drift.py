@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 from typing import Optional, Sequence
 
-from runtime.claims.vocab_drift import (
+from src.protocols.runtime.claims.vocab_drift import (
     derive_drift_events,
     load_vocabulary,
     scan_markdown,

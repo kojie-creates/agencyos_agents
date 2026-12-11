@@ -10,9 +10,9 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Optional
 
-from runtime.agencyos_local.onboarding.modes import Mode
-from runtime.agencyos_local.onboarding.selection import current_mode as _current_mode
-from runtime.agencyos_local.preflight.checks import (
+from src.protocols.runtime.agencyos_local.onboarding.modes import Mode
+from src.protocols.runtime.agencyos_local.onboarding.selection import current_mode as _current_mode
+from src.protocols.runtime.agencyos_local.preflight.checks import (
     AgentHealthProbe,
     PrivacyBoundaryProbe,
     ProxyReachabilityProbe,
@@ -25,7 +25,7 @@ from runtime.agencyos_local.preflight.checks import (
     check_threat_model_preconditions,
     skip,
 )
-from runtime.agencyos_local.preflight.packet import (
+from src.protocols.runtime.agencyos_local.preflight.packet import (
     COMPONENT_ORDER,
     ComponentStatus,
     PreflightPacket,

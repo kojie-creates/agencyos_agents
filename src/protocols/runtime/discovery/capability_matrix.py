@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from runtime.availability.capability import CapabilityState
+from src.protocols.runtime.availability.capability import CapabilityState
 
 
 @dataclass(frozen=True)

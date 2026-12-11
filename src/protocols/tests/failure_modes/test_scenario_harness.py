@@ -8,26 +8,26 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.admissibility.self_proof_detector import (
+from src.protocols.runtime.admissibility.self_proof_detector import (
     SelfProofCategory,
     SelfProofDetector,
     EvidenceRef,
 )
-from runtime.decision_artifact.claim_provenance import (
+from src.protocols.runtime.decision_artifact.claim_provenance import (
     ClaimOrigin,
     ClaimSupportStatus,
 )
-from runtime.decision_artifact.trust_receipt import (
+from src.protocols.runtime.decision_artifact.trust_receipt import (
     BoundaryState,
     DecisionOutcomeReason,
     generate_trust_receipt,
     compute_claim_entitlements,
 )
-from runtime.governance.human_decision_quality import (
+from src.protocols.runtime.governance.human_decision_quality import (
     ApprovalTheaterCategory,
     ApprovalTheaterDetector,
 )
-from runtime.reporting.evidence_packager.bundle_schema import (
+from src.protocols.runtime.reporting.evidence_packager.bundle_schema import (
     build_integrity_posture,
     validate_mode_split,
 )

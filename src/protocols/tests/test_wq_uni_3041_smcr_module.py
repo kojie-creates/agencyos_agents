@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.uk.smcr_module import (
+from src.protocols.runtime.compliance.uk.smcr_module import (
     SMCRComplianceError,
     SMCRDesignationInvalid,
     SMCRDesignationDateError,
@@ -39,7 +39,7 @@ from runtime.compliance.uk.smcr_module import (
     _clear_store,
     _VALID_SMF_CODES,
 )
-from runtime.compliance.uk.schema import (
+from src.protocols.runtime.compliance.uk.schema import (
     SMFDesignationRecord,
     SMFDesignationAmendmentRecord,
     PrescribedResponsibilityMapping,

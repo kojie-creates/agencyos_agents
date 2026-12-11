@@ -15,28 +15,28 @@ import warnings
 
 import pytest
 
-from runtime.compliance.nist import (
+from src.protocols.runtime.compliance.nist import (
     ai_rmf_govern,
     ai_rmf_map,
     ai_rmf_measure,
     ai_rmf_manage,
 )
-from runtime.compliance.nist.ai_rmf_govern import (
+from src.protocols.runtime.compliance.nist.ai_rmf_govern import (
     AIRMFSGovernEngine,
     GovernElement,
     GovernRecord,
 )
-from runtime.compliance.nist.ai_rmf_map import (
+from src.protocols.runtime.compliance.nist.ai_rmf_map import (
     AIRMFSMapEngine,
     MapElement,
     MapRecord,
 )
-from runtime.compliance.nist.ai_rmf_measure import (
+from src.protocols.runtime.compliance.nist.ai_rmf_measure import (
     AIRMFSMeasureEngine,
     MeasureElement,
     MeasureRecord,
 )
-from runtime.compliance.nist.ai_rmf_manage import (
+from src.protocols.runtime.compliance.nist.ai_rmf_manage import (
     AIRMFSManageEngine,
     ManageElement,
     ManageRecord,

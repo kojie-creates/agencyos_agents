@@ -13,8 +13,8 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from runtime.compliance.rbac.models import RuntimeAction
-from runtime.compliance.rbac.resolver import SharedCanonicalRoleResolver
+from src.protocols.runtime.compliance.rbac.models import RuntimeAction
+from src.protocols.runtime.compliance.rbac.resolver import SharedCanonicalRoleResolver
 
 
 # Minimal permissions matrix (additive — extend as needed)

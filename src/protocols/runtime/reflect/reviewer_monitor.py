@@ -13,9 +13,9 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.reflect.config import REVIEWER_DIMENSIONS, DRIFT_SEVERITY_THRESHOLD
-from runtime.reflect.models import ReviewerDriftSignal
-from runtime.reflect.reader import WitnessStreamReader
+from src.protocols.runtime.reflect.config import REVIEWER_DIMENSIONS, DRIFT_SEVERITY_THRESHOLD
+from src.protocols.runtime.reflect.models import ReviewerDriftSignal
+from src.protocols.runtime.reflect.reader import WitnessStreamReader
 
 logger = logging.getLogger(__name__)
 

@@ -1,5 +1,5 @@
 import pytest
-from runtime.agencyos_local.lan.coordination import Coordination, LANWarning
+from src.protocols.runtime.agencyos_local.lan.coordination import Coordination, LANWarning
 
 
 class TestCoordination:

@@ -20,18 +20,18 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementState,
     ResolutionType,
     ViolationTier,
 )
-from runtime.compliance.invariant.shadow_control_registry import (
+from src.protocols.runtime.compliance.invariant.shadow_control_registry import (
     EnforcementMode,
     ShadowControlRegistry,
     ShadowControlEntry,
     GraduationEligibility,
 )
-from runtime.compliance.invariant.shadow_graduation import (
+from src.protocols.runtime.compliance.invariant.shadow_graduation import (
     GraduatedControls,
     LifecycleState,
     is_t1_control,

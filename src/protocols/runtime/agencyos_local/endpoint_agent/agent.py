@@ -10,18 +10,18 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Optional, Union
 
-from runtime.agencyos_local.endpoint_agent.denial import (
+from src.protocols.runtime.agencyos_local.endpoint_agent.denial import (
     Denial,
     DenialReason,
     build_denial,
 )
-from runtime.agencyos_local.endpoint_agent.proxy_client import (
+from src.protocols.runtime.agencyos_local.endpoint_agent.proxy_client import (
     InvalidProxyResponse,
     ProxyClient,
     ProxyResponse,
 )
-from runtime.agencyos_local.onboarding.modes import Mode
-from runtime.agencyos_local.onboarding.selection import current_mode
+from src.protocols.runtime.agencyos_local.onboarding.modes import Mode
+from src.protocols.runtime.agencyos_local.onboarding.selection import current_mode
 
 _REMEDIATION_HINTS: dict[DenialReason, str] = {
     DenialReason.PROXY_UNREACHABLE: "Tool proxy unreachable. Restore connectivity then retry.",

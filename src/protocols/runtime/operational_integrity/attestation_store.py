@@ -13,7 +13,7 @@ import os
 from pathlib import Path
 from typing import Optional
 
-from runtime.operational_integrity.schema import (
+from src.protocols.runtime.operational_integrity.schema import (
     IntegrityAttestation,
     IntegrityBand,
     IntegritySubScores,

@@ -1146,7 +1146,7 @@ class ProvabilityScorer:
 # Re-export the review queue singleton for Architect workflow access.
 # This provides the entry point for the advisory review queue without
 # coupling the registry module to the queue implementation details.
-from runtime.compliance.invariant.criticality_review_queue import (
+from src.protocols.runtime.compliance.invariant.criticality_review_queue import (
     REVIEW_QUEUE,
     CriticalityReviewQueue,
     CriticalityReviewRequest,

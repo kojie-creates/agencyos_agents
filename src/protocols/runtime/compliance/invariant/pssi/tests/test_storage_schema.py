@@ -14,7 +14,7 @@ Requirements:
 
 from __future__ import annotations
 
-from runtime.compliance.invariant.pssi.storage_schema import (
+from src.protocols.runtime.compliance.invariant.pssi.storage_schema import (
     DSILogType,
     DSIRetentionTier,
     DSIAccessRole,

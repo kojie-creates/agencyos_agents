@@ -3,25 +3,25 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from runtime.governance.intelligence.envelope import (
+from src.protocols.runtime.governance.intelligence.envelope import (
     GovernedAction, GovernedActionAssessment,
 )
-from runtime.governance.intelligence.situation_awareness import (
+from src.protocols.runtime.governance.intelligence.situation_awareness import (
     classify_situation, AISystem, Scope, RegulatoryDomain,
 )
-from runtime.governance.intelligence.consequence_classifier import (
+from src.protocols.runtime.governance.intelligence.consequence_classifier import (
     classify_consequence, Severity, Reversibility,
 )
-from runtime.governance.intelligence.uncertainty_engine import (
+from src.protocols.runtime.governance.intelligence.uncertainty_engine import (
     assess_uncertainty, PolicyVersion, EvidenceSource,
 )
-from runtime.governance.intelligence.policy_conflict_reasoner import (
+from src.protocols.runtime.governance.intelligence.policy_conflict_reasoner import (
     classify_conflict, Layer, LayerPosition,
 )
-from runtime.governance.intelligence.anomaly_detector import (
+from src.protocols.runtime.governance.intelligence.anomaly_detector import (
     detect_anomalies, AnomalyThresholds,
 )
-from runtime.governance.intelligence.store import AssessmentStore
+from src.protocols.runtime.governance.intelligence.store import AssessmentStore
 
 
 def test_full_pipeline_end_to_end(tmp_path):

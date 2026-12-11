@@ -8,14 +8,14 @@ audit, regulator_proof, compliance, certification, rule version, and report
 registry artifacts.  The composition layer never mutates upstream stores or
 files outside its own bundle directory.
 """
-from runtime.submission.schema import (
+from src.protocols.runtime.submission.schema import (
     CertificationSubmissionPackage,
     SectionRecord,
     SectionVerification,
     VerificationResult,
 )
-from runtime.submission.exporter import export_certification_package
-from runtime.submission.verifier import verify_certification_package
+from src.protocols.runtime.submission.exporter import export_certification_package
+from src.protocols.runtime.submission.verifier import verify_certification_package
 
 __all__ = [
     "export_certification_package",

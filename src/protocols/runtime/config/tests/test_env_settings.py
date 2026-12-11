@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from runtime.config.env_settings import DashboardSettings, OrinSettings
+from src.protocols.runtime.config.env_settings import DashboardSettings, OrinSettings
 
 HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parents[3]

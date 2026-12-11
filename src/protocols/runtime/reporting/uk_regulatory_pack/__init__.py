@@ -11,10 +11,10 @@ under the matrix base. Clause map is the structural contract.
 """
 from __future__ import annotations
 
-from runtime.evf.engine._result import EVFResult
-from runtime.reporting.chrome import DocType
-from runtime.reporting.evf_matrix._base import MatrixRendererBase
-from runtime.reporting.evf_matrix._models import MatrixRow
+from src.protocols.runtime.evf.engine._result import EVFResult
+from src.protocols.runtime.reporting.chrome import DocType
+from src.protocols.runtime.reporting.evf_matrix._base import MatrixRendererBase
+from src.protocols.runtime.reporting.evf_matrix._models import MatrixRow
 
 # Domain-to-UK-regulatory-clause mapping.
 _UK_DOMAIN_CLAUSE_MAP: dict[str, str] = {

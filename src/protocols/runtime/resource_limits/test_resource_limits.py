@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.resource_limits import (
+from src.protocols.runtime.resource_limits import (
     ResourceCheckResult,
     ResourceLimitsConfig,
     ResourceLimitsEnforcer,

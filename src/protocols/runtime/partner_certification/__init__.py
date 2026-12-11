@@ -15,16 +15,16 @@ Public API:
     - exceptions: Custom exception hierarchy
 """
 
-from runtime.partner_certification.certifier import CertificationEngine
-from runtime.partner_certification.exceptions import (
+from src.protocols.runtime.partner_certification.certifier import CertificationEngine
+from src.protocols.runtime.partner_certification.exceptions import (
     EligibilityError,
     NotFoundError,
     PartnerCertificationError,
     SigningError,
     VerificationError,
 )
-from runtime.partner_certification.provider import NitiLogicStandardProvider
-from runtime.partner_certification.schema import (
+from src.protocols.runtime.partner_certification.provider import NitiLogicStandardProvider
+from src.protocols.runtime.partner_certification.schema import (
     AssessmentRecord,
     CertificationTierDefinition,
     CompetencyDomain,
@@ -35,9 +35,9 @@ from runtime.partner_certification.schema import (
     PartnerCertification,
     VerificationResult,
 )
-from runtime.partner_certification.signing import PartnerCredentialSigner
-from runtime.partner_certification.store import CertificationStore
-from runtime.partner_certification.verifier import CredentialVerifier
+from src.protocols.runtime.partner_certification.signing import PartnerCredentialSigner
+from src.protocols.runtime.partner_certification.store import CertificationStore
+from src.protocols.runtime.partner_certification.verifier import CredentialVerifier
 
 __all__ = [
     # Schema

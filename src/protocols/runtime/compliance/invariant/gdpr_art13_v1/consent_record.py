@@ -20,7 +20,7 @@ import json
 from dataclasses import dataclass
 from typing import Optional
 
-from runtime.compliance.invariant.gdpr_art13_v1.schema import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.schema import (
     ConsentRecord,
     ConsentRecordAnnotation,
     new_uuid,

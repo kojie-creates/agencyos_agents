@@ -7,7 +7,7 @@ Tests for JurisdictionApplicabilityEngine: jurisdiction applicability resolution
 from datetime import datetime, timezone
 import pytest
 
-from runtime.compliance.jurisdiction_applicability import (
+from src.protocols.runtime.compliance.jurisdiction_applicability import (
     JurisdictionApplicabilityEngine,
     JurisdictionApplicabilityReport,
     JurisdictionApplicabilityState,

@@ -7,8 +7,8 @@ Public API:
   get_metrics_summary       — return a serialisable snapshot of current collector state
 """
 
-from runtime.metrics.collector import RequestMetricsCollector, get_metrics_summary
-from runtime.metrics.event_logger import CriticalEventLogger, CriticalEventKind
+from src.protocols.runtime.metrics.collector import RequestMetricsCollector, get_metrics_summary
+from src.protocols.runtime.metrics.event_logger import CriticalEventLogger, CriticalEventKind
 
 __all__ = [
     "CriticalEventKind",

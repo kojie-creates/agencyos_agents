@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 from unittest.mock import Mock
 
-from runtime.governance.effectiveness_validation_schema import (
+from src.protocols.runtime.governance.effectiveness_validation_schema import (
     EffectivenessState,
     ControlExecutionRecord,
     EffectivenessValidation,
@@ -22,7 +22,7 @@ from runtime.governance.effectiveness_validation_schema import (
     ControlOutcomeMapping,
     EFFECTIVENESS_STATES,
 )
-from runtime.governance.effectiveness_validation_store import (
+from src.protocols.runtime.governance.effectiveness_validation_store import (
     ControlExecutionStore,
     EffectivenessValidationStore,
     ControlOutcomeMappingStore,
@@ -30,7 +30,7 @@ from runtime.governance.effectiveness_validation_store import (
     get_effectiveness_validation_store,
     get_control_outcome_mapping_store,
 )
-from runtime.governance.effectiveness_validation_engine import (
+from src.protocols.runtime.governance.effectiveness_validation_engine import (
     GovernanceEffectivenessEngine,
     EffectivenessValidationError,
     create_governance_effectiveness_engine,
@@ -489,7 +489,7 @@ class TestGovernanceEffectivenessEngine:
     @pytest.fixture
     def engine(self, tmp_path):
         """Create a fresh engine with isolated in-memory stores for each test."""
-        from runtime.governance.effectiveness_validation_store import (
+        from src.protocols.runtime.governance.effectiveness_validation_store import (
             ControlExecutionStore,
             EffectivenessValidationStore,
             ControlOutcomeMappingStore,

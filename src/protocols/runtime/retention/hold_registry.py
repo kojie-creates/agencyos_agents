@@ -21,7 +21,7 @@ from __future__ import annotations
 import logging
 from typing import Iterable
 
-from runtime.retention.schema import DataCategory, LegalHold
+from src.protocols.runtime.retention.schema import DataCategory, LegalHold
 
 logger = logging.getLogger(__name__)
 

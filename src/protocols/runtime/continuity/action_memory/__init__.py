@@ -3,7 +3,7 @@
 REQ-3412-003. Re-exports the action-memory primitives from the existing
 implementation at ``runtime/governance/infrastructure/action_memory.py``
 (WQ-UNI-3290), so consumers can import the Memory-node surface via
-``from runtime.continuity import action_memory``.
+``from src.protocols.runtime.continuity import action_memory``.
 
 Design/code naming reconciliation
 ---------------------------------
@@ -25,7 +25,7 @@ Type sources: runtime/governance/infrastructure/pattern_signature.py,
 """
 from __future__ import annotations
 
-from runtime.governance.infrastructure.action_memory import (  # noqa: F401
+from src.protocols.runtime.governance.infrastructure.action_memory import (  # noqa: F401
     ActionMemory,
     AlertReceipt,
     MemoryEntry,
@@ -41,11 +41,11 @@ from runtime.governance.infrastructure.action_memory import (  # noqa: F401
     persist_entry,
     recommend_from_alert,
 )
-from runtime.governance.infrastructure.alert_threshold import (  # noqa: F401
+from src.protocols.runtime.governance.infrastructure.alert_threshold import (  # noqa: F401
     AlertThreshold,
     AlertThresholdPolicy,
 )
-from runtime.governance.infrastructure.pattern_signature import (  # noqa: F401
+from src.protocols.runtime.governance.infrastructure.pattern_signature import (  # noqa: F401
     PatternKind,
     PatternSignature,
 )

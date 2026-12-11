@@ -8,8 +8,8 @@ IMPORTANT: This is standalone EU GDPR, distinct from UK GDPR (WQ-UNI-225).
 
 import pytest
 
-from runtime.compliance.frameworks.gdpr.mapper import GDPRMapper
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.gdpr.mapper import GDPRMapper
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     ComplianceStatus,
     FrameworkControlMapping,

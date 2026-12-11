@@ -29,13 +29,13 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Optional
 
-from runtime.compliance.invariant.exception_registry import (
+from src.protocols.runtime.compliance.invariant.exception_registry import (
     AttestationRecord,
     ExceptionEscalationState,
     ExceptionRegistry,
     JustificationType,
 )
-from runtime.compliance.invariant.criticality_review_queue import (
+from src.protocols.runtime.compliance.invariant.criticality_review_queue import (
     REVIEW_QUEUE,
     ReviewRequestError,
 )

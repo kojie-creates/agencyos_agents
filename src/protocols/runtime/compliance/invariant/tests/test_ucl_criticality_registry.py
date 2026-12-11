@@ -9,7 +9,7 @@ reflect the authoritative registry; update them here when the registry changes.
 
 import pytest
 
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     BypassQuestion,
     CriticalityTier,
     UCLCriticalityEntry,

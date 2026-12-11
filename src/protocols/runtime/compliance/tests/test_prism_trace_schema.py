@@ -22,7 +22,7 @@ import uuid
 
 import pytest
 
-from runtime.compliance.prism_trace_schema import (
+from src.protocols.runtime.compliance.prism_trace_schema import (
     FAILURE_CAUSE_EMPTY_FRAMEWORK_IDS,
     FAILURE_CAUSE_MISSING_COVERAGE_SNAPSHOT,
     FAILURE_CAUSE_MISSING_FRAMEWORK_REGISTRY,

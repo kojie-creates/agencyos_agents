@@ -23,7 +23,7 @@ from __future__ import annotations
 
 from typing import Dict, FrozenSet, Tuple
 
-from runtime.compliance.fedramp.schema import FedRAMPControl, FedRAMPControlFamily
+from src.protocols.runtime.compliance.fedramp.schema import FedRAMPControl, FedRAMPControlFamily
 
 # ---------------------------------------------------------------------------
 # Representative NIST SP 800-53 rev5 control catalogue

@@ -12,7 +12,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from runtime.substrate.schema import IntegrityReport
+from src.protocols.runtime.substrate.schema import IntegrityReport
 
 _WITNESS_LOG = logging.getLogger("runtime.substrate.witness")
 

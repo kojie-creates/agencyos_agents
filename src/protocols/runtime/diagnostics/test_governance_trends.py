@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.diagnostics.governance_trends import (
+from src.protocols.runtime.diagnostics.governance_trends import (
     compute_violation_trends,
     rank_top_failing_controls,
     rank_risky_workflows,

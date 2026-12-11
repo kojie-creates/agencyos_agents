@@ -18,7 +18,7 @@ import os
 import pytest
 from pathlib import Path
 
-from runtime.compliance.invariant.criticality_review_queue import (
+from src.protocols.runtime.compliance.invariant.criticality_review_queue import (
     CriticalityReviewQueue,
     CriticalityReviewRequest,
     TierChangeRecord,
@@ -28,10 +28,10 @@ from runtime.compliance.invariant.criticality_review_queue import (
     InvalidBasisError,
     UnknownControlError,
 )
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     CriticalityTier,
 )
-from runtime.compliance.invariant.exception_registry import (
+from src.protocols.runtime.compliance.invariant.exception_registry import (
     ExceptionEscalationState,
 )
 

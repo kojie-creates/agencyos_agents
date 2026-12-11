@@ -15,7 +15,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
-from runtime.compliance.ccpa.schema import (
+from src.protocols.runtime.compliance.ccpa.schema import (
     CCPARight,
     CCPAComplianceStatus,
     CCPAVerificationMethod,

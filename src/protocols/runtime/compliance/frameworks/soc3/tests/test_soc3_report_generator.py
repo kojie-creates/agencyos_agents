@@ -26,7 +26,7 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from runtime.compliance.frameworks.soc3.soc3_report_generator import (
+from src.protocols.runtime.compliance.frameworks.soc3.soc3_report_generator import (
     SOC3Report,
     SOC3ReportGenerator,
     ComplianceResult,

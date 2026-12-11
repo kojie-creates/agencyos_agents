@@ -22,7 +22,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.boundary.tool_enforcement.schema import (
+from src.protocols.runtime.boundary.tool_enforcement.schema import (
     ToolPermission,
     ToolDefinition,
     ToolAccessRecord,

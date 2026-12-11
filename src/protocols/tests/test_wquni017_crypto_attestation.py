@@ -16,7 +16,7 @@ import tempfile
 
 import pytest
 
-from runtime.encryption.crypto_attestation import (
+from src.protocols.runtime.encryption.crypto_attestation import (
     CryptoAttestationEngine,
     CryptoAttestationRecord,
     CryptoOperationType,
@@ -24,7 +24,7 @@ from runtime.encryption.crypto_attestation import (
     ProofScheme,
     GENESIS_HASH,
 )
-from runtime.encryption.crypto_attestation_store import (
+from src.protocols.runtime.encryption.crypto_attestation_store import (
     CryptoAttestationStore,
     CryptoAttestationStoreError,
 )

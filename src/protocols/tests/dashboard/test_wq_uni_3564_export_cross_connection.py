@@ -124,7 +124,7 @@ def demo_on(monkeypatch):
 
 def _make_mock_scan_result():
     """Minimal ScanResult mimicking a real live scan (3514 factory)."""
-    from runtime.discovery.schema import (
+    from src.protocols.runtime.discovery.schema import (
         AgentRiskLevel,
         DiscoveredAgent,
         RiskClassification,

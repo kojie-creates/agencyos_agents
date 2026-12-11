@@ -16,7 +16,7 @@ from __future__ import annotations
 import threading
 import pytest
 
-from runtime.quota import (
+from src.protocols.runtime.quota import (
     QuotaConfig,
     QuotaDecision,
     QuotaEnforcer,

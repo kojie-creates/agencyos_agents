@@ -15,20 +15,20 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.discovery.persistence import (
+from src.protocols.runtime.discovery.persistence import (
     TenantIsolationError,
     read_latest_diff,
     write_inventory,
 )
-from runtime.discovery.scanners.cloud import aws as aws_mod
-from runtime.discovery.scanners.cloud.aws import (
+from src.protocols.runtime.discovery.scanners.cloud import aws as aws_mod
+from src.protocols.runtime.discovery.scanners.cloud.aws import (
     AwsCloudScanner,
     _detect_sdk_tokens,
     _filter_env_names,
     _is_throttling,
     _retry_with_jitter,
 )
-from runtime.discovery.scanners.cloud.rate_limit import TokenBucket
+from src.protocols.runtime.discovery.scanners.cloud.rate_limit import TokenBucket
 
 
 FIXTURES = Path(__file__).parent / "fixtures"

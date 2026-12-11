@@ -10,7 +10,7 @@ from __future__ import annotations
 import inspect
 
 import runtime.continuity as continuity_pkg
-from runtime.continuity import governance_bridge, liability_bridge, reflection_bridge
+from src.protocols.runtime.continuity import governance_bridge, liability_bridge, reflection_bridge
 
 
 BRIDGES = (governance_bridge, reflection_bridge, liability_bridge)
@@ -55,7 +55,7 @@ LIABILITY_DOC_REQUIRED = (
 
 
 def test_bridges_importable_from_package():
-    from runtime.continuity import (
+    from src.protocols.runtime.continuity import (
         governance_bridge as gb,
         liability_bridge as lb,
         reflection_bridge as rb,

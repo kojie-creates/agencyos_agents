@@ -10,7 +10,7 @@ import pytest
 from datetime import datetime, timezone
 from unittest.mock import Mock
 
-from runtime.autonomy.autonomy_ladder_schema import (
+from src.protocols.runtime.autonomy.autonomy_ladder_schema import (
     AutonomyLevel,
     TransitionType,
     LadderState,
@@ -21,12 +21,12 @@ from runtime.autonomy.autonomy_ladder_schema import (
     TRANSITION_TYPES,
     LEVEL_ORDER,
 )
-from runtime.autonomy.autonomy_ladder_store import (
+from src.protocols.runtime.autonomy.autonomy_ladder_store import (
     AutonomyLadderStore,
     get_autonomy_ladder_store,
     reset_store,
 )
-from runtime.autonomy.autonomy_ladder_engine import (
+from src.protocols.runtime.autonomy.autonomy_ladder_engine import (
     AutonomyLadderEngine,
     AutonomyEnforcementError,
     create_autonomy_ladder_engine,

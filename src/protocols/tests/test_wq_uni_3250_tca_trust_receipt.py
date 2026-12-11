@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.decision_artifact import (
+from src.protocols.runtime.decision_artifact import (
     BoundaryState,
     ConsentForm,
     ConsentRecord,
@@ -199,8 +199,8 @@ class TestReflectTrustReceipt:
 
     @pytest.fixture
     def rules(self):
-        from runtime.governance.reflection_gate import RuleDef
-        from runtime.boundary.state import ExecutionBoundaryState
+        from src.protocols.runtime.governance.reflection_gate import RuleDef
+        from src.protocols.runtime.boundary.state import ExecutionBoundaryState
         return {
             "finance-core": RuleDef(
                 rule_id="finance-core",
@@ -214,8 +214,8 @@ class TestReflectTrustReceipt:
 
     @pytest.fixture
     def monitor_registry(self):
-        from runtime.monitor.registry import MonitorRegistry, MonitorTarget
-        from runtime.monitor.verification import (
+        from src.protocols.runtime.monitor.registry import MonitorRegistry, MonitorTarget
+        from src.protocols.runtime.monitor.verification import (
             AssuranceStatus,
             VerificationResult,
         )
@@ -237,7 +237,7 @@ class TestReflectTrustReceipt:
 
     def test_production_receipt_invokes_reflect(self, rules):
         """Production receipt calls reflect() and returns a ReflectionResult."""
-        from runtime.decision_artifact.trust_receipt import reflect_trust_receipt
+        from src.protocols.runtime.decision_artifact.trust_receipt import reflect_trust_receipt
         receipt = generate_trust_receipt(
             receipt_id="r-reflect-001",
             decision_id="d-001",
@@ -259,7 +259,7 @@ class TestReflectTrustReceipt:
 
     def test_simulated_receipt_bypasses_reflect(self, rules):
         """Simulated receipt returns None (explicit bypass)."""
-        from runtime.decision_artifact.trust_receipt import reflect_trust_receipt
+        from src.protocols.runtime.decision_artifact.trust_receipt import reflect_trust_receipt
         receipt = generate_trust_receipt(
             receipt_id="r-reflect-sim",
             decision_id="d-002",
@@ -278,8 +278,8 @@ class TestReflectTrustReceipt:
 
     def test_drifted_result_triggers_observe_drift(self, rules):
         """DRIFTED verdict is produced when state does not match rule."""
-        from runtime.decision_artifact.trust_receipt import reflect_trust_receipt
-        from runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.decision_artifact.trust_receipt import reflect_trust_receipt
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
         receipt = generate_trust_receipt(
             receipt_id="r-reflect-drifted",
             decision_id="d-003",
@@ -301,10 +301,10 @@ class TestReflectTrustReceipt:
 
     def test_drifted_unreliable_with_stale_monitor(self, rules, monitor_registry):
         """DRIFTED_UNRELIABLE produced when monitor is stale."""
-        from runtime.decision_artifact.trust_receipt import reflect_trust_receipt
-        from runtime.governance.reflection_gate import ReflectionVerdict
-        from runtime.monitor.verification import AssuranceStatus, VerificationResult
-        from runtime.monitor.registry import MonitorTarget
+        from src.protocols.runtime.decision_artifact.trust_receipt import reflect_trust_receipt
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.monitor.verification import AssuranceStatus, VerificationResult
+        from src.protocols.runtime.monitor.registry import MonitorTarget
         monitor_registry.record_verification(
             VerificationResult(
                 monitor_id="finance-core",
@@ -337,10 +337,10 @@ class TestReflectTrustReceipt:
 
     def test_drifted_unreliable_with_failed_monitor(self, rules, monitor_registry):
         """DRIFTED_UNRELIABLE produced when monitor is failed."""
-        from runtime.decision_artifact.trust_receipt import reflect_trust_receipt
-        from runtime.governance.reflection_gate import ReflectionVerdict
-        from runtime.monitor.verification import AssuranceStatus, VerificationResult
-        from runtime.monitor.registry import MonitorTarget
+        from src.protocols.runtime.decision_artifact.trust_receipt import reflect_trust_receipt
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.monitor.verification import AssuranceStatus, VerificationResult
+        from src.protocols.runtime.monitor.registry import MonitorTarget
         monitor_registry.record_verification(
             VerificationResult(
                 monitor_id="finance-core",
@@ -371,10 +371,10 @@ class TestReflectTrustReceipt:
 
     def test_drifted_unreliable_with_saturated_monitor(self, rules, monitor_registry):
         """DRIFTED_UNRELIABLE produced when monitor is saturated."""
-        from runtime.decision_artifact.trust_receipt import reflect_trust_receipt
-        from runtime.governance.reflection_gate import ReflectionVerdict
-        from runtime.monitor.verification import AssuranceStatus, VerificationResult
-        from runtime.monitor.registry import MonitorTarget
+        from src.protocols.runtime.decision_artifact.trust_receipt import reflect_trust_receipt
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.monitor.verification import AssuranceStatus, VerificationResult
+        from src.protocols.runtime.monitor.registry import MonitorTarget
         monitor_registry.record_verification(
             VerificationResult(
                 monitor_id="finance-core",
@@ -405,8 +405,8 @@ class TestReflectTrustReceipt:
 
     def test_no_registry_preserves_drifted(self, rules):
         """monitor_registry=None with drift produces DRIFTED."""
-        from runtime.decision_artifact.trust_receipt import reflect_trust_receipt
-        from runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.decision_artifact.trust_receipt import reflect_trust_receipt
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
         receipt = generate_trust_receipt(
             receipt_id="r-reflect-no-reg",
             decision_id="d-007",
@@ -429,8 +429,8 @@ class TestReflectTrustReceipt:
 
     def test_with_registry_current_monitor_drifted(self, rules, monitor_registry):
         """Current monitor + drift = DRIFTED (not UNRELIABLE)."""
-        from runtime.decision_artifact.trust_receipt import reflect_trust_receipt
-        from runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.decision_artifact.trust_receipt import reflect_trust_receipt
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
         receipt = generate_trust_receipt(
             receipt_id="r-reflect-current",
             decision_id="d-008",
@@ -453,8 +453,8 @@ class TestReflectTrustReceipt:
 
     def test_confirmed_result_no_side_effects(self, rules):
         """CONFIRMED verdict returns cleanly."""
-        from runtime.decision_artifact.trust_receipt import reflect_trust_receipt
-        from runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.decision_artifact.trust_receipt import reflect_trust_receipt
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
         receipt = generate_trust_receipt(
             receipt_id="r-reflect-confirmed",
             decision_id="d-009",
@@ -476,7 +476,7 @@ class TestReflectTrustReceipt:
 
     def test_boundary_result_from_receipt_has_source_rule_refs(self):
         """BoundaryResult constructed from receipt uses policy_pack_id as source_rule_refs."""
-        from runtime.decision_artifact.trust_receipt import (
+        from src.protocols.runtime.decision_artifact.trust_receipt import (
             _trust_receipt_to_boundary_result,
         )
         receipt = generate_trust_receipt(
@@ -499,7 +499,7 @@ class TestReflectTrustReceipt:
 
     def test_boundary_result_falls_back_to_reason_code(self):
         """When no policy_pack_id, source_rule_refs uses reason_code."""
-        from runtime.decision_artifact.trust_receipt import (
+        from src.protocols.runtime.decision_artifact.trust_receipt import (
             _trust_receipt_to_boundary_result,
         )
         receipt = generate_trust_receipt(
@@ -520,8 +520,8 @@ class TestReflectTrustReceipt:
 
     def test_drifted_unreliable_with_unknown_monitor(self, rules, monitor_registry):
         """DRIFTED_UNRELIABLE produced when monitor status is unknown (not registered)."""
-        from runtime.decision_artifact.trust_receipt import reflect_trust_receipt
-        from runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.decision_artifact.trust_receipt import reflect_trust_receipt
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
         # 'missing_consent' is in rules but not registered as a monitor → unknown
         receipt = generate_trust_receipt(
             receipt_id="r-reflect-unknown",
@@ -546,7 +546,7 @@ class TestReflectTrustReceipt:
 
     def test_exception_in_reflect_is_caught(self, rules):
         """When reflect() raises, the function returns None without crashing."""
-        from runtime.decision_artifact.trust_receipt import reflect_trust_receipt
+        from src.protocols.runtime.decision_artifact.trust_receipt import reflect_trust_receipt
         receipt = generate_trust_receipt(
             receipt_id="r-reflect-err",
             decision_id="d-013",
@@ -571,7 +571,7 @@ class TestReflectTrustReceipt:
     def test_reflect_exception_is_caught(self, rules):
         """When reflect() raises, the function logs and returns None."""
         from unittest.mock import patch
-        from runtime.decision_artifact.trust_receipt import reflect_trust_receipt
+        from src.protocols.runtime.decision_artifact.trust_receipt import reflect_trust_receipt
         receipt = generate_trust_receipt(
             receipt_id="r-reflect-err-caught",
             decision_id="d-015",
@@ -596,8 +596,8 @@ class TestReflectTrustReceipt:
     def test_observe_drift_exception_is_caught_on_drifted(self, rules):
         """When observe_drift() raises after DRIFTED, the function logs and continues."""
         from unittest.mock import patch
-        from runtime.decision_artifact.trust_receipt import reflect_trust_receipt
-        from runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.decision_artifact.trust_receipt import reflect_trust_receipt
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
         receipt = generate_trust_receipt(
             receipt_id="r-reflect-obs-err",
             decision_id="d-016",
@@ -625,10 +625,10 @@ class TestReflectTrustReceipt:
     ):
         """When observe_drift() raises after DRIFTED_UNRELIABLE, the function continues."""
         from unittest.mock import patch
-        from runtime.decision_artifact.trust_receipt import reflect_trust_receipt
-        from runtime.governance.reflection_gate import ReflectionVerdict
-        from runtime.monitor.verification import AssuranceStatus, VerificationResult
-        from runtime.monitor.registry import MonitorTarget
+        from src.protocols.runtime.decision_artifact.trust_receipt import reflect_trust_receipt
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.monitor.verification import AssuranceStatus, VerificationResult
+        from src.protocols.runtime.monitor.registry import MonitorTarget
         monitor_registry.record_verification(
             VerificationResult(
                 monitor_id="finance-core",

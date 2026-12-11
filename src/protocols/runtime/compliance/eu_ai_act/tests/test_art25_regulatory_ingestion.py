@@ -20,28 +20,28 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art25_regulatory_events import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_regulatory_events import (
     RegulatoryEvent,
     RegulatoryEventKind,
     annex_iii_reevaluation_queued,
     regulatory_event_ingested,
     regulatory_reclassification_triggered,
 )
-from runtime.compliance.eu_ai_act.art25_regulatory_event_feed import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_regulatory_event_feed import (
     RegulatoryEventStore,
 )
-from runtime.compliance.eu_ai_act.art25_regulatory_ingestion import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_regulatory_ingestion import (
     RegulatoryIngestionAdapter,
     RegulatoryIngestionResult,
 )
-from runtime.compliance.eu_ai_act.art25_substantial_modification import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_substantial_modification import (
     Art25SubstantialModificationEngine,
 )
-from runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
     ChangeDescriptor,
     Classification,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

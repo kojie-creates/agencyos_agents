@@ -8,13 +8,13 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.compliance.ccpa.schema import (
+from src.protocols.runtime.compliance.ccpa.schema import (
     CCPARight,
     CCPAComplianceStatus,
     CCPAVerificationMethod,
     CCPARequest,
 )
-from runtime.compliance.ccpa.right_to_know import (
+from src.protocols.runtime.compliance.ccpa.right_to_know import (
     check_right_to_know,
     assess_right_to_know_request,
     _compute_sla_deadline,

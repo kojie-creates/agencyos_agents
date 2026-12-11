@@ -6,15 +6,15 @@ from unittest.mock import patch
 
 import pytest
 
-from runtime.evf.engine._result import (
+from src.protocols.runtime.evf.engine._result import (
     DomainResult,
     EVFResult,
     RiskSignal,
 )
-from runtime.reporting.chrome import ChromeContext, DocType, compute_html_hash
-from runtime.reporting.evf_matrix._base import MatrixRendererBase
-from runtime.reporting.evf_matrix._eu_ai_act_articles import EU_AI_ACT_ARTICLES
-from runtime.reporting.evf_matrix._eu_ai_act_mapping import EuAiActMappingRenderer
+from src.protocols.runtime.reporting.chrome import ChromeContext, DocType, compute_html_hash
+from src.protocols.runtime.reporting.evf_matrix._base import MatrixRendererBase
+from src.protocols.runtime.reporting.evf_matrix._eu_ai_act_articles import EU_AI_ACT_ARTICLES
+from src.protocols.runtime.reporting.evf_matrix._eu_ai_act_mapping import EuAiActMappingRenderer
 
 
 @pytest.fixture
@@ -187,7 +187,7 @@ class TestEuAiActMappingRenderer:
         # Reproduce pre-hash assembly to compute expected hash
         import dataclasses
 
-        from runtime.reporting.chrome._assembler import assemble_html
+        from src.protocols.runtime.reporting.chrome._assembler import assemble_html
 
         rows = self.renderer._build_table_data(sample_evf_result)
         sorted_rows = self.renderer._sort_rows(rows)

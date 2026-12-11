@@ -33,15 +33,15 @@ from typing import Any, Callable, Dict, Optional, Tuple
 import pytest
 import yaml
 
-from runtime.state import immutable_event_log as _iel_module
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.state import immutable_event_log as _iel_module
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------
 # Baseline-repair shim — identical pattern to test_wq_uni_214 lines 47-60.
 # ---------------------------------------------------------------------------
 if not hasattr(_iel_module, "get_breach_handler"):
-    from runtime.state.integrity_breach_handler import get_breach_handler as _real_gbh
+    from src.protocols.runtime.state.integrity_breach_handler import get_breach_handler as _real_gbh
 
     _iel_module.get_breach_handler = _real_gbh
 
@@ -99,7 +99,7 @@ def event_log(tmp_path: Path) -> ImmutableEventLog:
 @pytest.fixture
 def valid_breach_categories() -> Tuple:
     """Valid breach categories for testing."""
-    from runtime.compliance.lgpd.breach_notification import BreachCategory
+    from src.protocols.runtime.compliance.lgpd.breach_notification import BreachCategory
 
     return (BreachCategory.UNAUTHORIZED_ACCESS,)
 
@@ -130,7 +130,7 @@ class TestBreachIncidentConstruction:
     def test_construction_with_complete_required_field_set_succeeds(
         self, valid_breach_categories
     ):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             BreachIncidentIntake,
             BreachCategory,
         )
@@ -157,7 +157,7 @@ class TestBreachIncidentConstruction:
         assert intake.likely_harm_to_subjects == "medium"
 
     def test_construction_is_frozen(self, valid_breach_categories):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             BreachIncidentIntake,
             BreachCategory,
         )
@@ -183,7 +183,7 @@ class TestBreachIncidentConstruction:
             intake.incident_id = "changed"  # type: ignore[misc]
 
     def test_construction_rejects_null_on_required_fields(self, valid_breach_categories):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             BreachIncidentIntake,
             BreachIncidentConstructionError,
             BreachCategory,
@@ -219,7 +219,7 @@ class TestBreachIncidentConstruction:
             assert field_name in exc_info.value.field_name
 
     def test_construction_rejects_empty_breach_categories(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             BreachIncidentIntake,
             BreachIncidentConstructionError,
         )
@@ -247,7 +247,7 @@ class TestBreachIncidentConstruction:
     def test_construction_rejects_invalid_likely_harm(
         self, valid_breach_categories
     ):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             BreachIncidentIntake,
             BreachClassificationError,
             BreachCategory,
@@ -274,7 +274,7 @@ class TestBreachIncidentConstruction:
         assert exc_info.value.field_name == "likely_harm_to_subjects"
 
     def test_anpd_deadline_computed_correctly(self, valid_breach_categories):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             BreachIncidentIntake,
             BreachCategory,
         )
@@ -309,7 +309,7 @@ class TestSeverityDerivation:
     """Contract test_acceptance_shape required_tests.severity_derivation."""
 
     def test_compute_severity_critical(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             compute_severity,
             BreachSeverity,
         )
@@ -318,7 +318,7 @@ class TestSeverityDerivation:
         assert result == BreachSeverity.CRITICAL
 
     def test_compute_severity_high(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             compute_severity,
             BreachSeverity,
         )
@@ -327,7 +327,7 @@ class TestSeverityDerivation:
         assert result == BreachSeverity.HIGH
 
     def test_compute_severity_medium(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             compute_severity,
             BreachSeverity,
         )
@@ -336,7 +336,7 @@ class TestSeverityDerivation:
         assert result == BreachSeverity.MEDIUM
 
     def test_compute_severity_low(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             compute_severity,
             BreachSeverity,
         )
@@ -345,7 +345,7 @@ class TestSeverityDerivation:
         assert result == BreachSeverity.LOW
 
     def test_compute_severity_none(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             compute_severity,
             BreachSeverity,
         )
@@ -354,13 +354,13 @@ class TestSeverityDerivation:
         assert result == BreachSeverity.NEGLIGIBLE
 
     def test_severity_derivation_is_deterministic(self):
-        from runtime.compliance.lgpd.breach_notification import compute_severity
+        from src.protocols.runtime.compliance.lgpd.breach_notification import compute_severity
 
         results = [compute_severity("high") for _ in range(5)]
         assert all(r == results[0] for r in results)
 
     def test_compute_severity_rejects_invalid(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             compute_severity,
             BreachClassificationError,
         )
@@ -383,7 +383,7 @@ class TestEvidencePackAssembly:
         evidence_type: str = "INCIDENT_REPORT",
         content_ref: str = "ref/incident/001",
     ):
-        from runtime.compliance.lgpd.breach_notification import BreachEvidenceItem
+        from src.protocols.runtime.compliance.lgpd.breach_notification import BreachEvidenceItem
 
         return BreachEvidenceItem(
             item_id=item_id,
@@ -399,7 +399,7 @@ class TestEvidencePackAssembly:
         self, severity: str
     ) -> list:
         """Return required evidence items for the given severity."""
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             SEVERITY_EVIDENCE_MAP,
         )
 
@@ -410,7 +410,7 @@ class TestEvidencePackAssembly:
         return items
 
     def test_assemble_breach_evidence_pack_negligible(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             assemble_breach_evidence_pack,
             BreachSeverity,
             SEVERITY_EVIDENCE_MAP,
@@ -433,7 +433,7 @@ class TestEvidencePackAssembly:
         assert len(pack.evidence_items) == len(SEVERITY_EVIDENCE_MAP["NEGLIGIBLE"])
 
     def test_assemble_breach_evidence_pack_low(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             assemble_breach_evidence_pack,
             BreachSeverity,
             SEVERITY_EVIDENCE_MAP,
@@ -455,7 +455,7 @@ class TestEvidencePackAssembly:
         assert len(pack.evidence_items) == len(SEVERITY_EVIDENCE_MAP["LOW"])
 
     def test_assemble_breach_evidence_pack_medium(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             assemble_breach_evidence_pack,
             BreachSeverity,
             SEVERITY_EVIDENCE_MAP,
@@ -477,7 +477,7 @@ class TestEvidencePackAssembly:
         assert len(pack.evidence_items) == len(SEVERITY_EVIDENCE_MAP["MEDIUM"])
 
     def test_assemble_breach_evidence_pack_high(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             assemble_breach_evidence_pack,
             BreachSeverity,
             SEVERITY_EVIDENCE_MAP,
@@ -499,7 +499,7 @@ class TestEvidencePackAssembly:
         assert len(pack.evidence_items) == len(SEVERITY_EVIDENCE_MAP["HIGH"])
 
     def test_assemble_breach_evidence_pack_critical(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             assemble_breach_evidence_pack,
             BreachSeverity,
             SEVERITY_EVIDENCE_MAP,
@@ -521,7 +521,7 @@ class TestEvidencePackAssembly:
         assert len(pack.evidence_items) == len(SEVERITY_EVIDENCE_MAP["CRITICAL"])
 
     def test_missing_evidence_for_severity_raises_error(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             assemble_breach_evidence_pack,
             BreachEvidenceAssemblyError,
             BreachSeverity,
@@ -545,7 +545,7 @@ class TestEvidencePackAssembly:
         assert exc_info.value.required_for_severity == "HIGH"
 
     def test_integrity_hash_is_deterministic(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             assemble_breach_evidence_pack,
             BreachSeverity,
         )
@@ -596,7 +596,7 @@ class TestEventEmission:
         likely_harm: str = "medium",
         trace_id: str = "trace-b215-01",
     ):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             BreachIncidentIntake,
             BreachCategory,
         )
@@ -620,7 +620,7 @@ class TestEventEmission:
         )
 
     def test_record_breach_incident_emits_event(self, event_log):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             record_breach_incident,
         )
 
@@ -641,7 +641,7 @@ class TestEventEmission:
         assert len(breach_events) == 1
 
     def test_emit_breach_obligations_emits_event(self, event_log):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             emit_breach_obligations,
             compute_severity,
         )
@@ -675,7 +675,7 @@ class TestEventEmission:
         assert payload["anpd_notification_required"] is True
 
     def test_data_subject_notification_delivered_emits_event(self, event_log):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             emit_data_subject_notification_delivered,
         )
 
@@ -703,7 +703,7 @@ class TestEventEmission:
 
     def test_emit_replay_deterministic_across_5_runs(self, tmp_path):
         """Inject pinned now_fn and event_id_fn; assert byte-identical events."""
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             emit_breach_obligations,
             compute_severity,
         )
@@ -751,7 +751,7 @@ class TestFollowupTracking:
     """Contract test_acceptance_shape required_tests.followup_tracking."""
 
     def test_schedule_followup_emits_event(self, event_log):
-        from runtime.compliance.lgpd.breach_notification import schedule_followup
+        from src.protocols.runtime.compliance.lgpd.breach_notification import schedule_followup
 
         event_id = schedule_followup(
             incident_id="inc-215-001",
@@ -774,7 +774,7 @@ class TestFollowupTracking:
         assert len(scheduled_events) == 1
 
     def test_complete_followup_emits_event(self, event_log):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             schedule_followup,
             complete_followup,
         )
@@ -814,7 +814,7 @@ class TestFollowupTracking:
         assert completed_events[0].payload["outcome"] == "filed"
 
     def test_check_overdue_followups_returns_overdue_error(self, event_log):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             schedule_followup,
             check_overdue_followups,
             BreachFollowupOverdueError,
@@ -921,7 +921,7 @@ class TestDpoRouting:
         ]
 
     def test_route_to_dpo_emits_escalation_trigger(self, dpo_mod, event_log, causal_context_fixture):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             route_to_dpo,
             compute_severity,
         )
@@ -956,7 +956,7 @@ class TestOwnershipStamps:
     """Contract test_acceptance_shape required_tests.ownership_stamps."""
 
     def test_missing_consequence_owner_raises_error(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             BreachIncidentIntake,
             BreachIncidentConstructionError,
             BreachCategory,
@@ -983,7 +983,7 @@ class TestOwnershipStamps:
         assert "consequence_owner" in exc_info.value.field_name
 
     def test_missing_accountable_role_raises_error(self):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             BreachIncidentIntake,
             BreachIncidentConstructionError,
             BreachCategory,
@@ -1019,7 +1019,7 @@ class TestAuditTrailCompleteness:
     """Contract test_acceptance_shape required_tests.audit_trail_completeness."""
 
     def test_every_breach_event_type_produces_log_entry(self, event_log):
-        from runtime.compliance.lgpd.breach_notification import (
+        from src.protocols.runtime.compliance.lgpd.breach_notification import (
             schedule_followup,
             complete_followup,
             emit_breach_evidence_redacted,

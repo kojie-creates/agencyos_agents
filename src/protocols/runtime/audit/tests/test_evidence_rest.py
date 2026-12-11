@@ -5,12 +5,12 @@ from __future__ import annotations
 from unittest.mock import MagicMock
 from fastapi.testclient import TestClient
 
-from runtime.audit.evidence_rest import (
+from src.protocols.runtime.audit.evidence_rest import (
     register_evidence_routes,
     ERR_EVIDENCE_NOT_AUTHORIZED,
     ERR_EVIDENCE_PERSISTENCE_UNAVAILABLE,
 )
-from runtime.decision_artifact.truth_record import (
+from src.protocols.runtime.decision_artifact.truth_record import (
     TruthRecord,
     TruthStatus,
     EvidenceStatus,

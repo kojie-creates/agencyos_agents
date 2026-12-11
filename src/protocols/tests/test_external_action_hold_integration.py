@@ -11,7 +11,7 @@ import threading
 import time
 import unittest
 
-from runtime.admissibility.external_action_hold import (
+from src.protocols.runtime.admissibility.external_action_hold import (
     ExternalActionHold,
     ExternalActionHoldRegistry,
 )

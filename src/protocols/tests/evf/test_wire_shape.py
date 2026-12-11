@@ -14,8 +14,8 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.evf._evf_domain_meta import DOMAIN_META, DOMAINS
-from runtime.evf.wire_shape import (
+from src.protocols.runtime.evf._evf_domain_meta import DOMAIN_META, DOMAINS
+from src.protocols.runtime.evf.wire_shape import (
     EVFAmbiguousPayloadError,
     EVFUnknownDomainError,
     EVFUnknownQuestionKeyError,
@@ -387,7 +387,7 @@ class TestFlattenNested:
         payload. This test confirms flatten does not mutate the
         `session` sub-object that composite-key reads from.
         """
-        from runtime.evf.composite_key import derive_composite_key
+        from src.protocols.runtime.evf.composite_key import derive_composite_key
         nested = _full_nested(session_reference="X-Y-Z")
         # Derive composite key from raw nested.
         ck_before = derive_composite_key(nested["session"])
@@ -486,7 +486,7 @@ class TestFlattenNested:
 
 
 def test_module_derives_all_domain_prefixes() -> None:
-    from runtime.evf.wire_shape import _DOMAIN_PREFIXES
+    from src.protocols.runtime.evf.wire_shape import _DOMAIN_PREFIXES
     # 17 existing + 4 unique from addendum (fria_ctx shares "fria" prefix)
     assert len(_DOMAIN_PREFIXES) == 21
     assert _DOMAIN_PREFIXES == frozenset(

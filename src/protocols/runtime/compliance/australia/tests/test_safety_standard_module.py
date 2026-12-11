@@ -8,7 +8,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.australia.safety_standard_module import (
+from src.protocols.runtime.compliance.australia.safety_standard_module import (
     SafetyStandardRecord,
     SafetyStandardGuardrails,
     SafetyStandardAssessmentEngine,
@@ -20,7 +20,7 @@ from runtime.compliance.australia.safety_standard_module import (
     _safety_control_writer,
     _get_engine,
 )
-from runtime.compliance.australia.schema import AUSTRALIA_FAILURE_TYPES
+from src.protocols.runtime.compliance.australia.schema import AUSTRALIA_FAILURE_TYPES
 
 
 class TestSafetyStandardGuardrails:

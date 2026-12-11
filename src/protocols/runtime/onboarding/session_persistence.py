@@ -29,7 +29,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
-from runtime.onboarding.evf_intake import IntakeSession
+from src.protocols.runtime.onboarding.evf_intake import IntakeSession
 
 
 # ---------------------------------------------------------------------------

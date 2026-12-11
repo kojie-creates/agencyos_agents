@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from typing import Any, Optional
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -37,14 +37,14 @@ except ImportError:
     ControlViolationRecord = None  # type: ignore
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 
 # Lazy import for InfrastructureEvidenceRecord — avoids circular imports and
 # allows the engine to function without the EVF dependency installed.
 try:
-    from runtime.evf.infra_evidence_record import ConstraintFeasibility
+    from src.protocols.runtime.evf.infra_evidence_record import ConstraintFeasibility
     _INFRA_AVAILABLE = True
 except ImportError:
     ConstraintFeasibility = None  # type: ignore
@@ -258,10 +258,10 @@ class ART29FRIAEngine:
             Tuple of (ART29FRIAAssessment, Bucket2Assessment).
         """
         try:
-            from runtime.compliance.eu_ai_act.fria_questionnaire_engine import (
+            from src.protocols.runtime.compliance.eu_ai_act.fria_questionnaire_engine import (
                 FriaOrchestrator,
             )
-            from runtime.compliance.eu_ai_act.fria_questionnaire import (
+            from src.protocols.runtime.compliance.eu_ai_act.fria_questionnaire import (
                 FriaQuestionnaireEngine,
             )
 

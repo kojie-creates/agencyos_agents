@@ -11,9 +11,9 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from runtime.decision_artifact.schema import CanonicalDecisionArtifact
-from runtime.decision_explainer.explainer import DecisionExplanation, DecisionExplainer, DecisionExplainerError
-from runtime.reasoning.schema import ModelReasoning
+from src.protocols.runtime.decision_artifact.schema import CanonicalDecisionArtifact
+from src.protocols.runtime.decision_explainer.explainer import DecisionExplanation, DecisionExplainer, DecisionExplainerError
+from src.protocols.runtime.reasoning.schema import ModelReasoning
 
 
 # ---------------------------------------------------------------------------

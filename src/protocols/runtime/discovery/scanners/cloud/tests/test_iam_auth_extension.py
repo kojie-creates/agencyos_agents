@@ -13,7 +13,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.discovery.scanners.cloud.auth import (
+from src.protocols.runtime.discovery.scanners.cloud.auth import (
     CloudCredentialError,
     CloudCredentialResolver,
 )

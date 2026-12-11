@@ -15,15 +15,15 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.invariant.exception_registry import (
+from src.protocols.runtime.compliance.invariant.exception_registry import (
     JustificationType,
     ExceptionRegistry,
     ExceptionAuthorityModel,
     ExceptionNotEligibleError,
     AttestationRecord,
 )
-from runtime.compliance.invariant.enforcement_gate import ResolutionType
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import ResolutionType
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     UCL_CRITICALITY_REGISTRY,
     CriticalityTier,
     get_tier1_controls,

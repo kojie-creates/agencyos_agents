@@ -27,7 +27,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from runtime.compliance.invariant.gdpr_art13_v1.schema import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.schema import (
     EnforcementResult,
     IntakeEvent,
     NoticeDeliveryRecord,
@@ -38,22 +38,22 @@ from runtime.compliance.invariant.gdpr_art13_v1.schema import (
     new_uuid,
     now_iso,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.scope_classifier import ArtScopeClassifier
-from runtime.compliance.invariant.gdpr_art13_v1.notice_tracker import NoticeTracker
-from runtime.compliance.invariant.gdpr_art13_v1.layered_notice import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.scope_classifier import ArtScopeClassifier
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.notice_tracker import NoticeTracker
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.layered_notice import (
     LayeredNoticeResolver,
     LayeredNoticeError,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.transparency_label import TransparencyLabelGenerator
-from runtime.compliance.invariant.gdpr_art13_v1.consent_record import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.transparency_label import TransparencyLabelGenerator
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.consent_record import (
     ConsentRecordManager,
     ConsentRecordError,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.enforcement_gate import (
     GdprArt13EnforcementGate,
     TransparencyViolation,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.conditions import GdprArt13Conditions
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.conditions import GdprArt13Conditions
 
 
 # ---------------------------------------------------------------------------

@@ -45,8 +45,8 @@ from datetime import datetime, timezone
 from typing import Any, Callable, Optional
 from functools import wraps
 
-from runtime.api.auth import CallerContext, get_caller_context
-from runtime.api.errors import (
+from src.protocols.runtime.api.auth import CallerContext, get_caller_context
+from src.protocols.runtime.api.errors import (
     APIError,
     EnforcementDeniedError,
     InsufficientRoleError,
@@ -56,8 +56,8 @@ from runtime.api.errors import (
     TierInsufficientError,
     map_exception_to_response,
 )
-from runtime.api.submissions import SubmissionRequest
-from runtime.api.niti import (
+from src.protocols.runtime.api.submissions import SubmissionRequest
+from src.protocols.runtime.api.niti import (
     AssessmentTriggerRequest,
     ScannerDeployRequest,
     SessionCreateRequest,
@@ -74,19 +74,19 @@ from runtime.api.niti import (
     handle_get_assessment,
     handle_health,
 )
-from runtime.rate_limit.limiter import RateLimiter
-from runtime.rate_limit.schema import RateLimitOutcome, WindowConfig
+from src.protocols.runtime.rate_limit.limiter import RateLimiter
+from src.protocols.runtime.rate_limit.schema import RateLimitOutcome, WindowConfig
 
-from runtime.authorization import (
+from src.protocols.runtime.authorization import (
     ActionAuthorizer,
     AuthorizationAction,
     AuthorizationError,
     AuthorizationRole,
     PermissionRule,
 )
-from runtime.authorization.default_permissions import default_permission_rules
-from runtime.authorization.integrity_engine import AuthorizationIntegrityEngine
-from runtime.authorization.log import AuthorizationLog
+from src.protocols.runtime.authorization.default_permissions import default_permission_rules
+from src.protocols.runtime.authorization.integrity_engine import AuthorizationIntegrityEngine
+from src.protocols.runtime.authorization.log import AuthorizationLog
 
 
 # String role name → AuthorizationRole enum
@@ -293,7 +293,7 @@ class APIApp:
 
         11 endpoints under /api/v1/niti/ namespace.
         """
-        from runtime.api import niti as _niti
+        from src.protocols.runtime.api import niti as _niti
 
         self.add_route("POST", "/api/v1/niti/sessions", _niti.handle_create_session)
         self.add_route("GET", "/api/v1/niti/sessions/{session_id}", _niti.handle_get_session)
@@ -424,8 +424,8 @@ class APIApp:
         decision permits. On deny, converts ``ActionDenied`` to
         ``EnforcementDeniedError`` (403) — the handler never ran.
         """
-        from runtime.pilot.contract import _ALLOWED_KEYS, _REQUIRED
-        from runtime.pilot.inline_gate import ActionDenied, enforce
+        from src.protocols.runtime.pilot.contract import _ALLOWED_KEYS, _REQUIRED
+        from src.protocols.runtime.pilot.inline_gate import ActionDenied, enforce
 
         body = body or {}
         # Governed-route gating: applies only when the body carries a governance row.
@@ -535,11 +535,11 @@ class APIApp:
             self._check_rbac(ctx, operation)
 
             # Call handler based on method
-            from runtime.api.submissions import handle_submit as api_submit
-            from runtime.api.status import handle_status as api_status
-            from runtime.api.violations import handle_violations as api_violations
-            from runtime.api.artifacts import handle_export as api_export
-            from runtime.api.audit import handle_audit_log as api_audit
+            from src.protocols.runtime.api.submissions import handle_submit as api_submit
+            from src.protocols.runtime.api.status import handle_status as api_status
+            from src.protocols.runtime.api.violations import handle_violations as api_violations
+            from src.protocols.runtime.api.artifacts import handle_export as api_export
+            from src.protocols.runtime.api.audit import handle_audit_log as api_audit
 
             def _dispatch() -> Any:
                 if handler == api_submit:
@@ -619,11 +619,11 @@ class APIApp:
 # Module-level route handlers (for use with APIApp.add_route)
 # ---------------------------------------------------------------------------
 
-from runtime.api.submissions import handle_submit
-from runtime.api.status import handle_status
-from runtime.api.violations import handle_violations
-from runtime.api.artifacts import handle_export
-from runtime.api.audit import handle_audit_log
+from src.protocols.runtime.api.submissions import handle_submit
+from src.protocols.runtime.api.status import handle_status
+from src.protocols.runtime.api.violations import handle_violations
+from src.protocols.runtime.api.artifacts import handle_export
+from src.protocols.runtime.api.audit import handle_audit_log
 
 
 __all__ = [

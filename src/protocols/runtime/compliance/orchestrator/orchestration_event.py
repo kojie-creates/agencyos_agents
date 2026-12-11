@@ -42,13 +42,13 @@ def register_orchestration_event_type() -> None:
         return
 
     # 1. Causal-trace EVENT_TYPES registration.
-    from runtime.diagnostics import causal_trace as _ct
+    from src.protocols.runtime.diagnostics import causal_trace as _ct
 
     if ORCHESTRATION_EVENT_TYPE not in _ct.EVENT_TYPES:
         _ct.EVENT_TYPES = frozenset(set(_ct.EVENT_TYPES) | {ORCHESTRATION_EVENT_TYPE})
 
     # 2. UCL-050 registration (Decision G).
-    from runtime.compliance.invariant import ucl_criticality_registry as _ucr
+    from src.protocols.runtime.compliance.invariant import ucl_criticality_registry as _ucr
 
     if UCL_050_CONTROL_ID not in _ucr._REGISTRY_INDEX:
         entry = _ucr.UCLCriticalityEntry(

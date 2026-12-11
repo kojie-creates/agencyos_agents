@@ -10,7 +10,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
-from runtime.compliance.cbom_generator import CBOMGenerator
+from src.protocols.runtime.compliance.cbom_generator import CBOMGenerator
 
 
 class TestCBOMGeneratorGenerate:
@@ -260,7 +260,7 @@ class TestCBOMEndpointAuth:
     def test_cbom_endpoint_accepts_authenticated(self):
         """Invariant 7: endpoint returns 200 with valid CycloneDX JSON when session is valid."""
         from unittest.mock import MagicMock, patch
-        from runtime.compliance.cbom_generator import CBOMGenerator
+        from src.protocols.runtime.compliance.cbom_generator import CBOMGenerator
 
         handler = self._make_handler()
 

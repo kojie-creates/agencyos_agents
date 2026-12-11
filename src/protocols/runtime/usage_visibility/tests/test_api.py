@@ -6,20 +6,20 @@ import pytest
 from unittest.mock import patch, MagicMock
 from datetime import datetime, timezone
 
-from runtime.usage_visibility.api import (
+from src.protocols.runtime.usage_visibility.api import (
     router,
     _build_success_response,
     _build_error_response,
     _get_error_http_status,
 )
-from runtime.usage_visibility.auth import AuthenticatedPrincipal
-from runtime.usage_visibility.schemas import (
+from src.protocols.runtime.usage_visibility.auth import AuthenticatedPrincipal
+from src.protocols.runtime.usage_visibility.schemas import (
     UsageResponseMeta,
     SuccessResponse,
     ErrorResponse,
     SCHEMA_VERSION,
 )
-from runtime.usage_visibility.exceptions import (
+from src.protocols.runtime.usage_visibility.exceptions import (
     UnauthorizedError,
     ForbiddenError,
     InvalidPeriodError,

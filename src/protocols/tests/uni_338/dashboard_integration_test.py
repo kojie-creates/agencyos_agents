@@ -18,7 +18,7 @@ from unittest.mock import patch
 
 import pytest
 
-from runtime.prism.schema import (
+from src.protocols.runtime.prism.schema import (
     PRISMDecisionPackage,
     DomainEvaluationRecord,
     EvidenceGap,
@@ -29,16 +29,16 @@ from runtime.prism.schema import (
     RemediationPriority,
     RegulatoryContext,
 )
-from runtime.prism.ui.report_card import (
+from src.protocols.runtime.prism.ui.report_card import (
     PRISMReportCard,
     FrameworkStatusEntry,
     render_report_card,
     _FRAMEWORK_DOMAIN_MAP,
 )
-from runtime.evf.diagnostic_report import EVFDiagnosticSummary, DomainDiagnostic
-from runtime.evf.composite_indicators import CompositeIndicators
-from runtime.prism.ui.gap_list import GapListItem, render_gap_list
-from runtime.prism.ui.action_list import ActionListItem, render_action_list
+from src.protocols.runtime.evf.diagnostic_report import EVFDiagnosticSummary, DomainDiagnostic
+from src.protocols.runtime.evf.composite_indicators import CompositeIndicators
+from src.protocols.runtime.prism.ui.gap_list import GapListItem, render_gap_list
+from src.protocols.runtime.prism.ui.action_list import ActionListItem, render_action_list
 
 
 # ── Mock builders ──────────────────────────────────────────────────────────────

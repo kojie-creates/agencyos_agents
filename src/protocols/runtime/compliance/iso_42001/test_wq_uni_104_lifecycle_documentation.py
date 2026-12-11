@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.iso_42001.lifecycle_documentation import (
+from src.protocols.runtime.compliance.iso_42001.lifecycle_documentation import (
     ALL_PHASES,
     LIFECYCLE_UCL_REGISTRY,
     EmptyUCLControlsError,

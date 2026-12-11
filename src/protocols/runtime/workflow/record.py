@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Literal, Protocol
 
-from runtime.audit.schema import WorkflowStep
+from src.protocols.runtime.audit.schema import WorkflowStep
 
 
 # ---------------------------------------------------------------------------

@@ -37,8 +37,8 @@ from unittest.mock import patch, MagicMock
 import pytest
 import yaml
 
-from runtime.state import immutable_event_log as _iel_module
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.state import immutable_event_log as _iel_module
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------
@@ -55,7 +55,7 @@ from runtime.state.immutable_event_log import EventType, ImmutableEventLog
 # This is a load-time symbol fix; no runtime log behaviour is mocked or
 # altered. The log exercises its genuine breach-handler codepath end-to-end.
 if not hasattr(_iel_module, "get_breach_handler"):
-    from runtime.state.integrity_breach_handler import get_breach_handler as _real_gbh
+    from src.protocols.runtime.state.integrity_breach_handler import get_breach_handler as _real_gbh
 
     _iel_module.get_breach_handler = _real_gbh
 
@@ -215,7 +215,7 @@ class TestDpoRecordConstruction:
     """Contract §5 required_tests.dpo_record_construction."""
 
     def test_construction_with_complete_required_field_set_succeeds(self):
-        from runtime.compliance.lgpd.dpo_contact import DpoRecord
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import DpoRecord
 
         record = DpoRecord(
             dpo_id="dpo-test-001",
@@ -234,7 +234,7 @@ class TestDpoRecordConstruction:
         assert record.trace_id == ""  # defaults to empty
 
     def test_construction_is_frozen(self):
-        from runtime.compliance.lgpd.dpo_contact import DpoRecord
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import DpoRecord
 
         record = DpoRecord(
             dpo_id="dpo-test-001",
@@ -250,7 +250,7 @@ class TestDpoRecordConstruction:
             record.full_name = "Changed Name"  # type: ignore[misc]
 
     def test_construction_rejects_null_on_required_fields(self):
-        from runtime.compliance.lgpd.dpo_contact import DpoRecord, DpoRecordConstructionError
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import DpoRecord, DpoRecordConstructionError
 
         required_fields = {
             "dpo_id": None,
@@ -279,7 +279,7 @@ class TestDpoRecordConstruction:
             assert field_name in exc_info.value.field_name or field_name in str(exc_info.value)
 
     def test_construction_rejects_empty_string_on_required_fields(self):
-        from runtime.compliance.lgpd.dpo_contact import DpoRecord, DpoRecordConstructionError
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import DpoRecord, DpoRecordConstructionError
 
         required_fields = [
             "dpo_id",
@@ -307,7 +307,7 @@ class TestDpoRecordConstruction:
                 DpoRecord(**kwargs)
 
     def test_contact_email_syntactic_validation_rejects_invalid_formats(self):
-        from runtime.compliance.lgpd.dpo_contact import DpoRecord, DpoRecordConstructionError
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import DpoRecord, DpoRecordConstructionError
 
         invalid_emails = [
             "not-an-email",
@@ -333,7 +333,7 @@ class TestDpoRecordConstruction:
             assert "contact_email" in exc_info.value.field_name
 
     def test_construction_with_optional_fields_none_succeeds(self):
-        from runtime.compliance.lgpd.dpo_contact import DpoRecord
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import DpoRecord
 
         record = DpoRecord(
             dpo_id="dpo-test-001",
@@ -355,7 +355,7 @@ class TestDpoRecordConstruction:
         assert record.asserted_publication_date is None
 
     def test_to_dict_succeeds(self):
-        from runtime.compliance.lgpd.dpo_contact import DpoRecord
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import DpoRecord
 
         record = DpoRecord(
             dpo_id="dpo-test-001",
@@ -382,7 +382,7 @@ class TestDpoRegistryLoader:
     """Contract §5 required_tests.dpo_registry_loader."""
 
     def test_valid_yaml_loads_successfully(self, tmp_path, valid_dpo_record):
-        from runtime.compliance.lgpd.dpo_contact import _load_dpo_record
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import _load_dpo_record
 
         path = _write_dpo_record(tmp_path, valid_dpo_record)
         record = _load_dpo_record(path)
@@ -392,14 +392,14 @@ class TestDpoRegistryLoader:
         assert record.contact_email == valid_dpo_record["contact_email"]
 
     def test_missing_yaml_file_returns_none(self, tmp_path):
-        from runtime.compliance.lgpd.dpo_contact import _load_dpo_record
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import _load_dpo_record
 
         missing = tmp_path / "does-not-exist.yaml"
         result = _load_dpo_record(missing)
         assert result is None
 
     def test_malformed_yaml_raises_error(self, tmp_path):
-        from runtime.compliance.lgpd.dpo_contact import _load_dpo_record, DpoRecordConstructionError
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import _load_dpo_record, DpoRecordConstructionError
 
         target = tmp_path / "malformed.yaml"
         target.write_text(":\n- badly:indented:entry\n", encoding="utf-8")
@@ -407,7 +407,7 @@ class TestDpoRegistryLoader:
             _load_dpo_record(target)
 
     def test_empty_yaml_raises_error(self, tmp_path):
-        from runtime.compliance.lgpd.dpo_contact import _load_dpo_record, DpoRecordConstructionError
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import _load_dpo_record, DpoRecordConstructionError
 
         target = tmp_path / "empty.yaml"
         target.write_text("", encoding="utf-8")
@@ -424,25 +424,25 @@ class TestEventClassDerivation:
     """Contract §5 required_tests.event_class_derivation."""
 
     def test_derive_dpo_event_class_art18(self):
-        from runtime.compliance.lgpd.dpo_contact import _derive_dpo_event_class
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import _derive_dpo_event_class
 
         result = _derive_dpo_event_class("ART18", "critical")
         assert result == "lgpd-art18:critical:dpo"
 
     def test_derive_dpo_event_class_breach(self):
-        from runtime.compliance.lgpd.dpo_contact import _derive_dpo_event_class
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import _derive_dpo_event_class
 
         result = _derive_dpo_event_class("BREACH", "high")
         assert result == "lgpd-breach:high:dpo"
 
     def test_derive_dpo_event_class_anpd(self):
-        from runtime.compliance.lgpd.dpo_contact import _derive_dpo_event_class
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import _derive_dpo_event_class
 
         result = _derive_dpo_event_class("ANPD", "critical")
         assert result == "lgpd-anpd:critical:dpo"
 
     def test_derive_dpo_event_class_format_lowercase_colon_separated(self):
-        from runtime.compliance.lgpd.dpo_contact import _derive_dpo_event_class
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import _derive_dpo_event_class
 
         result = _derive_dpo_event_class("RIPD", "medium")
         assert result == "lgpd-ripd:medium:dpo"
@@ -451,19 +451,19 @@ class TestEventClassDerivation:
         assert result.count(":") == 2
 
     def test_derive_dpo_event_class_rejects_empty_source(self):
-        from runtime.compliance.lgpd.dpo_contact import _derive_dpo_event_class
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import _derive_dpo_event_class
 
         with pytest.raises(ValueError):
             _derive_dpo_event_class("", "critical")
 
     def test_derive_dpo_event_class_rejects_empty_severity(self):
-        from runtime.compliance.lgpd.dpo_contact import _derive_dpo_event_class
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import _derive_dpo_event_class
 
         with pytest.raises(ValueError):
             _derive_dpo_event_class("ART18", "")
 
     def test_derive_dpo_event_class_rejects_invalid_severity(self):
-        from runtime.compliance.lgpd.dpo_contact import _derive_dpo_event_class
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import _derive_dpo_event_class
 
         with pytest.raises(ValueError):
             _derive_dpo_event_class("ART18", "catastrophic")
@@ -478,7 +478,7 @@ class TestValidateEmailFormat:
     """Contract §5 required_tests._validate_email_format — syntactic validation."""
 
     def test_valid_emails(self):
-        from runtime.compliance.lgpd.dpo_contact import _validate_email_format
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import _validate_email_format
 
         valid_emails = [
             "test@example.com",
@@ -490,7 +490,7 @@ class TestValidateEmailFormat:
             assert _validate_email_format(email) is True, f"should be valid: {email}"
 
     def test_invalid_emails(self):
-        from runtime.compliance.lgpd.dpo_contact import _validate_email_format
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import _validate_email_format
 
         invalid_emails = [
             "not-an-email",
@@ -504,7 +504,7 @@ class TestValidateEmailFormat:
             assert _validate_email_format(email) is False, f"should be invalid: {email}"
 
     def test_rejects_none(self):
-        from runtime.compliance.lgpd.dpo_contact import _validate_email_format
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import _validate_email_format
 
         assert _validate_email_format(None) is False
 
@@ -561,7 +561,7 @@ class TestDpoEscalationHappyPath:
             now_fn=_make_pinned_now(),
             event_id_fn=_make_counter(),
         )
-        from runtime.compliance.invariant.role_to_human_escalation import EscalationTriggerEvent
+        from src.protocols.runtime.compliance.invariant.role_to_human_escalation import EscalationTriggerEvent
         assert isinstance(evt, EscalationTriggerEvent)
         assert evt.resolved_operator_role == "Encarregado"
         assert evt.event_class == "lgpd-art18:critical:dpo"
@@ -709,7 +709,7 @@ class TestDpoUnreachable:
     def test_unregistered_dpo_event_class_raises_dpo_unreachable_error(
         self, dpo_mod_no_binding, event_log, causal_context_fixture
     ):
-        from runtime.compliance.lgpd.dpo_contact import DpoUnreachableError
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import DpoUnreachableError
 
         with pytest.raises(DpoUnreachableError) as exc_info:
             dpo_mod_no_binding.emit_dpo_escalation_trigger(
@@ -735,7 +735,7 @@ class TestDpoUnreachable:
     def test_both_events_logged_when_dpo_unreachable(
         self, dpo_mod_no_binding, event_log, causal_context_fixture
     ):
-        from runtime.compliance.lgpd.dpo_contact import DpoUnreachableError
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import DpoUnreachableError
 
         with pytest.raises(DpoUnreachableError):
             dpo_mod_no_binding.emit_dpo_escalation_trigger(
@@ -771,7 +771,7 @@ class TestDpoUnreachable:
     def test_violation_ref_linkage_shared(
         self, dpo_mod_no_binding, event_log, causal_context_fixture
     ):
-        from runtime.compliance.lgpd.dpo_contact import DpoUnreachableError
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import DpoUnreachableError
 
         violation_ref = "violation-214-001"
         with pytest.raises(DpoUnreachableError):
@@ -835,7 +835,7 @@ class TestDpoNotRegistered:
     def test_no_dpo_record_raises_error_on_emission(
         self, dpo_mod_no_record, event_log, causal_context_fixture
     ):
-        from runtime.compliance.lgpd.dpo_contact import DpoRecordConstructionError
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import DpoRecordConstructionError
 
         with pytest.raises(DpoRecordConstructionError):
             dpo_mod_no_record.emit_dpo_escalation_trigger(
@@ -876,7 +876,7 @@ class TestPublicUrlVerification:
         return dpo_mod
 
     def test_verify_reachable_url_returns_success(self, dpo_mod, event_log):
-        from runtime.compliance.lgpd.dpo_contact import verify_dpo_public_contact
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import verify_dpo_public_contact
 
         # Mock HTTP response
         mock_response = MagicMock()
@@ -897,7 +897,7 @@ class TestPublicUrlVerification:
         assert result.http_status == 200
 
     def test_verify_unreachable_url_returns_failed(self, dpo_mod, event_log):
-        from runtime.compliance.lgpd.dpo_contact import verify_dpo_public_contact
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import verify_dpo_public_contact
         import urllib.error
 
         with patch("urllib.request.urlopen", side_effect=urllib.error.HTTPError("", 404, "Not Found", {}, None)):
@@ -913,7 +913,7 @@ class TestPublicUrlVerification:
         assert result.failure_reason == "http_error"
 
     def test_verify_timeout_returns_timeout_failure(self, dpo_mod, event_log):
-        from runtime.compliance.lgpd.dpo_contact import verify_dpo_public_contact
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import verify_dpo_public_contact
 
         with patch("urllib.request.urlopen", side_effect=TimeoutError()):
             result = verify_dpo_public_contact(
@@ -930,7 +930,7 @@ class TestPublicUrlVerification:
     def test_immutable_event_log_receives_verified_event(
         self, dpo_mod, event_log
     ):
-        from runtime.compliance.lgpd.dpo_contact import verify_dpo_public_contact
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import verify_dpo_public_contact
 
         mock_response = MagicMock()
         mock_response.status = 200
@@ -955,7 +955,7 @@ class TestPublicUrlVerification:
     def test_immutable_event_log_receives_failed_event(
         self, dpo_mod, event_log
     ):
-        from runtime.compliance.lgpd.dpo_contact import verify_dpo_public_contact
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import verify_dpo_public_contact
         import urllib.error
 
         with patch("urllib.request.urlopen", side_effect=urllib.error.HTTPError("", 404, "Not Found", {}, None)):
@@ -974,7 +974,7 @@ class TestPublicUrlVerification:
         assert len(failed) == 1
 
     def test_verify_no_url_returns_failed(self, tmp_path, event_log):
-        from runtime.compliance.lgpd.dpo_contact import verify_dpo_public_contact, DpoRecord
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import verify_dpo_public_contact, DpoRecord
 
         # Create DPO record without asserted_public_url
         record = DpoRecord(
@@ -1015,7 +1015,7 @@ class TestRoleLayerIntegration:
         Since Encarregado IS in role_descriptions.md (_KNOWN_ROLES includes it),
         this is a positive test.
         """
-        from runtime.admissibility.role_resolver import validate_role
+        from src.protocols.runtime.admissibility.role_resolver import validate_role
 
         assert validate_role("Encarregado") is True
         assert validate_role("encarregado") is True
@@ -1181,7 +1181,7 @@ class TestErrorTypes:
     """Contract §5 typed_failures."""
 
     def test_dpo_record_construction_error_attributes(self):
-        from runtime.compliance.lgpd.dpo_contact import DpoRecordConstructionError
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import DpoRecordConstructionError
 
         exc = DpoRecordConstructionError(field_name="contact_email", detail="invalid format")
         assert exc.field_name == "contact_email"
@@ -1190,7 +1190,7 @@ class TestErrorTypes:
         assert "invalid format" in str(exc)
 
     def test_dpo_unreachable_error_attributes(self):
-        from runtime.compliance.lgpd.dpo_contact import DpoUnreachableError
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import DpoUnreachableError
 
         exc = DpoUnreachableError(
             event_class="lgpd-art18:critical:dpo",
@@ -1207,7 +1207,7 @@ class TestErrorTypes:
         assert "DPO binding missing" in str(exc)
 
     def test_role_not_declared_error_attributes(self):
-        from runtime.compliance.lgpd.dpo_contact import RoleNotDeclaredError
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import RoleNotDeclaredError
 
         exc = RoleNotDeclaredError(role_name="Encarregado", canonical_path="/path/to/role_descriptions.md")
         assert exc.role_name == "Encarregado"

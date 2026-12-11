@@ -13,17 +13,17 @@ from pathlib import Path
 from typing import Any, Dict, List
 from unittest.mock import Mock, call
 
-from runtime.admissibility.external_action_schema import (
+from src.protocols.runtime.admissibility.external_action_schema import (
     ExternalActionType,
     ExternalActionRecord,
     ExternalActionInventorySummary,
 )
-from runtime.admissibility.external_action_inventory import (
+from src.protocols.runtime.admissibility.external_action_inventory import (
     ExternalActionInventoryStore,
     record_external_action,
     get_inventory_store,
 )
-from runtime.admissibility.external_action_logger import (
+from src.protocols.runtime.admissibility.external_action_logger import (
     ExternalActionLogger,
     create_logger,
 )
@@ -43,7 +43,7 @@ class TestExternalActionType:
         assert ExternalActionType.EXECUTE == "execute"
 
     def test_all_types_in_frozenset(self):
-        from runtime.admissibility.external_action_schema import EXTERNAL_ACTION_TYPES
+        from src.protocols.runtime.admissibility.external_action_schema import EXTERNAL_ACTION_TYPES
         assert ExternalActionType.CREATE in EXTERNAL_ACTION_TYPES
         assert ExternalActionType.EXECUTE in EXTERNAL_ACTION_TYPES
 

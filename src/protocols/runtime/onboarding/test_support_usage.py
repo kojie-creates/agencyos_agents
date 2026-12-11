@@ -20,14 +20,14 @@ from __future__ import annotations
 import dataclasses
 import pytest
 
-from runtime.onboarding.support_usage import (
+from src.protocols.runtime.onboarding.support_usage import (
     SupportUsageRecord,
     UsageThresholdResult,
     SupportUsageStore,
     SupportUsageTracker,
     DEFAULT_THRESHOLDS,
 )
-from runtime.onboarding.tier_access import AccessTier
+from src.protocols.runtime.onboarding.tier_access import AccessTier
 
 
 # ---------------------------------------------------------------------------

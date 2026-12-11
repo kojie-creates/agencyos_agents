@@ -11,11 +11,11 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.evf.compliance_artifact.generator import (
+from src.protocols.runtime.evf.compliance_artifact.generator import (
     all_epistemic_export_labels,
     render_epistemic_label_for_export,
 )
-from runtime.governance.uncertainty.states import EpistemicState
+from src.protocols.runtime.governance.uncertainty.states import EpistemicState
 
 EXPECTED_LABELS = {
     "verified": "Verified",

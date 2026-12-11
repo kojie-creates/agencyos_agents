@@ -14,11 +14,11 @@ from typing import Any
 
 import pytest
 
-from runtime.substrate.schema import GateVerdict, WitnessObservation
-from runtime.witness import daemon as D
-from runtime.witness import jester as J
-from runtime.witness import protocol as P
-from runtime.witness.observer import WitnessObserver
+from src.protocols.runtime.substrate.schema import GateVerdict, WitnessObservation
+from src.protocols.runtime.witness import daemon as D
+from src.protocols.runtime.witness import jester as J
+from src.protocols.runtime.witness import protocol as P
+from src.protocols.runtime.witness.observer import WitnessObserver
 
 
 # --------------------------------------------------------------------------- #
@@ -761,7 +761,7 @@ def test_oversized_response_returns_frame_too_large_error(tmp_path):
 
 
 def _pass_check() -> Any:
-    from runtime.witness.checks.registry import CheckRegistry
+    from src.protocols.runtime.witness.checks.registry import CheckRegistry
     class _PassCheck:
         name = "test:pass"
         category = "test_cat"
@@ -1017,7 +1017,7 @@ def test_daemon_jester_history_query_with_limit_respected(tmp_path):
 
 def test_daemon_jester_history_query_via_client(tmp_path):
     """WitnessClient.query_history round-trip returns ordered records."""
-    from runtime.substrate.witness_client import WitnessClient, WitnessClientConfig
+    from src.protocols.runtime.substrate.witness_client import WitnessClient, WitnessClientConfig
 
     policy = J.JesterPolicy(
         cohorts=(
@@ -1076,7 +1076,7 @@ def test_daemon_jester_history_query_via_client(tmp_path):
 
 def test_daemon_jester_history_query_via_client_empty_on_closed_port(tmp_path):
     """WitnessClient.query_history returns (None, False) when daemon unreachable."""
-    from runtime.substrate.witness_client import WitnessClient, WitnessClientConfig
+    from src.protocols.runtime.substrate.witness_client import WitnessClient, WitnessClientConfig
 
     # No daemon running on this port.
     client = WitnessClient(

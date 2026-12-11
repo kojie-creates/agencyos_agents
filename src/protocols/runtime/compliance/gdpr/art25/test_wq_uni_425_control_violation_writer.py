@@ -13,8 +13,8 @@ import pytest
 from unittest.mock import MagicMock
 from datetime import datetime, timezone
 
-from runtime.compliance.gdpr.art25.engine import Art25DesignEngine
-from runtime.compliance.gdpr.art25.schema import (
+from src.protocols.runtime.compliance.gdpr.art25.engine import Art25DesignEngine
+from src.protocols.runtime.compliance.gdpr.art25.schema import (
     CheckpointOutcome,
     CheckpointSubmission,
     PrivacyByDesignCheckpoints,
@@ -55,7 +55,7 @@ class TestArt25ControlViolationWriter:
 
         # Cp1 validator is Cp1Validator - make it return "failed"
         # We mock the validator to return a failed result
-        from runtime.compliance.gdpr.art25.checkpoints import CheckpointValidationResult
+        from src.protocols.runtime.compliance.gdpr.art25.checkpoints import CheckpointValidationResult
 
         failed_result = CheckpointValidationResult(
             processing_activity_id="pa-001",
@@ -97,7 +97,7 @@ class TestArt25ControlViolationWriter:
         mock_writer = MagicMock()
         engine = Art25DesignEngine(persist=False, control_writer=mock_writer)
 
-        from runtime.compliance.gdpr.art25.checkpoints import CheckpointValidationResult
+        from src.protocols.runtime.compliance.gdpr.art25.checkpoints import CheckpointValidationResult
 
         passed_result = CheckpointValidationResult(
             processing_activity_id="pa-001",
@@ -132,7 +132,7 @@ class TestArt25ControlViolationWriter:
         """writer=None -> no crash."""
         engine = Art25DesignEngine(persist=False, control_writer=None)
 
-        from runtime.compliance.gdpr.art25.checkpoints import CheckpointValidationResult
+        from src.protocols.runtime.compliance.gdpr.art25.checkpoints import CheckpointValidationResult
 
         failed_result = CheckpointValidationResult(
             processing_activity_id="pa-001",

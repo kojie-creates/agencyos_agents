@@ -1,7 +1,7 @@
 """WQ-PILOT-05 — scale-test harness tests (Methodology §9)."""
 import itertools
 
-from runtime.pilot.scale import (
+from src.protocols.runtime.pilot.scale import (
     SCALE_TIERS,
     TierMetrics,
     run_all_tiers,

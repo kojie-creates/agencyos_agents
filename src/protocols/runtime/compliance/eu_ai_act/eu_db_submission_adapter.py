@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from runtime.compliance.eu_ai_act.art6_4_self_assessment import (
+    from src.protocols.runtime.compliance.eu_ai_act.art6_4_self_assessment import (
         Art49RegistrationPayload,
     )
 

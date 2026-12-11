@@ -15,7 +15,7 @@ import pytest
 from unittest.mock import Mock
 from datetime import datetime, timezone
 
-from runtime.governance.identity_schema import (
+from src.protocols.runtime.governance.identity_schema import (
     IdentityType,
     TrustLevel,
     VerificationState,
@@ -28,11 +28,11 @@ from runtime.governance.identity_schema import (
     VERIFICATION_STATES,
     BINDING_TYPES,
 )
-from runtime.governance.identity_store import (
+from src.protocols.runtime.governance.identity_store import (
     IdentityStore,
     get_identity_store,
 )
-from runtime.governance.identity_engine import (
+from src.protocols.runtime.governance.identity_engine import (
     IdentityBindingEngine,
     get_identity_binding_engine,
     _TRUST_ENFORCEMENT_MATRIX,

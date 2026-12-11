@@ -21,11 +21,11 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import Dict
 
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     CriticalityTier,
     _REGISTRY_INDEX,
 )
-from runtime.compliance.invariant.shadow_control_registry import (
+from src.protocols.runtime.compliance.invariant.shadow_control_registry import (
     EnforcementMode,
     get_shadow_registry,
 )

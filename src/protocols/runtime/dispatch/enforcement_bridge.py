@@ -20,21 +20,21 @@ from datetime import datetime, timezone
 from typing import Any, Callable, Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from runtime.compliance.regulation_version_binding import (
+    from src.protocols.runtime.compliance.regulation_version_binding import (
         RegulationVersionBindingStore,
     )
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementDecision,
     EnforcementState,
     ResolutionType,
     UnknownControlError,
 )
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionContext,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog, EventType
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventType
 
 
 logger = logging.getLogger(__name__)
@@ -91,7 +91,7 @@ def _get_aku_oku_persistence_singleton() -> Optional[Any]:
             return None
         # Lazy import — keeps the dispatch module free of supabase-py / requests
         # at import time when Aku/Oku persistence is not configured.
-        from runtime.compliance.aku_oku.supabase_persistence import (
+        from src.protocols.runtime.compliance.aku_oku.supabase_persistence import (
             AkuOkuSupabasePersistence,
         )
         _AKU_OKU_PERSISTENCE_SINGLETON = AkuOkuSupabasePersistence(
@@ -150,7 +150,7 @@ def evaluate_aku_oku_pregate_for_ida(
         AkuOkuBridgeResult.
     """
     # Step 0: Scope predicate — Indigenous-only activation
-    from runtime.dispatch.aku_oku_scope_predicate import (
+    from src.protocols.runtime.dispatch.aku_oku_scope_predicate import (
         default_indigenous_scope_predicate,
         ScopePredicateError,
     )
@@ -158,7 +158,7 @@ def evaluate_aku_oku_pregate_for_ida(
     try:
         if not default_indigenous_scope_predicate(tenant_id):
             # Non-Indigenous tenant: bypass Aku/Oku entirely
-            from runtime.compliance.aku_oku.ucl013_bridge import (
+            from src.protocols.runtime.compliance.aku_oku.ucl013_bridge import (
                 AkuOkuBridgeResult,
             )
             return AkuOkuBridgeResult()
@@ -167,11 +167,11 @@ def evaluate_aku_oku_pregate_for_ida(
             "Aku/Oku scope predicate failed for tenant %s: %s",
             tenant_id, exc,
         )
-        from runtime.compliance.aku_oku.ucl013_bridge import (
+        from src.protocols.runtime.compliance.aku_oku.ucl013_bridge import (
             AkuOkuBridgeResult,
             BlockedElement,
         )
-        from runtime.compliance.aku_oku.schema import (
+        from src.protocols.runtime.compliance.aku_oku.schema import (
             AkuOkuCategory,
             AkuOkuClassificationResult,
             AuthorityValidationResult,
@@ -209,10 +209,10 @@ def evaluate_aku_oku_pregate_for_ida(
         )
 
     # Lazy imports — the pre-gate path is only paid for when called.
-    from runtime.compliance.aku_oku.ucl013_bridge import AkuOkuBridge
-    from runtime.compliance.aku_oku.classifier import AkuOkuClassifierEngine
-    from runtime.compliance.aku_oku.authority_gate import AkuOkuAuthorityGate
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.aku_oku.ucl013_bridge import AkuOkuBridge
+    from src.protocols.runtime.compliance.aku_oku.classifier import AkuOkuClassifierEngine
+    from src.protocols.runtime.compliance.aku_oku.authority_gate import AkuOkuAuthorityGate
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
     )
 
@@ -298,7 +298,7 @@ class DispatchEnforcementBridge:
         # produced by the framework-aware entrypoint (evaluate_for_framework).
         # Optional+default so generic callers never need to supply it.
         if binding_store is None:
-            from runtime.compliance.regulation_version_binding import (
+            from src.protocols.runtime.compliance.regulation_version_binding import (
                 RegulationVersionBindingStore,
             )
             binding_store = RegulationVersionBindingStore()
@@ -308,7 +308,7 @@ class DispatchEnforcementBridge:
         # WQ-ARCH-03 — PRISM per-decision explain. The generator persists
         # explanations keyed by trace/decision so the "why" is retrievable from
         # this decision/receipt surface, not generated then dropped.
-        from runtime.prism.explanation_generator import ExplanationGenerator
+        from src.protocols.runtime.prism.explanation_generator import ExplanationGenerator
         self._explanation_generator = ExplanationGenerator()
 
     def set_event_log(self, event_log: ImmutableEventLog) -> None:
@@ -473,7 +473,7 @@ class DispatchEnforcementBridge:
             The decision from the existing path, with ``regulation_binding``
             stamped when a current binding exists for ``framework_id``.
         """
-        from runtime.compliance.regulation_binding_stamp import (
+        from src.protocols.runtime.compliance.regulation_binding_stamp import (
             stamp_regulation_binding,
         )
 
@@ -507,7 +507,7 @@ class DispatchEnforcementBridge:
         The trace_id defaults to the decision-scoped dispatch trace so the
         explanation is always retrievable even when the caller omits one.
         """
-        from runtime.prism.enforcement_explainer import (
+        from src.protocols.runtime.prism.enforcement_explainer import (
             explain_enforcement_decision,
         )
 

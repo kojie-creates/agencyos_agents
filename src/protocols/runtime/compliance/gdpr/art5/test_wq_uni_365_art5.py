@@ -11,14 +11,14 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.gdpr.art5.schema import (
+from src.protocols.runtime.compliance.gdpr.art5.schema import (
     PrincipleResult,
     PrincipleStatus,
     RiskSignal,
     Art5Attestation,
     Art5PrinciplesSchema,
 )
-from runtime.compliance.gdpr.art5.validators import (
+from src.protocols.runtime.compliance.gdpr.art5.validators import (
     LawfulnessValidator,
     PurposeLimitationValidator,
     DataMinimisationValidator,
@@ -27,8 +27,8 @@ from runtime.compliance.gdpr.art5.validators import (
     IntegrityValidator,
     AccountabilityValidator,
 )
-from runtime.compliance.gdpr.art5.aggregator import Art5PrinciplesAggregator
-from runtime.compliance.gdpr.art5.conditions import Art5LegitimacyBasisCondition
+from src.protocols.runtime.compliance.gdpr.art5.aggregator import Art5PrinciplesAggregator
+from src.protocols.runtime.compliance.gdpr.art5.conditions import Art5LegitimacyBasisCondition
 
 
 # ---------------------------------------------------------------------------
@@ -662,8 +662,8 @@ class TestArt5DomainCompletionEngine:
 
     def test_assess_all_art5_all_passed(self):
         """When all principles PASS, all domains are complete."""
-        from runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
-        from runtime.evf.schema import EVFDomain
+        from src.protocols.runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
+        from src.protocols.runtime.evf.schema import EVFDomain
 
         engine = Art5DomainCompletionEngine()
         results = self._make_all_passed_results()
@@ -676,8 +676,8 @@ class TestArt5DomainCompletionEngine:
 
     def test_assess_all_art5_one_failed(self):
         """When one principle FAILS, its domain is not complete."""
-        from runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
-        from runtime.evf.schema import EVFDomain
+        from src.protocols.runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
+        from src.protocols.runtime.evf.schema import EVFDomain
 
         engine = Art5DomainCompletionEngine()
         results = self._make_all_passed_results()
@@ -695,8 +695,8 @@ class TestArt5DomainCompletionEngine:
 
     def test_assess_all_art5_inconclusive_treated_as_complete(self):
         """INCONCLUSIVE principle is treated as complete (does not fail composite)."""
-        from runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
-        from runtime.evf.schema import EVFDomain
+        from src.protocols.runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
+        from src.protocols.runtime.evf.schema import EVFDomain
 
         engine = Art5DomainCompletionEngine()
         results = self._make_all_passed_results()
@@ -710,8 +710,8 @@ class TestArt5DomainCompletionEngine:
 
     def test_assess_domain_for_art5_passed(self):
         """assess_domain_for_art5 returns complete=True when principle passed."""
-        from runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
-        from runtime.evf.schema import EVFDomain
+        from src.protocols.runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
+        from src.protocols.runtime.evf.schema import EVFDomain
 
         engine = Art5DomainCompletionEngine()
         results = self._make_all_passed_results()
@@ -722,8 +722,8 @@ class TestArt5DomainCompletionEngine:
 
     def test_assess_domain_for_art5_failed(self):
         """assess_domain_for_art5 returns complete=False when principle failed."""
-        from runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
-        from runtime.evf.schema import EVFDomain
+        from src.protocols.runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
+        from src.protocols.runtime.evf.schema import EVFDomain
 
         engine = Art5DomainCompletionEngine()
         results = self._make_all_passed_results()
@@ -736,8 +736,8 @@ class TestArt5DomainCompletionEngine:
 
     def test_assess_domain_for_art5_missing_result(self):
         """assess_domain_for_art5 returns incomplete when no principle result."""
-        from runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
-        from runtime.evf.schema import EVFDomain
+        from src.protocols.runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
+        from src.protocols.runtime.evf.schema import EVFDomain
 
         engine = Art5DomainCompletionEngine()
         results = {}  # no results at all
@@ -747,8 +747,8 @@ class TestArt5DomainCompletionEngine:
 
     def test_assess_domain_for_art5_unmapped_domain(self):
         """Unmapped domain returns trivially complete."""
-        from runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
-        from runtime.evf.schema import EVFDomain
+        from src.protocols.runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
+        from src.protocols.runtime.evf.schema import EVFDomain
 
         engine = Art5DomainCompletionEngine()
         results = self._make_all_passed_results()
@@ -758,8 +758,8 @@ class TestArt5DomainCompletionEngine:
 
     def test_assess_art5_principle_returns_correct_domain(self):
         """assess_art5_principle returns DomainCompletion for each of the 7 principles."""
-        from runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
-        from runtime.evf.schema import EVFDomain
+        from src.protocols.runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
+        from src.protocols.runtime.evf.schema import EVFDomain
 
         engine = Art5DomainCompletionEngine()
         results = self._make_all_passed_results()
@@ -774,7 +774,7 @@ class TestArt5DomainCompletionEngine:
 
     def test_assess_art5_principle_unknown_id_returns_none(self):
         """Unknown principle_id returns None (not an error)."""
-        from runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
+        from src.protocols.runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
 
         engine = Art5DomainCompletionEngine()
         results = self._make_all_passed_results()
@@ -782,8 +782,8 @@ class TestArt5DomainCompletionEngine:
 
     def test_principle_to_domains_mapping_complete(self):
         """PRINCIPLE_TO_DOMAINS maps all 7 Art 5 principles."""
-        from runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
-        from runtime.evf.schema import EVFDomain
+        from src.protocols.runtime.compliance.gdpr.art5.domain_completion import Art5DomainCompletionEngine
+        from src.protocols.runtime.evf.schema import EVFDomain
 
         engine = Art5DomainCompletionEngine()
         assert len(engine.PRINCIPLE_TO_DOMAINS) == 7
@@ -824,7 +824,7 @@ class TestArt5SubmissionValidator:
 
     def test_validate_submission_all_pass(self):
         """validate_submission returns ready_for_review=True when all principles pass."""
-        from runtime.compliance.gdpr.art5.submission_validator import (
+        from src.protocols.runtime.compliance.gdpr.art5.submission_validator import (
             Art5SubmissionValidator,
         )
 
@@ -848,7 +848,7 @@ class TestArt5SubmissionValidator:
 
     def test_validate_submission_lawfulness_fails(self):
         """validate_submission returns valid=False when lawfulness fails."""
-        from runtime.compliance.gdpr.art5.submission_validator import (
+        from src.protocols.runtime.compliance.gdpr.art5.submission_validator import (
             Art5SubmissionValidator,
         )
 
@@ -868,7 +868,7 @@ class TestArt5SubmissionValidator:
 
     def test_validate_submission_retention_exceeded(self):
         """validate_submission returns valid=False when retention exceeded."""
-        from runtime.compliance.gdpr.art5.submission_validator import (
+        from src.protocols.runtime.compliance.gdpr.art5.submission_validator import (
             Art5SubmissionValidator,
         )
 
@@ -886,7 +886,7 @@ class TestArt5SubmissionValidator:
         assert result.valid is False
         assert result.ready_for_review is False
         # Storage limitation domain should be incomplete
-        from runtime.evf.schema import EVFDomain
+        from src.protocols.runtime.evf.schema import EVFDomain
         storage_dc = next(
             dc for dc in result.domain_completions
             if dc.domain == EVFDomain.drift_and_continuous_validity
@@ -895,7 +895,7 @@ class TestArt5SubmissionValidator:
 
     def test_submit_and_validate_success(self):
         """submit_and_validate creates submission and validates in one call."""
-        from runtime.compliance.gdpr.art5.submission_validator import (
+        from src.protocols.runtime.compliance.gdpr.art5.submission_validator import (
             Art5SubmissionValidator,
         )
 
@@ -911,7 +911,7 @@ class TestArt5SubmissionValidator:
 
     def test_submit_and_validate_raises_on_blank_submitted_by(self):
         """submit_and_validate raises ValueError when submitted_by is blank."""
-        from runtime.compliance.gdpr.art5.submission_validator import (
+        from src.protocols.runtime.compliance.gdpr.art5.submission_validator import (
             Art5SubmissionValidator,
         )
 
@@ -925,7 +925,7 @@ class TestArt5SubmissionValidator:
 
     def test_submit_and_validate_raises_on_empty_submitted_by(self):
         """submit_and_validate raises ValueError when submitted_by is empty string."""
-        from runtime.compliance.gdpr.art5.submission_validator import (
+        from src.protocols.runtime.compliance.gdpr.art5.submission_validator import (
             Art5SubmissionValidator,
         )
 
@@ -939,7 +939,7 @@ class TestArt5SubmissionValidator:
 
     def test_validation_result_attributes(self):
         """Art5ValidationResult contains all expected fields."""
-        from runtime.compliance.gdpr.art5.submission_validator import (
+        from src.protocols.runtime.compliance.gdpr.art5.submission_validator import (
             Art5SubmissionValidator,
             Art5ValidationResult,
         )
@@ -962,7 +962,7 @@ class TestArt5SubmissionValidator:
 
     def test_schema_schema_id_used_in_submission(self):
         """schema.schema_id (instance property) is used when building EVFSubmission."""
-        from runtime.compliance.gdpr.art5.submission_validator import (
+        from src.protocols.runtime.compliance.gdpr.art5.submission_validator import (
             Art5SubmissionValidator,
         )
 
@@ -978,10 +978,10 @@ class TestArt5SubmissionValidator:
 
     def test_domain_completions_reflect_principle_outcomes(self):
         """Domain completions correctly reflect which principles passed/failed."""
-        from runtime.compliance.gdpr.art5.submission_validator import (
+        from src.protocols.runtime.compliance.gdpr.art5.submission_validator import (
             Art5SubmissionValidator,
         )
-        from runtime.evf.schema import EVFDomain
+        from src.protocols.runtime.evf.schema import EVFDomain
 
         validator = Art5SubmissionValidator(persist=False)
 
@@ -1013,7 +1013,7 @@ class TestArt5SubmissionValidator:
 # EVFSubmission import for tests
 # ---------------------------------------------------------------------------
 
-from runtime.evf.submission_validator import EVFSubmission
+from src.protocols.runtime.evf.submission_validator import EVFSubmission
 
 
 # ---------------------------------------------------------------------------
@@ -1021,8 +1021,8 @@ from runtime.evf.submission_validator import EVFSubmission
 # Properties, get_validators, persist (happy + window fallback + OSError).
 # ---------------------------------------------------------------------------
 
-from runtime.compliance.gdpr.art5.engine import Art5PrinciplesEngine  # noqa: E402
-from runtime.compliance.gdpr.art5.schema import Art5Attestation as _Att5  # noqa: E402
+from src.protocols.runtime.compliance.gdpr.art5.engine import Art5PrinciplesEngine  # noqa: E402
+from src.protocols.runtime.compliance.gdpr.art5.schema import Art5Attestation as _Att5  # noqa: E402
 
 
 def _att5(window_end: str):

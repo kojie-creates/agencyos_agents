@@ -22,7 +22,7 @@ if str(_PROJECT_ROOT) not in sys.path:
 
 from fastapi.testclient import TestClient
 
-from runtime.state.immutable_event_log import EventRecord, ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import EventRecord, ImmutableEventLog
 from tools.mcp.server.main import (
     _EVENT_LOG,
     _EVENT_LOG_PATH,

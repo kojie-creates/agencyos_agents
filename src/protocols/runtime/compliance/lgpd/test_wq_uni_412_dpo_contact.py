@@ -20,7 +20,7 @@ from typing import Optional
 import pytest
 import yaml
 
-from runtime.compliance.lgpd.dpo_contact import (
+from src.protocols.runtime.compliance.lgpd.dpo_contact import (
     DpoRecordConstructionError,
     _emit_violation,
     emit_dpo_escalation_trigger,
@@ -116,7 +116,7 @@ class TestDpoRecordMissing:
         # Point DPO record path to a non-existent location
         absent_path = tmp_path / "nonexistent" / "dpo_record.yaml"
 
-        from runtime.compliance.lgpd import dpo_contact as dpo_module
+        from src.protocols.runtime.compliance.lgpd import dpo_contact as dpo_module
 
         # Temporarily override the default path and reload the error state
         orig_default = dpo_module._DEFAULT_DPO_RECORD_PATH
@@ -176,7 +176,7 @@ class TestDpoRecordMissing:
         emit_dpo_escalation_trigger must raise DpoRecordConstructionError
         without crashing (no AttributeError on None).
         """
-        from runtime.compliance.lgpd import dpo_contact as dpo_module
+        from src.protocols.runtime.compliance.lgpd import dpo_contact as dpo_module
 
         orig_default = dpo_module._DEFAULT_DPO_RECORD_PATH
         orig_dpo_record = dpo_module._DPO_RECORD
@@ -224,7 +224,7 @@ class TestDpoRecordMalformed:
         DpoRecordConstructionError AND emit_dpo_escalation_trigger emits
         a UCL-022 violation before re-raising.
         """
-        from runtime.compliance.lgpd import dpo_contact as dpo_module
+        from src.protocols.runtime.compliance.lgpd import dpo_contact as dpo_module
 
         orig_default = dpo_module._DEFAULT_DPO_RECORD_PATH
         orig_dpo_record = dpo_module._DPO_RECORD
@@ -278,7 +278,7 @@ class TestDpoRecordMalformed:
 
 from unittest.mock import MagicMock, patch  # noqa: E402
 
-from runtime.compliance.lgpd.dpo_contact import (  # noqa: E402
+from src.protocols.runtime.compliance.lgpd.dpo_contact import (  # noqa: E402
     DpoRecord,
     VerificationResult,
     _validate_email_format,
@@ -289,7 +289,7 @@ from runtime.compliance.lgpd.dpo_contact import (  # noqa: E402
     record_dpo_unreachable_violation,
     LGPDDPOEngine,
 )
-from runtime.compliance.invariant.role_to_human_escalation import (  # noqa: E402
+from src.protocols.runtime.compliance.invariant.role_to_human_escalation import (  # noqa: E402
     UnresolvableOperatorRoleError,
 )
 
@@ -461,7 +461,7 @@ class TestEmitDpoEscalationTriggerHappy:
     """Happy + unreachable paths with a loaded DPO record."""
 
     def _with_record(self, fn):
-        from runtime.compliance.lgpd import dpo_contact as dpo_module
+        from src.protocols.runtime.compliance.lgpd import dpo_contact as dpo_module
         orig_rec, orig_err = dpo_module._DPO_RECORD, dpo_module._DPO_LOAD_ERROR
         dpo_module._DPO_RECORD = _make_dpo_record()
         dpo_module._DPO_LOAD_ERROR = None
@@ -489,7 +489,7 @@ class TestEmitDpoEscalationTriggerHappy:
         self._with_record(run)
 
     def test_unreachable_records_violation_and_raises(self):
-        from runtime.compliance.lgpd.dpo_contact import DpoUnreachableError
+        from src.protocols.runtime.compliance.lgpd.dpo_contact import DpoUnreachableError
 
         def run(dpo_module):
             log = _CapturingEventLog()

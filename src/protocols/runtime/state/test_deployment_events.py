@@ -1,7 +1,7 @@
 """Tests for MOCK-JW-010 deployment event types in ImmutableEventLog."""
 from __future__ import annotations
 
-from runtime.state.immutable_event_log import ImmutableEventLog, EventType
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventType
 
 
 class TestDeploymentEventTypes:

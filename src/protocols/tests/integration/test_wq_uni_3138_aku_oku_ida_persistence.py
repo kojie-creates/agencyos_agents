@@ -35,16 +35,16 @@ try:
 except Exception:  # pragma: no cover - defensive
     pass
 
-from runtime.compliance.aku_oku.schema import (
+from src.protocols.runtime.compliance.aku_oku.schema import (
     AkuOkuCategory,
     AkuOkuClassificationResult,
     AuthorityValidationResult,
 )
-from runtime.compliance.aku_oku.ucl013_bridge import (
+from src.protocols.runtime.compliance.aku_oku.ucl013_bridge import (
     ConsentContext,
     DataElementInput,
 )
-from runtime.dispatch.enforcement_bridge import (
+from src.protocols.runtime.dispatch.enforcement_bridge import (
     _get_aku_oku_persistence_singleton,
     _reset_aku_oku_persistence_singleton_for_tests,
     evaluate_aku_oku_pregate_for_ida,

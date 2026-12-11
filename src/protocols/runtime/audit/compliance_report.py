@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from runtime.diagnostics.governance_trends import (
+from src.protocols.runtime.diagnostics.governance_trends import (
     compute_violation_trends,
     rank_top_failing_controls,
     rank_risky_workflows,
@@ -632,7 +632,7 @@ def _evaluate_transparency_control() -> EuAIActControl:
     # Check schema completeness by examining the CausalTraceRecord dataclass fields
     # We verify the trace log module exposes get_trace_events returning records
     # with the required fields (actor, input_state, output_state, verdict, cause)
-    from runtime.state.causal_trace_log import CausalTraceRecord
+    from src.protocols.runtime.state.causal_trace_log import CausalTraceRecord
     required_fields = {"actor", "input_state", "output_state", "verdict", "cause"}
     actual_fields = {f.name for f in CausalTraceRecord.__dataclass_fields__.values()}
     missing = required_fields - actual_fields
@@ -701,7 +701,7 @@ def _evaluate_human_oversight_control(causal_trace_path: str) -> EuAIActControl:
 
     # Verify override service module exists and has required methods
     try:
-        from runtime.governance.override_service import OverrideService
+        from src.protocols.runtime.governance.override_service import OverrideService
         required_methods = {"approve", "reject", "apply", "create_request"}
         actual_methods = {m for m in dir(OverrideService) if not m.startswith("_")}
         missing_methods = required_methods - actual_methods
@@ -766,7 +766,7 @@ def _evaluate_robustness_control() -> EuAIActControl:
     evidence: list[EvidenceRef] = []
 
     # Verify verdict and cause fields exist in CausalTraceRecord
-    from runtime.state.causal_trace_log import CausalTraceRecord
+    from src.protocols.runtime.state.causal_trace_log import CausalTraceRecord
     fields = {f.name for f in CausalTraceRecord.__dataclass_fields__.values()}
     if "verdict" not in fields:
         gap = "CausalTraceRecord missing 'verdict' field required for robustness validation"

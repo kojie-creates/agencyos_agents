@@ -19,8 +19,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
-    from runtime.operator_surface.operator_surface_service import OperatorSurfaceService
-    from runtime.operator_surface.schemas import (
+    from src.protocols.runtime.operator_surface.operator_surface_service import OperatorSurfaceService
+    from src.protocols.runtime.operator_surface.schemas import (
         InterpretAction,
         InterpretResult,
         OverrideAction,
@@ -32,7 +32,7 @@ if TYPE_CHECKING:
         HandoverAction,
         HandoverResult,
     )
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------
@@ -64,7 +64,7 @@ def get_art14_surface(
     """
     global _ART14_SERVICE
     if _ART14_SERVICE is None:
-        from runtime.operator_surface.operator_surface_service import OperatorSurfaceService
+        from src.protocols.runtime.operator_surface.operator_surface_service import OperatorSurfaceService
         _ART14_SERVICE = OperatorSurfaceService(
             event_log=event_log,
             region=region,
@@ -84,7 +84,7 @@ def reset_art14_surface() -> None:
 # Re-export all public types for convenience
 # ---------------------------------------------------------------------------
 
-from runtime.operator_surface.exceptions import (
+from src.protocols.runtime.operator_surface.exceptions import (
     OperatorSurfaceError,
     OperatorRoleUnresolvableError,
     Tier1OverrideRejection,
@@ -99,7 +99,7 @@ from runtime.operator_surface.exceptions import (
     DecisionNotFoundError,
 )
 
-from runtime.operator_surface.schemas import (
+from src.protocols.runtime.operator_surface.schemas import (
     InterpretAction,
     InterpretResult,
     OverrideAction,
@@ -112,7 +112,7 @@ from runtime.operator_surface.schemas import (
     HandoverResult,
 )
 
-from runtime.operator_surface.art14_event_types import (
+from src.protocols.runtime.operator_surface.art14_event_types import (
     art14_interpret,
     art14_override,
     art14_halt,

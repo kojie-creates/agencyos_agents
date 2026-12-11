@@ -23,8 +23,8 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.brazil.aia_engine import AIAEngine
-from runtime.compliance.brazil.aia_schema import (
+from src.protocols.runtime.compliance.brazil.aia_engine import AIAEngine
+from src.protocols.runtime.compliance.brazil.aia_schema import (
     AIAExportResult,
     AIAReport,
     AIAReportStatus,
@@ -36,7 +36,7 @@ from runtime.compliance.brazil.aia_schema import (
     SupervisionType,
     ValidationMetrics,
 )
-from runtime.compliance.brazil.schema import (
+from src.protocols.runtime.compliance.brazil.schema import (
     BrazilClassificationResult,
     BrazilClassificationError,
     BrazilRiskLevel,

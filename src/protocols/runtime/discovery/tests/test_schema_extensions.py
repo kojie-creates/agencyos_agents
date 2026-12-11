@@ -6,8 +6,8 @@ import dataclasses
 
 import pytest
 
-from runtime.discovery.schema import DiscoveredAgent
-from runtime.discovery.schema_extensions import (
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.schema_extensions import (
     ApiKeyObservation,
     HostProcessObservation,
     ReconciliationDiff,

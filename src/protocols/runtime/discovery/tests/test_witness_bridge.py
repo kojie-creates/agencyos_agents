@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.discovery.schema import (
+from src.protocols.runtime.discovery.schema import (
     AgentRiskLevel,
     DiscoveredAgent,
     RegistrationStatus,
@@ -18,7 +18,7 @@ from runtime.discovery.schema import (
     ScanResult,
     ScanSummary,
 )
-from runtime.discovery.witness_bridge import WitnessBridge
+from src.protocols.runtime.discovery.witness_bridge import WitnessBridge
 
 
 def _make_agent(agent_id: str) -> DiscoveredAgent:

@@ -1,4 +1,4 @@
-\"\"\"Pattern Validation Service.\"\"\"
+"""Pattern Validation Service."""
 
 import yaml
 from pathlib import Path
@@ -62,10 +62,40 @@ class PatternValidator:
     # --- Internal Validation Methods ---
 
     def _detect_cycles(self) -> tuple[bool, List[str]]:
-        """Implements graph traversal to detect circular dependencies."""
-        # Placeholder for the actual complex graph algorithm (e.g., using DFS).
+        """Real DFS cycle detection over the pattern dependency graph."""
         print("[CHECK] Running Graph Cycle Detection...")
-        return False, [] # Assume no cycles initially
+        # Build adjacency from depends_on entries across all loaded patterns
+        graph: Dict[str, List[str]] = {}
+        for name, pattern in self.loaded_patterns.items():
+            services = pattern.get("services", {})
+            for svc_name, svc in services.items():
+                deps = list((svc.get("depends_on", {}) or {}).keys())
+                graph.setdefault(svc_name, []).extend(deps)
+
+        visited: Dict[str, int] = {}  # 0=unvisited, 1=in current path, 2=done
+        cycle_path: List[str] = []
+
+        def dfs(node: str, path: List[str]) -> bool:
+            visited[node] = 1
+            path.append(node)
+            for edge in graph.get(node, []):
+                state = visited.get(edge, 0)
+                if state == 1:  # back edge -> cycle
+                    cycle_path.extend(path + [edge])
+                    return True
+                if state == 0 and dfs(edge, path):
+                    return True
+            visited[node] = 2
+            path.pop()
+            return False
+
+        has_cycle = False
+        for node in graph:
+            if visited.get(node, 0) == 0:
+                has_cycle = dfs(node, [])
+        if has_cycle:
+            return True, cycle_path
+        return False, []
 
     def _validate_pattern_semantics(self, name: str, pattern: Dict[str, Any]) -> List[str]:
         """Checks the pattern content against defined business rules (e.g., size checks)."""
@@ -73,7 +103,7 @@ class PatternValidator:
         print(f"  [VALIDATING] {name}...")
 
         # --- Example Semantic Rule 1: Governance Pattern Minimum Size ---
-        if name == "governance" and pattern.get("members", []) < 3:
+        if name == "governance" and len(pattern.get("members", [])) < 3:
             errors.append("SEMANTIC FAIL: The 'governance' pattern must define at least three required roles.")
 
         # --- Example Semantic Rule 2: Unique Identifier Check (e.g., preventing overlap) ---

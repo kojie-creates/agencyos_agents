@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from unittest.mock import Mock, MagicMock
 import json
 
-from runtime.integrity.integrity_schema import (
+from src.protocols.runtime.integrity.integrity_schema import (
     ValidationState,
     VALIDATION_STATES,
     IntegrityRecord,
@@ -26,12 +26,12 @@ from runtime.integrity.integrity_schema import (
     ValidationResult,
     IntegrityViolation,
 )
-from runtime.integrity.integrity_store import (
+from src.protocols.runtime.integrity.integrity_store import (
     IntegrityRecordStore,
     IntegrityViolationStore,
     IntegrityResultStore,
 )
-from runtime.integrity.integrity_service import (
+from src.protocols.runtime.integrity.integrity_service import (
     IntegrityTracker,
     validate_integrity,
     ADMISSIBILITY_CRITERIA,

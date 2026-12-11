@@ -20,7 +20,7 @@ import threading
 from pathlib import Path
 from typing import List, Optional
 
-from runtime.encryption.crypto_attestation import (
+from src.protocols.runtime.encryption.crypto_attestation import (
     CryptoAttestationRecord,
     CryptoOperationType,
     GENESIS_HASH,

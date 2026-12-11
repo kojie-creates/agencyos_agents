@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.evidence.cross_layer_downgrade import (
+from src.protocols.runtime.evidence.cross_layer_downgrade import (
     CrossLayerDowngradeEngine,
     DowngradeAction,
     DowngradeDimension,

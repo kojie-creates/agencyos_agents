@@ -10,9 +10,9 @@ Current state: return [] (scaffold).
 
 from __future__ import annotations
 
-from runtime.discovery.cloud_providers.base import CloudProvider
-from runtime.discovery.fingerprints import AZURE_FINGERPRINTS, CloudFingerprint
-from runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.cloud_providers.base import CloudProvider
+from src.protocols.runtime.discovery.fingerprints import AZURE_FINGERPRINTS, CloudFingerprint
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
 
 
 class AzureProvider(CloudProvider):

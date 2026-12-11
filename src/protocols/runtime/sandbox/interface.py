@@ -21,7 +21,7 @@ import abc
 from enum import Enum
 from typing import Any
 
-from runtime.sandbox.metadata import SandboxMetadata
+from src.protocols.runtime.sandbox.metadata import SandboxMetadata
 
 
 class SandboxStatus(str, Enum):

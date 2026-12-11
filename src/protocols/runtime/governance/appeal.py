@@ -28,7 +28,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Iterable, Optional, Protocol
 
-from runtime.decision_artifact.trust_receipt import (
+from src.protocols.runtime.decision_artifact.trust_receipt import (
     BoundaryState,
     TrustReceipt,
     generate_trust_receipt,
@@ -394,8 +394,8 @@ class InMemoryAppealStore:
 
         # reflect() — governance observation (WQ-UNI-3428 REQ-3428-001 through 003)
         from datetime import datetime as _datetime
-        from runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
-        from runtime.governance.reflection_gate import (
+        from src.protocols.runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
+        from src.protocols.runtime.governance.reflection_gate import (
             ReflectionVerdict, RuleDef, observe_drift, reflect,
         )
 

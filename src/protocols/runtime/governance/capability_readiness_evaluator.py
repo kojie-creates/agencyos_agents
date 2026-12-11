@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from runtime.diagnostics.causal_trace import TraceEmitter
+    from src.protocols.runtime.diagnostics.causal_trace import TraceEmitter
 
 from .capability_readiness_schema import (
     CapabilityReadinessAssessment,

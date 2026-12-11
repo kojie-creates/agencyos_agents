@@ -11,13 +11,13 @@ import dataclasses
 
 import pytest
 
-from runtime.discovery.action_profile import (
+from src.protocols.runtime.discovery.action_profile import (
     VALID_VERIFICATION_STATUSES,
     ActionAssessment,
     ActionProfile,
 )
-from runtime.discovery.action_taxonomy import ActionClass
-from runtime.discovery.schema import (
+from src.protocols.runtime.discovery.action_taxonomy import ActionClass
+from src.protocols.runtime.discovery.schema import (
     DiscoveredAgent,
     ScanResult,
     ScanSummary,

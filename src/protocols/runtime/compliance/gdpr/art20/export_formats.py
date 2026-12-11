@@ -39,7 +39,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import List, Optional
 
-from runtime.compliance.gdpr.art20.schema import (
+from src.protocols.runtime.compliance.gdpr.art20.schema import (
     ControllerIdentity,
     DataCategory,
     ExclusionRecord,

@@ -33,17 +33,17 @@ import pytest
 # Ensure project root on path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from runtime.procedures.schema import (
+from src.protocols.runtime.procedures.schema import (
     ProcedureExecution,
     ProcedureRecord,
     ProcedureType,
 )
-from runtime.procedures.registry import (
+from src.protocols.runtime.procedures.registry import (
     ProcedureAlreadyExistsError,
     ProcedureNotFoundError,
     ProcedureRegistry,
 )
-from runtime.procedures.executor import ProcedureExecutor
+from src.protocols.runtime.procedures.executor import ProcedureExecutor
 
 
 # ---------------------------------------------------------------------------

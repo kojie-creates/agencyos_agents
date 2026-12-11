@@ -12,15 +12,15 @@ import tempfile
 import uuid
 from pathlib import Path
 
-from runtime.prism.contestability.arbiter_pool import Arbiter, ArbiterPool
-from runtime.prism.contestability.subject_renderer import SubjectRenderer
-from runtime.prism.contestability.verifier import ContestabilityVerifier
-from runtime.prism.contestability.workflow import (
+from src.protocols.runtime.prism.contestability.arbiter_pool import Arbiter, ArbiterPool
+from src.protocols.runtime.prism.contestability.subject_renderer import SubjectRenderer
+from src.protocols.runtime.prism.contestability.verifier import ContestabilityVerifier
+from src.protocols.runtime.prism.contestability.workflow import (
     ContestationStatus,
     ContestationWorkflow,
     InvalidTransitionError,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 def _make_log() -> ImmutableEventLog:

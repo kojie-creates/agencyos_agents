@@ -4,7 +4,7 @@ WQ-UNI-3375 tests: Reviewer Calibration and Competence Currency.
 
 import pytest
 from datetime import datetime, timezone, timedelta
-from runtime.governance.reviewer_calibration import (
+from src.protocols.runtime.governance.reviewer_calibration import (
     CalibrationState,
     DecisionClass,
     ReviewerCalibrationStore,

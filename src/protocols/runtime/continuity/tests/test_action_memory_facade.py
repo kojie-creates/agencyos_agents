@@ -9,7 +9,7 @@ duplicated here.
 from __future__ import annotations
 
 import runtime.continuity.action_memory as facade
-from runtime.governance.infrastructure import (
+from src.protocols.runtime.governance.infrastructure import (
     action_memory as src,
     alert_threshold as src_threshold,
     pattern_signature as src_signature,
@@ -42,7 +42,7 @@ COMPANION_TYPES = [
 
 
 def test_package_import():
-    from runtime.continuity import action_memory as imported
+    from src.protocols.runtime.continuity import action_memory as imported
 
     assert imported is facade
 
@@ -92,4 +92,4 @@ def test_no_runtime_memory_path_used():
     for name in SOURCE_FUNCTIONS_AND_TYPES + COMPANION_TYPES:
         obj = getattr(facade, name)
         mod = getattr(obj, "__module__", "")
-        assert not mod.startswith("runtime.memory"), f"{name} sourced from runtime.memory"
+        assert not mod.startswith("runtime.memory"), f"{name} sourced from src.protocols.runtime.memory"

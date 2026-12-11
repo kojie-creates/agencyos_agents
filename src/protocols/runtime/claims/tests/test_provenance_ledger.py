@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.claims.provenance_ledger import (
+from src.protocols.runtime.claims.provenance_ledger import (
     FinalEditStatus,
     GenerationProvenance,
     MissingProvenanceError,
@@ -12,7 +12,7 @@ from runtime.claims.provenance_ledger import (
     UnknownClaimError,
     ValidationError,
 )
-from runtime.decision_artifact.claim_provenance import (
+from src.protocols.runtime.decision_artifact.claim_provenance import (
     ClaimOrigin,
     ClaimSupportStatus,
     GenerationProvenanceCategory,
@@ -246,7 +246,7 @@ def test_to_claim_provenance_record_human_authored():
 
 
 def test_render_published_content_returns_provenance_triple():
-    from runtime.claims.render_adapter import render_published_content
+    from src.protocols.runtime.claims.render_adapter import render_published_content
 
     led = ProvenanceLedger()
     led.append(_row())
@@ -260,7 +260,7 @@ def test_render_published_content_returns_provenance_triple():
 
 
 def test_render_published_content_uses_latest_row():
-    from runtime.claims.render_adapter import render_published_content
+    from src.protocols.runtime.claims.render_adapter import render_published_content
 
     led = ProvenanceLedger()
     r1 = led.append(_row())
@@ -274,7 +274,7 @@ def test_render_published_content_uses_latest_row():
 
 
 def test_render_published_content_missing_provenance_raises():
-    from runtime.claims.render_adapter import render_published_content
+    from src.protocols.runtime.claims.render_adapter import render_published_content
 
     led = ProvenanceLedger()
     with pytest.raises(MissingProvenanceError):
@@ -282,7 +282,7 @@ def test_render_published_content_missing_provenance_raises():
 
 
 def test_render_published_content_nonpublic_allows_missing():
-    from runtime.claims.render_adapter import render_published_content
+    from src.protocols.runtime.claims.render_adapter import render_published_content
 
     led = ProvenanceLedger()
     out = render_published_content("nope", "body", led, public=False)
@@ -290,14 +290,14 @@ def test_render_published_content_nonpublic_allows_missing():
 
 
 def test_render_published_content_rejects_empty_content_id():
-    from runtime.claims.render_adapter import render_published_content
+    from src.protocols.runtime.claims.render_adapter import render_published_content
 
     with pytest.raises(ValueError):
         render_published_content("", "body", ProvenanceLedger())
 
 
 def test_render_published_content_rejects_none_body():
-    from runtime.claims.render_adapter import render_published_content
+    from src.protocols.runtime.claims.render_adapter import render_published_content
 
     with pytest.raises(ValueError):
         render_published_content("post-1", None, ProvenanceLedger())

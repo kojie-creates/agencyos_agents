@@ -9,7 +9,7 @@ DPIARenderer.build_body() returns structured HTML <div> sections that
 WQ-UNI-503 FRIA renderer embeds verbatim per EU AI Act Art 27(4).
 FRIA calls::
 
-    from runtime.reporting.dpia import DPIARenderer
+    from src.protocols.runtime.reporting.dpia import DPIARenderer
     dpia_html = DPIARenderer().build_body(evf_result)
     # embed dpia_html into FRIA body
 
@@ -23,8 +23,8 @@ from __future__ import annotations
 
 from html import escape
 
-from runtime.evf.engine._result import EVFResult
-from runtime.reporting.chrome import ChromeContext, DocType, build_pdf
+from src.protocols.runtime.evf.engine._result import EVFResult
+from src.protocols.runtime.reporting.chrome import ChromeContext, DocType, build_pdf
 
 _DPIA_DOMAIN_KEY = "dpia"
 

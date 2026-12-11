@@ -12,16 +12,16 @@ import os
 
 import pytest
 
-from runtime.ceremony.ceremony import (
+from src.protocols.runtime.ceremony.ceremony import (
     bootstrap,
     expand,
     revoke,
     rotate,
     verify_reconstruction,
 )
-from runtime.ceremony.shamir import generate_shares
-from runtime.ceremony.types import CeremonyConfig, CeremonyTrigger, Topology
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.ceremony.shamir import generate_shares
+from src.protocols.runtime.ceremony.types import CeremonyConfig, CeremonyTrigger, Topology
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 TEST_SECRET = bytes([1]) + b"\xab" * 31

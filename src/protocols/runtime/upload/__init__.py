@@ -13,7 +13,7 @@ Consumed by:
     WQ-UNI-3010 (workflow PDF upload)
 """
 
-from runtime.upload.sanitizer import (
+from src.protocols.runtime.upload.sanitizer import (
     PDFSanitizer,
     SanitizerConfig,
     SanitizerError,
@@ -21,14 +21,14 @@ from runtime.upload.sanitizer import (
     EncryptedPDFError,
     MissingTextLayerError,
 )
-from runtime.upload.r2_keying import (
+from src.protocols.runtime.upload.r2_keying import (
     UploadKey,
     build_upload_key,
     parse_upload_key,
     InvalidKeyError,
     extract_key_components,
 )
-from runtime.upload.audit import (
+from src.protocols.runtime.upload.audit import (
     UploadEventKind,
     UPLOAD_SUBSYSTEM_KINDS,
     build_received_event,
@@ -39,12 +39,12 @@ from runtime.upload.audit import (
     build_isolation_violation_event,
     build_event,
 )
-from runtime.upload.isolation import (
+from src.protocols.runtime.upload.isolation import (
     OrgScopeError,
     check_org_scope,
     validate_upload_key_for_org,
 )
-from runtime.upload.retention import (
+from src.protocols.runtime.upload.retention import (
     RetentionPolicy,
     UploadRetentionRecord,
     RetentionSweeper,

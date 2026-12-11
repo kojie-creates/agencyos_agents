@@ -28,8 +28,8 @@ import unittest.mock as mock
 
 import pytest
 
-from runtime.deployment.evf_diagnostic import EvfDiagnosticEngine, EvfDiagnosticResult, _REQUIRED_ARTIFACTS
-from runtime.deployment.preflight_gate import CBOMOutput, PreFlightGate
+from src.protocols.runtime.deployment.evf_diagnostic import EvfDiagnosticEngine, EvfDiagnosticResult, _REQUIRED_ARTIFACTS
+from src.protocols.runtime.deployment.preflight_gate import CBOMOutput, PreFlightGate
 
 
 # ---------------------------------------------------------------------------

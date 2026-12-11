@@ -6,13 +6,13 @@ Verifies CCPAMapper now returns real results instead of NotImplementedError.
 
 import pytest
 
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     FrameworkControlMapping,
     FrameworkControlReport,
 )
-from runtime.compliance.frameworks.ccpa import CCPAMapper
-from runtime.compliance.frameworks.ccpa.controls import CCPA_CONTROLS
+from src.protocols.runtime.compliance.frameworks.ccpa import CCPAMapper
+from src.protocols.runtime.compliance.frameworks.ccpa.controls import CCPA_CONTROLS
 
 
 class TestCCPAMapper:

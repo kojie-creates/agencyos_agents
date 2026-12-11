@@ -7,7 +7,7 @@ Source: ``runtime/decision_artifact/correction_receipt.py``.
 """
 from __future__ import annotations
 
-from runtime.decision_artifact.correction_receipt import (  # noqa: F401
+from src.protocols.runtime.decision_artifact.correction_receipt import (  # noqa: F401
     CorrectionKind,
     PropagationState,
     ValidationError,

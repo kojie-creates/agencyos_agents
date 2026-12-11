@@ -17,9 +17,9 @@ from __future__ import annotations
 import pytest
 from datetime import datetime, timezone, timedelta
 
-from runtime.secrets_management.key_lifecycle import KeyLifecycleManager
-from runtime.secrets_management.key_schema import KeyState, SecretKey
-from runtime.secrets_management.crypto_timeline import (
+from src.protocols.runtime.secrets_management.key_lifecycle import KeyLifecycleManager
+from src.protocols.runtime.secrets_management.key_schema import KeyState, SecretKey
+from src.protocols.runtime.secrets_management.crypto_timeline import (
     AlgorithmPhase,
     AlgorithmRegistry,
     CryptoAlgorithmRecord,

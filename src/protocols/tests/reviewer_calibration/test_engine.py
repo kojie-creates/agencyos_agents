@@ -6,16 +6,16 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.evf.reviewer_calibration.engine import (
+from src.protocols.runtime.evf.reviewer_calibration.engine import (
     CalibrationEngine,
     DEFAULT_STALE_AFTER_SECONDS,
 )
-from runtime.evf.reviewer_calibration.schema import (
+from src.protocols.runtime.evf.reviewer_calibration.schema import (
     CalibrationState,
     EvidenceKind,
     ReviewerCalibrationEntry,
 )
-from runtime.evf.reviewer_calibration.store import ReviewerCalibrationStore
+from src.protocols.runtime.evf.reviewer_calibration.store import ReviewerCalibrationStore
 
 
 def _iso(dt: datetime) -> str:

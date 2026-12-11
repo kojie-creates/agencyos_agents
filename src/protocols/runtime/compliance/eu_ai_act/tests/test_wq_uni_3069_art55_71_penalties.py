@@ -22,7 +22,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art55_71_penalties_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art55_71_penalties_schema import (
     ActionType,
     EnforcementAction,
     EnforcementStatus,
@@ -31,7 +31,7 @@ from runtime.compliance.eu_ai_act.art55_71_penalties_schema import (
     PenaltyTier,
     VALID_ARTICLE_REFS,
 )
-from runtime.compliance.eu_ai_act.art55_71_penalties import ART5571PenaltiesEngine
+from src.protocols.runtime.compliance.eu_ai_act.art55_71_penalties import ART5571PenaltiesEngine
 
 
 # ---------------------------------------------------------------------------
@@ -646,7 +646,7 @@ class TestControlWriterIntegration:
 class TestModuleLoads:
     def test_import_schema(self):
         """Verify the schema module imports without error."""
-        from runtime.compliance.eu_ai_act import art55_71_penalties_schema
+        from src.protocols.runtime.compliance.eu_ai_act import art55_71_penalties_schema
         assert hasattr(art55_71_penalties_schema, "PenaltyTier")
         assert hasattr(art55_71_penalties_schema, "PenaltyRecord")
         assert hasattr(art55_71_penalties_schema, "EnforcementAction")
@@ -654,5 +654,5 @@ class TestModuleLoads:
 
     def test_import_engine(self):
         """Verify the engine module imports without error."""
-        from runtime.compliance.eu_ai_act import art55_71_penalties
+        from src.protocols.runtime.compliance.eu_ai_act import art55_71_penalties
         assert hasattr(art55_71_penalties, "ART5571PenaltiesEngine")

@@ -32,7 +32,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Optional
 
-from runtime.compliance.canada.pipeda.consent_framework_schema import (
+from src.protocols.runtime.compliance.canada.pipeda.consent_framework_schema import (
     PIPEDAConsentForm,
     PIPEDAConsentRecord,
     PIPEDAConsentConfirmation,
@@ -41,7 +41,7 @@ from runtime.compliance.canada.pipeda.consent_framework_schema import (
 
 # Import control violation writer from WQ-UNI-073
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -53,7 +53,7 @@ except ImportError:
     ControlViolationRecord = None  # type: ignore
 
 if TYPE_CHECKING:
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

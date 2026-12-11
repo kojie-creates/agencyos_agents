@@ -22,19 +22,19 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.governance.legitimacy_evaluator import (
+from src.protocols.runtime.governance.legitimacy_evaluator import (
     AuthorityLegitimacyPacket,
     AuthorityLegitimacyResult,
     LegitimacyOutcome,
     legitimacy_evaluate,
 )
-from runtime.governance.override_request import (
+from src.protocols.runtime.governance.override_request import (
     ApproverAuthorityContext,
     OverrideRequest,
     OverrideStatus,
 )
-from runtime.governance.override_store import OverrideStore
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.governance.override_store import OverrideStore
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

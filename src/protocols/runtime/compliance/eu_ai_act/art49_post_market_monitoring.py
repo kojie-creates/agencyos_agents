@@ -25,7 +25,7 @@ warnings.warn(
     stacklevel=2,
 )
 
-from runtime.compliance.eu_ai_act.art72_post_market_assessment import (  # noqa: F401,E402
+from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_assessment import (  # noqa: F401,E402
     ART72PostMarketAssessmentInput as ART49PostMarketMonitoringInput,
     ART72PostMarketAssessment as ART49PostMarketMonitoringAssessment,
     ART72PostMarketAssessmentEngine as ART49PostMarketMonitoringEngine,

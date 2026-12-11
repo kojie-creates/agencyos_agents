@@ -41,7 +41,7 @@ from typing import Optional
 
 # Import control violation writer from WQ-UNI-169
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -53,22 +53,22 @@ except ImportError:
     ControlViolationRecord = None  # type: ignore
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 
-from runtime.compliance.eu_ai_act.annex_iii_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.annex_iii_schema import (
     ANNEX_III_CATEGORIES,
     AnnexIIIClassificationResult,
     AnnexIIICategory,
 )
-from runtime.compliance.eu_ai_act.art9_risk_management_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art9_risk_management_schema import (
     ART9RiskManagementPackage,
     RiskAssessment,
     RiskEntry,
     RiskManagementPhase,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 # WQ-UNI-210: Review trigger registration interface.
 # The actual WQ-UNI-210 implementation (trigger wiring to post-market signals)
@@ -199,7 +199,7 @@ class ART9RiskManagementEngine:
         Raises:
             ValueError: If consequence_owner is not a valid role name.
         """
-        from runtime.admissibility.role_resolver import resolve_role
+        from src.protocols.runtime.admissibility.role_resolver import resolve_role
 
         # Validate consequence_owner — raises ValueError if invalid
         resolve_role(consequence_owner)

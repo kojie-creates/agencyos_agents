@@ -3,14 +3,14 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.governance.data_classification import DataClassification
-from runtime.governance.intelligence.envelope import GovernedAction
-from runtime.governance.intelligence.situation_awareness import (
+from src.protocols.runtime.governance.data_classification import DataClassification
+from src.protocols.runtime.governance.intelligence.envelope import GovernedAction
+from src.protocols.runtime.governance.intelligence.situation_awareness import (
     Intent, ActionType, RegulatoryDomain, SituationClassification,
     _INTENT_TO_ACTION_TYPE,
 )
-from runtime.governance.intelligence.consequence_classifier import Severity
-from runtime.governance.intelligence.uncertainty_engine import (
+from src.protocols.runtime.governance.intelligence.consequence_classifier import Severity
+from src.protocols.runtime.governance.intelligence.uncertainty_engine import (
     PolicyVersion, EvidenceSource, UncertaintyAssessment, UncertaintyFinding,
     assess_uncertainty,
     FACET_MISSING_EVIDENCE, FACET_STALE_POLICY, FACET_WEAK_AUTHORITY_CHAIN,

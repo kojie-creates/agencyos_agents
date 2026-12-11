@@ -77,22 +77,22 @@ from typing import Any, Callable, Optional
 
 import pytest
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementGate,
     EnforcementState,
     ResolutionType,
     ViolationTier,
 )
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionContext,
     ConditionType,
     UnblockingCondition,
 )
-from runtime.determinism.comparator import ConsistencyComparator
-from runtime.determinism.hasher import ExecutionHasher
-from runtime.state import immutable_event_log as _iel_module
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.determinism.comparator import ConsistencyComparator
+from src.protocols.runtime.determinism.hasher import ExecutionHasher
+from src.protocols.runtime.state import immutable_event_log as _iel_module
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # WQ-UNI-240 closure: previous load-time shim for get_breach_handler is no

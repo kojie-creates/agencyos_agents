@@ -5,13 +5,13 @@ Covers:
   - RiskScore frozen dataclass fields and immutability
   - get_calculator() raises NotImplementedError before configure
   - configure_calculator() / reset_calculator() lifecycle
-  - All public names importable from runtime.risk
+  - All public names importable from src.protocols.runtime.risk
 """
 from __future__ import annotations
 
 import pytest
 
-from runtime.risk import (
+from src.protocols.runtime.risk import (
     DriftDetector,
     RegulatoryLandscapeMonitor,
     ResidualRiskCalculator,
@@ -208,7 +208,7 @@ class TestCalculatorSingleton:
 
 
 class TestPublicAPI:
-    """All names in __all__ are importable from runtime.risk."""
+    """All names in __all__ are importable from src.protocols.runtime.risk."""
 
     def test_risk_level_exported(self) -> None:
         assert RiskLevel is not None

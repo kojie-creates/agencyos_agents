@@ -180,7 +180,7 @@ class TraceEmitter:
             _turn_registry[turn_num] = list(self._events)
             # WQ-241: also append to the persistent causal_trace.jsonl log
             try:
-                from runtime.state.causal_trace_log import append_trace_events
+                from src.protocols.runtime.state.causal_trace_log import append_trace_events
                 append_trace_events([ev.__dict__ for ev in self._events])
             except Exception:
                 # Fire-and-forget — trace availability is observability, not enforcement

@@ -7,7 +7,7 @@ Validates all success criteria and admissibility constraints defined in the tick
 import pytest
 from datetime import datetime, timezone
 
-from runtime.onboarding.escalation_trigger import (
+from src.protocols.runtime.onboarding.escalation_trigger import (
     EscalationSeverity,
     EscalationTrigger,
     HumanEscalationEngine,

@@ -20,8 +20,8 @@ import json
 from pathlib import Path
 from typing import Any, Optional
 
-from runtime.submission._composition import section_content_hash
-from runtime.submission.schema import (
+from src.protocols.runtime.submission._composition import section_content_hash
+from src.protocols.runtime.submission.schema import (
     CertificationSubmissionPackage,
     SectionRecord,
     SectionVerification,
@@ -118,8 +118,8 @@ def _try_inner_verify_certification_chain(section_dir: Path) -> Optional[bool]:
     if not chain_path.exists():
         return None
     try:
-        from runtime.certification.hash_chain import HashChain
-        from runtime.certification.schema import CertifiedRecord
+        from src.protocols.runtime.certification.hash_chain import HashChain
+        from src.protocols.runtime.certification.schema import CertifiedRecord
 
         records: list = []
         with open(chain_path, "r", encoding="utf-8") as fh:

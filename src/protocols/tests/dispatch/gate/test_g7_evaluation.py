@@ -4,11 +4,11 @@ WQ-UNI-295.2 §7.2 — G7 composite evaluation.
 
 from __future__ import annotations
 
-from runtime.dispatch.gate.brief import Brief
-from runtime.dispatch.gate.evaluator import evaluate_g7
+from src.protocols.runtime.dispatch.gate.brief import Brief
+from src.protocols.runtime.dispatch.gate.evaluator import evaluate_g7
 
 
-from runtime.dispatch.ledger.genesis import G7 as _G7_BODY
+from src.protocols.runtime.dispatch.ledger.genesis import G7 as _G7_BODY
 
 # Derive blacklist from the G7 genesis body so this test file does not
 # enumerate firewall-blacklist vocabulary in source (DO-NOT fence).

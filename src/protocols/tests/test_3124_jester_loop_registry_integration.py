@@ -9,9 +9,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.reflect.agent_registry import AgentRegistry
-from runtime.reflect.jester_loop import JesterLoop
-from runtime.reflect.models import DriftSignal
+from src.protocols.runtime.reflect.agent_registry import AgentRegistry
+from src.protocols.runtime.reflect.jester_loop import JesterLoop
+from src.protocols.runtime.reflect.models import DriftSignal
 
 
 def _make_drift(severity: float = 0.5, dimension: str = "action") -> DriftSignal:

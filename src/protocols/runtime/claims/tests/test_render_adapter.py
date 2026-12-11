@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.claims.render_adapter import render_claim
-from runtime.decision_artifact.correction_receipt import (
+from src.protocols.runtime.claims.render_adapter import render_claim
+from src.protocols.runtime.decision_artifact.correction_receipt import (
     CorrectionKind,
     CorrectionReceipt,
     PropagationState,
 )
-from runtime.decision_artifact.receipt_index import ReceiptIndex
+from src.protocols.runtime.decision_artifact.receipt_index import ReceiptIndex
 
 
 def _make_receipt(**overrides):

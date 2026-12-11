@@ -26,7 +26,7 @@ import pytest
 # Package imports
 # ---------------------------------------------------------------------------
 
-from runtime.attribution.schema import (
+from src.protocols.runtime.attribution.schema import (
     ACTOR_TYPES,
     ACTOR_TYPE_HUMAN,
     ACTOR_TYPE_MODEL,
@@ -34,8 +34,8 @@ from runtime.attribution.schema import (
     ActorAttribution,
     AttributionRecord,
 )
-from runtime.attribution.writer import AttributionWriter
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.attribution.writer import AttributionWriter
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------
@@ -280,7 +280,7 @@ def test_writer_multiple_actors_preserved():
 
 
 def test_package_exports():
-    from runtime.attribution import ActorAttribution, AttributionRecord, AttributionWriter
+    from src.protocols.runtime.attribution import ActorAttribution, AttributionRecord, AttributionWriter
     assert ActorAttribution is not None
     assert AttributionRecord is not None
     assert AttributionWriter is not None

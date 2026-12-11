@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import List
 
-from runtime.certification.schema import CertificationError, CertifiedRecord, ExportManifest
+from src.protocols.runtime.certification.schema import CertificationError, CertifiedRecord, ExportManifest
 
 _log = logging.getLogger(__name__)
 

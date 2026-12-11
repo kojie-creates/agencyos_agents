@@ -5,7 +5,7 @@ Tests for usage_visibility/schemas.py — WQ-UNI-219.
 import pytest
 from datetime import datetime, timezone
 
-from runtime.usage_visibility.schemas import (
+from src.protocols.runtime.usage_visibility.schemas import (
     SCHEMA_VERSION,
     UsageResponseMeta,
     SuccessResponse,

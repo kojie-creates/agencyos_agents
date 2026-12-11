@@ -5,6 +5,8 @@
 # and *governance violation* (fatal/non-retryable).
 # ==================================================
 
+from typing import List, Dict
+
 class GatewayException(Exception):
     """Base class for all database gateway errors."""
     pass

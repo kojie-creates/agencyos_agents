@@ -4,15 +4,15 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.storage.uploads.erasure import erase_org
-from runtime.storage.uploads.primitives import (
+from src.protocols.runtime.storage.uploads.erasure import erase_org
+from src.protocols.runtime.storage.uploads.primitives import (
     IsolationViolation,
     delete_object,
     get_object,
     put_object,
     signed_url,
 )
-from runtime.storage.uploads.retention import (
+from src.protocols.runtime.storage.uploads.retention import (
     RetentionPolicy,
     register_retention_policy,
     sweep_expired,

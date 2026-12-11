@@ -11,7 +11,7 @@ import json
 
 import pytest
 
-from runtime.governance.appeal import (
+from src.protocols.runtime.governance.appeal import (
     APPEAL_ELIGIBLE_OUTCOMES,
     Appeal,
     AppealEvent,

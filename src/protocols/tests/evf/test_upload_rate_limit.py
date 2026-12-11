@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.evf.upload_rate_limit import (
+from src.protocols.runtime.evf.upload_rate_limit import (
     DEFAULT_MAX_UPLOADS,
     DEFAULT_WINDOW_SECONDS,
     OrgUploadRateLimiter,

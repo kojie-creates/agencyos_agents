@@ -20,7 +20,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.diagnostics.confidence_surface.schema import (
+from src.protocols.runtime.diagnostics.confidence_surface.schema import (
     ConfidenceLevel,
     ConfidenceRecord,
     ConfidenceCalibrationReport,

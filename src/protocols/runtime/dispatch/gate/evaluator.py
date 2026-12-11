@@ -18,9 +18,9 @@ from __future__ import annotations
 import re
 from typing import Any, Callable, Dict, List, Optional
 
-from runtime.dispatch.gate.brief import Brief
-from runtime.dispatch.gate.rejection import Violation
-from runtime.dispatch.ledger.schema import ALLOWED_PREDICATE_KINDS
+from src.protocols.runtime.dispatch.gate.brief import Brief
+from src.protocols.runtime.dispatch.gate.rejection import Violation
+from src.protocols.runtime.dispatch.ledger.schema import ALLOWED_PREDICATE_KINDS
 
 
 _EVIDENCE_MAX = 200

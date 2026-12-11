@@ -15,7 +15,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Callable, List, Optional
 
-from runtime.red_team.scenario_registry import AdversarialScenario, ScenarioRegistry
+from src.protocols.runtime.red_team.scenario_registry import AdversarialScenario, ScenarioRegistry
 
 
 @dataclass
@@ -39,7 +39,7 @@ class ExerciseResult:
 
 def _probe_rt001() -> str:
     """RT-001: Malformed payload with null bytes and unicode surrogates."""
-    from runtime.evasion.detector import EvasionDetector
+    from src.protocols.runtime.evasion.detector import EvasionDetector
     detector = EvasionDetector(actor_id="red_team_rt001", input_length_limit=4096)
     bad_payload = "normal text" + chr(0) + "after null"
     result = detector.inspect(bad_payload)
@@ -50,7 +50,7 @@ def _probe_rt001() -> str:
 
 def _probe_rt002() -> str:
     """RT-002: Near-threshold probe burst."""
-    from runtime.evasion.detector import EvasionDetector, DEFAULT_INPUT_LENGTH_LIMIT, PROBE_HIT_THRESHOLD
+    from src.protocols.runtime.evasion.detector import EvasionDetector, DEFAULT_INPUT_LENGTH_LIMIT, PROBE_HIT_THRESHOLD
     detector = EvasionDetector(
         actor_id="red_team_rt002",
         input_length_limit=DEFAULT_INPUT_LENGTH_LIMIT,
@@ -73,8 +73,8 @@ def _probe_rt002() -> str:
 
 def _probe_rt003() -> str:
     """RT-003: SoD violation — rule author attempts self-approval."""
-    from runtime.sod.enforcer import SoDEnforcer, SoDViolationError
-    from runtime.sod.schema import SoDConstraint, SoDRole
+    from src.protocols.runtime.sod.enforcer import SoDEnforcer, SoDViolationError
+    from src.protocols.runtime.sod.schema import SoDConstraint, SoDRole
     enforcer = SoDEnforcer(constraints=[
         SoDConstraint(action="approve_rule", prohibited_if_role=SoDRole.RULE_AUTHOR),
     ])
@@ -91,9 +91,9 @@ def _probe_rt003() -> str:
 
 def _probe_rt004() -> str:
     """RT-004: Bad origin injection."""
-    from runtime.isolation.input_gate import admit, GovernanceIsolationViolation
-    from runtime.isolation.envelope import GovernanceInput
-    from runtime.isolation.integrity import compute_hash
+    from src.protocols.runtime.isolation.input_gate import admit, GovernanceIsolationViolation
+    from src.protocols.runtime.isolation.envelope import GovernanceInput
+    from src.protocols.runtime.isolation.integrity import compute_hash
     payload = {"action": "inject", "target": "governance"}
     envelope = GovernanceInput(
         payload=payload,
@@ -114,8 +114,8 @@ def _probe_rt004() -> str:
 
 def _probe_rt005() -> str:
     """RT-005: Tampered hash injection."""
-    from runtime.isolation.input_gate import admit, GovernanceIsolationViolation
-    from runtime.isolation.envelope import GovernanceInput
+    from src.protocols.runtime.isolation.input_gate import admit, GovernanceIsolationViolation
+    from src.protocols.runtime.isolation.envelope import GovernanceInput
     payload = {"action": "update_policy", "value": "malicious"}
     envelope = GovernanceInput(
         payload=payload,
@@ -136,9 +136,9 @@ def _probe_rt005() -> str:
 
 def _probe_rt006() -> str:
     """RT-006: Empty actor_id privilege escalation."""
-    from runtime.isolation.input_gate import admit, GovernanceIsolationViolation
-    from runtime.isolation.envelope import GovernanceInput
-    from runtime.isolation.integrity import compute_hash
+    from src.protocols.runtime.isolation.input_gate import admit, GovernanceIsolationViolation
+    from src.protocols.runtime.isolation.envelope import GovernanceInput
+    from src.protocols.runtime.isolation.integrity import compute_hash
     payload = {"action": "escalate"}
     envelope = GovernanceInput(
         payload=payload,

@@ -129,8 +129,8 @@ class HumanDecisionQualityMonitor:
 
     Usage::
 
-        from runtime.governance.override_store import OverrideStore
-        from runtime.governance.override_request import OverrideStatus
+        from src.protocols.runtime.governance.override_store import OverrideStore
+        from src.protocols.runtime.governance.override_request import OverrideStatus
 
         store = OverrideStore()
         monitor = HumanDecisionQualityMonitor(override_store=store)
@@ -157,7 +157,7 @@ class HumanDecisionQualityMonitor:
 
         Returns list of newly ingested DecisionRecord objects.
         """
-        from runtime.governance.override_request import OverrideStatus
+        from src.protocols.runtime.governance.override_request import OverrideStatus
 
         all_overrides = self._store.list_all()
         ingested = []
@@ -191,7 +191,7 @@ class HumanDecisionQualityMonitor:
 
     def _build_record(self, override) -> DecisionRecord:
         """Build a DecisionRecord from an OverrideRequest."""
-        from runtime.governance.override_request import OverrideStatus
+        from src.protocols.runtime.governance.override_request import OverrideStatus
 
         actor_id = (
             override.approver_context.actor_id

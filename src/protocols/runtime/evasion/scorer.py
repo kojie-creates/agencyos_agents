@@ -5,7 +5,7 @@ Extracted from EvasionDetector._compute_score() for independent testability.
 """
 from __future__ import annotations
 
-from runtime.evasion.detector import EvasionEvent
+from src.protocols.runtime.evasion.detector import EvasionEvent
 
 SEVERITY_THRESHOLD_LOW: float = 0.20
 SEVERITY_THRESHOLD_MEDIUM: float = 0.45

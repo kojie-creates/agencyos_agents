@@ -56,8 +56,8 @@ class TestVerifyChainFile:
 
     def test_tampered_chain_returns_false(self):
         """Write a chain with a broken link_hash and verify it fails."""
-        from runtime.certification.hash_chain import _sha256, _canonical_json
-        from runtime.certification.schema import GENESIS_HASH
+        from src.protocols.runtime.certification.hash_chain import _sha256, _canonical_json
+        from src.protocols.runtime.certification.schema import GENESIS_HASH
         from datetime import datetime, timezone
 
         # Build a valid-looking record with a tampered link_hash
@@ -87,7 +87,7 @@ class TestVerifyChainFile:
     def test_intact_chain_passes(self):
         """Write a valid chain using HashChain.append and verify."""
         with tempfile.TemporaryDirectory() as tmp:
-            from runtime.certification.hash_chain import HashChain
+            from src.protocols.runtime.certification.hash_chain import HashChain
             chain_path = Path(tmp) / "chain.jsonl"
             head_path = Path(tmp) / "head.json"
             hc = HashChain(chain_path, head_path)
@@ -158,9 +158,9 @@ class TestVerifyManifestFile:
             priv_path, _ = generate_ed25519_keypair(Path(tmp))
 
             # Build records
-            from runtime.certification.hash_chain import _sha256, _canonical_json
-            from runtime.certification.schema import GENESIS_HASH, CertifiedRecord
-            from runtime.certification.signer import ExportSigner
+            from src.protocols.runtime.certification.hash_chain import _sha256, _canonical_json
+            from src.protocols.runtime.certification.schema import GENESIS_HASH, CertifiedRecord
+            from src.protocols.runtime.certification.signer import ExportSigner
             from datetime import datetime, timezone
 
             rec_dict = {"event_id": "evt-1"}
@@ -237,7 +237,7 @@ class TestMainExitCodes:
     def test_chain_pass_returns_0(self):
         """main() with --chain on a valid chain returns 0."""
         with tempfile.TemporaryDirectory() as tmp:
-            from runtime.certification.hash_chain import HashChain
+            from src.protocols.runtime.certification.hash_chain import HashChain
             chain_path = Path(tmp) / "chain.jsonl"
             head_path = Path(tmp) / "head.json"
             hc = HashChain(chain_path, head_path)

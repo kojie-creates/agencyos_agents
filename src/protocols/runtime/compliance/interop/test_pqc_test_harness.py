@@ -23,12 +23,12 @@ from typing import Any, Dict, List
 
 import pytest
 
-from runtime.compliance.interop.pqc_test_harness import (
+from src.protocols.runtime.compliance.interop.pqc_test_harness import (
     PQCInteropTestHarness,
     _load_cbom_inventory,
     DEFAULT_LATENCY_THRESHOLD_MS,
 )
-from runtime.compliance.interop.schema import (
+from src.protocols.runtime.compliance.interop.schema import (
     InteropResult,
     InteropEvidenceBundle,
     validate_interop_result_schema,
@@ -492,19 +492,19 @@ class TestPublicExports:
     """Verify interop module exports the required public API."""
 
     def test_interop_result_exported(self):
-        from runtime.compliance.interop import InteropResult
+        from src.protocols.runtime.compliance.interop import InteropResult
         assert InteropResult is not None
 
     def test_interop_evidence_bundle_exported(self):
-        from runtime.compliance.interop import InteropEvidenceBundle
+        from src.protocols.runtime.compliance.interop import InteropEvidenceBundle
         assert InteropEvidenceBundle is not None
 
     def test_pqc_harness_exported(self):
-        from runtime.compliance.interop import PQCInteropTestHarness
+        from src.protocols.runtime.compliance.interop import PQCInteropTestHarness
         assert PQCInteropTestHarness is not None
 
     def test_schema_validators_exported(self):
-        from runtime.compliance.interop import (
+        from src.protocols.runtime.compliance.interop import (
             validate_interop_result_schema,
             validate_evidence_bundle_schema,
         )

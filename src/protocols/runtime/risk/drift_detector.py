@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Any
 
-from runtime.risk import RiskLevel, RiskScore
+from src.protocols.runtime.risk import RiskLevel, RiskScore
 
 # Significant-change thresholds
 THRESHOLD_EFFECTIVENESS_DECAY = 0.10

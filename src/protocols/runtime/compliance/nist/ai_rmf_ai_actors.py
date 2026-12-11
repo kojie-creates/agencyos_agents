@@ -26,7 +26,7 @@ from enum import Enum
 from typing import Optional, Sequence
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationRecord,
         ControlViolationWriter,
     )

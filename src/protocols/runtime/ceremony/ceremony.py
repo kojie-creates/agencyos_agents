@@ -14,9 +14,9 @@ import os
 import uuid
 from typing import TYPE_CHECKING
 
-from runtime.ceremony.audit import write_ceremony_audit
-from runtime.ceremony.shamir import generate_shares, reconstruct_secret
-from runtime.ceremony.types import (
+from src.protocols.runtime.ceremony.audit import write_ceremony_audit
+from src.protocols.runtime.ceremony.shamir import generate_shares, reconstruct_secret
+from src.protocols.runtime.ceremony.types import (
     CeremonyConfig,
     CeremonyRecord,
     CeremonyShare,
@@ -25,7 +25,7 @@ from runtime.ceremony.types import (
 )
 
 if TYPE_CHECKING:
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 def bootstrap(
@@ -176,7 +176,7 @@ def _serialize_shares(
 def _create_attestation(record: CeremonyRecord) -> str:
     """Create an Ed25519 attestation signature over the canonical JSON of
     the CeremonyRecord's data fields (excluding the attestation field)."""
-    from runtime.state.crypto_signer import CryptoSigner
+    from src.protocols.runtime.state.crypto_signer import CryptoSigner
 
     signer = CryptoSigner()
     # Build canonical JSON — sorted keys, no attestation

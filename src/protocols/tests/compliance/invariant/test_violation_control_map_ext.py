@@ -8,7 +8,7 @@ REQ-1000-004: Each new entry has UnblockingConditionTemplate with expected Condi
 
 import pytest
 
-from runtime.compliance.invariant.violation_control_map import (
+from src.protocols.runtime.compliance.invariant.violation_control_map import (
     VIOLATION_CONTROL_MAP,
     get_mapping,
     get_map_version,

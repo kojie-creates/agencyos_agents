@@ -13,12 +13,12 @@ import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519, mldsa
 
-from runtime.compliance.admissibility.custody.base import (
+from src.protocols.runtime.compliance.admissibility.custody.base import (
     AdapterHealth,
     CustodyAdapter,
     CustodyError,
 )
-from runtime.compliance.admissibility.custody.software_keystore import (
+from src.protocols.runtime.compliance.admissibility.custody.software_keystore import (
     KeyNotFoundError,
     SoftwareKeystoreAdapter,
     WITNESS_KEY_ID,
@@ -261,7 +261,7 @@ def test_adapter_does_not_generate_keys(tmp_path: Path):
 
 def test_init_re_exports():
     """REQ-SEC-007-014/019: custody __init__.py re-exports expected names."""
-    from runtime.compliance.admissibility.custody import (
+    from src.protocols.runtime.compliance.admissibility.custody import (
         AdapterHealth,
         CustodyAdapter,
         CustodyError,

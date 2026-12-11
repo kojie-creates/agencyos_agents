@@ -11,15 +11,15 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementGate,
     EnforcementState,
     ResolutionType,
     ViolationTier,
 )
-from runtime.compliance.invariant.condition_evaluator import UnblockingCondition
-from runtime.witness.ack import witness_ack_write, WitnessAckTimeoutError
+from src.protocols.runtime.compliance.invariant.condition_evaluator import UnblockingCondition
+from src.protocols.runtime.witness.ack import witness_ack_write, WitnessAckTimeoutError
 
 
 # ---------------------------------------------------------------------------
@@ -271,7 +271,7 @@ class TestGateWALIntegration:
         import runtime.witness.ack as ack_module
         monkeypatch.setattr(ack_module.Path, "cwd", lambda: tmp_project_root)
 
-        from runtime.compliance.invariant.condition_evaluator import (
+        from src.protocols.runtime.compliance.invariant.condition_evaluator import (
             ConditionContext,
             ConditionType,
         )
@@ -352,7 +352,7 @@ class TestAckVariants:
 
     def test_emit_witness_event_ack(self, tmp_project_root: Path) -> None:
         """emit_witness_event_ack returns (event_id, ack_ok)."""
-        from runtime.witness.emitter import emit_witness_event_ack
+        from src.protocols.runtime.witness.emitter import emit_witness_event_ack
 
         event_id, ack_ok = emit_witness_event_ack(
             session_id="session-001",
@@ -371,7 +371,7 @@ class TestAckVariants:
 
     def test_emit_red_team_finding_ack(self, tmp_project_root: Path) -> None:
         """emit_red_team_finding_ack returns (event_id, ack_ok)."""
-        from runtime.witness.emitter import emit_red_team_finding_ack
+        from src.protocols.runtime.witness.emitter import emit_red_team_finding_ack
 
         event_id, ack_ok = emit_red_team_finding_ack(
             scenario_id="scenario-001",
@@ -386,7 +386,7 @@ class TestAckVariants:
 
     def test_emit_dispute_event_ack(self, tmp_project_root: Path) -> None:
         """emit_dispute_event_ack returns (event_id, ack_ok)."""
-        from runtime.witness.emitter import emit_dispute_event_ack
+        from src.protocols.runtime.witness.emitter import emit_dispute_event_ack
 
         event_id, ack_ok = emit_dispute_event_ack(
             event_type="regulatory_dispute.filed",
@@ -404,7 +404,7 @@ class TestAckVariants:
 
     def test_emit_discovery_finding_ack(self, tmp_project_root: Path) -> None:
         """emit_discovery_finding_ack returns (event_id, ack_ok)."""
-        from runtime.witness.emitter import emit_discovery_finding_ack
+        from src.protocols.runtime.witness.emitter import emit_discovery_finding_ack
 
         event_id, ack_ok = emit_discovery_finding_ack(
             scan_id="scan-001",
@@ -421,7 +421,7 @@ class TestAckVariants:
 
     def test_original_emit_functions_unchanged(self, tmp_project_root: Path) -> None:
         """Original fire-and-forget emit functions still work."""
-        from runtime.witness.emitter import (
+        from src.protocols.runtime.witness.emitter import (
             emit_witness_event,
             emit_red_team_finding,
             emit_dispute_event,
@@ -532,7 +532,7 @@ class TestAckEdgeCases:
 
         monkeypatch.setattr(ack_module, "witness_ack_write", tracking_ack)
 
-        from runtime.compliance.invariant.condition_evaluator import ConditionContext
+        from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionContext
 
         # Submit a context with topology_resolved=True so P5 block is skipped
         # and the gate reaches Gate 1+ (where ack applies).

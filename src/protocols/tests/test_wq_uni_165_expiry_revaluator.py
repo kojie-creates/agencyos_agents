@@ -20,23 +20,23 @@ import pytest
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.invariant.exception_registry import (
+from src.protocols.runtime.compliance.invariant.exception_registry import (
     AttestationRecord,
     ExceptionEscalationState,
     ExceptionRegistry,
     JustificationType,
 )
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     ConditionType,
     ResolutionType,
     UnblockingCondition,
 )
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionContext,
     ConditionEvaluationResult,
     ConditionEvaluator,
 )
-from runtime.compliance.invariant.expiry_revaluator import (
+from src.protocols.runtime.compliance.invariant.expiry_revaluator import (
     ExpiryRevaluator,
     RevaluationRecord,
     _lookup_condition_templates,
@@ -196,7 +196,7 @@ class TestResolvedPath:
             wraps=registry.get_all_records,
         ):
             # Patch _lookup_condition_templates to return one template
-            from runtime.compliance.invariant.violation_control_map import (
+            from src.protocols.runtime.compliance.invariant.violation_control_map import (
                 UnblockingConditionTemplate,
             )
             tmpl = UnblockingConditionTemplate(
@@ -229,7 +229,7 @@ class TestResolvedPath:
         _authorize(registry, expires_at=PAST_TIME)
 
         evaluator = _make_satisfied_evaluator()
-        from runtime.compliance.invariant.violation_control_map import (
+        from src.protocols.runtime.compliance.invariant.violation_control_map import (
             UnblockingConditionTemplate,
         )
         tmpl = UnblockingConditionTemplate(
@@ -263,7 +263,7 @@ class TestUnresolvedPath:
             before = registry._escalation_counters.get((CONTROL_ID, VIOLATION_ID), 0)
 
         evaluator = _make_unsatisfied_evaluator()
-        from runtime.compliance.invariant.violation_control_map import (
+        from src.protocols.runtime.compliance.invariant.violation_control_map import (
             UnblockingConditionTemplate,
         )
         tmpl = UnblockingConditionTemplate(
@@ -329,7 +329,7 @@ class TestRevaluationRecordOutcome:
         _authorize(registry, expires_at=PAST_TIME)
 
         evaluator = _make_satisfied_evaluator()
-        from runtime.compliance.invariant.violation_control_map import (
+        from src.protocols.runtime.compliance.invariant.violation_control_map import (
             UnblockingConditionTemplate,
         )
         tmpl = UnblockingConditionTemplate(

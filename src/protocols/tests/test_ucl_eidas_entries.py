@@ -1,6 +1,6 @@
 """Tests for UCL-037 and UCL-038 registry entries — WQ-UNI-NEW-A."""
 
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     get_tier, CriticalityTier, is_exception_eligible, validate_control_id,
     UCL_CRITICALITY_REGISTRY, BypassQuestion,
 )

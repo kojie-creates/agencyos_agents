@@ -6,7 +6,7 @@ behavior duplication.
 """
 from __future__ import annotations
 
-from runtime.governance.drift_sentinel import (  # noqa: F401
+from src.protocols.runtime.governance.drift_sentinel import (  # noqa: F401
     DRIFT_VECTORS,
     SEVERITIES,
     ApiContractDetector,

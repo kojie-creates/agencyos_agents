@@ -6,7 +6,7 @@ Exports DecisionExplainer and DecisionExplainerError.
 
 from __future__ import annotations
 
-from runtime.decision_explainer.exceptions import DecisionExplainerError
-from runtime.decision_explainer.explainer import DecisionExplainer
+from src.protocols.runtime.decision_explainer.exceptions import DecisionExplainerError
+from src.protocols.runtime.decision_explainer.explainer import DecisionExplainer
 
 __all__ = ["DecisionExplainer", "DecisionExplainerError"]

@@ -30,7 +30,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from runtime.compliance.framework_applicability_rules import (
+from src.protocols.runtime.compliance.framework_applicability_rules import (
     ApplicabilityRule,
     ApplicabilityRuleSet,
 )

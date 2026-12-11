@@ -19,7 +19,7 @@ import uuid
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
 
-from runtime.governance.multi_tenant.knowledge_assessment import (
+from src.protocols.runtime.governance.multi_tenant.knowledge_assessment import (
     KnowledgeMissing,
     KnowledgeStale,
     assert_knowledge_current,

@@ -10,8 +10,8 @@ from typing import Any
 
 import pytest
 
-from runtime.risk import RiskLevel, RiskScore
-from runtime.risk.drift_detector import (
+from src.protocols.runtime.risk import RiskLevel, RiskScore
+from src.protocols.runtime.risk.drift_detector import (
     DriftAlert,
     DriftDetector,
     DriftType,
@@ -395,8 +395,8 @@ class TestCoverageEdgeCases:
 
     def test_riskscore_objects_not_dicts(self) -> None:
         """_scores_to_map handles RiskScore objects (lines 237-238)."""
-        from runtime.risk import RiskLevel, RiskScore
-        from runtime.risk.drift_detector import _scores_to_map
+        from src.protocols.runtime.risk import RiskLevel, RiskScore
+        from src.protocols.runtime.risk.drift_detector import _scores_to_map
 
         risk_score = RiskScore(
             control_id="CTRL-001",

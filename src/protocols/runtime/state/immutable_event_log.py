@@ -53,8 +53,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Dict, Iterator, List, Optional
 
 if TYPE_CHECKING:
-    from runtime.state.crypto_signer import CryptoSigner
-    from runtime.state.integrity_breach_handler import IntegrityBreachHandler
+    from src.protocols.runtime.state.crypto_signer import CryptoSigner
+    from src.protocols.runtime.state.integrity_breach_handler import IntegrityBreachHandler
 
 # WQ-UNI-240: Module-level import of get_breach_handler. Previously imported
 # only inside __init__ and audit_integrity, which caused a latent NameError
@@ -62,7 +62,7 @@ if TYPE_CHECKING:
 # warmed up the local import. Hoisting to module scope makes the symbol
 # unconditionally available and lets tests monkeypatch
 # runtime.state.immutable_event_log.get_breach_handler directly.
-from runtime.state.integrity_breach_handler import get_breach_handler
+from src.protocols.runtime.state.integrity_breach_handler import get_breach_handler
 
 
 # ---------------------------------------------------------------------------
@@ -857,7 +857,7 @@ class ImmutableEventLog:
     def _get_signer(self) -> "CryptoSigner":
         """Lazily initialize and return the CryptoSigner."""
         if self._signer is None:
-            from runtime.state.crypto_signer import CryptoSigner
+            from src.protocols.runtime.state.crypto_signer import CryptoSigner
 
             self._signer = CryptoSigner()
         return self._signer
@@ -865,7 +865,7 @@ class ImmutableEventLog:
     def _check_not_breached(self) -> None:
         """Raise EventLogIntegrityError if the log is in breach state."""
         if self._breach_handler.is_breached():
-            from runtime.state.integrity_breach_handler import EventLogIntegrityError
+            from src.protocols.runtime.state.integrity_breach_handler import EventLogIntegrityError
 
             record = self._breach_handler.get_breach_record()
             raise EventLogIntegrityError(
@@ -888,6 +888,64 @@ class ImmutableEventLog:
                     continue
                 record = json.loads(line)
                 self._known_ids.add(record["event_id"])
+
+    def _regenerate_crypto_fields(self, record: EventRecord) -> tuple[bool, EventRecord]:
+        """
+        Regenerate cryptographic fields (entry_hash, entry_signature, public_key) for an EventRecord.
+        
+        This is needed when co_create_governance_decision passes existing EventRecord instances
+        that were not created by append_event (which regenerates crypto fields).
+        
+        Governance decision events (sequence=0) are intentionally excluded from crypto fields.
+        
+        Args:
+            record: EventRecord to regenerate fields for.
+            
+        Returns:
+            Tuple of (should_regenerate, regenerated_record):
+                - True and record if crypto fields should be regenerated
+                - False and record if regeneration is skipped (e.g., governance decision)
+        """
+        # Skip crypto fields for governance decision events (sequence=0)
+        if record.sequence == 0:
+            return (False, record)
+        
+        if self._enable_crypto:
+            signer = self._get_signer()
+            public_key_hex = signer.public_key_hex
+            canonical = canonical_form_for_hash(
+                event_id=record.event_id,
+                trace_id=record.trace_id,
+                turn_number=record.turn_number,
+                sequence=record.sequence,
+                event_type=record.event_type,
+                payload=dict(record.payload),
+                timestamp=record.timestamp,
+                prev_hash=record.prev_hash,
+                region=record.region or "",
+                jurisdiction=record.jurisdiction or "",
+                ai_system_id=record.ai_system_id or "",
+            )
+            entry_hash = sha256_hex(canonical)
+            entry_signature = signer.sign(canonical)
+            return (True, EventRecord(
+                event_id=record.event_id,
+                trace_id=record.trace_id,
+                turn_number=record.turn_number,
+                sequence=record.sequence,
+                event_type=record.event_type,
+                payload=dict(record.payload),
+                timestamp=record.timestamp,
+                prev_hash=record.prev_hash,
+                entry_hash=entry_hash,
+                entry_signature=entry_signature,
+                public_key=public_key_hex,
+                region=record.region or "",
+                jurisdiction=record.jurisdiction or "",
+                ai_system_id=record.ai_system_id or "",
+            ))
+        # No crypto enabled - return as-is
+        return (False, record)
 
     def _write_line(self, record: EventRecord) -> None:
         """
@@ -1053,7 +1111,7 @@ class ImmutableEventLog:
                 public_key_hex = signer.public_key_hex
 
                 # Compute canonical form for hashing (excludes entry_hash, entry_signature)
-                from runtime.state.chain_verifier import canonical_form_for_hash
+                from src.protocols.runtime.state.chain_verifier import canonical_form_for_hash
 
                 canonical = canonical_form_for_hash(
                     event_id=event_id,
@@ -1069,7 +1127,7 @@ class ImmutableEventLog:
                     ai_system_id=ai_system_id,
                 )
 
-                from runtime.state.crypto_signer import sha256_hex
+                from src.protocols.runtime.state.crypto_signer import sha256_hex
 
                 entry_hash = sha256_hex(canonical)
                 entry_signature = signer.sign(canonical)
@@ -1579,7 +1637,7 @@ class ImmutableEventLog:
                 so any stable per-record identifier satisfies its contract.
         """
         records = self._read_all_ordered()
-        from runtime.state.chain_verifier import verify_chain as _recompute_chain
+        from src.protocols.runtime.state.chain_verifier import verify_chain as _recompute_chain
 
         ok, failures_by_seq = _recompute_chain(records)
         return [] if ok else sorted(failures_by_seq.keys())
@@ -1612,7 +1670,7 @@ class ImmutableEventLog:
 
         # Step 1: Verify hash chain integrity
         records = self._read_all_ordered()
-        from runtime.state.chain_verifier import verify_chain
+        from src.protocols.runtime.state.chain_verifier import verify_chain
 
         chain_ok, failures_by_seq = verify_chain(records)
 
@@ -1627,7 +1685,7 @@ class ImmutableEventLog:
                 breach_type = "chain_break"
 
             # WQ-UNI-240: get_breach_handler is imported at module scope.
-            from runtime.state.integrity_breach_handler import (
+            from src.protocols.runtime.state.integrity_breach_handler import (
                 EventLogIntegrityError,
             )
 

@@ -18,16 +18,16 @@ import tempfile
 
 import pytest
 
-from runtime.rule_engine.lifecycle import RuleLifecycleState, LifecycleTransitionError
-from runtime.rule_engine.version_store import RuleVersionEntry, RuleVersionStore
-from runtime.rule_engine.approval import (
+from src.protocols.runtime.rule_engine.lifecycle import RuleLifecycleState, LifecycleTransitionError
+from src.protocols.runtime.rule_engine.version_store import RuleVersionEntry, RuleVersionStore
+from src.protocols.runtime.rule_engine.approval import (
     ApprovalRequest,
     ApprovalRecord,
     ApprovalWorkflow,
     RuleApproverContext,
     build_rule_gate_input_state,
 )
-from runtime.rule_engine.registry import seed_version_store
+from src.protocols.runtime.rule_engine.registry import seed_version_store
 
 
 # ---------------------------------------------------------------------------
@@ -94,7 +94,7 @@ def make_request(
 class TestRuleVersionEntryBackwardCompatibility:
     def test_entry_without_approver_and_decided_at_loads(self):
         """Existing entries without approver/decided_at must still deserialise cleanly."""
-        from runtime.rule_engine.version_store import _entry_from_dict
+        from src.protocols.runtime.rule_engine.version_store import _entry_from_dict
         d = {
             "rule_id": "GOV-R001",
             "version": "1.0.0",
@@ -108,7 +108,7 @@ class TestRuleVersionEntryBackwardCompatibility:
         assert entry.decided_at is None
 
     def test_entry_with_approver_and_decided_at_loads(self):
-        from runtime.rule_engine.version_store import _entry_from_dict
+        from src.protocols.runtime.rule_engine.version_store import _entry_from_dict
         d = {
             "rule_id": "GOV-R002",
             "version": "1.0.0",

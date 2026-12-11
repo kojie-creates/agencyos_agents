@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.onboarding.tier_access import (
+from src.protocols.runtime.onboarding.tier_access import (
     AccessTier,
     TierEntitlement,
     TierAccessEngine,

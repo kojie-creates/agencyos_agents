@@ -21,8 +21,8 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Optional
 
-from runtime.secrets_management.key_lifecycle import KeyLifecycleManager, KeyLifecycleError
-from runtime.secrets_management.key_schema import KeyState, SecretKey
+from src.protocols.runtime.secrets_management.key_lifecycle import KeyLifecycleManager, KeyLifecycleError
+from src.protocols.runtime.secrets_management.key_schema import KeyState, SecretKey
 
 
 # ---------------------------------------------------------------------------

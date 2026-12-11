@@ -16,7 +16,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import List, Tuple
 
-from runtime.compliance.gdpr.art25.schema import (
+from src.protocols.runtime.compliance.gdpr.art25.schema import (
     DefaultSettingsGuarantee as DefaultSettingsGuaranteeSchema,
 )
 

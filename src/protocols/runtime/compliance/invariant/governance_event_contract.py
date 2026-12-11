@@ -265,7 +265,7 @@ class GovernedEventContract:
     def _is_governed_event(self, event_type: str) -> bool:
         """Return True if event_type is in the governed categories."""
         # Check by string value match against known event types
-        from runtime.state.immutable_event_log import EventType
+        from src.protocols.runtime.state.immutable_event_log import EventType
 
         # Governed events are exactly the event types in GOVERNANCE_EVENT_CATEGORIES.
         # This is an explicit closed set — we do NOT fall back to checking category.

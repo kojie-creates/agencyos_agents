@@ -7,7 +7,7 @@ Explicitly defines and enforces all system permissions and external tool access.
 Maps authority to tool access and prevents implicit or undefined tool usage.
 """
 
-from runtime.boundary.tool_enforcement.schema import (
+from src.protocols.runtime.boundary.tool_enforcement.schema import (
     ToolPermission,
     ToolDefinition,
     ToolAccessRecord,
@@ -15,7 +15,7 @@ from runtime.boundary.tool_enforcement.schema import (
     ToolAccessDeniedError,
     ToolUndefinedError,
 )
-from runtime.boundary.tool_enforcement.enforcer import (
+from src.protocols.runtime.boundary.tool_enforcement.enforcer import (
     define_tool,
     check_tool_access,
     generate_boundary_report,

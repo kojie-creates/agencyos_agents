@@ -16,10 +16,10 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.eu_ai_act.art72_post_market_monitoring import (
+from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_monitoring import (
     ART72PostMarketMonitoringEngine,
 )
-from runtime.compliance.eu_ai_act.art72_post_market_monitoring_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_monitoring_schema import (
     IncidentSeverity,
     REPORTABLE_SEVERITIES,
 )

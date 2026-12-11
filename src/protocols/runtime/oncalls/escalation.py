@@ -7,8 +7,8 @@ and dispatches escalation notifications.
 
 Usage
 -----
-    from runtime.incident.escalator import IncidentEscalator
-    from runtime.oncalls.escalation import SLAViolationEscalator
+    from src.protocols.runtime.incident.escalator import IncidentEscalator
+    from src.protocols.runtime.oncalls.escalation import SLAViolationEscalator
 
     sla_escalator = SLAViolationEscalator(
         tracker=tracker,
@@ -28,9 +28,9 @@ from __future__ import annotations
 import logging
 from typing import Callable, Optional
 
-from runtime.incident.schema import IncidentRecord
-from runtime.oncalls.schema import ResponseTimeRecord, SLATargetStore
-from runtime.oncalls.tracker import ResponseTracker
+from src.protocols.runtime.incident.schema import IncidentRecord
+from src.protocols.runtime.oncalls.schema import ResponseTimeRecord, SLATargetStore
+from src.protocols.runtime.oncalls.tracker import ResponseTracker
 
 logger = logging.getLogger(__name__)
 

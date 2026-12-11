@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import logging
 
-from runtime.witness.evf_emitter import (
+from src.protocols.runtime.witness.evf_emitter import (
     EVFDraftSavedTestimony,
     EVFSubmitTestimony,
     EVF_DRAFT_CHAIN_PREFIX,

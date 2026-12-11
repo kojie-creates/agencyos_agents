@@ -16,7 +16,7 @@ Design constraints:
 
 Usage::
 
-    from runtime.state import GovernanceStateQuery, ImmutableEventLog
+    from src.protocols.runtime.state import GovernanceStateQuery, ImmutableEventLog
 
     log = ImmutableEventLog(log_path="runtime_state/event_log.jsonl")
     query = GovernanceStateQuery(event_log=log)

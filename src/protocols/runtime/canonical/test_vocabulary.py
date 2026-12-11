@@ -188,7 +188,7 @@ def test_scan_allows_proof_in_schema_field() -> None:
 
 
 def test_scan_allows_proof_emitter_reference() -> None:
-    text = "from runtime.admissibility.proof_emitter import emit"
+    text = "from src.protocols.runtime.admissibility.proof_emitter import emit"
     violations = scan_text_for_violations(text, check_prohibited=False)
     proof_violations = [v for v in violations if v.offending_term == "proof"]
     assert len(proof_violations) == 0

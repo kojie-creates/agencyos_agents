@@ -14,7 +14,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Tuple
 
-from runtime.compliance.ccpa.schema import CCPARight
+from src.protocols.runtime.compliance.ccpa.schema import CCPARight
 
 
 # ---------------------------------------------------------------------------
@@ -100,7 +100,7 @@ def query_ccpa_regulatory_surface(
     Returns:
         Dictionary with CCPA applicability and rights status.
     """
-    from runtime.compliance.ccpa import CCPAComplianceEngine
+    from src.protocols.runtime.compliance.ccpa import CCPAComplianceEngine
 
     assessed_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -203,7 +203,7 @@ def configure_ccpa_control_writer(writer: object) -> None:
 def _emit_surface_access_event(result: dict, trace_id: str) -> None:
     """Emit ccpa_regulatory_surface_accessed to ImmutableEventLog."""
     try:
-        from runtime.state.immutable_event_log import ImmutableEventLog
+        from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
         event_log = _get_event_log()
         if event_log is None:
@@ -234,7 +234,7 @@ def _emit_surface_access_event(result: dict, trace_id: str) -> None:
 def _get_event_log():
     """Get the ImmutableEventLog instance if available."""
     try:
-        from runtime.state.immutable_event_log import ImmutableEventLog
+        from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
         from pathlib import Path
         import os

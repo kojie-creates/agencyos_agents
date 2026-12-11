@@ -14,10 +14,10 @@ Tests cover:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.canada.aida.accuracy_obligation import (
+from src.protocols.runtime.compliance.canada.aida.accuracy_obligation import (
     AIDAAccuracyObligationEngine,
 )
-from runtime.compliance.canada.aida.transparency_obligations import (
+from src.protocols.runtime.compliance.canada.aida.transparency_obligations import (
     AIDATransparencyObligationsEngine,
 )
 

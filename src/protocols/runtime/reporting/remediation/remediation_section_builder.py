@@ -8,7 +8,7 @@ SoD enforcement: verify performed_by != corrective action_owner at build time.
 
 from __future__ import annotations
 
-from runtime.reporting.remediation.remediation_row import RemediationRow
+from src.protocols.runtime.reporting.remediation.remediation_row import RemediationRow
 
 
 # ---------------------------------------------------------------------------
@@ -105,7 +105,7 @@ def build_remediation_sections(
     Each dict has heading, content, list_items keys matching ReportSection
     fields (avoiding direct import to prevent circular deps at module level).
     """
-    from runtime.reporting.shared_chrome import ReportSection  # noqa: PLC0415
+    from src.protocols.runtime.reporting.shared_chrome import ReportSection  # noqa: PLC0415
 
     if not remediation_rows:
         return [

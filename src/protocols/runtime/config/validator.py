@@ -22,7 +22,7 @@ from __future__ import annotations
 import os
 from typing import Optional
 
-from runtime.config.schema import (
+from src.protocols.runtime.config.schema import (
     FIELD_DEFINITIONS,
     ConfigSchema,
     EnvField,
@@ -204,7 +204,7 @@ def load_config() -> ConfigSchema:
     startup halts with a clear, actionable error message.
 
     Usage at server startup:
-        from runtime.config import load_config
+        from src.protocols.runtime.config import load_config
         _CONFIG = load_config()   # raises on bad config — fail fast
     """
     resolved: dict[str, Optional[str]] = {}

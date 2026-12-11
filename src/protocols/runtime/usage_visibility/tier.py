@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.usage_visibility.schemas import (
+from src.protocols.runtime.usage_visibility.schemas import (
     UsageTierUtilization,
     TierLimits,
     TierUtilization,
@@ -119,7 +119,7 @@ def get_usage_tier(
     try:  # pragma: no cover
         usage = _get_current_usage(org_id)  # pragma: no cover
     except Exception as exc:  # pragma: no cover
-        from runtime.usage_visibility.exceptions import MetricsNotAvailableError  # pragma: no cover
+        from src.protocols.runtime.usage_visibility.exceptions import MetricsNotAvailableError  # pragma: no cover
         raise MetricsNotAvailableError(str(exc)) from exc  # pragma: no cover
 
     events_used = usage.get("events_used", 0)

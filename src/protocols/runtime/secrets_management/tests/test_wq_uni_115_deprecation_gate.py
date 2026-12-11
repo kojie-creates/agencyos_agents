@@ -24,11 +24,11 @@ from __future__ import annotations
 import pytest
 from datetime import datetime, timezone
 
-from runtime.secrets_management.crypto_timeline import (
+from src.protocols.runtime.secrets_management.crypto_timeline import (
     AlgorithmRegistry,
     CryptoAlgorithmRecord,
 )
-from runtime.secrets_management.hybrid_crypto import (
+from src.protocols.runtime.secrets_management.hybrid_crypto import (
     DeprecationViolationError,
     HybridAlgorithmPair,
     HybridCryptoEngine,

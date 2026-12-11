@@ -51,7 +51,7 @@ from datetime import date
 from pathlib import Path
 from typing import Iterable
 
-from runtime.retention.schema import (
+from src.protocols.runtime.retention.schema import (
     DataCategory,
     DeletionRecord,
     LegalHoldActiveError,

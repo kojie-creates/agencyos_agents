@@ -12,7 +12,7 @@ import enum
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from runtime.admissibility.role_resolver import validate_role
+from src.protocols.runtime.admissibility.role_resolver import validate_role
 
 
 class VerificationStatus(str, enum.Enum):

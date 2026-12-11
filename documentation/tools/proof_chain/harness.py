@@ -34,35 +34,35 @@ from typing import Any, Callable, Optional
 from datetime import datetime, timezone
 
 # --- shipped components (imported, never modified) -------------------------
-from runtime.pilot.inline_gate import ActionDenied, enforce
-from runtime.pilot.effect_not_formed import (
+from src.protocols.runtime.pilot.inline_gate import ActionDenied, enforce
+from src.protocols.runtime.pilot.effect_not_formed import (
     CUSTODY_INLINE_GATE,
     EffectNotFormedAssertion,
     build_advisory_assertion,
     build_structural_custody_assertion,
 )
-from runtime.decision_artifact.storage.local_receipt import (
+from src.protocols.runtime.decision_artifact.storage.local_receipt import (
     LocalReceipt,
     ReceiptDecision,
 )
-from runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementGate,
     EnforcementState,
     ResolutionType,
 )
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionContext,
     ConditionType,
     UnblockingCondition,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
-from runtime.decision_artifact.counterfactual_replay import (
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.decision_artifact.counterfactual_replay import (
     CounterfactualReplayHarness,
     authority_removed_scenario,
 )
-from runtime.proof.route_completeness import (
+from src.protocols.runtime.proof.route_completeness import (
     CONDITION_DENOMINATOR_KIND,
     RouteCompletenessRecord,
     build_route_completeness,

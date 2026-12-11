@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.dispatch.ledger import genesis as genesis_module
-from runtime.dispatch.ledger.chain import sign_entry, verify_entry
-from runtime.dispatch.ledger.genesis import (
+from src.protocols.runtime.dispatch.ledger import genesis as genesis_module
+from src.protocols.runtime.dispatch.ledger.chain import sign_entry, verify_entry
+from src.protocols.runtime.dispatch.ledger.genesis import (
     GENESIS_CHAIN_ORDER,
     G_META,
     G1,
@@ -17,8 +17,8 @@ from runtime.dispatch.ledger.genesis import (
     G6,
     G7,
 )
-from runtime.dispatch.ledger.schema import validate_entry
-from runtime.state.crypto_signer import CryptoSigner
+from src.protocols.runtime.dispatch.ledger.schema import validate_entry
+from src.protocols.runtime.state.crypto_signer import CryptoSigner
 
 
 ALL_GENESIS = [G_META, G1, G2, G3, G4, G5, G6, G7]
@@ -34,8 +34,8 @@ def test_every_genesis_entry_validates_once_signed(entry):
     form via the same path :mod:`scripts.sign_genesis_chain` uses.
     """
     import copy
-    from runtime.dispatch.ledger.chain import canonical_form_for_hash
-    from runtime.state.crypto_signer import CryptoSigner, sha256_hex
+    from src.protocols.runtime.dispatch.ledger.chain import canonical_form_for_hash
+    from src.protocols.runtime.state.crypto_signer import CryptoSigner, sha256_hex
 
     signer = CryptoSigner()
     working = copy.deepcopy(entry)

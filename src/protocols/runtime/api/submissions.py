@@ -14,8 +14,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.api.auth import CallerContext
-from runtime.api.errors import ValidationError
+from src.protocols.runtime.api.auth import CallerContext
+from src.protocols.runtime.api.errors import ValidationError
 
 
 # ---------------------------------------------------------------------------

@@ -18,7 +18,7 @@ import pytest
 import threading
 from datetime import datetime, timezone
 
-from runtime.onboarding.drift_trigger import (
+from src.protocols.runtime.onboarding.drift_trigger import (
     DriftTrigger,
     DriftTriggerIntegration,
     DriftTriggerStore,

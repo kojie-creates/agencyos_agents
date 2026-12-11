@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.storage.uploads.erasure import erase_org
-from runtime.storage.uploads.primitives import put_object
+from src.protocols.runtime.storage.uploads.erasure import erase_org
+from src.protocols.runtime.storage.uploads.primitives import put_object
 
 
 PDF = b"%PDF-1.4\n%%EOF"
@@ -91,7 +91,7 @@ def test_erase_org_without_paginator(fake_client, event_log):
             if name == "get_paginator":
                 raise AttributeError(name)
             return getattr(self._inner, name)
-    from runtime.storage.uploads.client import R2Client
+    from src.protocols.runtime.storage.uploads.client import R2Client
     stripped = R2Client(bucket=fake_client.bucket, region=fake_client.region, s3=_NoPaginator(real_s3))
     n = erase_org("org-A", client=stripped)
     assert n == 1

@@ -247,7 +247,7 @@ def test_persist_prism_package_writes_row(test_prefix):
     """
     persist_prism_package writes a row to prism_reports.
     """
-    from runtime.prism.api.pipeline_persister import persist_prism_package
+    from src.protocols.runtime.prism.api.pipeline_persister import persist_prism_package
 
     job_id = f"{test_prefix}-job-001"
     assessment_id = f"{test_prefix}-assess-001"
@@ -283,7 +283,7 @@ def test_persist_prism_package_updates_job_status_to_completed(test_prefix):
     After successful persist, evf_prism_pipeline_jobs status becomes 'completed'
     and package_id is set.
     """
-    from runtime.prism.api.pipeline_persister import persist_prism_package
+    from src.protocols.runtime.prism.api.pipeline_persister import persist_prism_package
 
     job_id = f"{test_prefix}-job-002"
     assessment_id = f"{test_prefix}-assess-002"
@@ -314,7 +314,7 @@ def test_persist_prism_package_on_error_updates_job_to_failed(test_prefix):
     When persist_prism_package fails, job status becomes 'failed' and
     prism_reports is NOT written.
     """
-    from runtime.prism.api.pipeline_persister import (
+    from src.protocols.runtime.prism.api.pipeline_persister import (
         persist_prism_package,
         PipelinePersistError,
     )
@@ -371,7 +371,7 @@ def test_multiple_packages_for_same_assessment_id_allowed(test_prefix):
     1:N cardinality: multiple prism_reports rows may share the same assessment_id.
     This validates the design decision that assessment_id is NOT unique.
     """
-    from runtime.prism.api.pipeline_persister import persist_prism_package
+    from src.protocols.runtime.prism.api.pipeline_persister import persist_prism_package
 
     assessment_id = f"{test_prefix}-assess-multi"
     session_id = f"{test_prefix}-session-multi"

@@ -16,12 +16,12 @@ from __future__ import annotations
 from unittest.mock import MagicMock
 import pytest
 
-from runtime.compliance.security_training.schema import (
+from src.protocols.runtime.compliance.security_training.schema import (
     CompletionStatus,
     PersonnelCategory,
 )
-from runtime.compliance.security_training.engine import SecurityTrainingEngine
-from runtime.compliance.control_violation_writer import (
+from src.protocols.runtime.compliance.security_training.engine import SecurityTrainingEngine
+from src.protocols.runtime.compliance.control_violation_writer import (
     ControlViolationRecord,
     ControlViolationWriter,
 )

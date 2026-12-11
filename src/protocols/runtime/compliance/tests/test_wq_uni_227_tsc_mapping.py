@@ -182,14 +182,14 @@ class TestTSCEventTypeVerification:
 
     def test_event_type_enum_values_exist(self):
         """Required EventType values are defined in immutable_event_log.py."""
-        from runtime.state.immutable_event_log import EventType
+        from src.protocols.runtime.state.immutable_event_log import EventType
 
         missing = TSC_EVENT_TYPES - {e.value for e in EventType}
         assert len(missing) == 0, f"Missing EventType values: {missing}"
 
     def test_event_type_category_mapping_complete(self):
         """All TSC evidence event types can be categorized (decision/action/override/violation)."""
-        from runtime.state.immutable_event_log import EventType
+        from src.protocols.runtime.state.immutable_event_log import EventType
 
         unknown_category_types = []
         for event_value in TSC_EVENT_TYPES:
@@ -212,7 +212,7 @@ class TestTSCReportTypeVerification:
 
     def test_report_type_enum_values_exist(self):
         """Required ReportType values are defined in schemas.py."""
-        from runtime.reporting.schemas import ReportType
+        from src.protocols.runtime.reporting.schemas import ReportType
 
         missing = TSC_REPORT_TYPES - {r.value for r in ReportType}
         assert len(missing) == 0, f"Missing ReportType values: {missing}"
@@ -227,7 +227,7 @@ class TestEmitConsumeTable:
 
     def test_each_mapping_rule_id_exists_in_ucl_registry(self):
         """Each rule_id in TSC mappings exists in the UCL criticality registry."""
-        from runtime.compliance.invariant.ucl_criticality_registry import (
+        from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
             validate_control_id,
         )
 
@@ -249,7 +249,7 @@ class TestEvidenceLocationContract:
 
     def test_event_types_for_each_control_are_registered(self):
         """For each UCL control, all emitted event types are registered in EventType enum."""
-        from runtime.state.immutable_event_log import EventType
+        from src.protocols.runtime.state.immutable_event_log import EventType
 
         data = _load_tsc_mappings()
 

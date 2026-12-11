@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import re
 
-from runtime.reporting.chrome._context import DocType
-from runtime.reporting.chrome._filename import generate_filename
+from src.protocols.runtime.reporting.chrome._context import DocType
+from src.protocols.runtime.reporting.chrome._filename import generate_filename
 
 
 class TestGenerateFilename:

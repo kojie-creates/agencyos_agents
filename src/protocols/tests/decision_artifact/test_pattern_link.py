@@ -10,17 +10,17 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.decision_artifact.pattern_link import (
+from src.protocols.runtime.decision_artifact.pattern_link import (
     classify_kind,
     resolve_signature,
 )
-from runtime.decision_artifact.storage.local_receipt import (
+from src.protocols.runtime.decision_artifact.storage.local_receipt import (
     LocalReceipt,
     ReceiptDecision,
     ReceiptStatus,
 )
-from runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
-from runtime.governance.infrastructure.pattern_signature import (
+from src.protocols.runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
+from src.protocols.runtime.governance.infrastructure.pattern_signature import (
     PatternKind,
     PatternSignature,
     compute_dimension_key,

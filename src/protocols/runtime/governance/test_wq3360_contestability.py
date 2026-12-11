@@ -4,7 +4,7 @@ WQ-UNI-3360 tests: Decision Appeal and Contestability Workflow.
 
 import pytest
 from datetime import datetime, timezone, timedelta
-from runtime.governance.contestability import (
+from src.protocols.runtime.governance.contestability import (
     ContestabilityStatus,
     AppealableDecisionType,
     ContestabilityRegistry,

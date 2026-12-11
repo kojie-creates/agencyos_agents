@@ -5,12 +5,12 @@ Verifies WQ-UNI-194 redaction is applied at the egress boundary.
 """
 
 import pytest
-from runtime.compliance.invariant.egress.egress_filter import EgressFilter
-from runtime.compliance.invariant.egress.sink_interface import (
+from src.protocols.runtime.compliance.invariant.egress.egress_filter import EgressFilter
+from src.protocols.runtime.compliance.invariant.egress.sink_interface import (
     EgressEvent,
     OutputFormat,
 )
-from runtime.compliance.invariant.redaction_layer import RedactionLayer
+from src.protocols.runtime.compliance.invariant.redaction_layer import RedactionLayer
 
 
 @pytest.fixture

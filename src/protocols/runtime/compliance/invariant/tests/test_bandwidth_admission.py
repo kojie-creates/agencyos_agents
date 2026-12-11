@@ -10,14 +10,14 @@ from tempfile import TemporaryDirectory
 
 import pytest
 
-from runtime.evf.bandwidth_classifier import (
+from src.protocols.runtime.evf.bandwidth_classifier import (
     AdmissionPolicy,
     BandwidthClass,
     ClassificationSource,
     ReversibilityClass,
     VelocityClass,
 )
-from runtime.compliance.invariant.bandwidth_admission import (
+from src.protocols.runtime.compliance.invariant.bandwidth_admission import (
     SaturationDetector,
     VelocitySaturationState,
     BandwidthAdmissionResult,
@@ -27,7 +27,7 @@ from runtime.compliance.invariant.bandwidth_admission import (
     select_admission_policy,
     SATURATION_THRESHOLDS,
 )
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 
 # ======================================================================

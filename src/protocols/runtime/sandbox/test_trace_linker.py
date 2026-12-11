@@ -13,10 +13,10 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock, patch
 
-from runtime.sandbox.interface import SandboxStatus
-from runtime.sandbox.metadata import SandboxMetadata
-from runtime.sandbox.stub_adapter import StubSandboxAdapter
-from runtime.sandbox.trace_linker import SandboxTraceLinker, _status_to_verdict
+from src.protocols.runtime.sandbox.interface import SandboxStatus
+from src.protocols.runtime.sandbox.metadata import SandboxMetadata
+from src.protocols.runtime.sandbox.stub_adapter import StubSandboxAdapter
+from src.protocols.runtime.sandbox.trace_linker import SandboxTraceLinker, _status_to_verdict
 
 
 # ---------------------------------------------------------------------------

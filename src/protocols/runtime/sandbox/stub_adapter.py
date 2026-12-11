@@ -11,7 +11,7 @@ supplied at construction time, or a default SUCCESS response if none is given.
 
 Usage::
 
-    from runtime.sandbox import StubSandboxAdapter, SandboxTraceLinker, SandboxStatus
+    from src.protocols.runtime.sandbox import StubSandboxAdapter, SandboxTraceLinker, SandboxStatus
 
     adapter = StubSandboxAdapter(
         endpoint="https://sandbox.example.com/v1/execute",
@@ -33,8 +33,8 @@ from __future__ import annotations
 import time
 from typing import Any, Optional
 
-from runtime.sandbox.interface import SandboxAdapter, SandboxStatus
-from runtime.sandbox.metadata import SandboxMetadata
+from src.protocols.runtime.sandbox.interface import SandboxAdapter, SandboxStatus
+from src.protocols.runtime.sandbox.metadata import SandboxMetadata
 
 
 class StubSandboxAdapter(SandboxAdapter):

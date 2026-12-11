@@ -38,7 +38,7 @@ from .integrity_store import (
 )
 
 if TYPE_CHECKING:
-    from runtime.diagnostics.causal_trace import TraceEmitter
+    from src.protocols.runtime.diagnostics.causal_trace import TraceEmitter
 
 logger = logging.getLogger(__name__)
 
@@ -551,7 +551,7 @@ class IntegrityTracker:
 
         try:
             # Import event type constants
-            from runtime.diagnostics.causal_trace import (
+            from src.protocols.runtime.diagnostics.causal_trace import (
                 INTEGRITY_VALIDATION,
                 ADMISSIBILITY_CHECK,
             )

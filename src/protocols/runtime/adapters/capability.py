@@ -56,7 +56,7 @@ class CapabilityFlag(str, Enum):
 
     def to_capability_state(self):
         """Map this flag to the core runtime CapabilityState (WQ-UNI-3507)."""
-        from runtime.availability.capability import CapabilityState
+        from src.protocols.runtime.availability.capability import CapabilityState
 
         _map = {
             CapabilityFlag.SUPPORTED: CapabilityState.AVAILABLE,

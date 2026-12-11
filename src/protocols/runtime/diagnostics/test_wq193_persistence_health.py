@@ -19,7 +19,7 @@ STATE_ROOT = RUNTIME_ROOT / "runtime_state"
 
 def _make_persistence_health():
     """Return a standalone copy of _persistence_health bound to our STATE_ROOT."""
-    from runtime.entry.runtime_entrypoint_wired import _persistence_health
+    from src.protocols.runtime.entry.runtime_entrypoint_wired import _persistence_health
     return _persistence_health
 
 

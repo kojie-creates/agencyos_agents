@@ -2,7 +2,7 @@
 Shadow discovery activation intake (WQ-UNI-3106).
 
 Owns the practitioner-confirmed submission of a DiscoveryActivationConfig.
-Mirrors the confirm-commit pattern from runtime.evf.intake_commit:
+Mirrors the confirm-commit pattern from src.protocols.runtime.evf.intake_commit:
   -- confirmed_by_practitioner is a keyword-only parameter.
   -- Callers passing False are rejected fail-closed (no return, no side-effect).
   -- Default-True is forbidden; the value MUST be passed explicitly.
@@ -10,7 +10,7 @@ Mirrors the confirm-commit pattern from runtime.evf.intake_commit:
 
 from __future__ import annotations
 
-from runtime.discovery.activation.schema import DiscoveryActivationConfig
+from src.protocols.runtime.discovery.activation.schema import DiscoveryActivationConfig
 
 
 def submit_activation(

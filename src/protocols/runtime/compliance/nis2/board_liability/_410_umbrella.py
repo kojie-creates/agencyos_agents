@@ -15,15 +15,15 @@ from dataclasses import dataclass
 from typing import Optional
 
 try:
-    from runtime.compliance.control_violation_writer import ControlViolationWriter
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationWriter
     _CVW_AVAILABLE = True
 except ImportError:
     ControlViolationWriter = None  # type: ignore
     _CVW_AVAILABLE = False
 
-from runtime.compliance.nis2.supply_chain.engine import NIS2SupplyChainEngine
-from runtime.compliance.nis2.board_liability._411_oversight import BoardOversightEngine
-from runtime.compliance.nis2.board_liability._412_art21_security import Art21SecurityExtension
+from src.protocols.runtime.compliance.nis2.supply_chain.engine import NIS2SupplyChainEngine
+from src.protocols.runtime.compliance.nis2.board_liability._411_oversight import BoardOversightEngine
+from src.protocols.runtime.compliance.nis2.board_liability._412_art21_security import Art21SecurityExtension
 
 
 @dataclass(frozen=True)

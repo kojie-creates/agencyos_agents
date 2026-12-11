@@ -16,7 +16,7 @@ Covers:
 
 from __future__ import annotations
 
-from runtime.evf.human_accountability import (
+from src.protocols.runtime.evf.human_accountability import (
     InformationProvider,
     AccountableDecisionMaker,
     MaterialAnswerAttribution,
@@ -24,22 +24,22 @@ from runtime.evf.human_accountability import (
     HumanAccountabilityFindings,
     UNKNOWN_DECISION_MAKER,
 )
-from runtime.evf.ai_user_inventory import (
+from src.protocols.runtime.evf.ai_user_inventory import (
     AIUserEntry,
     WorkflowEntry,
     AIUserInventory,
     UsageRiskClassification,
     UsageType,
 )
-from runtime.evf.reviewer_baseline import (
+from src.protocols.runtime.evf.reviewer_baseline import (
     EVFReviewerBaselineEntry,
     EVFReviewerBaseline,
     CadenceConfig,
     resolve_cadence,
     DEFAULT_CADENCE_MAP,
 )
-from runtime.evf.human_layer_bridge import EVFHumanLayerReport
-from runtime.governance.reviewer_calibration import CalibrationState, DecisionClass
+from src.protocols.runtime.evf.human_layer_bridge import EVFHumanLayerReport
+from src.protocols.runtime.governance.reviewer_calibration import CalibrationState, DecisionClass
 
 
 # ===================================================================

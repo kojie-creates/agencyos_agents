@@ -34,25 +34,25 @@ import pytest
 
 # Import the module under test when available
 try:
-    from runtime.compliance.invariant.topology import (
+    from src.protocols.runtime.compliance.invariant.topology import (
         CryptographicPhase,
         RegionClassification,
         JurisdictionTopology,
         ExecutionTopology,
     )
-    from runtime.compliance.invariant.topology_registry import TopologyRegistry
+    from src.protocols.runtime.compliance.invariant.topology_registry import TopologyRegistry
     TOPOLOGY_EXISTS = True
 except ImportError:
     TOPOLOGY_EXISTS = False
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementState,
     ViolationTier,
     ResolutionType,
     UnknownControlError,
 )
-from runtime.compliance.invariant.condition_evaluator import ConditionContext
+from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionContext
 
 
 # ---------------------------------------------------------------------------
@@ -222,7 +222,7 @@ def test_p5_4_algorithm_compliant_allows():
     Key assertion: violation_id is NOT P5-ALGORITHM_NONCOMPLIANT, proving
     P5-4 did not block.
     """
-    from runtime.secrets_management.crypto_timeline import AlgorithmPhase
+    from src.protocols.runtime.secrets_management.crypto_timeline import AlgorithmPhase
 
     # Create a mock algorithm registry returning ML-KEM-768 as ACTIVE
     mock_registry = MagicMock()
@@ -277,7 +277,7 @@ def test_p5_4_algorithm_noncompliant_blocks():
     algorithm_registry, P5-4 must return BLOCKED_HARD with violation_id
     starting with 'P5-ALGORITHM_NONCOMPLIANT' and control_id='UCL-033'.
     """
-    from runtime.secrets_management.crypto_timeline import AlgorithmPhase
+    from src.protocols.runtime.secrets_management.crypto_timeline import AlgorithmPhase
 
     # Create a mock algorithm registry that returns a DEPRECATED algorithm
     mock_registry = MagicMock()
@@ -1055,7 +1055,7 @@ def test_p5_gate_skipped_when_topology_resolved_true():
 
 def test_immutable_event_log_rejects_empty_region_jurisdiction():
     """Regression: audit append must reject empty region/jurisdiction (defense-in-depth)."""
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
     import inspect
 
     # Inspect the signature: region/jurisdiction must remain keyword-only
@@ -1109,7 +1109,7 @@ def test_p5_version_match_falls_through_to_downstream_gate():
 
 def _make_deployment_contract(**kwargs):
     """Build a DeploymentContract for WQ-UNI-289 tests."""
-    from runtime.deployment.contract import DeploymentContract, DeploymentMode
+    from src.protocols.runtime.deployment.contract import DeploymentContract, DeploymentMode
 
     defaults = dict(
         deployment_mode=DeploymentMode.single_org,
@@ -1129,7 +1129,7 @@ def _make_topology_de(region_code, jurisdiction_tag, topology_version):
     # topology passes P5-1 (P5-1 checks resolved=None → BLOCKED_HARD).
     # The P5-8b region check is what we are testing.
     if resolved is None:
-        from runtime.compliance.invariant.topology import (
+        from src.protocols.runtime.compliance.invariant.topology import (
             RegionClassification, CryptographicPhase, JurisdictionTopology,
         )
         resolved = JurisdictionTopology(
@@ -1243,7 +1243,7 @@ def test_p5_8a_deployment_mode_mismatch_blocks():
                  ownership_basis=runtime/deployment/contract.py:62 is_valid_for_mode()
     """
     # Malformed contract: multi_org requires org_isolation=True AND data_separation=True
-    from runtime.deployment.contract import DeploymentMode
+    from src.protocols.runtime.deployment.contract import DeploymentMode
     contract = _make_deployment_contract(
         deployment_mode=DeploymentMode.multi_org,
         org_isolation=False,
@@ -1281,7 +1281,7 @@ def test_p5_8a_valid_contract_passes():
 
     A contract where is_valid_for_mode() returns True does not block at P5-8a.
     """
-    from runtime.deployment.contract import DeploymentMode
+    from src.protocols.runtime.deployment.contract import DeploymentMode
 
     contract = _make_deployment_contract(
         deployment_mode=DeploymentMode.single_org,
@@ -1443,7 +1443,7 @@ def test_p5_8_no_masking_of_immutable_log_guard():
        as keyword-only parameters (enforcement boundary is structural).
     2. The guard raises ImmutableLogError when region is empty.
     """
-    from runtime.state.immutable_event_log import ImmutableEventLog, ImmutableLogError
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, ImmutableLogError
     import tempfile
     import os
 

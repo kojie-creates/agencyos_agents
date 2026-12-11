@@ -6,19 +6,19 @@ from pathlib import Path
 
 import pytest
 
-from runtime.decision_artifact.storage import (
+from src.protocols.runtime.decision_artifact.storage import (
     LocalReceipt,
     LocalReceiptStore,
     ReceiptDecision,
     ReceiptStatus,
 )
-from runtime.decision_artifact.storage.keychain import (
+from src.protocols.runtime.decision_artifact.storage.keychain import (
     ACCOUNT_DB_KEY,
     ACCOUNT_FIELD_ROOT,
     SERVICE,
     InMemoryKeychain,
 )
-from runtime.decision_artifact.storage.sqlite_store import (
+from src.protocols.runtime.decision_artifact.storage.sqlite_store import (
     EncryptionUnavailable,
     encryption_mode,
 )
@@ -71,8 +71,8 @@ def test_encryption_mode_raises_when_no_options() -> None:
     """key supplied, no SQLCipher, no FDE on this host, no per-field → raise."""
     # On this test host we assume no SQLCipher and no FDE-trigger; if either
     # is present this test naturally skips (mode would be sqlcipher / os_fde).
-    from runtime.decision_artifact.storage.sqlite_store import sqlcipher_available
-    from runtime.decision_artifact.storage.fde_probe import (
+    from src.protocols.runtime.decision_artifact.storage.sqlite_store import sqlcipher_available
+    from src.protocols.runtime.decision_artifact.storage.fde_probe import (
         _reset_cache_for_tests,
         os_fde_detected,
     )
@@ -214,7 +214,7 @@ def test_field_root_key_persisted_in_keychain(tmp_path: Path, monkeypatch) -> No
 
 
 def test_field_encryption_no_keychain_no_key_raises(tmp_path: Path, monkeypatch) -> None:
-    from runtime.decision_artifact.storage.sqlite_store import (
+    from src.protocols.runtime.decision_artifact.storage.sqlite_store import (
         EncryptionUnavailable,
         LocalReceiptStore,
     )
@@ -234,7 +234,7 @@ def test_field_encryption_no_keychain_no_key_raises(tmp_path: Path, monkeypatch)
 
 
 def test_rotate_key_rejects_non_sqlcipher_mode(tmp_path: Path) -> None:
-    from runtime.decision_artifact.storage.sqlite_store import EncryptionModeError
+    from src.protocols.runtime.decision_artifact.storage.sqlite_store import EncryptionModeError
 
     store = LocalReceiptStore(tmp_path / "s.db")  # plaintext
     with pytest.raises(EncryptionModeError):

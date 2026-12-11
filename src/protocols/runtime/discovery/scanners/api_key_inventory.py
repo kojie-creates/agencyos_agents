@@ -18,9 +18,9 @@ import os
 import socket
 from datetime import datetime, timezone
 
-from runtime.discovery.scanner import ScannerProvider
-from runtime.discovery.schema import DiscoveredAgent
-from runtime.discovery.schema_extensions import ApiKeyObservation
+from src.protocols.runtime.discovery.scanner import ScannerProvider
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.schema_extensions import ApiKeyObservation
 
 
 # Env-var name → provider canonical name. Substring suffix matches handled

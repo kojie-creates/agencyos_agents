@@ -17,18 +17,18 @@ WQ-UNI-147, Harness B, and Harness C consume the ActorContext interface.
 
 from __future__ import annotations
 
-from runtime.compliance.rbac.models import (
+from src.protocols.runtime.compliance.rbac.models import (
     ActorContext,
     RuntimeAction,
 )
-from runtime.compliance.rbac.resolver import (
+from src.protocols.runtime.compliance.rbac.resolver import (
     InvalidRoleError,
     SharedCanonicalRoleResolver,
 )
-from runtime.compliance.rbac.permissions import (
+from src.protocols.runtime.compliance.rbac.permissions import (
     RuntimeActionPermissions,
 )
-from runtime.compliance.rbac.enforcer import (
+from src.protocols.runtime.compliance.rbac.enforcer import (
     RBACEnforcer,
     RBACPermissionDenied,
 )

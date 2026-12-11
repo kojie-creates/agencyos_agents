@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from runtime.api import (
+from src.protocols.runtime.api import (
     APIApp,
     CallerContext,
     APIError,
@@ -30,8 +30,8 @@ from runtime.api import (
     RateLimitExceededError,
     MissingAPIKeyError,
 )
-from runtime.api.errors import InvalidAPIKeyError
-from runtime.api.auth import (
+from src.protocols.runtime.api.errors import InvalidAPIKeyError
+from src.protocols.runtime.api.auth import (
     APIKeyAuthenticator,
     JWTAuthenticator,
     register_tenant_key,
@@ -39,7 +39,7 @@ from runtime.api.auth import (
     get_caller_context,
     TenantKey,
 )
-from runtime.api.submissions import (
+from src.protocols.runtime.api.submissions import (
     SubmissionRequest,
     SubmissionResponse,
     handle_submit,
@@ -47,21 +47,21 @@ from runtime.api.submissions import (
     get_submission,
     clear_submissions,
 )
-from runtime.api.status import handle_status, StatusResponse, ViolationsSummary
-from runtime.api.violations import (
+from src.protocols.runtime.api.status import handle_status, StatusResponse, ViolationsSummary
+from src.protocols.runtime.api.violations import (
     handle_violations,
     store_violations,
     get_violations,
     clear_violations,
 )
-from runtime.api.artifacts import handle_export, ArtifactResponse
-from runtime.api.audit import handle_audit_log, AuditLogResponse
-from runtime.api.errors import (
+from src.protocols.runtime.api.artifacts import handle_export, ArtifactResponse
+from src.protocols.runtime.api.audit import handle_audit_log, AuditLogResponse
+from src.protocols.runtime.api.errors import (
     SubmissionNotFoundError,
     ValidationError,
     map_exception_to_response,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog, EventType
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventType
 
 
 # ---------------------------------------------------------------------------
@@ -204,7 +204,7 @@ def test_rbac_insufficient_role(viewer_key, api_app, event_log):
     ctx = get_caller_context(headers)
 
     # RBAC check should fail
-    from runtime.api import _has_sufficient_role
+    from src.protocols.runtime.api import _has_sufficient_role
     assert not _has_sufficient_role(ctx.roles, "manager")
 
     # Auth context is correct; the RBAC failure would occur at middleware layer
@@ -222,7 +222,7 @@ def test_tier_gate_tier3_cannot_export_artifacts(tier3_key, event_log):
     via APIApp (routes not registered in this test), we directly test the
     middleware logic by checking that tier-3 only allows submit + status operations.
     """
-    from runtime.api import _TIER_OPERATIONS
+    from src.protocols.runtime.api import _TIER_OPERATIONS
 
     # tier-3 should only allow submit + status operations
     assert "artifacts" not in _TIER_OPERATIONS["tier_3"]
@@ -256,8 +256,8 @@ def test_tier_gate_tier3_can_submit(tier3_key, api_app, event_log):
 
 def test_rate_limit_key_tier1():
     """6th request in a minute returns HTTP 429 with RateLimitExceededError."""
-    from runtime.rate_limit.limiter import RateLimiter
-    from runtime.rate_limit.schema import WindowConfig, RateLimitOutcome
+    from src.protocols.runtime.rate_limit.limiter import RateLimiter
+    from src.protocols.runtime.rate_limit.schema import WindowConfig, RateLimitOutcome
 
     # Create a fresh limiter for each test
     limiter = RateLimiter(
@@ -550,7 +550,7 @@ def test_submission_not_found(tier1_key):
 
 def test_tier_operations_mapping():
     """Tier 3 only allows submit and status operations."""
-    from runtime.api import _TIER_OPERATIONS
+    from src.protocols.runtime.api import _TIER_OPERATIONS
 
     assert "submit" in _TIER_OPERATIONS["tier_3"]
     assert "status" in _TIER_OPERATIONS["tier_3"]
@@ -560,7 +560,7 @@ def test_tier_operations_mapping():
 
 def test_role_hierarchy():
     """Role hierarchy correctly compares roles."""
-    from runtime.api import _has_sufficient_role
+    from src.protocols.runtime.api import _has_sufficient_role
 
     # User can do user things
     assert _has_sufficient_role(("user",), "user")
@@ -608,7 +608,7 @@ def test_api_app_handle_request_unknown_route(api_app, tier1_key):
 
 def test_api_error_to_dict():
     """APIError.to_dict() returns proper ErrorSchema shape."""
-    from runtime.api.errors import InternalError
+    from src.protocols.runtime.api.errors import InternalError
 
     err = InternalError("test error")
     d = err.to_dict()

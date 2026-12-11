@@ -26,7 +26,7 @@ from enum import Enum
 from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 # Maximum age (seconds) before an event log entry is considered stale.
 MAX_EVENT_AGE_SECONDS: int = 3600  # 1 hour

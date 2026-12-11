@@ -11,7 +11,7 @@ import pytest
 from datetime import datetime, timezone
 from unittest.mock import MagicMock
 
-from runtime.compliance.cra_compliance import (
+from src.protocols.runtime.compliance.cra_compliance import (
     CRAComplianceEngine,
     CRASecurityLevel,
     SecurityControl,

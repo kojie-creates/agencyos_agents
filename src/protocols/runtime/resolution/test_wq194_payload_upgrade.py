@@ -10,11 +10,11 @@ import json
 import pytest
 from unittest.mock import patch
 
-from runtime.admissibility.construction_gates import (
+from src.protocols.runtime.admissibility.construction_gates import (
     CandidateConstructionGate,
     _get_value_bearing_fields,
 )
-from runtime.resolution.profile_resolver import (
+from src.protocols.runtime.resolution.profile_resolver import (
     profile_resolver,
     _materialize_cached_profile,
     PROFILE_CACHE_ROOT,

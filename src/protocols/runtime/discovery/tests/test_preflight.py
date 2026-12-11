@@ -13,7 +13,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.discovery.preflight import (
+from src.protocols.runtime.discovery.preflight import (
     PreflightReport,
     ProbeResult,
     _probe_cloud_aws,
@@ -326,7 +326,7 @@ class TestProbeLocalProcess:
 
     def test_agents_found_returns_live_local(self):
         """HostProcessScanner returns agents → live_local."""
-        from runtime.discovery.schema import DiscoveredAgent
+        from src.protocols.runtime.discovery.schema import DiscoveredAgent
         agent = DiscoveredAgent(
             agent_id="test-1", agent_name="test", agent_type="llm",
             discovered_at="2026-01-01T00:00:00Z", source_provider="host_process",

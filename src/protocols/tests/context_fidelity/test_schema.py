@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from runtime.governance.context_fidelity.schema import (
+from src.protocols.runtime.governance.context_fidelity.schema import (
     ContextDriftEvent,
     ContextManifest,
     LastVerifiedGroundTruth,

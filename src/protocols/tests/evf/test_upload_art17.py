@@ -13,12 +13,12 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.gdpr.art17.engine import Art17Engine
-from runtime.compliance.gdpr.art17.schema import (
+from src.protocols.runtime.compliance.gdpr.art17.engine import Art17Engine
+from src.protocols.runtime.compliance.gdpr.art17.schema import (
     ErasureRequestTrigger,
     StoreErasureStatus,
 )
-from runtime.evf.upload_art17 import (
+from src.protocols.runtime.evf.upload_art17 import (
     EVF_UPLOAD_PREFIX,
     EVF_UPLOAD_STORE_ID,
     EvfErasureResult,
@@ -212,7 +212,7 @@ class TestExecuteEvfUploadsErasure:
         assert emitted[0]["upload_id"] == "deadbeef"
 
     def test_default_resolver_handles_keys_without_pdf_extension(self):
-        from runtime.evf.upload_art17 import _sha_from_key
+        from src.protocols.runtime.evf.upload_art17 import _sha_from_key
 
         assert _sha_from_key("evf-uploads/org_a/sess/abc.pdf") == "abc"
         assert _sha_from_key("evf-uploads/org_a/sess/abc") == "abc"

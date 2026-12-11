@@ -17,7 +17,7 @@ Source modules are not modified.
 """
 from __future__ import annotations
 
-from runtime.continuity.uncertainty import (  # noqa: F401
+from src.protocols.runtime.continuity.uncertainty import (  # noqa: F401
     ux_standard,
 )
 

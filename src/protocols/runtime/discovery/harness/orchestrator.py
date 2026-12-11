@@ -30,14 +30,14 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Callable, Mapping
 
-from runtime.discovery.action_profile import ActionProfile
-from runtime.discovery.agent_contracts import (
+from src.protocols.runtime.discovery.action_profile import ActionProfile
+from src.protocols.runtime.discovery.agent_contracts import (
     HarnessAgentKind,
     validate_agent_output,
 )
-from runtime.discovery.report_generator import build_harness_report_rows
-from runtime.discovery.schema import ScanResult, ShadowAgentDiscoveryReport
-from runtime.discovery.verification import (
+from src.protocols.runtime.discovery.report_generator import build_harness_report_rows
+from src.protocols.runtime.discovery.schema import ScanResult, ShadowAgentDiscoveryReport
+from src.protocols.runtime.discovery.verification import (
     Finding,
     Resolver,
     TriageResult,

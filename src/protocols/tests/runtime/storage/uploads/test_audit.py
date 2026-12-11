@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.storage.uploads.audit import (
+from src.protocols.runtime.storage.uploads.audit import (
     UploadEventKind,
     emit_confirmed_event,
     emit_upload_event,
 )
-from runtime.storage.uploads import audit as audit_mod
+from src.protocols.runtime.storage.uploads import audit as audit_mod
 
 
 def test_emit_upload_event_writes_with_subsystem_prefix(event_log):

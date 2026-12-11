@@ -16,18 +16,18 @@ from typing import List
 
 import pytest
 
-from runtime.governance.signature_engine import (
+from src.protocols.runtime.governance.signature_engine import (
     QualifiedSignatureEngine,
     get_qualified_signature_engine,
 )
-from runtime.governance.signature_schema import (
+from src.protocols.runtime.governance.signature_schema import (
     HashAlgorithm,
     KeyType,
     SignatureType,
     SignatureVerificationState,
 )
-from runtime.governance.signature_store import SignatureStore
-from runtime.governance.signature_validator import (
+from src.protocols.runtime.governance.signature_store import SignatureStore
+from src.protocols.runtime.governance.signature_validator import (
     CertificateChainValidator,
     ChainValidationResult,
     ChainValidationStatus,

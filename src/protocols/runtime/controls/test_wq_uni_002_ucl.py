@@ -11,13 +11,13 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.controls.schema import Control, ControlResult, ControlType
-from runtime.controls.registry import (
+from src.protocols.runtime.controls.schema import Control, ControlResult, ControlType
+from src.protocols.runtime.controls.registry import (
     ControlNotFoundError,
     ControlRegistry,
     DuplicateControlError,
 )
-from runtime.controls.evaluator import ControlEvaluator
+from src.protocols.runtime.controls.evaluator import ControlEvaluator
 
 
 # ---------------------------------------------------------------------------

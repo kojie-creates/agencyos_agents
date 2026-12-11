@@ -26,17 +26,17 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any, Optional
 
-from runtime.admissibility.role_resolver import validate_role
-from runtime.compliance.eu_ai_act.annex_iii_schema import (
+from src.protocols.runtime.admissibility.role_resolver import validate_role
+from src.protocols.runtime.compliance.eu_ai_act.annex_iii_schema import (
     AnnexIIICategory,
     ANNEX_III_CATEGORIES,
 )
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementState,
     ViolationTier,
 )
-from runtime.operator_surface.art14_event_types import (
+from src.protocols.runtime.operator_surface.art14_event_types import (
     art14_handover,
     art14_halt,
     art14_interpret,
@@ -44,7 +44,7 @@ from runtime.operator_surface.art14_event_types import (
     art14_override,
     art14_resume,
 )
-from runtime.operator_surface.exceptions import (
+from src.protocols.runtime.operator_surface.exceptions import (
     Art14SurfaceNotApplicableError,
     DecisionNotFoundError,
     HandoverValidationError,
@@ -56,8 +56,8 @@ from runtime.operator_surface.exceptions import (
     SystemHaltedError,
     Tier1OverrideRejection,
 )
-from runtime.operator_surface.halt_state_machine import HaltStateMachine
-from runtime.operator_surface.schemas import (
+from src.protocols.runtime.operator_surface.halt_state_machine import HaltStateMachine
+from src.protocols.runtime.operator_surface.schemas import (
     HaltAction,
     HaltResult,
     HandoverAction,
@@ -70,10 +70,10 @@ from runtime.operator_surface.schemas import (
     ResumeAction,
     ResumeResult,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 if TYPE_CHECKING:
-    from runtime.compliance.eu_ai_act.annex_iii import AnnexIIIClassificationEngine
+    from src.protocols.runtime.compliance.eu_ai_act.annex_iii import AnnexIIIClassificationEngine
 
 
 # ---------------------------------------------------------------------------
@@ -592,7 +592,7 @@ class OperatorSurfaceService:
         This should be called when an enforcement decision is reached for an
         Annex III high-risk system that has no assigned operator.
         """
-        from runtime.operator_surface.art14_event_types import (
+        from src.protocols.runtime.operator_surface.art14_event_types import (
             art14_oversight_violation as oversight_violation_event,
         )
 

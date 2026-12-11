@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.invariant.provider_viz_oracle import (
+from src.protocols.runtime.compliance.invariant.provider_viz_oracle import (
     ProviderMode,
     ProviderVisibilityOracle,
     ProviderVisibilitySnapshot,

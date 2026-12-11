@@ -10,7 +10,7 @@ DPO consultation rules:
 import pytest
 from dataclasses import FrozenInstanceError
 
-from runtime.compliance.gdpr.art35.dpo import (
+from src.protocols.runtime.compliance.gdpr.art35.dpo import (
     DPOOpinion,
     DPOConsultationRequest,
     DPOConsultationResult,
@@ -169,7 +169,7 @@ class TestRequestDPOConsultation:
     """request_dpo_consultation() function."""
 
     def test_creates_consultation_request(self):
-        from runtime.compliance.gdpr.art35.schema import RiskAssessment, RiskLevel, Likelihood, Severity
+        from src.protocols.runtime.compliance.gdpr.art35.schema import RiskAssessment, RiskLevel, Likelihood, Severity
 
         assessments = [
             RiskAssessment(
@@ -192,7 +192,7 @@ class TestRequestDPOConsultation:
             ),
         ]
 
-        from runtime.compliance.gdpr.art35.schema import MitigationMeasure
+        from src.protocols.runtime.compliance.gdpr.art35.schema import MitigationMeasure
 
         mitigations = [
             MitigationMeasure(
@@ -289,7 +289,7 @@ class TestDPOOverride:
 
     def test_override_requires_documented_justification(self):
         """Override of DPO objection requires documented justification and logging."""
-        from runtime.compliance.gdpr.art35.dpo import OverrideDPOObjection
+        from src.protocols.runtime.compliance.gdpr.art35.dpo import OverrideDPOObjection
 
         override = OverrideDPOObjection(
             processing_activity_id="act_001",

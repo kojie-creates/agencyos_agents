@@ -42,3 +42,7 @@ workspace_temp
 deployment-scripts
 db
 src/protocols*
+
+# Credential rotation logs (sensitive, DO NOT COMMIT)
+CREDENTIAL_ROTATION_LOG.md
+ROTATION_COMPLETE.md

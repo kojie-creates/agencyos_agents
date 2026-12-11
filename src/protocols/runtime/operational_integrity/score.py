@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from decimal import Decimal, ROUND_HALF_EVEN
 
-from runtime.operational_integrity.schema import (
+from src.protocols.runtime.operational_integrity.schema import (
     IntegrityBand,
     IntegrityMonitorConfig,
     IntegritySubScores,

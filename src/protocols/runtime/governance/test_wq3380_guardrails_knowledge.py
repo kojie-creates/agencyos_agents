@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.governance.guardrails_knowledge import (
+from src.protocols.runtime.governance.guardrails_knowledge import (
     KnowledgeThreshold, KnowledgeThresholdConfig,
     PolicyAcknowledgement, TrainingCompletion, KnowledgeCheckResult,
     GuardrailsKnowledgeRecord, GuardrailsKnowledgeStore,

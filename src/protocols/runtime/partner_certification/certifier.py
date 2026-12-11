@@ -21,13 +21,13 @@ import uuid
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.partner_certification.exceptions import (
+from src.protocols.runtime.partner_certification.exceptions import (
     EligibilityError,
     NotFoundError,
     PartnerCertificationError,
 )
-from runtime.partner_certification.provider import NitiLogicStandardProvider
-from runtime.partner_certification.schema import (
+from src.protocols.runtime.partner_certification.provider import NitiLogicStandardProvider
+from src.protocols.runtime.partner_certification.schema import (
     AssessmentRecord,
     CertificationTierDefinition,
     CompetencyRequirement,
@@ -36,8 +36,8 @@ from runtime.partner_certification.schema import (
     Partner,
     PartnerCertification,
 )
-from runtime.partner_certification.signing import PartnerCredentialSigner
-from runtime.partner_certification.store import CertificationStore
+from src.protocols.runtime.partner_certification.signing import PartnerCredentialSigner
+from src.protocols.runtime.partner_certification.store import CertificationStore
 
 
 class CertificationEngine:

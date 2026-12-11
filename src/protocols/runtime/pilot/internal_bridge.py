@@ -13,8 +13,8 @@ purpose; the sealed audit engine excludes it.
 """
 from __future__ import annotations
 
-from runtime.compliance.invariant.enforcement_gate import EnforcementState
-from runtime.pilot.receipt import PilotEnforcementState
+from src.protocols.runtime.compliance.invariant.enforcement_gate import EnforcementState
+from src.protocols.runtime.pilot.receipt import PilotEnforcementState
 
 # Internal EnforcementState -> pilot state, per enforcement_gate.py:265-268.
 _INTERNAL_TO_PILOT: dict[EnforcementState, PilotEnforcementState] = {

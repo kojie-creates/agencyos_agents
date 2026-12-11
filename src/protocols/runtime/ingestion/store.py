@@ -16,7 +16,7 @@ from __future__ import annotations
 import threading
 from typing import Dict, List
 
-from runtime.ingestion.schema import ExternalComplianceRecord, IngestionResult
+from src.protocols.runtime.ingestion.schema import ExternalComplianceRecord, IngestionResult
 
 
 def _record_id(record: ExternalComplianceRecord) -> str:

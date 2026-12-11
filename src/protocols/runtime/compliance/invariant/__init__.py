@@ -1,7 +1,7 @@
 # runtime/compliance/invariant/__init__.py
 # INVARIANT enforcement package — governed artifact, do not modify without architectural review.
 
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     CriticalityTier,
     BypassQuestion,
     UCLCriticalityEntry,
@@ -12,7 +12,7 @@ from runtime.compliance.invariant.ucl_criticality_registry import (
     get_immediate_risks,
 )
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     UnknownControlError,
     EnforcementGateError,
     EnforcementState,
@@ -24,7 +24,7 @@ from runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
 )
 
-from runtime.compliance.invariant.exception_registry import (
+from src.protocols.runtime.compliance.invariant.exception_registry import (
     JustificationType,
     ExceptionEscalationState,
     AttestationRecord,
@@ -36,14 +36,14 @@ from runtime.compliance.invariant.exception_registry import (
     JustificationFieldError,
 )
 
-from runtime.compliance.invariant.violation_control_map import (
+from src.protocols.runtime.compliance.invariant.violation_control_map import (
     UnmappedRuleError,
     ViolationControlEntry,
     VIOLATION_CONTROL_MAP,
     get_mapping,
 )
 
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionEvaluationError,
     ConditionEvaluationResult,
     ConditionContext,
@@ -51,22 +51,22 @@ from runtime.compliance.invariant.condition_evaluator import (
 )
 
 # WQ-UNI-288: Pillar 5 topology types
-from runtime.compliance.invariant.topology import (
+from src.protocols.runtime.compliance.invariant.topology import (
     CryptographicPhase,
     RegionClassification,
     JurisdictionTopology,
     ExecutionTopology,
 )
-from runtime.compliance.invariant.topology_registry import TopologyRegistry
+from src.protocols.runtime.compliance.invariant.topology_registry import TopologyRegistry
 
-from runtime.compliance.invariant.exception_analytics import (
+from src.protocols.runtime.compliance.invariant.exception_analytics import (
     PatternFlag,
     ViolationPattern,
     ExceptionAnalyticsReport,
     ExceptionAnalyticsEngine,
 )
 
-from runtime.compliance.invariant.data_classification_registry import (
+from src.protocols.runtime.compliance.invariant.data_classification_registry import (
     DataClass,
     FieldClassification,
     HandlingRule,
@@ -75,13 +75,13 @@ from runtime.compliance.invariant.data_classification_registry import (
     get_handling_rule,
 )
 
-from runtime.compliance.invariant.redaction_layer import (
+from src.protocols.runtime.compliance.invariant.redaction_layer import (
     RedactedField,
     RedactionResult,
     RedactionLayer,
 )
 
-from runtime.compliance.invariant.writers import (
+from src.protocols.runtime.compliance.invariant.writers import (
     ControlViolationWriter,
     ControlViolationRecord,
     SoDViolationWriter,
@@ -93,7 +93,7 @@ from runtime.compliance.invariant.writers import (
 )
 
 # EU AI Act ART-10 Data Governance (WQ-UNI-086)
-from runtime.compliance.invariant.art10_data_quality_record import (
+from src.protocols.runtime.compliance.invariant.art10_data_quality_record import (
     DataQualityCriteria,
     ART10GovernanceRecord,
     DataQualityCheckResult,
@@ -103,19 +103,19 @@ from runtime.compliance.invariant.art10_data_quality_record import (
 )
 
 # EU AI Act ART-11 Technical Documentation (WQ-UNI-087)
-from runtime.compliance.invariant.art11_technical_documentation import (
+from src.protocols.runtime.compliance.invariant.art11_technical_documentation import (
     AnnexIVDocumentation,
     AnnexIVBuilder,
 )
 
 # EU AI Act ART-13 Transparency Disclosure (WQ-UNI-088)
-from runtime.compliance.invariant.art13_transparency_disclosure import (
+from src.protocols.runtime.compliance.invariant.art13_transparency_disclosure import (
     TransparencyDisclosure,
     TransparencyDisclosureBuilder,
 )
 
 # WQ-UNI-3012-C: bandwidth admission policy
-from runtime.compliance.invariant.bandwidth_admission import (
+from src.protocols.runtime.compliance.invariant.bandwidth_admission import (
     SaturationDetector,
     VelocitySaturationState,
     select_admission_policy,

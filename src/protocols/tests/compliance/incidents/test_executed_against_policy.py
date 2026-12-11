@@ -9,7 +9,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from runtime.compliance.incidents import (
+from src.protocols.runtime.compliance.incidents import (
     AccountabilityOwner,
     BypassState,
     BypassStateDowngradeError,
@@ -19,7 +19,7 @@ from runtime.compliance.incidents import (
     RemediationLink,
     SelfVerificationError,
 )
-from runtime.compliance.incidents.executed_against_policy import Severity
+from src.protocols.runtime.compliance.incidents.executed_against_policy import Severity
 
 
 def _owner(pid: str = "user-1") -> AccountabilityOwner:

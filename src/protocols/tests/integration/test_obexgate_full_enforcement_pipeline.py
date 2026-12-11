@@ -37,18 +37,18 @@ from datetime import datetime, timezone
 from typing import Optional
 from unittest.mock import MagicMock
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementDecision,
     EnforcementState,
     ViolationTier,
     ResolutionType,
 )
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     CriticalityTier,
     get_tier,
 )
-from runtime.compliance.invariant.tier_enforcement import (
+from src.protocols.runtime.compliance.invariant.tier_enforcement import (
     SubscriptionLevel,
     FeatureFlag,
     GovernanceScope,
@@ -57,17 +57,17 @@ from runtime.compliance.invariant.tier_enforcement import (
     admission_tier_gate,
     TierAccessViolationError,
 )
-from runtime.state.immutable_event_log import (
+from src.protocols.runtime.state.immutable_event_log import (
     ImmutableEventLog,
     EventRecord,
     EventType,
 )
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionContext,
     UnblockingCondition,
     ConditionType,
 )
-from runtime.compliance.invariant.feature_registry import FeatureRegistryEntry
+from src.protocols.runtime.compliance.invariant.feature_registry import FeatureRegistryEntry
 
 
 # ---------------------------------------------------------------------------
@@ -880,7 +880,7 @@ class TestOBEXGATEDispatchAdmission:
     @pytest.fixture
     def bridge(self):
         """DispatchEnforcementBridge — imports lazily to avoid hard dep."""
-        from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+        from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
         return DispatchEnforcementBridge()
 
     @pytest.fixture

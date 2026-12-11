@@ -11,13 +11,13 @@ from dataclasses import replace
 
 import pytest
 
-from runtime.reporting.remediation.remediation_row import (
+from src.protocols.runtime.reporting.remediation.remediation_row import (
     AffectedScope,
     RemediationRow,
 )
-from runtime.reporting.fria_report_builder import FriaReportBuilder
-from runtime.reporting.acr_report_generator import AcrReportBuilder, AcrReportConfig
-from runtime.reporting.section3_report_generator import Section3ReportBuilder, Section3ReportConfig
+from src.protocols.runtime.reporting.fria_report_builder import FriaReportBuilder
+from src.protocols.runtime.reporting.acr_report_generator import AcrReportBuilder, AcrReportConfig
+from src.protocols.runtime.reporting.section3_report_generator import Section3ReportBuilder, Section3ReportConfig
 
 
 @pytest.fixture

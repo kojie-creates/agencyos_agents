@@ -5,8 +5,8 @@ from unittest.mock import patch
 import pytest
 import requests
 
-from runtime.reporting.chrome._context import PdfShiftConfig
-from runtime.reporting.chrome._gotenberg import _PAPER_SIZES, _render_to_gotenberg
+from src.protocols.runtime.reporting.chrome._context import PdfShiftConfig
+from src.protocols.runtime.reporting.chrome._gotenberg import _PAPER_SIZES, _render_to_gotenberg
 
 
 class TestPaperSizes:

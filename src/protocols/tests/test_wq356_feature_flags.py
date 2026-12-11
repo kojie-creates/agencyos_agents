@@ -14,9 +14,9 @@ Coverage:
 
 import pytest
 
-from runtime.feature_flags.schema import FeatureFlag, FlagState, RolloutRule
-from runtime.feature_flags.store import FeatureFlagStore
-from runtime.feature_flags.evaluator import evaluate
+from src.protocols.runtime.feature_flags.schema import FeatureFlag, FlagState, RolloutRule
+from src.protocols.runtime.feature_flags.store import FeatureFlagStore
+from src.protocols.runtime.feature_flags.evaluator import evaluate
 
 
 # ---------------------------------------------------------------------------

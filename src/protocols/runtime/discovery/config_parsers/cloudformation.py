@@ -15,7 +15,7 @@ Current state: return [] (scaffold).
 
 from __future__ import annotations
 
-from runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
 
 
 def parse_cloudformation(content: str, source_path: str) -> list[DiscoveredAgent]:

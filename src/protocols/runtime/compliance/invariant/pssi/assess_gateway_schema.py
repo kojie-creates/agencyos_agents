@@ -69,7 +69,7 @@ class DSISignalForAssess:
         Assess gateway schema boundary.
         """
         # Avoid circular import — DSIOutput is imported only for type checking
-        from runtime.compliance.invariant.pssi.dsi_derivation import DSIOutput
+        from src.protocols.runtime.compliance.invariant.pssi.dsi_derivation import DSIOutput
         if not isinstance(dsi_output, DSIOutput):
             raise TypeError(
                 f"DSISignalForAssess.from_dsi_output requires DSIOutput, "

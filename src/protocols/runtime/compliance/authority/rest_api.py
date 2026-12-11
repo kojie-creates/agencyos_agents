@@ -22,10 +22,10 @@ from fastapi import APIRouter, HTTPException, status
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from runtime.compliance.authority.conflict_resolver import ConflictResolver
-from runtime.compliance.authority.registry import AuthorityRegistry
-from runtime.compliance.authority.schema import RuleAuthority
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.compliance.authority.conflict_resolver import ConflictResolver
+from src.protocols.runtime.compliance.authority.registry import AuthorityRegistry
+from src.protocols.runtime.compliance.authority.schema import RuleAuthority
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

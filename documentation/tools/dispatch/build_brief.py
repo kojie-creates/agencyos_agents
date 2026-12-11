@@ -31,11 +31,11 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:  # pragma: no cover - import-time guard
     sys.path.insert(0, str(REPO_ROOT))
 
-from runtime.governance.context_fidelity.manifest import (  # noqa: E402
+from src.protocols.runtime.governance.context_fidelity.manifest import (  # noqa: E402
     ManifestSelfCheckError,
     manifest_self_check,
 )
-from runtime.governance.context_fidelity.schema import ContextManifest  # noqa: E402
+from src.protocols.runtime.governance.context_fidelity.schema import ContextManifest  # noqa: E402
 
 
 def check_manifest_before_send(manifest_data: dict) -> None:

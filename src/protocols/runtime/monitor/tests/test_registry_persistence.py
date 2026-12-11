@@ -6,14 +6,14 @@ from pathlib import Path
 
 import pytest
 
-from runtime.monitor import (
+from src.protocols.runtime.monitor import (
     AssuranceStatus,
     MonitorRegistry,
     MonitorTarget,
     UnknownMonitorError,
     VerificationResult,
 )
-from runtime.monitor.registry import SelfCertificationError
+from src.protocols.runtime.monitor.registry import SelfCertificationError
 
 
 @pytest.fixture

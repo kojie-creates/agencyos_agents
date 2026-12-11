@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.eu_ai_act import (
+from src.protocols.runtime.compliance.eu_ai_act import (
     Art49RegistrationPayload,
     Art63FilterCondition,
     Art64Art49Package,

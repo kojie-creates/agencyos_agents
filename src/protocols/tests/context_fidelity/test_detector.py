@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.governance.context_fidelity.detector import detect_context_drift
-from runtime.governance.context_fidelity.manifest import build_manifest
-from runtime.governance.context_fidelity.schema import (
+from src.protocols.runtime.governance.context_fidelity.detector import detect_context_drift
+from src.protocols.runtime.governance.context_fidelity.manifest import build_manifest
+from src.protocols.runtime.governance.context_fidelity.schema import (
     LastVerifiedGroundTruth,
     Severity,
 )

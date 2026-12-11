@@ -13,9 +13,9 @@ import json
 from pathlib import Path
 from typing import Optional, Union
 
-from runtime.pilot.integrity import verify_lineage_chain, verify_receipt_integrity
-from runtime.pilot.runner import run_batch
-from runtime.pilot.scenarios import scenario_decision
+from src.protocols.runtime.pilot.integrity import verify_lineage_chain, verify_receipt_integrity
+from src.protocols.runtime.pilot.runner import run_batch
+from src.protocols.runtime.pilot.scenarios import scenario_decision
 from tools.pilot_proof import warehouse
 
 

@@ -11,10 +11,10 @@ import logging
 from typing import Any, Optional
 
 try:
-    from runtime.compliance.eu_ai_act.fria_questionnaire import (
+    from src.protocols.runtime.compliance.eu_ai_act.fria_questionnaire import (
         FriaQuestionnaireEngine,
     )
-    from runtime.compliance.eu_ai_act.fria_questionnaire_engine import (
+    from src.protocols.runtime.compliance.eu_ai_act.fria_questionnaire_engine import (
         FriaQuestionnaireResult,
     )
     _FRIA_AVAILABLE = True
@@ -23,7 +23,7 @@ except ImportError:
     FriaQuestionnaireResult = None  # type: ignore[assignment, used-before-def]
 
 try:
-    from runtime.compliance.gdpr.art35.schema import (
+    from src.protocols.runtime.compliance.gdpr.art35.schema import (
         DPIAStage,
         MitigationMeasure,
         MitigationVerificationStatus,
@@ -152,7 +152,7 @@ class DpiaFriaBridge:
             _log.debug("Cannot register DPIA_FRIA bucket — one or both engines unavailable")
             return
         try:
-            from runtime.reporting.bucket_registry import default_registry
+            from src.protocols.runtime.reporting.bucket_registry import default_registry
 
             registry = default_registry()
             registry.register("DPIA_FRIA", "matrix")

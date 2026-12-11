@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.dispatch.ledger import replay as replay_mod
+from src.protocols.runtime.dispatch.ledger import replay as replay_mod
 
 
 # ---------------------------------------------------------------------------

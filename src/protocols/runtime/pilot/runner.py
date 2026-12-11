@@ -15,8 +15,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable, Iterable, Optional, Union
 
-from runtime.pilot.contract import PilotInputRow, parse_input_row
-from runtime.pilot.receipt import (
+from src.protocols.runtime.pilot.contract import PilotInputRow, parse_input_row
+from src.protocols.runtime.pilot.receipt import (
     PilotEnforcementState,
     PilotTrustReceipt,
     build_pilot_receipt,

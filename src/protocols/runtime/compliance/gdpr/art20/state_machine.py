@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.compliance.gdpr.art20.schema import (
+from src.protocols.runtime.compliance.gdpr.art20.schema import (
     ControllerIdentity,
     DeliveryRecord,
     LifecycleTransition,

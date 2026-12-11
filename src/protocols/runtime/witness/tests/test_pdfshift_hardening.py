@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.reporting.chrome._pdfshift import (
+from src.protocols.runtime.reporting.chrome._pdfshift import (
     _validate_html,
     _DANGEROUS_PATTERNS,
     HTMLValidationError,

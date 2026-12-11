@@ -10,10 +10,10 @@ import pytest
 from unittest.mock import patch, MagicMock
 from pathlib import Path
 
-from runtime.entry.runtime_entrypoint_wired import (
+from src.protocols.runtime.entry.runtime_entrypoint_wired import (
     _environment_parity_section,
 )
-from runtime.diagnostics.environment_parity import (
+from src.protocols.runtime.diagnostics.environment_parity import (
     EnvironmentParity,
     ParityResult,
     Mismatch,

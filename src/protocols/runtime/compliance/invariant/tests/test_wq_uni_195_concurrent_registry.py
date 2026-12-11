@@ -23,15 +23,15 @@ from typing import List, Tuple
 
 import pytest
 
-from runtime.compliance.invariant.exception_registry import (
+from src.protocols.runtime.compliance.invariant.exception_registry import (
     ExceptionRegistry,
     JustificationType,
     ResolutionType,
 )
-from runtime.compliance.invariant.concurrent_registry_error import (
+from src.protocols.runtime.compliance.invariant.concurrent_registry_error import (
     ConcurrentRegistryMutationError,
 )
-from runtime.concurrency.lock_registry import LockRegistry, acquire_with_timeout
+from src.protocols.runtime.concurrency.lock_registry import LockRegistry, acquire_with_timeout
 
 # Authorized role for exception_registry mutations per WQ-UNI-192 authorization matrix
 _AUTHORIZED_ROLE = "Architect"
@@ -141,7 +141,7 @@ def test_simultaneous_mutators_with_stale_version(clean_registry):
     SoD-EXC-01 (WQ-UNI-192) prevents re-authorization of the same violation
     by any actor. The violation_control_map OCC path is used instead.
     """
-    from runtime.compliance.invariant import violation_control_map as vcm
+    from src.protocols.runtime.compliance.invariant import violation_control_map as vcm
 
     # Step 1: Read current version
     initial_version = vcm.get_map_version()

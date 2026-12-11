@@ -42,7 +42,7 @@ WQ-UNI-3440 additions:
     - Complex-system / agentic-AI aggregation classifier
 """
 
-from runtime.compliance.eu_ai_act.art16_29_conformity_pack import (
+from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack import (
     Art1629ConformityPackGenerator,
     Art1629ConformityPack,
     ConformityPackSection,
@@ -70,7 +70,7 @@ from runtime.compliance.eu_ai_act.art16_29_conformity_pack import (
     _ALL_REQUIRED_SECTIONS as ALL_REQUIRED_CONFORMITY_SECTIONS,
 )
 
-from runtime.compliance.eu_ai_act.art16_29_event_types import (
+from src.protocols.runtime.compliance.eu_ai_act.art16_29_event_types import (
     art1629_pack_section_bound,
     art1629_pack_generated,
     art1629_pack_export_requested,
@@ -78,13 +78,13 @@ from runtime.compliance.eu_ai_act.art16_29_event_types import (
     art1629_pack_incomplete_violation,
 )
 
-from runtime.compliance.eu_ai_act.art6_8_classification_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_8_classification_schema import (
     ClassificationAssessment,
     ClassificationRuleType,
     SubstantialModificationAssessment,
 )
 
-from runtime.compliance.eu_ai_act.art6_8_classification_rules import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_8_classification_rules import (
     HighRiskClassifierEngine,
     classify,
     assess_substantial_modification,
@@ -92,17 +92,17 @@ from runtime.compliance.eu_ai_act.art6_8_classification_rules import (
     EU_AI_ACT_ART25_SUBSTANTIAL_MODIFICATION,
 )
 
-from runtime.compliance.eu_ai_act.art6_3_filter_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_3_filter_schema import (
     Art63FilterCondition,
     FilterAssessment,
 )
 
-from runtime.compliance.eu_ai_act.art6_3_filter import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_3_filter import (
     Art63FilterEngine,
     assess_art6_3_filter,
 )
 
-from runtime.compliance.eu_ai_act.art6_4_self_assessment import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_4_self_assessment import (
     Art49RegistrationPayload,
     Art64Art49Package,
     Art64Article71Package,
@@ -112,7 +112,7 @@ from runtime.compliance.eu_ai_act.art6_4_self_assessment import (
     build_art6_4_package,
 )
 
-from runtime.compliance.eu_ai_act.eu_db_submission_adapter import (
+from src.protocols.runtime.compliance.eu_ai_act.eu_db_submission_adapter import (
     SubmissionStatus,
     SubmissionResult,
     SubmissionAdapter,
@@ -121,40 +121,40 @@ from runtime.compliance.eu_ai_act.eu_db_submission_adapter import (
     get_submission_adapter,
 )
 
-from runtime.compliance.eu_ai_act.public_authority_detector import (
+from src.protocols.runtime.compliance.eu_ai_act.public_authority_detector import (
     PublicAuthorityAssessment,
     PublicAuthorityDetector,
     PublicAuthorityRelationship,
     assess_public_authority_relationship,
 )
 
-from runtime.compliance.eu_ai_act.aggregation_classifier import (
+from src.protocols.runtime.compliance.eu_ai_act.aggregation_classifier import (
     AggregationAssessment,
     AggregationClassifier,
     AggregationKind,
     classify_aggregation,
 )
 
-from runtime.compliance.eu_ai_act.art4_ai_literacy import (
+from src.protocols.runtime.compliance.eu_ai_act.art4_ai_literacy import (
     ART4AILiteracyEngine,
     ART4AILiteracyInput,
     ART4AILiteracyAssessment,
 )
 
-from runtime.compliance.eu_ai_act.art20_corrective_actions import (
+from src.protocols.runtime.compliance.eu_ai_act.art20_corrective_actions import (
     ART20CorrectiveActionsEngine,
     ART20CorrectiveActionsInput,
     ART20CorrectiveActionsAssessment,
     CorrectiveActionRecord,
 )
 
-from runtime.compliance.eu_ai_act.art28_deployer_obligations import (
+from src.protocols.runtime.compliance.eu_ai_act.art28_deployer_obligations import (
     ART28DeployerObligationsEngine,
     ART28DeployerObligationsInput,
     ART28DeployerObligationsAssessment,
 )
 
-from runtime.compliance.eu_ai_act.art72_post_market_assessment import (
+from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_assessment import (
     ART72PostMarketAssessmentEngine,
     ART72PostMarketAssessmentInput,
     ART72PostMarketAssessment,
@@ -162,39 +162,39 @@ from runtime.compliance.eu_ai_act.art72_post_market_assessment import (
 
 # Deprecated WQ-UNI-3185 names (Art-49 draft numbering). Sourced from the
 # shim module so importing them triggers the DeprecationWarning per WQ-UNI-3467 §4b.
-from runtime.compliance.eu_ai_act.art49_post_market_monitoring import (  # noqa: F401
+from src.protocols.runtime.compliance.eu_ai_act.art49_post_market_monitoring import (  # noqa: F401
     ART49PostMarketMonitoringEngine,
     ART49PostMarketMonitoringInput,
     ART49PostMarketMonitoringAssessment,
 )
 
-from runtime.compliance.eu_ai_act.art29_fria import (
+from src.protocols.runtime.compliance.eu_ai_act.art29_fria import (
     ART29FRIAEngine,
     ART29FRIAInput,
     ART29FRIAAssessment,
     FRIAConstraintRecord,
 )
 
-from runtime.compliance.eu_ai_act.fria_questionnaire import (
+from src.protocols.runtime.compliance.eu_ai_act.fria_questionnaire import (
     FriaQuestionnaireEngine,
     FriaAnswer,
 )
 
-from runtime.compliance.eu_ai_act.fria_questionnaire_engine import (
+from src.protocols.runtime.compliance.eu_ai_act.fria_questionnaire_engine import (
     FriaOrchestrator,
     FriaQuestionnaireResult,
 )
 
-from runtime.compliance.eu_ai_act.dpia_fria_bridge import (
+from src.protocols.runtime.compliance.eu_ai_act.dpia_fria_bridge import (
     DpiaFriaBridge,
 )
 
-from runtime.compliance.eu_ai_act.annex_iv_sme_bridge import (
+from src.protocols.runtime.compliance.eu_ai_act.annex_iv_sme_bridge import (
     AnnexIVSMEBridge,
 )
 
 # WQ-UNI-3452: Provider jurisdiction model for Article 2 extraterritoriality
-from runtime.compliance.eu_ai_act.provider_jurisdiction import (
+from src.protocols.runtime.compliance.eu_ai_act.provider_jurisdiction import (
     ProviderJurisdiction,
     EU_MEMBER_STATES,
     Art113TransitionalDate,

@@ -24,7 +24,7 @@ from typing import Optional
 
 import pytest
 
-from runtime.compliance.cfr_part2_consent import (
+from src.protocols.runtime.compliance.cfr_part2_consent import (
     CFRPart2ConsentEngine,
     CFRPart2ConsentStore,
     CFRPart2DisclosureRequest,
@@ -902,7 +902,7 @@ class TestNoticeGeneratorIntegration:
 # These tests directly cover the generator's validate/store/raise paths.
 # ---------------------------------------------------------------------------
 
-from runtime.compliance.cfr_part2_redisclosure import (
+from src.protocols.runtime.compliance.cfr_part2_redisclosure import (
     CFRPart2NoticeGenerator,
     CFRPart2Notice,
     RedisclosureNoticeType,

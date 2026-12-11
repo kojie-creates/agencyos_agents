@@ -6,8 +6,8 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.billing.attribution import AttributionError, AttributionTracker
-from runtime.billing.partner import Partner, PartnerRepository
+from src.protocols.runtime.billing.attribution import AttributionError, AttributionTracker
+from src.protocols.runtime.billing.partner import Partner, PartnerRepository
 
 
 @pytest.fixture

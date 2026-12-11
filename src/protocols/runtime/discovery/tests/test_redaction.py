@@ -16,11 +16,11 @@ import json
 
 import pytest
 
-from runtime.discovery.persistence import write_diff, write_inventory
-from runtime.discovery.redaction import redact_agent, redact_mapping, redact_value
-from runtime.discovery.scanner import ScannerEngine, ScannerProvider
-from runtime.discovery.schema import DiscoveredAgent
-from runtime.discovery.schema_extensions import ReconciliationDiff
+from src.protocols.runtime.discovery.persistence import write_diff, write_inventory
+from src.protocols.runtime.discovery.redaction import redact_agent, redact_mapping, redact_value
+from src.protocols.runtime.discovery.scanner import ScannerEngine, ScannerProvider
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.schema_extensions import ReconciliationDiff
 
 
 # ---------------------------------------------------------------------------

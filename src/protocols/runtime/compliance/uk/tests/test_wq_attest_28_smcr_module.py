@@ -12,8 +12,8 @@ from __future__ import annotations
 import unittest
 from unittest.mock import patch, MagicMock
 
-from runtime.compliance.uk import smcr_module as smcr
-from runtime.compliance.uk.smcr_module import (
+from src.protocols.runtime.compliance.uk import smcr_module as smcr
+from src.protocols.runtime.compliance.uk.smcr_module import (
     register_smf_designation,
     amend_smf_designation,
     cease_smf_designation,

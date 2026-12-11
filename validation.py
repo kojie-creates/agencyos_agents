@@ -26,11 +26,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict
 
-# Import pika types for explicit usage (blocking client)
-try:
-    import pika
-except ImportError:
-    print("Warning: 'pika' library not found. Validation service will be mocked.")
+# Import pika types for explicit usage (blocking client) — fail-closed: no mock fallback
+import pika
 
 # Add app + src to path for imports (Docker container and local runs)
 sys.path.insert(0, str(Path(__file__).parent))
@@ -39,10 +36,9 @@ sys.path.insert(0, "/app")
 
 from src.core.db_gateway import SupabaseDatabaseGateway
 from src.core.exceptions import ComplianceValidationError
-from src.services.ComplianceValidator import ComplianceValidator
-from src.services.MessageBusClient import MessageBusClient
+from src.services.compliance_validator.ComplianceValidator import ComplianceValidator
+from src.services.message_bus_client.MessageBusClient import MessageBusClient
 from src.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
-
 
 # Configure logging
 logging.basicConfig(
@@ -72,7 +68,11 @@ def build_envelope(message: Dict[str, Any]) -> AgencyOSMessageEnvelope:
     missing = [f for f in REQUIRED_ENVELOPE_FIELDS if not env.get(f)]
     if missing:
         raise ValueError(f"Envelope missing required fields: {missing}")
-    known = {k: v for k, v in env.items() if k in AgencyOSMessageEnvelope.__dataclass_fields__}
+    known = {
+        k: v
+        for k, v in env.items()
+        if k in AgencyOSMessageEnvelope.__dataclass_fields__
+    }
     return AgencyOSMessageEnvelope(**known)
 
 
@@ -119,15 +119,21 @@ def make_callback(validator: ComplianceValidator, loop: asyncio.AbstractEventLoo
         # --- ADR-003 gate ---
         try:
             report = loop.run_until_complete(
-                validator.validate_message(envelope, message.get("message_content") or {})
+                validator.validate_message(
+                    envelope, message.get("message_content") or {}
+                )
             )
         except ComplianceValidationError as e:
             logger.warning(f"[VALIDATOR] Message {msg_id} REJECTED: {e}")
-            dead_letter(ch, body, "validator-rejected", json.dumps(e.violations, default=str))
+            dead_letter(
+                ch, body, "validator-rejected", json.dumps(e.violations, default=str)
+            )
             ch.basic_ack(delivery_tag=tag)
             return
         except Exception as e:
-            logger.error(f"[VALIDATOR] Unexpected error validating {msg_id} -> DLQ: {type(e).__name__}: {e}")
+            logger.error(
+                f"[VALIDATOR] Unexpected error validating {msg_id} -> DLQ: {type(e).__name__}: {e}"
+            )
             dead_letter(ch, body, "validator-error", f"{type(e).__name__}: {e}")
             ch.basic_ack(delivery_tag=tag)
             return
@@ -159,20 +165,27 @@ def main():
     # Get RabbitMQ connection parameters from environment
     rabbit_host = os.getenv("RABBITMQ_HOST", "rabbitmq")
     rabbit_port = int(os.getenv("RABBITMQ_PORT", 5672))
-    rabbit_user = os.getenv("RABBITMQ_USER", os.getenv("RABBITMQ_DEFAULT_USER", "rabbitmq_user"))
-    rabbit_pass = os.getenv("RABBITMQ_PASSWORD", os.getenv("RABBITMQ_PASS", os.getenv("RABBITMQ_DEFAULT_PASS", "rabbitmq_pass")))
+    rabbit_user = os.getenv(
+        "RABBITMQ_USER", os.getenv("RABBITMQ_DEFAULT_USER", "rabbitmq_user")
+    )
+    rabbit_pass = os.getenv(
+        "RABBITMQ_PASSWORD",
+        os.getenv("RABBITMQ_PASS", os.getenv("RABBITMQ_DEFAULT_PASS", "rabbitmq_pass")),
+    )
     rabbit_vhost = os.getenv("RABBITMQ_VHOST", "/")
 
     # 2. Initialize message bus with real RabbitMQ connection (Resilience Layer)
     from pika.credentials import PlainCredentials
 
-    message_bus = MessageBusClient(connection_params={
-        "host": rabbit_host,
-        "port": rabbit_port,
-        "virtual_host": rabbit_vhost,
-        "heartbeat": 300,  # validation runs inside the consumer callback
-        "credentials": PlainCredentials(username=rabbit_user, password=rabbit_pass),
-    })
+    message_bus = MessageBusClient(
+        connection_params={
+            "host": rabbit_host,
+            "port": rabbit_port,
+            "virtual_host": rabbit_vhost,
+            "heartbeat": 300,  # validation runs inside the consumer callback
+            "credentials": PlainCredentials(username=rabbit_user, password=rabbit_pass),
+        }
+    )
 
     try:
         message_bus.connect()

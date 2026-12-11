@@ -21,7 +21,7 @@ from pathlib import Path
 from unittest.mock import patch
 from datetime import datetime, timezone
 
-from runtime.compliance.invariant.escalation_contract import (
+from src.protocols.runtime.compliance.invariant.escalation_contract import (
     ClusteringDetector,
     TierReevaluationEngine,
     TierReevaluationRecommendation,
@@ -30,14 +30,14 @@ from runtime.compliance.invariant.escalation_contract import (
     T2_CLUSTER_THRESHOLD,
     T3_CLUSTER_THRESHOLD,
 )
-from runtime.compliance.invariant.escalation_contract.clustering_detector import (
+from src.protocols.runtime.compliance.invariant.escalation_contract.clustering_detector import (
     ClusteringDetectionResult,
 )
-from runtime.compliance.invariant.escalation_contract.reevaluation_engine import (
+from src.protocols.runtime.compliance.invariant.escalation_contract.reevaluation_engine import (
     ReevaluationDecisionType,
 )
-from runtime.compliance.invariant.enforcement_gate import ViolationTier
-from runtime.compliance.invariant.role_to_human_escalation import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import ViolationTier
+from src.protocols.runtime.compliance.invariant.role_to_human_escalation import (
     _is_speculative,
     _validate_binding_entry,
     load_operator_role_bindings,

@@ -17,7 +17,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.compliance.regulatory_framework.schema import (
+from src.protocols.runtime.compliance.regulatory_framework.schema import (
     ControlMapping,
     MappingType,
     MappingVersion,

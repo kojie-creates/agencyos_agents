@@ -25,22 +25,22 @@ Log writer:
 Do not import from sub-modules directly in production callers — use this surface.
 """
 
-from runtime.incident.schema import (
+from src.protocols.runtime.incident.schema import (
     EscalationAction,
     IncidentRecord,
     IncidentSeverity,
 )
-from runtime.incident.classifier import (
+from src.protocols.runtime.incident.classifier import (
     ClassificationRule,
     IncidentClassifier,
 )
-from runtime.incident.escalator import (
+from src.protocols.runtime.incident.escalator import (
     IncidentApprovalRequiredError,
     IncidentBlockedError,
     IncidentEscalator,
     Notifier,
 )
-from runtime.incident.log_writer import (
+from src.protocols.runtime.incident.log_writer import (
     ImmutableEventLog,
     IncidentLogWriter,
 )

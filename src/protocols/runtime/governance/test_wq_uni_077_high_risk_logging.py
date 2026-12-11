@@ -7,7 +7,7 @@ Test suite for high-risk logging implementation.
 import pytest
 from datetime import datetime, timezone
 
-from runtime.governance.high_risk_logging_schema import (
+from src.protocols.runtime.governance.high_risk_logging_schema import (
     RiskLevel,
     HighRiskDecisionRecord,
     OversightInteractionRecord,
@@ -15,7 +15,7 @@ from runtime.governance.high_risk_logging_schema import (
     LogCompletenessValidation,
     RISK_LEVELS,
 )
-from runtime.governance.high_risk_logging_store import (
+from src.protocols.runtime.governance.high_risk_logging_store import (
     HighRiskDecisionStore,
     OversightInteractionStore,
     LoggingComplianceReportStore,
@@ -25,7 +25,7 @@ from runtime.governance.high_risk_logging_store import (
     get_logging_compliance_report_store,
     get_log_completeness_validation_store,
 )
-from runtime.governance.high_risk_logging_engine import (
+from src.protocols.runtime.governance.high_risk_logging_engine import (
     HighRiskLoggingEngine,
     HighRiskLoggingError,
     create_high_risk_logging_engine,
@@ -480,7 +480,7 @@ class TestHighRiskLoggingEngine:
 
     def test_log_decision(self, tmp_path, monkeypatch):
         """Verify decision logging."""
-        from runtime.governance import high_risk_logging_store
+        from src.protocols.runtime.governance import high_risk_logging_store
         monkeypatch.setattr(high_risk_logging_store, '_HIGH_RISK_DECISION_STORE',
                            HighRiskDecisionStore(storage_path=tmp_path / "d.jsonl"))
         monkeypatch.setattr(high_risk_logging_store, '_OVERSIGHT_INTERACTION_STORE',
@@ -506,7 +506,7 @@ class TestHighRiskLoggingEngine:
 
     def test_log_decision_invalid_risk_raises(self, tmp_path, monkeypatch):
         """Verify invalid risk level raises."""
-        from runtime.governance import high_risk_logging_store
+        from src.protocols.runtime.governance import high_risk_logging_store
         monkeypatch.setattr(high_risk_logging_store, '_HIGH_RISK_DECISION_STORE',
                            HighRiskDecisionStore(storage_path=tmp_path / "d.jsonl"))
         monkeypatch.setattr(high_risk_logging_store, '_OVERSIGHT_INTERACTION_STORE',
@@ -530,7 +530,7 @@ class TestHighRiskLoggingEngine:
 
     def test_log_oversight_interaction(self, tmp_path, monkeypatch):
         """Verify oversight interaction logging."""
-        from runtime.governance import high_risk_logging_store
+        from src.protocols.runtime.governance import high_risk_logging_store
         monkeypatch.setattr(high_risk_logging_store, '_HIGH_RISK_DECISION_STORE',
                            HighRiskDecisionStore(storage_path=tmp_path / "d.jsonl"))
         monkeypatch.setattr(high_risk_logging_store, '_OVERSIGHT_INTERACTION_STORE',
@@ -565,7 +565,7 @@ class TestHighRiskLoggingEngine:
 
     def test_log_oversight_invalid_type_raises(self, tmp_path, monkeypatch):
         """Verify invalid interaction type raises."""
-        from runtime.governance import high_risk_logging_store
+        from src.protocols.runtime.governance import high_risk_logging_store
         monkeypatch.setattr(high_risk_logging_store, '_HIGH_RISK_DECISION_STORE',
                            HighRiskDecisionStore(storage_path=tmp_path / "d.jsonl"))
         monkeypatch.setattr(high_risk_logging_store, '_OVERSIGHT_INTERACTION_STORE',
@@ -588,7 +588,7 @@ class TestHighRiskLoggingEngine:
 
     def test_validate_log_completeness(self, tmp_path, monkeypatch):
         """Verify log completeness validation."""
-        from runtime.governance import high_risk_logging_store
+        from src.protocols.runtime.governance import high_risk_logging_store
         monkeypatch.setattr(high_risk_logging_store, '_HIGH_RISK_DECISION_STORE',
                            HighRiskDecisionStore(storage_path=tmp_path / "d.jsonl"))
         monkeypatch.setattr(high_risk_logging_store, '_OVERSIGHT_INTERACTION_STORE',
@@ -617,7 +617,7 @@ class TestHighRiskLoggingEngine:
 
     def test_verify_decision_hash(self, tmp_path, monkeypatch):
         """Verify decision hash verification."""
-        from runtime.governance import high_risk_logging_store
+        from src.protocols.runtime.governance import high_risk_logging_store
         monkeypatch.setattr(high_risk_logging_store, '_HIGH_RISK_DECISION_STORE',
                            HighRiskDecisionStore(storage_path=tmp_path / "d.jsonl"))
         monkeypatch.setattr(high_risk_logging_store, '_OVERSIGHT_INTERACTION_STORE',
@@ -658,7 +658,7 @@ class TestHighRiskLoggingEngine:
 
     def test_generate_compliance_report(self, tmp_path, monkeypatch):
         """Verify compliance report generation."""
-        from runtime.governance import high_risk_logging_store
+        from src.protocols.runtime.governance import high_risk_logging_store
         monkeypatch.setattr(high_risk_logging_store, '_HIGH_RISK_DECISION_STORE',
                            HighRiskDecisionStore(storage_path=tmp_path / "d.jsonl"))
         monkeypatch.setattr(high_risk_logging_store, '_OVERSIGHT_INTERACTION_STORE',
@@ -690,7 +690,7 @@ class TestHighRiskLoggingEngine:
 
     def test_get_decisions_by_system(self, tmp_path, monkeypatch):
         """Verify getting decisions by system."""
-        from runtime.governance import high_risk_logging_store
+        from src.protocols.runtime.governance import high_risk_logging_store
         monkeypatch.setattr(high_risk_logging_store, '_HIGH_RISK_DECISION_STORE',
                            HighRiskDecisionStore(storage_path=tmp_path / "d.jsonl"))
         monkeypatch.setattr(high_risk_logging_store, '_OVERSIGHT_INTERACTION_STORE',
@@ -715,7 +715,7 @@ class TestHighRiskLoggingEngine:
 
     def test_get_missing_logs(self, tmp_path, monkeypatch):
         """Verify getting missing logs."""
-        from runtime.governance import high_risk_logging_store
+        from src.protocols.runtime.governance import high_risk_logging_store
         monkeypatch.setattr(high_risk_logging_store, '_HIGH_RISK_DECISION_STORE',
                            HighRiskDecisionStore(storage_path=tmp_path / "d.jsonl"))
         monkeypatch.setattr(high_risk_logging_store, '_OVERSIGHT_INTERACTION_STORE',
@@ -741,7 +741,7 @@ class TestIntegration:
 
     def test_full_logging_workflow(self, tmp_path, monkeypatch):
         """Test complete workflow: log decision -> log oversight -> validate -> report."""
-        from runtime.governance import high_risk_logging_store
+        from src.protocols.runtime.governance import high_risk_logging_store
         monkeypatch.setattr(high_risk_logging_store, '_HIGH_RISK_DECISION_STORE',
                            HighRiskDecisionStore(storage_path=tmp_path / "d.jsonl"))
         monkeypatch.setattr(high_risk_logging_store, '_OVERSIGHT_INTERACTION_STORE',

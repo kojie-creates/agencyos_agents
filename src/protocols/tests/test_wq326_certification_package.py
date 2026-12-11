@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.submission import (
+from src.protocols.runtime.submission import (
     CertificationSubmissionPackage,
     SectionRecord,
     VerificationResult,
@@ -23,8 +23,8 @@ from runtime.submission import (
 # ---------------------------------------------------------------------------
 
 def _make_rule_version_store(tmp_path: Path):
-    from runtime.rule_engine.lifecycle import RuleLifecycleState
-    from runtime.rule_engine.version_store import RuleVersionEntry, RuleVersionStore
+    from src.protocols.runtime.rule_engine.lifecycle import RuleLifecycleState
+    from src.protocols.runtime.rule_engine.version_store import RuleVersionEntry, RuleVersionStore
 
     store = RuleVersionStore(history_path=str(tmp_path / "rule_history.json"))
     store.add_entry(
@@ -40,8 +40,8 @@ def _make_rule_version_store(tmp_path: Path):
 
 
 def _make_report_registry(tmp_path: Path):
-    from runtime.report_registry.registry import ReportRegistry
-    from runtime.report_registry.schema import ReportRecord
+    from src.protocols.runtime.report_registry.registry import ReportRegistry
+    from src.protocols.runtime.report_registry.schema import ReportRecord
 
     registry = ReportRegistry(path=tmp_path / "report_registry.json")
     registry.register(
@@ -68,12 +68,12 @@ def _make_auditor_source(tmp_path: Path):
     is out of scope for WQ-326).
     """
     try:
-        from runtime.audit.auditor import AuditorAccessLayer, AuditorQueryFilter
-        from runtime.audit.access_log import AccessLog
-        from runtime.decision_artifact.store import InMemoryDecisionArtifactStore
-        from runtime.snapshot.snapshot_store import InMemorySnapshotStore
-        from runtime.governance_change import InMemoryChangeStore
-        from runtime.evidence.store import NormalizedEventStore
+        from src.protocols.runtime.audit.auditor import AuditorAccessLayer, AuditorQueryFilter
+        from src.protocols.runtime.audit.access_log import AccessLog
+        from src.protocols.runtime.decision_artifact.store import InMemoryDecisionArtifactStore
+        from src.protocols.runtime.snapshot.snapshot_store import InMemorySnapshotStore
+        from src.protocols.runtime.governance_change import InMemoryChangeStore
+        from src.protocols.runtime.evidence.store import NormalizedEventStore
     except (ImportError, ModuleNotFoundError) as exc:
         pytest.skip(f"auditor stack not importable in this env: {exc}")
 

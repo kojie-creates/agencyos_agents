@@ -27,19 +27,19 @@ from collections import OrderedDict
 from datetime import datetime
 from typing import Callable, Optional
 
-from runtime.compliance.eu_ai_act.art25_event_types import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_event_types import (
     ART25_VALID_DIMENSIONS,
 )
-from runtime.compliance.eu_ai_act.art25_substantial_modification import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_substantial_modification import (
     Art25SubstantialModificationEngine,
 )
-from runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
     ChangeDescriptor,
     EngineState,
     GateResponse,
     SubstantialModificationDecision,
 )
-from runtime.reflect.models import DriftSignal
+from src.protocols.runtime.reflect.models import DriftSignal
 
 
 logger = logging.getLogger(__name__)
@@ -188,7 +188,7 @@ class Art25Bridge:
         )
 
         # SUBSTANTIAL drives the gate state machine.
-        from runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
+        from src.protocols.runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
             Classification,
         )
         if decision.classification == Classification.SUBSTANTIAL:

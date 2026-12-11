@@ -56,18 +56,18 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import List, Optional
 
-from runtime.compliance.compliance_schema import ComplianceLevel
-from runtime.compliance.jurisdiction_compliance import JurisdictionComplianceState
-from runtime.compliance.jurisdiction_conflict_engine import (
+from src.protocols.runtime.compliance.compliance_schema import ComplianceLevel
+from src.protocols.runtime.compliance.jurisdiction_compliance import JurisdictionComplianceState
+from src.protocols.runtime.compliance.jurisdiction_conflict_engine import (
     JurisdictionConflict,
     JurisdictionConflictEngine,
 )
-from runtime.availability.sla import SLATier, SystemStatus
-from runtime.compliance.incident_response.engine import IncidentResponseEngine
+from src.protocols.runtime.availability.sla import SLATier, SystemStatus
+from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 
 # Import control violation writer from WQ-UNI-169
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,

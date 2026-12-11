@@ -5,7 +5,7 @@ Source: ``runtime/claims/vocab_drift.py``.
 """
 from __future__ import annotations
 
-from runtime.claims.vocab_drift import (  # noqa: F401
+from src.protocols.runtime.claims.vocab_drift import (  # noqa: F401
     MissingAcceptanceError,
     ScanHit,
     ValidationError,

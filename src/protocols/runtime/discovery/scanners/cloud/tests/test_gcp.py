@@ -9,13 +9,13 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.discovery.persistence import (
+from src.protocols.runtime.discovery.persistence import (
     TenantIsolationError,
     write_inventory,
 )
-from runtime.discovery.scanners.cloud import gcp as gcp_mod
-from runtime.discovery.scanners.cloud.gcp import GcpCloudScanner
-from runtime.discovery.scanners.cloud.rate_limit import TokenBucket
+from src.protocols.runtime.discovery.scanners.cloud import gcp as gcp_mod
+from src.protocols.runtime.discovery.scanners.cloud.gcp import GcpCloudScanner
+from src.protocols.runtime.discovery.scanners.cloud.rate_limit import TokenBucket
 
 
 FIXTURES = Path(__file__).parent / "fixtures"

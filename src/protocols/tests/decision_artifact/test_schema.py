@@ -11,7 +11,7 @@ Validates:
 
 from __future__ import annotations
 
-from runtime.decision_artifact.schema import (
+from src.protocols.runtime.decision_artifact.schema import (
     CanonicalDecisionArtifact,
     build_canonical_artifact_bytes,
 )

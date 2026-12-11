@@ -16,7 +16,7 @@ import random
 
 import pytest
 
-from runtime.compliance.admissibility.sampling_engine import (
+from src.protocols.runtime.compliance.admissibility.sampling_engine import (
     RateDecision,
     SamplingEngine,
 )

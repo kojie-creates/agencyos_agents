@@ -21,7 +21,7 @@ import typing
 
 def test_tenant_compliance_config_has_indigenous_data_scope():
     """REQ-10: TenantComplianceConfig has indigenous_data_scope defaulting to False."""
-    from runtime.compliance.orchestrator.decision_context import (
+    from src.protocols.runtime.compliance.orchestrator.decision_context import (
         TenantComplianceConfig,
     )
     config = TenantComplianceConfig(
@@ -38,7 +38,7 @@ def test_tenant_compliance_config_has_indigenous_data_scope():
 
 def test_predicate_returns_true_when_config_has_true(tmp_path):
     """REQ-1: indigenous_data_scope true in config returns True."""
-    from runtime.dispatch.aku_oku_scope_predicate import (
+    from src.protocols.runtime.dispatch.aku_oku_scope_predicate import (
         default_indigenous_scope_predicate,
     )
 
@@ -59,7 +59,7 @@ def test_predicate_returns_true_when_config_has_true(tmp_path):
 
 def test_predicate_returns_false_when_config_has_false(tmp_path):
     """REQ-1: indigenous_data_scope false in config returns False."""
-    from runtime.dispatch.aku_oku_scope_predicate import (
+    from src.protocols.runtime.dispatch.aku_oku_scope_predicate import (
         default_indigenous_scope_predicate,
     )
 
@@ -84,7 +84,7 @@ def test_predicate_returns_false_when_config_has_false(tmp_path):
 
 def test_predicate_defaults_false_when_field_absent(tmp_path, caplog):
     """REQ-2: Config without indigenous_data_scope returns False with warning."""
-    from runtime.dispatch.aku_oku_scope_predicate import (
+    from src.protocols.runtime.dispatch.aku_oku_scope_predicate import (
         default_indigenous_scope_predicate,
     )
 
@@ -111,7 +111,7 @@ def test_predicate_defaults_false_when_field_absent(tmp_path, caplog):
 
 def test_predicate_returns_false_when_config_missing(tmp_path, caplog):
     """REQ-3: Missing config file returns False with warning log."""
-    from runtime.dispatch.aku_oku_scope_predicate import (
+    from src.protocols.runtime.dispatch.aku_oku_scope_predicate import (
         default_indigenous_scope_predicate,
     )
 
@@ -134,7 +134,7 @@ def test_predicate_returns_false_when_config_missing(tmp_path, caplog):
 
 def test_predicate_raises_on_corrupt_json(tmp_path):
     """REQ-4: Corrupt JSON raises ScopePredicateError."""
-    from runtime.dispatch.aku_oku_scope_predicate import (
+    from src.protocols.runtime.dispatch.aku_oku_scope_predicate import (
         default_indigenous_scope_predicate,
         ScopePredicateError,
     )
@@ -152,7 +152,7 @@ def test_predicate_raises_on_corrupt_json(tmp_path):
 
 def test_predicate_raises_on_directory_instead_of_file(tmp_path):
     """REQ-4: Path is a directory raises ScopePredicateError."""
-    from runtime.dispatch.aku_oku_scope_predicate import (
+    from src.protocols.runtime.dispatch.aku_oku_scope_predicate import (
         default_indigenous_scope_predicate,
         ScopePredicateError,
     )
@@ -176,7 +176,7 @@ def test_predicate_raises_on_directory_instead_of_file(tmp_path):
 
 def test_predicate_can_be_injected_via_callable():
     """REQ-12: The IndigenousScopePredicate type supports injection."""
-    from runtime.dispatch.aku_oku_scope_predicate import (
+    from src.protocols.runtime.dispatch.aku_oku_scope_predicate import (
         IndigenousScopePredicate,
     )
 
@@ -194,12 +194,12 @@ def test_predicate_can_be_injected_via_callable():
 
 def test_pregate_bypasses_on_non_indigenous_tenant():
     """REQ-5: Non-Indigenous tenant returns empty AkuOkuBridgeResult."""
-    from runtime.compliance.aku_oku.ucl013_bridge import (
+    from src.protocols.runtime.compliance.aku_oku.ucl013_bridge import (
         AkuOkuBridgeResult,
         DataElementInput,
         ConsentContext,
     )
-    from runtime.dispatch.enforcement_bridge import (
+    from src.protocols.runtime.dispatch.enforcement_bridge import (
         evaluate_aku_oku_pregate_for_ida,
         _reset_aku_oku_persistence_singleton_for_tests,
     )
@@ -235,16 +235,16 @@ def test_pregate_bypasses_on_non_indigenous_tenant():
 
 def test_pregate_blocks_on_predicate_failure(monkeypatch):
     """REQ-6: Predicate failure blocks with blocked_elements."""
-    from runtime.compliance.aku_oku.ucl013_bridge import (
+    from src.protocols.runtime.compliance.aku_oku.ucl013_bridge import (
         AkuOkuBridgeResult,
         DataElementInput,
         ConsentContext,
     )
-    from runtime.dispatch.enforcement_bridge import (
+    from src.protocols.runtime.dispatch.enforcement_bridge import (
         evaluate_aku_oku_pregate_for_ida,
         _reset_aku_oku_persistence_singleton_for_tests,
     )
-    from runtime.dispatch.aku_oku_scope_predicate import (
+    from src.protocols.runtime.dispatch.aku_oku_scope_predicate import (
         ScopePredicateError,
     )
 
@@ -295,12 +295,12 @@ def test_pregate_blocks_on_predicate_failure(monkeypatch):
 
 def test_pregate_runs_normal_pipeline_for_indigenous_tenant(tmp_path, monkeypatch):
     """REQ-7: Indigenous-scope tenant runs full Aku/Oku pipeline."""
-    from runtime.compliance.aku_oku.ucl013_bridge import (
+    from src.protocols.runtime.compliance.aku_oku.ucl013_bridge import (
         AkuOkuBridgeResult,
         DataElementInput,
         ConsentContext,
     )
-    from runtime.dispatch.enforcement_bridge import (
+    from src.protocols.runtime.dispatch.enforcement_bridge import (
         evaluate_aku_oku_pregate_for_ida,
         _reset_aku_oku_persistence_singleton_for_tests,
     )
@@ -387,7 +387,7 @@ def test_ida_test_fixture_config_has_indigenous_scope():
 
 def test_scope_predicate_error_is_exception():
     """ScopePredicateError is a proper Exception subclass."""
-    from runtime.dispatch.aku_oku_scope_predicate import (
+    from src.protocols.runtime.dispatch.aku_oku_scope_predicate import (
         ScopePredicateError,
     )
     exc = ScopePredicateError("test")
@@ -401,7 +401,7 @@ def test_scope_predicate_error_is_exception():
 
 def test_indigenous_scope_predicate_type_alias():
     """IndigenousScopePredicate type alias exists."""
-    from runtime.dispatch.aku_oku_scope_predicate import (
+    from src.protocols.runtime.dispatch.aku_oku_scope_predicate import (
         IndigenousScopePredicate,
     )
 

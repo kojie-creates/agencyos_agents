@@ -21,8 +21,8 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from runtime.diagnostics.causal_trace import TraceEmitter
-    from runtime.governance.identity_store import IdentityStore
+    from src.protocols.runtime.diagnostics.causal_trace import TraceEmitter
+    from src.protocols.runtime.governance.identity_store import IdentityStore
 
 from .signature_schema import (
     SignatureRecord,

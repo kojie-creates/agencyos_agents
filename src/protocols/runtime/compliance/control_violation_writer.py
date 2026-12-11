@@ -29,14 +29,14 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from runtime.admissibility.construction_gates import UNCONSTRUCTABLE_UNOWNED_VIOLATION
-from runtime.admissibility.speculative_language import SPECULATIVE_PATTERNS as _SPECULATIVE_PATTERNS
-from runtime.compliance.audit_markers import AuditedWriter
-from runtime.diagnostics.causal_trace import UCL_CONTROL_VIOLATION
+from src.protocols.runtime.admissibility.construction_gates import UNCONSTRUCTABLE_UNOWNED_VIOLATION
+from src.protocols.runtime.admissibility.speculative_language import SPECULATIVE_PATTERNS as _SPECULATIVE_PATTERNS
+from src.protocols.runtime.compliance.audit_markers import AuditedWriter
+from src.protocols.runtime.diagnostics.causal_trace import UCL_CONTROL_VIOLATION
 
 if TYPE_CHECKING:
     # Imported for type hints only to avoid circular imports at runtime.
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 def _is_speculative(value: str) -> bool:
@@ -272,7 +272,7 @@ def canonical_incident_emit(
     # Local imports to avoid heavy load at module import time and prevent
     # circular imports between compliance.control_violation_writer and
     # compliance.incident_response.engine.
-    from runtime.compliance.incident_response.schema import (
+    from src.protocols.runtime.compliance.incident_response.schema import (
         DetectionInput,
         IncidentSource,
     )

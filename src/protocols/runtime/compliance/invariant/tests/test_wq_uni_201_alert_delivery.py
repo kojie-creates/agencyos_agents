@@ -24,12 +24,12 @@ from unittest.mock import patch, MagicMock
 
 import pytest
 
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 # ---------------------------------------------------------------------------
 # Module imports (the units under test)
 # ---------------------------------------------------------------------------
-from runtime.compliance.invariant.alert_delivery_transport import (
+from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
     ALERT_DELIVERY_UNCONFIRMED,
     AlertDeliveryAttempt,
     AlertDeliveryTransport,
@@ -53,15 +53,15 @@ from runtime.compliance.invariant.alert_delivery_transport import (
     load_alert_transport_registry,
     record_transport_state_change,
 )
-from runtime.compliance.invariant.role_to_human_escalation import EscalationTriggerEvent
-from runtime.compliance.invariant.transports import (
+from src.protocols.runtime.compliance.invariant.role_to_human_escalation import EscalationTriggerEvent
+from src.protocols.runtime.compliance.invariant.transports import (
     UnknownAdapterKind,
     _ADAPTER_FACTORIES,
     build_transport,
     get_adapter_factory,
     supported_adapter_kinds,
 )
-from runtime.compliance.invariant.transports.credential_resolver import (
+from src.protocols.runtime.compliance.invariant.transports.credential_resolver import (
     CREDENTIAL_SCHEME,
     CredentialResolverError,
     CredentialResolverUnavailable,
@@ -69,9 +69,9 @@ from runtime.compliance.invariant.transports.credential_resolver import (
     UnsupportedCredentialScheme,
     resolve_credential_reference,
 )
-from runtime.compliance.invariant.transports.opsgenie import OpsgenieAdapter
-from runtime.compliance.invariant.transports.pagerduty import PagerDutyAdapter
-from runtime.compliance.invariant.transports.webhook import WebhookAdapter
+from src.protocols.runtime.compliance.invariant.transports.opsgenie import OpsgenieAdapter
+from src.protocols.runtime.compliance.invariant.transports.pagerduty import PagerDutyAdapter
+from src.protocols.runtime.compliance.invariant.transports.webhook import WebhookAdapter
 
 
 # ---------------------------------------------------------------------------
@@ -847,7 +847,7 @@ class TestBuildTransportsFromRegistry:
         rows[0] = dict(rows[0])
         rows[0]["adapter_kind"] = "nonexistent"
 
-        from runtime.compliance.invariant.transports.credential_resolver import (
+        from src.protocols.runtime.compliance.invariant.transports.credential_resolver import (
             resolve_credential_reference,
         )
         with patch(
@@ -1374,7 +1374,7 @@ class TestSecondaryEscalation:
     def test_secondary_escalation_succeeds_then_raises_original(self, tmp_path):
         """When emit_escalation_trigger succeeds (mocked), the original
         AlertDeliveryUnconfirmedError is still raised (fail-loud contract §3.5)."""
-        from runtime.compliance.invariant.alert_delivery_transport import _handle_total_failure
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import _handle_total_failure
         import runtime.compliance.invariant.alert_delivery_transport as adt_module
 
         log = _make_log(tmp_path)
@@ -1407,7 +1407,7 @@ class TestSecondaryEscalation:
     def test_depth_bound_reached_logs_unrecoverable(self, tmp_path):
         """When _depth >= 1 (_SECONDARY_ESCALATION_DEPTH_BOUND), system logs
         unrecoverable and raises without calling emit_escalation_trigger."""
-        from runtime.compliance.invariant.alert_delivery_transport import _handle_total_failure
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import _handle_total_failure
 
         log = _make_log(tmp_path)
         event = _make_event()
@@ -1701,13 +1701,13 @@ class TestHelperFunctions:
         assert lat == 60.0
 
     def test_default_now_returns_iso_string(self):
-        from runtime.compliance.invariant.alert_delivery_transport import _default_now
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import _default_now
         ts = _default_now()
         assert isinstance(ts, str)
         assert "T" in ts
 
     def test_default_event_id_returns_uuid_string(self):
-        from runtime.compliance.invariant.alert_delivery_transport import _default_event_id
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import _default_event_id
         eid = _default_event_id()
         assert isinstance(eid, str)
         assert len(eid) == 36  # UUID4 string length

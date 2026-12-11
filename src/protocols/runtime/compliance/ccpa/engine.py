@@ -18,7 +18,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Tuple
 
-from runtime.compliance.ccpa.schema import (
+from src.protocols.runtime.compliance.ccpa.schema import (
     CCPARight,
     CCPAComplianceStatus,
     CCPAComplianceRecord,
@@ -28,28 +28,28 @@ from runtime.compliance.ccpa.schema import (
     CCPA_FAILURE_TYPES,
     get_gdpr_cross_reference,
 )
-from runtime.compliance.ccpa.right_to_know import (
+from src.protocols.runtime.compliance.ccpa.right_to_know import (
     check_right_to_know,
     assess_right_to_know_request,
 )
-from runtime.compliance.ccpa.right_to_delete import (
+from src.protocols.runtime.compliance.ccpa.right_to_delete import (
     check_right_to_delete,
     assess_right_to_delete_request,
 )
-from runtime.compliance.ccpa.right_to_opt_out import (
+from src.protocols.runtime.compliance.ccpa.right_to_opt_out import (
     check_right_to_opt_out,
     assess_opt_out_signal,
     assess_opt_out_request,
 )
-from runtime.compliance.ccpa.right_to_correct import (
+from src.protocols.runtime.compliance.ccpa.right_to_correct import (
     check_right_to_correct,
     assess_right_to_correct_request,
 )
-from runtime.compliance.ccpa.right_to_limit_use import (
+from src.protocols.runtime.compliance.ccpa.right_to_limit_use import (
     check_right_to_limit_use,
     assess_limit_use_request,
 )
-from runtime.compliance.ccpa.right_to_non_discrimination import (
+from src.protocols.runtime.compliance.ccpa.right_to_non_discrimination import (
     check_non_discrimination,
 )
 

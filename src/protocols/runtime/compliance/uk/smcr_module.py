@@ -32,7 +32,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Tuple
 
-from runtime.compliance.uk.schema import (
+from src.protocols.runtime.compliance.uk.schema import (
     SMFDesignationRecord,
     SMFDesignationAmendmentRecord,
     PrescribedResponsibilityMapping,
@@ -523,7 +523,7 @@ def _emit_smf_designated_event(
     Never raises — a write failure is logged but must not block the caller.
     Returns the event_id if successfully emitted, empty string otherwise.
     """
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     event_log = _get_event_log()
     if event_log is None:
@@ -569,7 +569,7 @@ def _emit_smf_amended_event(
     Never raises — a write failure is logged but must not block the caller.
     Returns the event_id if successfully emitted, empty string otherwise.
     """
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     event_log = _get_event_log()
     if event_log is None:
@@ -611,7 +611,7 @@ def _emit_smf_ceased_event(
     Never raises — a write failure is logged but must not block the caller.
     Returns the event_id if successfully emitted, empty string otherwise.
     """
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     event_log = _get_event_log()
     if event_log is None:
@@ -643,7 +643,7 @@ def _get_event_log():
     Never raises — returns None on any error.
     """
     try:
-        from runtime.state.immutable_event_log import ImmutableEventLog
+        from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
         from pathlib import Path
         import os

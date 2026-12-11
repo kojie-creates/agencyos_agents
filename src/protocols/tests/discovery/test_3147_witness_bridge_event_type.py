@@ -4,14 +4,14 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from runtime.discovery.schema import (
+from src.protocols.runtime.discovery.schema import (
     AgentRiskLevel,
     DiscoveredAgent,
     RiskClassification,
     ScanResult,
     ScanSummary,
 )
-from runtime.discovery.witness_bridge import WitnessBridge
+from src.protocols.runtime.discovery.witness_bridge import WitnessBridge
 
 
 def _build_scan_result(*, risk_level: AgentRiskLevel = AgentRiskLevel.CRITICAL) -> ScanResult:
@@ -77,7 +77,7 @@ def test_witness_bridge_skips_low_risk_agents(tmp_path: Path) -> None:
 
 
 def test_register_agent_marks_recommendation_registered(tmp_path: Path) -> None:
-    from runtime.discovery.schema import RegistrationStatus
+    from src.protocols.runtime.discovery.schema import RegistrationStatus
 
     bridge = WitnessBridge(project_root=str(tmp_path))
     result = _build_scan_result(risk_level=AgentRiskLevel.HIGH)

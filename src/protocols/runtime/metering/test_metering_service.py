@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.metering import (
+from src.protocols.runtime.metering import (
     MeteringService,
     MeteringEvent,
     MeteringExport,
@@ -34,7 +34,7 @@ from runtime.metering import (
     METERING_CATEGORY_VERIFICATION,
     METERING_CATEGORY_EGRESS,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog, EventType
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventType
 
 
 class _MemoryEventLog(ImmutableEventLog):
@@ -64,7 +64,7 @@ class _MemoryEventLog(ImmutableEventLog):
         **kwargs,
     ) -> str:
         if not region or not jurisdiction:
-            from runtime.state.immutable_event_log import ImmutableLogError
+            from src.protocols.runtime.state.immutable_event_log import ImmutableLogError
             raise ImmutableLogError(
                 f"WQ-UNI-204 jurisdiction boundary violation: "
                 f"region={region!r} and jurisdiction={jurisdiction!r} are required."
@@ -74,7 +74,7 @@ class _MemoryEventLog(ImmutableEventLog):
                 import uuid
                 event_id = str(uuid.uuid4())
             elif event_id in self._known_ids:
-                from runtime.state.immutable_event_log import ImmutableLogError
+                from src.protocols.runtime.state.immutable_event_log import ImmutableLogError
                 raise ImmutableLogError(f"event_id {event_id!r} already exists")
 
             timestamp = datetime.now(timezone.utc).isoformat()
@@ -159,7 +159,7 @@ class _InMemoryMeteringStore:
 
 def _make_test_service(event_log):
     """Create a MeteringService with in-memory store and buffer for testing."""
-    from runtime.metering.buffer import MeteringBuffer
+    from src.protocols.runtime.metering.buffer import MeteringBuffer
 
     store = _InMemoryMeteringStore()
     buffer = MeteringBuffer(event_log=event_log, flush_interval_s=0.05)

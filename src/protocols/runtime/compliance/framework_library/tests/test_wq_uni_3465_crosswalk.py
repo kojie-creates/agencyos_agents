@@ -2,7 +2,7 @@
 
 import pytest
 
-from runtime.compliance.framework_library.nist_ai_rmf_crosswalk import (
+from src.protocols.runtime.compliance.framework_library.nist_ai_rmf_crosswalk import (
     CrosswalkEntry,
     get_crosswalk_for_nist,
     get_nist_subcategories_for_framework,

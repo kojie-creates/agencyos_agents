@@ -1,7 +1,7 @@
 """Tests for WQ-297: Policy Conflict Detection."""
 import pytest
-from runtime.rule_engine.evaluation import Rule, RuleCondition
-from runtime.rule_engine.conflict_detector import detect_conflicts, RuleConflict
+from src.protocols.runtime.rule_engine.evaluation import Rule, RuleCondition
+from src.protocols.runtime.rule_engine.conflict_detector import detect_conflicts, RuleConflict
 
 
 def _make_rule(rule_id, field, operator, value, rule_name=None):
@@ -125,14 +125,14 @@ class TestDetectConflicts:
     def test_gap_taxonomy_rules_conflict_detection(self):
         """GOV-R001 (equals UNKNOWN) and GOV-R003 (in [EXTERNAL_FEED, UNKNOWN])
         share the same field and overlapping value -- should be detected."""
-        from runtime.rule_engine.registry import GAP_TAXONOMY_RULES
+        from src.protocols.runtime.rule_engine.registry import GAP_TAXONOMY_RULES
         conflicts = detect_conflicts(GAP_TAXONOMY_RULES)
         conflict_pairs = {(c.rule_a_id, c.rule_b_id) for c in conflicts}
         assert ("GOV-R001", "GOV-R003") in conflict_pairs
 
     def test_conflicts_not_auto_resolved(self):
         """Confirm detect_conflicts does not modify the input rules dict."""
-        from runtime.rule_engine.registry import GAP_TAXONOMY_RULES
+        from src.protocols.runtime.rule_engine.registry import GAP_TAXONOMY_RULES
         original_count = len(GAP_TAXONOMY_RULES)
         detect_conflicts(GAP_TAXONOMY_RULES)
         assert len(GAP_TAXONOMY_RULES) == original_count

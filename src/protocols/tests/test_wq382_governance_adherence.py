@@ -7,7 +7,7 @@ from typing import List
 
 import pytest
 
-from runtime.governance_adherence import (
+from src.protocols.runtime.governance_adherence import (
     AdherenceMetricsTracker,
     AdherenceRecord,
     AdherenceScoreStore,

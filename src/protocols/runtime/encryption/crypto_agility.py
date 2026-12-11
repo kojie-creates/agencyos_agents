@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Optional
 
-from runtime.encryption.crypto_lifecycle_tracker import (
+from src.protocols.runtime.encryption.crypto_lifecycle_tracker import (
     AlgorithmStatus,
     get_algorithm_status,
 )

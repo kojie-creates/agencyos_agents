@@ -7,5 +7,3 @@
 import pytest
 from unittest.mock import AsyncMock, MagicMock
 import unittest
-
-@pytest.mark.skip(reason="Deprecated - Use new test structure in tests/unit/")

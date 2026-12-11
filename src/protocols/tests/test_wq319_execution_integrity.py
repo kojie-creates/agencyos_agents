@@ -18,12 +18,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from runtime.decision_artifact.schema import (
+from src.protocols.runtime.decision_artifact.schema import (
     CanonicalDecisionArtifact,
     build_canonical_artifact_bytes,
 )
-from runtime.rule_engine.evaluation import Rule, RuleCondition
-from runtime.rule_engine.evaluation_chain import (
+from src.protocols.runtime.rule_engine.evaluation import Rule, RuleCondition
+from src.protocols.runtime.rule_engine.evaluation_chain import (
     GENESIS_HASH,
     EvaluationStep,
     compute_step_hash,

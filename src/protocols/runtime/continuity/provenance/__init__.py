@@ -19,7 +19,7 @@ generation, or ingestion-gate behavior; it only re-exports symbols.
 """
 from __future__ import annotations
 
-from runtime.continuity.provenance import (  # noqa: F401
+from src.protocols.runtime.continuity.provenance import (  # noqa: F401
     ai_generation,
     ingestion_gate,
 )

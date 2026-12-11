@@ -8,8 +8,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.uk.duaa.dpa2018_part3 import DPA2018Part3Engine
-from runtime.compliance.uk.duaa.schema import (
+from src.protocols.runtime.compliance.uk.duaa.dpa2018_part3 import DPA2018Part3Engine
+from src.protocols.runtime.compliance.uk.duaa.schema import (
     CompetentAuthority,
     DUAAAssessmentVerdict,
     DUAAError,

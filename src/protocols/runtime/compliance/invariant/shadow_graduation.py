@@ -27,12 +27,12 @@ from datetime import datetime, timezone, timedelta
 from enum import Enum
 from typing import Optional
 
-from runtime.compliance.invariant.enforcement_gate import EnforcementState
-from runtime.state.immutable_event_log import ImmutableEventLog, EventType
+from src.protocols.runtime.compliance.invariant.enforcement_gate import EnforcementState
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventType
 
-from runtime.compliance.invariant.rollback_drill_registry import RollbackDrillRegistry
+from src.protocols.runtime.compliance.invariant.rollback_drill_registry import RollbackDrillRegistry
 
-from runtime.compliance.invariant.shadow_control_registry import (
+from src.protocols.runtime.compliance.invariant.shadow_control_registry import (
     EnforcementMode,
     ShadowControlRegistry,
     ShadowControlEntry,
@@ -355,7 +355,7 @@ class GraduatedControls:
 # ---------------------------------------------------------------------------
 
 # Import T1 control list for graduation guard
-from runtime.compliance.invariant.ucl_criticality_registry import get_tier1_controls
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import get_tier1_controls
 
 _T1_CONTROL_IDS: frozenset[str] = frozenset(
     entry.control_id for entry in get_tier1_controls()

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.regulatory_framework.schema import (
+from src.protocols.runtime.compliance.regulatory_framework.schema import (
     Control,
     ControlCategory,
     ControlMapping,

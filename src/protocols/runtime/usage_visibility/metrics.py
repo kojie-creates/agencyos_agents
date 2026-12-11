@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.usage_visibility.schemas import (
+from src.protocols.runtime.usage_visibility.schemas import (
     UsageEventCounts,
     UsagePeriodSummary,
     PeriodSummaryData,
@@ -117,7 +117,7 @@ def get_usage_events(
     try:  # pragma: no cover
         metering = _get_metering_data(org_id, period_start, period_end)  # pragma: no cover
     except Exception as exc:  # pragma: no cover
-        from runtime.usage_visibility.exceptions import MetricsNotAvailableError  # pragma: no cover
+        from src.protocols.runtime.usage_visibility.exceptions import MetricsNotAvailableError  # pragma: no cover
         raise MetricsNotAvailableError(str(exc)) from exc  # pragma: no cover
 
     return UsageEventCounts(
@@ -170,7 +170,7 @@ def get_usage_summary(
     try:  # pragma: no cover
         aggregates = _get_period_aggregates(org_id, period_start, period_end, period_type)  # pragma: no cover
     except Exception as exc:  # pragma: no cover
-        from runtime.usage_visibility.exceptions import MetricsNotAvailableError  # pragma: no cover
+        from src.protocols.runtime.usage_visibility.exceptions import MetricsNotAvailableError  # pragma: no cover
         raise MetricsNotAvailableError(str(exc)) from exc  # pragma: no cover
 
     total_events = aggregates.get("total_events", 0)

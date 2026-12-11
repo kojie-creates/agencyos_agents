@@ -5,7 +5,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from runtime.compliance.dynamic_frameworks.router import create_router
+from src.protocols.runtime.compliance.dynamic_frameworks.router import create_router
 
 
 @pytest.fixture
@@ -54,7 +54,7 @@ class TestFrameworkAPI:
         client.post("/api/v1/frameworks", json={
             "framework_id": "ART_API", "name": "Art", "jurisdiction": "XX",
         })
-        from runtime.compliance.dynamic_frameworks.factory import get_framework_store
+        from src.protocols.runtime.compliance.dynamic_frameworks.factory import get_framework_store
         store = get_framework_store()
         store.create_article("default", "ART_API", "A1", "First", sort_order=10)
         store.create_article("default", "ART_API", "A2", "Second", sort_order=20)
@@ -71,7 +71,7 @@ class TestFrameworkAPI:
         client.post("/api/v1/frameworks", json={
             "framework_id": "VER_API", "name": "Ver", "jurisdiction": "XX",
         })
-        from runtime.compliance.dynamic_frameworks.factory import get_framework_store
+        from src.protocols.runtime.compliance.dynamic_frameworks.factory import get_framework_store
         store = get_framework_store()
         store.create_article("default", "VER_API", "A1", "Original", body="v1")
 

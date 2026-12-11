@@ -10,13 +10,13 @@ from unittest.mock import MagicMock, patch
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from runtime.witness.rest_api import register_witness_routes
-from runtime.governance.reflection_gate import (
+from src.protocols.runtime.witness.rest_api import register_witness_routes
+from src.protocols.runtime.governance.reflection_gate import (
     ReflectionVerdict,
 )
-from runtime.monitor.registry import MonitorRegistry
-from runtime.monitor.verification import AssuranceStatus, VerificationResult
-from runtime.monitor import MonitorTarget
+from src.protocols.runtime.monitor.registry import MonitorRegistry
+from src.protocols.runtime.monitor.verification import AssuranceStatus, VerificationResult
+from src.protocols.runtime.monitor import MonitorTarget
 
 
 # --------------------------------------------------------------------------- helpers
@@ -77,7 +77,7 @@ class TestWitnessChainReflection:
         client = self._make_app(persistence, monitor_registry=registry)
 
         with patch("runtime.governance.reflection_gate.reflect") as mock_reflect:
-            from runtime.governance.reflection_gate import ReflectionResult
+            from src.protocols.runtime.governance.reflection_gate import ReflectionResult
             mock_reflect.return_value = ReflectionResult(
                 verdict=ReflectionVerdict.CONFIRMED,
                 decision_id="test-chain",
@@ -117,7 +117,7 @@ class TestWitnessChainReflection:
         client = self._make_app(persistence, monitor_registry=registry)
 
         with patch("runtime.governance.reflection_gate.reflect") as mock_reflect:
-            from runtime.governance.reflection_gate import ReflectionResult
+            from src.protocols.runtime.governance.reflection_gate import ReflectionResult
             mock_reflect.return_value = ReflectionResult(
                 verdict=ReflectionVerdict.DRIFTED,
                 decision_id="test-chain",
@@ -209,7 +209,7 @@ class TestWitnessChainReflection:
         client = self._make_app(persistence, monitor_registry=registry)
 
         with patch("runtime.governance.reflection_gate.reflect") as mock_reflect:
-            from runtime.governance.reflection_gate import ReflectionResult
+            from src.protocols.runtime.governance.reflection_gate import ReflectionResult
             mock_reflect.return_value = ReflectionResult(
                 verdict=ReflectionVerdict.CONFIRMED,
                 decision_id="test-chain",
@@ -239,7 +239,7 @@ class TestWitnessChainReflection:
         client = self._make_app(persistence)  # no monitor_registry on app.state
 
         with patch("runtime.governance.reflection_gate.reflect") as mock_reflect:
-            from runtime.governance.reflection_gate import ReflectionResult
+            from src.protocols.runtime.governance.reflection_gate import ReflectionResult
             mock_reflect.return_value = ReflectionResult(
                 verdict=ReflectionVerdict.CONFIRMED,
                 decision_id="test-chain",
@@ -265,7 +265,7 @@ class TestWitnessReceiptReflection:
     """REQ-3428-008, 009, 011, 012, 014."""
 
     def _make_app(self, store, monitor_registry=None):
-        from runtime.decision_artifact.trust_receipt import TrustReceipt, BoundaryState, generate_trust_receipt, compute_receipt_hash
+        from src.protocols.runtime.decision_artifact.trust_receipt import TrustReceipt, BoundaryState, generate_trust_receipt, compute_receipt_hash
         app = FastAPI()
         app.state.witness_super_admin_check = lambda _: True
         app.state.decision_artifact_store = store
@@ -275,7 +275,7 @@ class TestWitnessReceiptReflection:
         return TestClient(app)
 
     def _make_store_with_receipt(self, receipt_hash=None):
-        from runtime.decision_artifact.trust_receipt import generate_trust_receipt, compute_receipt_hash
+        from src.protocols.runtime.decision_artifact.trust_receipt import generate_trust_receipt, compute_receipt_hash
 
         store = MagicMock()
         receipt = generate_trust_receipt(
@@ -311,7 +311,7 @@ class TestWitnessReceiptReflection:
         client = self._make_app(store, monitor_registry=registry)
 
         with patch("runtime.governance.reflection_gate.reflect") as mock_reflect:
-            from runtime.governance.reflection_gate import ReflectionResult
+            from src.protocols.runtime.governance.reflection_gate import ReflectionResult
             mock_reflect.return_value = ReflectionResult(
                 verdict=ReflectionVerdict.CONFIRMED,
                 decision_id="rcpt_001",
@@ -340,7 +340,7 @@ class TestWitnessReceiptReflection:
         client = self._make_app(store, monitor_registry=registry)
 
         with patch("runtime.governance.reflection_gate.reflect") as mock_reflect:
-            from runtime.governance.reflection_gate import ReflectionResult
+            from src.protocols.runtime.governance.reflection_gate import ReflectionResult
             mock_reflect.return_value = ReflectionResult(
                 verdict=ReflectionVerdict.DRIFTED,
                 decision_id="rcpt_001",
@@ -405,7 +405,7 @@ class TestWitnessReceiptReflection:
         client = self._make_app(store)
 
         with patch("runtime.governance.reflection_gate.reflect") as mock_reflect:
-            from runtime.governance.reflection_gate import ReflectionResult
+            from src.protocols.runtime.governance.reflection_gate import ReflectionResult
             mock_reflect.return_value = ReflectionResult(
                 verdict=ReflectionVerdict.CONFIRMED,
                 decision_id="rcpt_001",
@@ -433,7 +433,7 @@ class TestWitnessReceiptReflection:
         client = self._make_app(store, monitor_registry=registry)
 
         with patch("runtime.governance.reflection_gate.reflect") as mock_reflect:
-            from runtime.governance.reflection_gate import ReflectionResult
+            from src.protocols.runtime.governance.reflection_gate import ReflectionResult
             mock_reflect.return_value = ReflectionResult(
                 verdict=ReflectionVerdict.CONFIRMED,
                 decision_id="rcpt_001",

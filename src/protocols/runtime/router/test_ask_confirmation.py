@@ -14,7 +14,7 @@ Tests:
 import types
 import pytest
 
-from runtime.router.app_state import PendingConfirmation, PermissionDecision
+from src.protocols.runtime.router.app_state import PendingConfirmation, PermissionDecision
 
 
 def _make_app_state(turn_number: int = 1):
@@ -30,7 +30,7 @@ def _make_app_state(turn_number: int = 1):
 
 def _make_router(app_state, *, permission_decision="allow"):
     """Minimal router-like object with ask confirmation wired."""
-    from runtime.router.host_router import HostRouter
+    from src.protocols.runtime.router.host_router import HostRouter
 
     router = types.SimpleNamespace()
     router.app_state = app_state

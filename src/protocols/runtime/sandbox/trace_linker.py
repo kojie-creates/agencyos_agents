@@ -26,7 +26,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.sandbox.metadata import SandboxMetadata
+from src.protocols.runtime.sandbox.metadata import SandboxMetadata
 
 
 # Event type constant for sandbox calls (extends causal trace taxonomy).
@@ -142,7 +142,7 @@ class SandboxTraceLinker:
 
         # Persist — fire-and-forget
         try:
-            from runtime.state.causal_trace_log import append_trace_events
+            from src.protocols.runtime.state.causal_trace_log import append_trace_events
             append_trace_events([event])
         except Exception:
             pass

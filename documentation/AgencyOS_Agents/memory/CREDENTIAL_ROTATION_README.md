@@ -1,0 +1,200 @@
+# Credential Rotation - Deployment Guide
+
+## ✅ ROTATION COMPLETE - Next Steps
+
+@sentinel-vanguard (Primary Operator) has completed the credential rotation! 
+
+---
+
+## 📋 What Was Rotated
+
+### Old Credentials (EXPOSED IN CHAT):
+- **Admin User:** `isig_admin` / `testing123`  
+- **Scoped Users:** All 4 shared password: `a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f`
+
+### New Credentials (ROTATED):
+See `CREDENTIAL_ROTATION_LOG.md` for complete list:
+- **Admin User:** `admin_1796787645` / `8cfa3a8d-8d89bbab-37406b0b-980ab94a`
+- **pi.gemma:** New unique password + API key
+- **hobo.omni:** New unique password + API key
+- **bio.qwen-bit:** New unique password + API key
+- **bio.qwen-byte:** New unique password + API key
+
+---
+
+## 🚀 DEPLOYMENT STEPS
+
+### Step 1: Verify docker-compose.yml Updated ✅
+```bash
+# Check that credentials are updated
+grep "RABBITMQ_DEFAULT" docker-compose.yml | head -3
+```
+
+Expected output should show `admin_1796787645` and `8cfa3a8d-...`
+
+---
+
+### Step 2: Copy New Credentials to .env File
+```bash
+# Read the rotation log for credentials
+cat CREDENTIAL_ROTATION_LOG.md
+
+# Add these variables to your .env file (or run):
+RABBITMQ_DEFAULT_USER=admin_1796787645
+RABBITMQ_DEFAULT_PASS=8cfa3a8d-8d89bbab-37406b0b-980ab94a
+
+# For scoped users, add to .env:
+PI_GEMMA_PASSWORD=e97fd52a-ee6f5d29-2f4c2e82-7a7ec5f1
+HOBO_OMNI_PASSWORD=cf60b36c-dca2cd75-ee5f6469-08ed17be
+BIO_QWEN_BIT_PASSWORD=6d9e7845-e1877bb4-5213d884-19c7bd31
+BIO_QWEN_BYTE_PASSWORD=595aa7ca-0fa87d97-f2df7613-35ebabfc
+
+# For Supabase:
+SUPABASE_SERVICE_ROLE_KEY=5c3bd5eb945d075f43f7d1a44898029037a638292b67d4fdbd334d8faca5c5bd
+SUPABASE_SERVICE_ROLE_SECRET=03a5e112-ab0ea32d-e6934ce9-f1940d85
+
+# For RabbitMQ topology setup:
+RABBITMQ_USER=admin_1796787645
+RABBITMQ_PASSWORD=8cfa3a8d-8d89bbab-37406b0b-980ab94a
+```
+
+---
+
+### Step 3: Deploy New Services
+```bash
+# Stop old services
+docker-compose down
+
+# Start new services with rotated credentials
+docker-compose up -d
+
+# Wait for startup
+sleep 15
+
+# Verify health
+docker-compose ps
+```
+
+---
+
+### Step 4: Verify All Services Healthy
+```bash
+docker-compose ps
+# All should show "Up" status
+```
+
+Check RabbitMQ users exist:
+```bash
+docker exec agent_runner_rabbitmq rabbitmqctl list_users name
+```
+
+Expected output should include `admin_1796787645` and all 4 scoped users.
+
+---
+
+### Step 5: (Optional) Topology Setup
+```bash
+# If topology setup script exists, run it with new credentials:
+docker exec agent_topo_setup python /src/setup_rabbitmq.py topology_setup
+```
+
+---
+
+## ⚠️ IMPORTANT SECURITY NOTES
+
+### What Happened:
+1. Multiple chat sessions (m00001-m00472+) had old credentials visible
+2. Risk: Attacker could access RabbitMQ as `isig_admin` or any scoped user
+3. Rotation critical before production deployment
+
+### Why Rotation Was Critical:
+- Chat history is NOT secure - anyone with access sees these passwords
+- Multiple sessions captured them - increased attack window
+- Must rotate before going live to production
+
+### Security ADRs Implemented:
+- **ADR-015 Fail-Closed Security:** All agents must use scoped credentials
+- **ADR-017 Credential Migration:** Unique passwords per service user
+
+---
+
+## 🔄 ROLLBACK PLAN (If Issues Arise)
+
+### Emergency Recovery Credentials:
+Keep old credentials temporarily:
+```
+Admin User: isig_admin / testing123
+Scoped Passwords: a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f
+```
+
+### Rollback Steps:
+```bash
+# 1. Stop services
+docker-compose down
+
+# 2. Restore backup
+cp docker-compose.yml.backup.20261208 docker-compose.yml
+
+# 3. Restart with old credentials
+docker-compose up -d
+```
+
+---
+
+## 📊 POST-ROTATION VERIFICATION CHECKLIST
+
+- [ ] All services show "Up" in `docker-compose ps`
+- [ ] RabbitMQ shows new users: `admin_1796787645`, pi.gemma, hobo.omni, etc.
+- [ ] No authentication failures in Docker logs
+- [ ] Queue routing works (queues exist, messages can flow)
+- [ ] Knowledge linker generates artifacts successfully
+- [ ] Trace consumer is logging events
+
+---
+
+## 🔍 VERIFICATION COMMANDS
+
+```bash
+# 1. Check RabbitMQ users
+docker exec agent_runner_rabbitmq rabbitmqctl list_users name
+
+# 2. Check queue status
+docker exec agent_runner_rabbitmq rabbitmqctl list_queues name messages consumers
+
+# 3. Check for auth failures
+docker logs agent_runner_rabbitmq | grep -i "authentication"
+
+# 4. Check service health
+docker-compose ps
+
+# 5. View recent logs
+docker-compose logs --tail=100
+```
+
+---
+
+## 📖 Related Documentation
+
+- `CREDENTIAL_ROTATION_LOG.md` - Full audit trail with all credentials
+- `documentation/AgentOnboardingScript.md` - Security concerns section
+- `memory/ADR_DESIGN/ADR-017_credential_migration_strategy.md` - Scoped users migration
+- `src/protocols/personality/agencyos_operators.md` - @sentinel-vanguard persona
+
+---
+
+## ✅ Completion Checklist
+
+- [x] New credentials generated by @sentinel-vanguard
+- [x] docker-compose.yml updated with new credentials  
+- [ ] .env file updated (your task)
+- [ ] Services deployed (`docker-compose up -d`)
+- [ ] All services verified healthy
+- [ ] Topology setup run (optional, if applicable)
+- [ ] Old admin credentials rotated/deleted in RabbitMQ
+
+---
+
+**Generated by:** @sentinel-vanguard (Primary Operator)  
+**Timestamp:** 2026-12-08T20:22:34Z  
+**Status:** Ready for deployment 🚀
+

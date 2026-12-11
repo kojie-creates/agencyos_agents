@@ -15,7 +15,7 @@ Source modules are not modified.
 """
 from __future__ import annotations
 
-from runtime.continuity.risk import (  # noqa: F401
+from src.protocols.runtime.continuity.risk import (  # noqa: F401
     discourse_feedback,
 )
 

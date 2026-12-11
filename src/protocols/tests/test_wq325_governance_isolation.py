@@ -15,7 +15,7 @@ from types import MappingProxyType
 
 import pytest
 
-from runtime.isolation import (
+from src.protocols.runtime.isolation import (
     GovernanceInput,
     GovernanceIsolationViolation,
     active_policies,
@@ -23,7 +23,7 @@ from runtime.isolation import (
     compute_hash,
     make_envelope,
 )
-from runtime.isolation.output_facade import FrozenPolicy
+from src.protocols.runtime.isolation.output_facade import FrozenPolicy
 
 
 # ---------------------------------------------------------------------------
@@ -129,7 +129,7 @@ class _FakeBindingStore:
 
 
 def test_output_facade_frozen():
-    from runtime.governance.policy_schema import PolicyBinding
+    from src.protocols.runtime.governance.policy_schema import PolicyBinding
 
     binding = PolicyBinding(
         binding_id="b1",
@@ -154,7 +154,7 @@ def test_output_facade_frozen():
 # ---------------------------------------------------------------------------
 
 def test_immutable_event_log_read_api_unchanged():
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     sig = inspect.signature(ImmutableEventLog.get_events)
     assert list(sig.parameters.keys()) == [
@@ -172,7 +172,7 @@ def test_immutable_event_log_read_api_unchanged():
 # ---------------------------------------------------------------------------
 
 def test_round_trip_via_gate(tmp_path):
-    from runtime.governance.policy_binding_store import PolicyBindingStore
+    from src.protocols.runtime.governance.policy_binding_store import PolicyBindingStore
 
     bindings_path = tmp_path / "policy_bindings.json"
     store = PolicyBindingStore(bindings_path=str(bindings_path))

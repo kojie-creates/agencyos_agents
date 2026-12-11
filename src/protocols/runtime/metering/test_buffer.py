@@ -17,8 +17,8 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from runtime.metering.buffer import MeteringBuffer
-from runtime.metering.metering_models import (
+from src.protocols.runtime.metering.buffer import MeteringBuffer
+from src.protocols.runtime.metering.metering_models import (
     MeteringEvent,
     METERING_CATEGORY_ENFORCEMENT,
     METERING_CATEGORY_ADMISSION,

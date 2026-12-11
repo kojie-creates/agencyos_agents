@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.storage.uploads.rate_limit import RateLimitExceeded, check_and_record
+from src.protocols.runtime.storage.uploads.rate_limit import RateLimitExceeded, check_and_record
 
 
 def test_under_limit_passes():

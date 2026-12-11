@@ -19,8 +19,8 @@ from datetime import date
 
 import pytest
 
-from runtime.compliance import JurisdictionComplianceState, JurisdictionComplianceStore
-from runtime.compliance.compliance_schema import ComplianceLevel
+from src.protocols.runtime.compliance import JurisdictionComplianceState, JurisdictionComplianceStore
+from src.protocols.runtime.compliance.compliance_schema import ComplianceLevel
 
 
 # ---------------------------------------------------------------------------

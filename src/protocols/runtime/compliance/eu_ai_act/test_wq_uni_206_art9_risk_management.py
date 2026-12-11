@@ -19,12 +19,12 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.eu_ai_act.annex_iii_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.annex_iii_schema import (
     AnnexIIICategory,
     AnnexIIIClassificationResult,
 )
-from runtime.compliance.eu_ai_act.art9_risk_management import ART9RiskManagementEngine
-from runtime.compliance.eu_ai_act.art9_risk_management_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art9_risk_management import ART9RiskManagementEngine
+from src.protocols.runtime.compliance.eu_ai_act.art9_risk_management_schema import (
     ART9RiskManagementPackage,
     RiskAssessment,
     RiskEntry,

@@ -1,5 +1,5 @@
 """Tests for runtime/discovery/classify.py (WQ-DISCO-P1)."""
-from runtime.discovery.classify import classify
+from src.protocols.runtime.discovery.classify import classify
 
 
 def test_known_ai_client_apps():

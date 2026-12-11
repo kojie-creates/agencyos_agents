@@ -22,7 +22,7 @@ import time
 import pytest
 from datetime import datetime, timedelta, timezone
 
-from runtime.onboarding.training_compliance import (
+from src.protocols.runtime.onboarding.training_compliance import (
     ComplianceRecord,
     ComplianceStatus,
     ComplianceStore,

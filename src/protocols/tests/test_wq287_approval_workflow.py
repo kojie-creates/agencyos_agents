@@ -1,8 +1,8 @@
 from __future__ import annotations
 import pytest
-from runtime.rule_engine.lifecycle import RuleLifecycleState
-from runtime.rule_engine.version_store import RuleVersionStore
-from runtime.rule_engine.approval import ApprovalRequest, ApprovalRecord, ApprovalWorkflow, RuleApproverContext, build_rule_gate_input_state
+from src.protocols.runtime.rule_engine.lifecycle import RuleLifecycleState
+from src.protocols.runtime.rule_engine.version_store import RuleVersionStore
+from src.protocols.runtime.rule_engine.approval import ApprovalRequest, ApprovalRecord, ApprovalWorkflow, RuleApproverContext, build_rule_gate_input_state
 
 
 @pytest.fixture()

@@ -19,13 +19,13 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.scope.gap_detector import (
+from src.protocols.runtime.scope.gap_detector import (
     DiscoverySource,
     NullDiscoverySource,
     ScopeGapDetector,
 )
-from runtime.scope.registry import ScopeRegistry
-from runtime.scope.schema import (
+from src.protocols.runtime.scope.registry import ScopeRegistry
+from src.protocols.runtime.scope.schema import (
     ScopeDeclaration,
     ScopeEntry,
     ScopeEntryType,

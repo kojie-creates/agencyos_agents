@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.nis2.board_liability._411_oversight import (
+from src.protocols.runtime.compliance.nis2.board_liability._411_oversight import (
     BoardMemberAttestation,
     BoardOversightEngine,
     BoardOversightObligation,

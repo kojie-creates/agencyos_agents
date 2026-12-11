@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.evf._evf_domain_meta import DOMAIN_META, DOMAINS
+from src.protocols.runtime.evf._evf_domain_meta import DOMAIN_META, DOMAINS
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TS_SOURCE = REPO_ROOT / "dashboard" / "src" / "components" / "evf_intake" / "useEvfSession.ts"

@@ -137,7 +137,7 @@ class ChangeApprovalWorkflow:
         Admit the envelope and dispatch to approve() with payload kwargs.
         Payload fields: proposal_id, approved_by; notes and actor_role optional.
         """
-        from runtime.isolation.input_gate import admit
+        from src.protocols.runtime.isolation.input_gate import admit
         payload = admit(envelope, sod_enforcer=sod_enforcer)
         return self.approve(
             proposal_id=payload["proposal_id"],

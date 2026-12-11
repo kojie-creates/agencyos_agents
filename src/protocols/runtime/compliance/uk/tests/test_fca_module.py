@@ -9,7 +9,7 @@ import pytest
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.uk.fca_module import (
+from src.protocols.runtime.compliance.uk.fca_module import (
     register_fca_ai_system,
     assess_consumer_duty,
     get_fca_registration,
@@ -277,7 +277,7 @@ class TestFCAEventEmission:
 
     def test_emit_registration_event_success(self):
         """_emit_fca_registration_event emits event when log is available."""
-        from runtime.compliance.uk.schema import FCAAIRegistrationRecord
+        from src.protocols.runtime.compliance.uk.schema import FCAAIRegistrationRecord
 
         mock_log = MagicMock()
         mock_log.append_event.return_value = "event-id-123"
@@ -318,7 +318,7 @@ class TestFCAEventEmission:
 
     def test_emit_registration_event_no_log_returns_empty(self):
         """_emit_fca_registration_event returns empty string when no log."""
-        from runtime.compliance.uk.schema import FCAAIRegistrationRecord
+        from src.protocols.runtime.compliance.uk.schema import FCAAIRegistrationRecord
 
         record = FCAAIRegistrationRecord(
             registration_id="reg-002",
@@ -347,7 +347,7 @@ class TestFCAEventEmission:
 
     def test_emit_consumer_duty_event_success(self):
         """_emit_fca_consumer_duty_event emits event when log is available."""
-        from runtime.compliance.uk.schema import FCAConsumerDutyAssessment
+        from src.protocols.runtime.compliance.uk.schema import FCAConsumerDutyAssessment
 
         mock_log = MagicMock()
         mock_log.append_event.return_value = "event-id-456"
@@ -381,7 +381,7 @@ class TestFCAEventEmission:
 
     def test_emit_consumer_duty_event_no_log_returns_empty(self):
         """_emit_fca_consumer_duty_event returns empty string when no log."""
-        from runtime.compliance.uk.schema import FCAConsumerDutyAssessment
+        from src.protocols.runtime.compliance.uk.schema import FCAConsumerDutyAssessment
 
         record = FCAConsumerDutyAssessment(
             assessment_id="cd-002",
@@ -414,7 +414,7 @@ class TestFCAEventLogEdgeCases:
         """_get_event_log returns None when runtime_state directory does not exist."""
         import tempfile
         import os
-        from runtime.compliance.uk.fca_module import _get_event_log
+        from src.protocols.runtime.compliance.uk.fca_module import _get_event_log
 
         # Temporarily override INNERLIGHT_ROOT to a non-existent path
         with patch.dict(os.environ, {"INNERLIGHT_ROOT": "/nonexistent/path/that/does/not/exist"}):

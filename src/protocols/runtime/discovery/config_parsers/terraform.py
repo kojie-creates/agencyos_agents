@@ -18,8 +18,8 @@ import re
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.discovery.config_parsers.signature import compute_agent_signature
-from runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.config_parsers.signature import compute_agent_signature
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
 
 # Resource types that indicate AI agent deployments
 _AI_RESOURCE_TYPES: tuple[str, ...] = (

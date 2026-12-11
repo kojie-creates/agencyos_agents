@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from runtime.substrate.schema import StageResult
+from src.protocols.runtime.substrate.schema import StageResult
 
 
 class CompletenessChecker:

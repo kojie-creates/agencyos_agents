@@ -1,5 +1,5 @@
 import pytest
-from runtime.agencyos_local.lan.authority import AuthorityConflictResolver
+from src.protocols.runtime.agencyos_local.lan.authority import AuthorityConflictResolver
 
 
 class TestAuthorityConflictResolver:

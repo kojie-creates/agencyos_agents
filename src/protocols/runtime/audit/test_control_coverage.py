@@ -21,7 +21,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.audit.control_coverage import (
+from src.protocols.runtime.audit.control_coverage import (
     PolicyControl,
     ControlStatusEvent,
     CoverageSnapshot,
@@ -243,7 +243,7 @@ def test_sync_new_uncovered_controls_get_uncovered_status(sample_mappings, tmp_p
         gap_description=None,
         history=[],
     )
-    from runtime.audit.control_coverage import _save_control, _STATUS_DIR
+    from src.protocols.runtime.audit.control_coverage import _save_control, _STATUS_DIR
     _save_control(unknown_ctrl)
 
     # Second sync: should update to UNCOVERED
@@ -409,7 +409,7 @@ def test_generate_snapshot_saves_to_snapshots_dir(sample_mappings, tmp_path, mon
     snap = generate_coverage_snapshot("EU-AI-ACT")
 
     # Verify snapshot file was created
-    from runtime.audit.control_coverage import _SNAPSHOTS_DIR
+    from src.protocols.runtime.audit.control_coverage import _SNAPSHOTS_DIR
     files = list(_SNAPSHOTS_DIR.glob(f"{snap.framework.replace('/', '_')}_*.json"))
     assert len(files) >= 1
 

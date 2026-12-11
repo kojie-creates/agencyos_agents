@@ -27,21 +27,21 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionContext,
     ConditionEvaluationResult,
     ConditionEvaluator,
 )
-from runtime.compliance.invariant.exception_registry import (
+from src.protocols.runtime.compliance.invariant.exception_registry import (
     AttestationRecord,
     ExceptionEscalationState,
     ExceptionRegistry,
 )
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     ConditionType,
     UnblockingCondition,
 )
-from runtime.compliance.invariant.violation_control_map import (
+from src.protocols.runtime.compliance.invariant.violation_control_map import (
     VIOLATION_CONTROL_MAP,
     ViolationControlEntry,
 )
@@ -359,7 +359,7 @@ class ExpiryRevaluator:
                         exc,
                     )
                     # Fail-closed: treat as unsatisfied
-                    from runtime.compliance.invariant.condition_evaluator import (
+                    from src.protocols.runtime.compliance.invariant.condition_evaluator import (
                         ConditionEvaluationResult as CER,
                     )
                     results.append(CER(

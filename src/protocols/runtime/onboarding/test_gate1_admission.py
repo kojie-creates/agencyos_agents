@@ -15,7 +15,7 @@ from __future__ import annotations
 import pytest
 from dataclasses import FrozenInstanceError
 
-from runtime.onboarding.gate1_admission import (
+from src.protocols.runtime.onboarding.gate1_admission import (
     Gate1AdmissionEngine,
     AdmissionCriterion,
     AdmissionResult,

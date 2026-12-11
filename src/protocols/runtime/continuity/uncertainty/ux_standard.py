@@ -2,7 +2,7 @@
 
 REQ-3412-XXX (WQ-UNI-3424). Surfaces the already-shipped uncertainty UX
 standard primitives so Memory-node consumers can import via
-``from runtime.continuity.uncertainty import ux_standard``.
+``from src.protocols.runtime.continuity.uncertainty import ux_standard``.
 
 Sources:
 - ``runtime/evidence/shared_envelope.py`` (WQ-UNI-3369 UncertaintyState +
@@ -15,13 +15,13 @@ modules.
 """
 from __future__ import annotations
 
-from runtime.evidence.shared_envelope import (  # noqa: F401
+from src.protocols.runtime.evidence.shared_envelope import (  # noqa: F401
     SharedEvidenceEnvelope,
     UncertaintyState,
     create_envelope,
     is_shared_field,
 )
-from runtime.governance.intelligence.uncertainty_engine import (  # noqa: F401
+from src.protocols.runtime.governance.intelligence.uncertainty_engine import (  # noqa: F401
     FACET_MISSING_EVIDENCE,
     FACET_MODEL_DERIVED_ONLY_PROOF,
     FACET_STALE_POLICY,

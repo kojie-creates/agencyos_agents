@@ -32,7 +32,7 @@ import hashlib
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Set, Tuple
 
-from runtime.compliance.invariant.immediate_report_generator import (
+from src.protocols.runtime.compliance.invariant.immediate_report_generator import (
     compute_deduplication_key,
 )
 

@@ -13,8 +13,8 @@ from __future__ import annotations
 import threading
 from datetime import datetime, timezone
 
-from runtime.partner_certification.exceptions import NotFoundError
-from runtime.partner_certification.schema import (
+from src.protocols.runtime.partner_certification.exceptions import NotFoundError
+from src.protocols.runtime.partner_certification.schema import (
     AssessmentRecord,
     CertificationTierDefinition,
     Credential,

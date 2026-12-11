@@ -25,11 +25,11 @@ import pytest
 from pathlib import Path
 from unittest.mock import MagicMock, Mock
 
-from runtime.compliance.eu_ai_act.art16_29_conformity_pack_generator import (
+from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack_generator import (
     Art1629ConformityPackGenerator,
     CONFORMITY_PACK_GENERATOR_VERSION,
 )
-from runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
     Art1629ConformityPack,
     ConformitySection,
     TechnicalDocRef,

@@ -25,7 +25,7 @@ import tempfile
 import zipfile
 from datetime import datetime, timezone
 
-from runtime.compliance.eu_ai_act.art30_41_submission_envelope import (
+from src.protocols.runtime.compliance.eu_ai_act.art30_41_submission_envelope import (
     NotifiedBodySubmissionType,
     SubmissionEnvelopeManifest,
     NotifiedBodySubmissionEnvelope,
@@ -36,7 +36,7 @@ from runtime.compliance.eu_ai_act.art30_41_submission_envelope import (
     EnvelopePackIncompleteError,
     SUBMISSION_ENVELOPE_VERSION,
 )
-from runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
     Art1629ConformityPack,
     ConformityPackSection,
     ConformitySection,
@@ -67,7 +67,7 @@ def _make_complete_pack(
     sections = []
 
     # Art 11 technical documentation
-    from runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import TechnicalDocRef
+    from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import TechnicalDocRef
     sections.append(ConformityPackSection(
         section=ConformitySection.TECHNICAL_DOCUMENTATION,
         status="complete",
@@ -82,7 +82,7 @@ def _make_complete_pack(
     ))
 
     # Art 9 risk management
-    from runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import RiskMgmtRef
+    from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import RiskMgmtRef
     sections.append(ConformityPackSection(
         section=ConformitySection.RISK_MANAGEMENT,
         status="complete",

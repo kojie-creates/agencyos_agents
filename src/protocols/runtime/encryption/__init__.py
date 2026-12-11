@@ -5,6 +5,6 @@ Encryption at rest for org/workflow data.
 Uses AES-256-GCM with DEKs managed by the WQ-335 secrets subsystem.
 """
 
-from runtime.encryption.at_rest import DataEncryptionKey, AtRestEncryptor
+from src.protocols.runtime.encryption.at_rest import DataEncryptionKey, AtRestEncryptor
 
 __all__ = ["DataEncryptionKey", "AtRestEncryptor"]

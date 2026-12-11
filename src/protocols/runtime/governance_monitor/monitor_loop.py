@@ -3,8 +3,8 @@ import uuid
 from datetime import datetime, timezone
 from typing import Callable, Dict, List, Optional
 
-from runtime.audit.runner import run_audit
-from runtime.audit.schema import WorkflowAuditInput
+from src.protocols.runtime.audit.runner import run_audit
+from src.protocols.runtime.audit.schema import WorkflowAuditInput
 
 from .config import MonitoringConfig, OrgMonitoringConfig
 from .schema import MonitoringSnapshot, MonitoringAlert, MonitoringEvent, MonitoringEventKind

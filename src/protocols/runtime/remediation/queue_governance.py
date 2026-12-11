@@ -18,7 +18,7 @@ Authority:
   context/governance/denial_as_artifact.md (WQ-147)
 
 Usage:
-  from runtime.remediation.queue_governance import RemediationQueue
+  from src.protocols.runtime.remediation.queue_governance import RemediationQueue
 
   queue = RemediationQueue()
   result = queue.submit(proposal, current_state=current_state)

@@ -34,7 +34,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-from runtime.compliance.canada.aida.accuracy_obligation_schema import (
+from src.protocols.runtime.compliance.canada.aida.accuracy_obligation_schema import (
     AIDAAccuracyStatus,
     AIDAAccuracyThreshold,
     AIDABiasAssessmentResult,
@@ -42,7 +42,7 @@ from runtime.compliance.canada.aida.accuracy_obligation_schema import (
 
 # WQ-UNI-415: ControlViolationWriter wiring
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,

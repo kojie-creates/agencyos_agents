@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from runtime.diagnostics.causal_trace import TraceEmitter
+    from src.protocols.runtime.diagnostics.causal_trace import TraceEmitter
 
 from .ai_system_schema import (
     AISystemClassification,

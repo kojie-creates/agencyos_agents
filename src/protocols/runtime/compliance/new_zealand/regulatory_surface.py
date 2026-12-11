@@ -25,12 +25,12 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Set, Tuple
 
-from runtime.compliance.new_zealand.schema import (
+from src.protocols.runtime.compliance.new_zealand.schema import (
     NZPrivacyFramework,
     IPPComplianceRecord,
 )
 
-from runtime.compliance.new_zealand.npb_module import (
+from src.protocols.runtime.compliance.new_zealand.npb_module import (
     NewZealandRegulatoryFramework as NPBRegulatoryFramework,
     NPBBreachRecord,
 )
@@ -87,7 +87,7 @@ def query_new_zealand_regulatory_surface(
         Dictionary with IPP compliance record, NPB breach records,
         and applicable frameworks.
     """
-    from runtime.compliance.new_zealand import ipps_module, npb_module
+    from src.protocols.runtime.compliance.new_zealand import ipps_module, npb_module
 
     # Query IPP compliance
     ipp_compliance = ipps_module.get_ipp_compliance_record(entity_id)
@@ -174,7 +174,7 @@ def _emit_surface_access_event(
     jurisdiction: str,
 ) -> str:
     """Emit nz_regulatory_surface_accessed to ImmutableEventLog."""
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     event_log = _get_event_log()
     if event_log is None:
@@ -202,7 +202,7 @@ def _emit_surface_access_event(
 def _get_event_log():
     """Get the ImmutableEventLog instance if available."""
     try:
-        from runtime.state.immutable_event_log import ImmutableEventLog
+        from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
         from pathlib import Path
         import os

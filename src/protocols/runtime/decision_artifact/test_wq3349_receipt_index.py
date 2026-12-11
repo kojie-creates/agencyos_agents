@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.decision_artifact.receipt_index import ReceiptIndex, ReceiptQuery
-from runtime.decision_artifact.trust_receipt import (
+from src.protocols.runtime.decision_artifact.receipt_index import ReceiptIndex, ReceiptQuery
+from src.protocols.runtime.decision_artifact.trust_receipt import (
     BoundaryState,
     TrustReceipt,
     compute_claim_entitlements,

@@ -13,9 +13,9 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.discovery.cloud_providers.base import CloudProvider
-from runtime.discovery.fingerprints import GCP_FINGERPRINTS, CloudFingerprint
-from runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.cloud_providers.base import CloudProvider
+from src.protocols.runtime.discovery.fingerprints import GCP_FINGERPRINTS, CloudFingerprint
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
 
 
 class GCPProvider(CloudProvider):

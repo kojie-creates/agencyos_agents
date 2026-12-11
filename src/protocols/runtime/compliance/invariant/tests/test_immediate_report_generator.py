@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.invariant.immediate_report_generator import (
+from src.protocols.runtime.compliance.invariant.immediate_report_generator import (
     TraceSegment,
     ViolationContext,
     CausalTrace,
@@ -42,10 +42,10 @@ from runtime.compliance.invariant.immediate_report_generator import (
     _extract_ownership_chain,
     _should_trigger_report,
 )
-from runtime.compliance.invariant.role_to_human_escalation import (
+from src.protocols.runtime.compliance.invariant.role_to_human_escalation import (
     EscalationTriggerEvent,
 )
-from runtime.compliance.invariant.triggered_report_events import (
+from src.protocols.runtime.compliance.invariant.triggered_report_events import (
     TIER1_TRIGGERS,
     TIER2_TRIGGERS,
     ALL_TRIGGERS,

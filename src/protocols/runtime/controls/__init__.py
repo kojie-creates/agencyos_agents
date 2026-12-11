@@ -7,9 +7,9 @@ Public re-exports for the controls package:
   - ControlEvaluator                     (evaluator)
 """
 
-from runtime.controls.schema import Control, ControlResult, ControlType
-from runtime.controls.registry import ControlRegistry
-from runtime.controls.evaluator import ControlEvaluator
+from src.protocols.runtime.controls.schema import Control, ControlResult, ControlType
+from src.protocols.runtime.controls.registry import ControlRegistry
+from src.protocols.runtime.controls.evaluator import ControlEvaluator
 
 __all__ = [
     "ControlType",

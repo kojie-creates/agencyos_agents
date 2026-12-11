@@ -6,7 +6,7 @@ Coverage target: 100% of intake.py lines.
 
 import pytest
 
-from runtime.discovery.activation.schema import (
+from src.protocols.runtime.discovery.activation.schema import (
     SCAN_MODE_PASSIVE,
     CLOUD_PROVIDER_AWS,
     EnvironmentScope,
@@ -18,7 +18,7 @@ from runtime.discovery.activation.schema import (
     DeploymentContext,
     DiscoveryActivationConfig,
 )
-from runtime.discovery.activation.intake import submit_activation
+from src.protocols.runtime.discovery.activation.intake import submit_activation
 
 
 def _make_config() -> DiscoveryActivationConfig:

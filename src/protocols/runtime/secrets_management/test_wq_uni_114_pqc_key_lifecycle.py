@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.secrets_management.pqc_key_lifecycle import (
+from src.protocols.runtime.secrets_management.pqc_key_lifecycle import (
     PQCKeyLifecycleError,
     PQCKeyLifecycleSchema,
     PQCKeyMaterial,

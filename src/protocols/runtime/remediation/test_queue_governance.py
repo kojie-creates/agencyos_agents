@@ -10,7 +10,7 @@ Validates:
 """
 import pytest
 
-from runtime.remediation.queue_governance import (
+from src.protocols.runtime.remediation.queue_governance import (
     DEFAULT_RETRY_LIMIT,
     REJECTED_CHAIN_CLOSED,
     REJECTED_IDENTICAL_STATE,
@@ -405,7 +405,7 @@ class TestNoInfiniteRetry:
 
     def test_cannot_retry_beyond_limit_any_type(self):
         """Exhaustively verify that every known denial type is bounded."""
-        from runtime.remediation.queue_governance import RETRY_LIMITS
+        from src.protocols.runtime.remediation.queue_governance import RETRY_LIMITS
         for (bp, bs), limit in RETRY_LIMITS.items():
             queue = RemediationQueue()
             denial_id = f"denial_{bp}_{bs}"

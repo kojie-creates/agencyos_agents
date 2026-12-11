@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 from datetime import datetime, timezone
-from runtime.substrate.schema import SubstrateManifest, GateVerdict, StageResult, IntegrityReport
+from src.protocols.runtime.substrate.schema import SubstrateManifest, GateVerdict, StageResult, IntegrityReport
 
 
 class TestSubstrateManifest:

@@ -14,14 +14,14 @@ import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
 
-from runtime.onboarding.tier_access import AccessTier
-from runtime.onboarding.support_usage import (
+from src.protocols.runtime.onboarding.tier_access import AccessTier
+from src.protocols.runtime.onboarding.support_usage import (
     ThresholdViolationKind,
     UsageThresholdResult,
 )
 from typing import Optional
 
-from runtime.onboarding.support_escalation import (
+from src.protocols.runtime.onboarding.support_escalation import (
     EscalationEvent,
     SupportEscalationEngine,
 )

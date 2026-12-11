@@ -16,7 +16,7 @@ import unittest
 from dataclasses import FrozenInstanceError
 from unittest.mock import MagicMock, call, patch
 
-from runtime.compliance.soc2.processing_integrity_pi1 import (
+from src.protocols.runtime.compliance.soc2.processing_integrity_pi1 import (
     ComplianceResult,
     ProcessingIntegrityReport,
     SOC2ProcessingIntegrityEngine,

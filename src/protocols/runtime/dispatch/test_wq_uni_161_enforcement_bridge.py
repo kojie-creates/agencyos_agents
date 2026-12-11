@@ -6,14 +6,14 @@ import uuid
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementState,
     ResolutionType,
     ViolationTier,
 )
-from runtime.compliance.invariant.condition_evaluator import ConditionContext
-from runtime.state.immutable_event_log import ImmutableEventLog, EventType
+from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionContext
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventType
 
 
 # ---------------------------------------------------------------------------
@@ -83,7 +83,7 @@ def test_dispatch_event_types_exist_in_event_type_enum():
 
 def test_bridge_initializes_gate():
     """Bridge initializes with its own EnforcementGate."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
     bridge = DispatchEnforcementBridge()
     assert hasattr(bridge, "_gate")
     assert bridge._gate is not None
@@ -91,7 +91,7 @@ def test_bridge_initializes_gate():
 
 def test_bridge_event_log_settable():
     """Bridge accepts ImmutableEventLog injection via set_event_log."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
     bridge = DispatchEnforcementBridge()
     mock_log = MagicMock(spec=ImmutableEventLog)
     bridge.set_event_log(mock_log)
@@ -104,7 +104,7 @@ def test_bridge_event_log_settable():
 
 def test_bridge_emits_dispatch_admission_check_on_allowed(tmp_path):
     """ALLOWED decision emits dispatch_admission_check event."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
     log_path = tmp_path / "eventlog.jsonl"
     event_log = ImmutableEventLog(log_path, enable_crypto=False)
@@ -140,7 +140,7 @@ def test_bridge_emits_dispatch_admission_check_on_allowed(tmp_path):
 
 def test_bridge_emits_dispatch_blocked_on_blocked_hard(tmp_path):
     """BLOCKED_HARD decision emits dispatch_blocked event."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
     log_path = tmp_path / "eventlog.jsonl"
     event_log = ImmutableEventLog(log_path, enable_crypto=False)
@@ -170,7 +170,7 @@ def test_bridge_emits_dispatch_blocked_on_blocked_hard(tmp_path):
 
 def test_bridge_blocked_hard_payload_contains_required_fields(tmp_path):
     """dispatch_blocked event payload contains decision_id, violation_id, control_id, tier."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
     log_path = tmp_path / "eventlog.jsonl"
     event_log = ImmutableEventLog(log_path, enable_crypto=False)
@@ -210,7 +210,7 @@ def test_bridge_blocked_hard_payload_contains_required_fields(tmp_path):
 
 def test_bridge_emits_dispatch_exception_held_on_blocked_exception(tmp_path):
     """BLOCKED_EXCEPTION decision emits dispatch_exception_held event."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
     log_path = tmp_path / "eventlog.jsonl"
     event_log = ImmutableEventLog(log_path, enable_crypto=False)
@@ -243,7 +243,7 @@ def test_bridge_emits_dispatch_exception_held_on_blocked_exception(tmp_path):
 
 def test_bridge_exception_held_payload_contains_authority_required(tmp_path):
     """dispatch_exception_held event payload contains authority_required."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
     log_path = tmp_path / "eventlog.jsonl"
     event_log = ImmutableEventLog(log_path, enable_crypto=False)
@@ -284,7 +284,7 @@ def test_bridge_exception_held_payload_contains_authority_required(tmp_path):
 
 def test_bridge_passes_event_log_to_gate_evaluate(tmp_path):
     """Bridge passes its event_log to EnforcementGate.evaluate()."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
     log_path = tmp_path / "eventlog.jsonl"
     event_log = ImmutableEventLog(log_path, enable_crypto=False)
@@ -313,7 +313,7 @@ def test_bridge_passes_event_log_to_gate_evaluate(tmp_path):
 
 def test_bridge_without_event_log_still_returns_decision(tmp_path):
     """Bridge operates normally when no event_log is configured."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
     bridge = DispatchEnforcementBridge()
     # No event log set
@@ -336,7 +336,7 @@ def test_bridge_without_event_log_still_returns_decision(tmp_path):
 
 def test_bridge_returns_gate_decision(tmp_path):
     """evaluate_dispatch_admission returns the EnforcementDecision from the gate."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
     log_path = tmp_path / "eventlog.jsonl"
     event_log = ImmutableEventLog(log_path, enable_crypto=False)
@@ -367,7 +367,7 @@ def test_bridge_returns_gate_decision(tmp_path):
 
 def test_bridge_passes_now_fn_to_gate(tmp_path):
     """Bridge passes injectable now_fn through to gate evaluation."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
     from datetime import datetime, timezone
 
     log_path = tmp_path / "eventlog.jsonl"
@@ -403,8 +403,8 @@ def test_bridge_passes_now_fn_to_gate(tmp_path):
 
 def test_bridge_propagates_unknown_control_error(tmp_path):
     """UnknownControlError from gate is propagated to caller."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
-    from runtime.compliance.invariant.enforcement_gate import UnknownControlError
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.compliance.invariant.enforcement_gate import UnknownControlError
 
     log_path = tmp_path / "eventlog.jsonl"
     event_log = ImmutableEventLog(log_path, enable_crypto=False)
@@ -435,7 +435,7 @@ def test_bridge_propagates_unknown_control_error(tmp_path):
 def test_bridge_explanation_retrievable_after_evaluate(tmp_path):
     """REQ-ARCH03-003: after evaluate(), the per-decision PRISM explanation is
     retrievable from the decision/receipt surface (the bridge), not dropped."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
     log_path = tmp_path / "eventlog.jsonl"
     event_log = ImmutableEventLog(log_path, enable_crypto=False)
@@ -474,7 +474,7 @@ def test_bridge_explanation_retrievable_after_evaluate(tmp_path):
 def test_bridge_explanation_default_trace_when_unspecified(tmp_path):
     """When no explain_trace_id is given, the explanation binds to the
     decision-scoped dispatch trace and is still retrievable."""
-    from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+    from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
     log_path = tmp_path / "eventlog.jsonl"
     event_log = ImmutableEventLog(log_path, enable_crypto=False)

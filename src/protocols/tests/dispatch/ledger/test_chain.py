@@ -6,13 +6,13 @@ import json
 
 import pytest
 
-from runtime.dispatch.ledger.chain import (
+from src.protocols.runtime.dispatch.ledger.chain import (
     GENESIS_PREV_HASH,
     canonical_form_for_hash,
     sign_entry,
     verify_entry,
 )
-from runtime.state.crypto_signer import CryptoSigner
+from src.protocols.runtime.state.crypto_signer import CryptoSigner
 
 
 def _base_entry(invariant_id: str = "G1", prev_hash: str = "") -> dict:

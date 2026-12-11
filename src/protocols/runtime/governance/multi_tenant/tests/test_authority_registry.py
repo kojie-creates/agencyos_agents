@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.governance.multi_tenant.authority_registry import (
+from src.protocols.runtime.governance.multi_tenant.authority_registry import (
     AuthorityDecision,
     AuthorityDenied,
     AuthorityGrant,
@@ -532,7 +532,7 @@ class TestKnowledgeGateIntegration:
 
     def test_knowledge_valid_role_id_authority_resolves(self):
         """resolve_authority with role_id and valid knowledge -> approved."""
-        from runtime.governance.multi_tenant.knowledge_assessment import (
+        from src.protocols.runtime.governance.multi_tenant.knowledge_assessment import (
             KnowledgeState,
             KnowledgeStateRow,
             KnowledgeStateStore,
@@ -583,7 +583,7 @@ class TestKnowledgeGateIntegration:
 
     def test_knowledge_stale_raises(self):
         """resolve_authority with stale knowledge -> KnowledgeStale propagated."""
-        from runtime.governance.multi_tenant.knowledge_assessment import (
+        from src.protocols.runtime.governance.multi_tenant.knowledge_assessment import (
             KnowledgeState,
             KnowledgeStateRow,
             KnowledgeStateStore,
@@ -635,7 +635,7 @@ class TestKnowledgeGateIntegration:
 
     def test_knowledge_missing_raises(self):
         """resolve_authority with no knowledge rows -> KnowledgeMissing propagated."""
-        from runtime.governance.multi_tenant.knowledge_assessment import (
+        from src.protocols.runtime.governance.multi_tenant.knowledge_assessment import (
             KnowledgeMissing as KM,
             KnowledgeStateStore,
         )

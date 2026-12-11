@@ -14,7 +14,7 @@ from __future__ import annotations
 import pytest
 from datetime import datetime, timezone
 
-from runtime.onboarding.workflow_engine import (
+from src.protocols.runtime.onboarding.workflow_engine import (
     ControlledOnboardingEngine,
     OnboardingStep,
     OnboardingWorkflow,

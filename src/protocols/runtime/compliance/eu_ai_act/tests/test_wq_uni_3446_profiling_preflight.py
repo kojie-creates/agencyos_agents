@@ -12,8 +12,8 @@ area is detected AND a profiling signal is present. Signal sources:
 
 from __future__ import annotations
 
-from runtime.compliance.eu_ai_act.art6_3_filter import Art63FilterEngine
-from runtime.compliance.eu_ai_act.art6_3_filter_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_3_filter import Art63FilterEngine
+from src.protocols.runtime.compliance.eu_ai_act.art6_3_filter_schema import (
     PROFILING_VOIDS_DEROGATION_REASON,
     Art63FilterCondition,
 )

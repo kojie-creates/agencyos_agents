@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.decision_artifact.correction_receipt import (
+from src.protocols.runtime.decision_artifact.correction_receipt import (
     CorrectionKind,
     DecisionKind,
     DecisionPropagationState,
@@ -16,7 +16,7 @@ from runtime.decision_artifact.correction_receipt import (
     ValidationError,
     _coerce_decision_state,
 )
-from runtime.decision_artifact.receipt_index import ReceiptIndex
+from src.protocols.runtime.decision_artifact.receipt_index import ReceiptIndex
 
 
 def _base_kwargs(**overrides):

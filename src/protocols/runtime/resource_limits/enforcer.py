@@ -28,7 +28,7 @@ Design decisions:
 
 from __future__ import annotations
 
-from runtime.resource_limits.schema import (
+from src.protocols.runtime.resource_limits.schema import (
     ResourceCheckResult,
     ResourceLimitsConfig,
     ResourceViolation,

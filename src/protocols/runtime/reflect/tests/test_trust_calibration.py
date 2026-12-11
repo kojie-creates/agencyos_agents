@@ -6,8 +6,8 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.reflect.models import DriftSignal, ReviewerDriftSignal
-from runtime.reflect.trust_calibration import TrustCalibrator
+from src.protocols.runtime.reflect.models import DriftSignal, ReviewerDriftSignal
+from src.protocols.runtime.reflect.trust_calibration import TrustCalibrator
 
 # -- helpers ----------------------------------------------------------------
 

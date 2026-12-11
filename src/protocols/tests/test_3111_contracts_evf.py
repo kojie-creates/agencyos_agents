@@ -30,7 +30,7 @@ def test_evf_module_imports_clean():
 
 
 def test_evf_value_protocols_are_runtime_checkable():
-    from runtime.contracts.evf import (
+    from src.protocols.runtime.contracts.evf import (
         EVFDomainLike,
         EVFSubmissionLike,
         EVFSubmissionResultLike,
@@ -54,7 +54,7 @@ def test_evf_value_protocols_are_runtime_checkable():
 
 
 def test_evf_domain_like_structural_match():
-    from runtime.contracts.evf import EVFDomainLike
+    from src.protocols.runtime.contracts.evf import EVFDomainLike
 
     class FakeDomain:
         name = "EXECUTION_BOUNDARY_OWNERSHIP"
@@ -64,7 +64,7 @@ def test_evf_domain_like_structural_match():
 
 
 def test_evf_submission_like_structural_match():
-    from runtime.contracts.evf import EVFSubmissionLike
+    from src.protocols.runtime.contracts.evf import EVFSubmissionLike
 
     class FakeSubmission:
         org_id = "org-1"
@@ -75,7 +75,7 @@ def test_evf_submission_like_structural_match():
 
 
 def test_evf_submission_result_like_structural_match():
-    from runtime.contracts.evf import EVFSubmissionResultLike
+    from src.protocols.runtime.contracts.evf import EVFSubmissionResultLike
 
     class FakeResult:
         submission_id = "sub-1"
@@ -86,7 +86,7 @@ def test_evf_submission_result_like_structural_match():
 
 
 def test_domain_completion_like_structural_match():
-    from runtime.contracts.evf import DomainCompletionLike, EVFDomainLike
+    from src.protocols.runtime.contracts.evf import DomainCompletionLike, EVFDomainLike
 
     class FakeDomain:
         name = "X"
@@ -103,7 +103,7 @@ def test_domain_completion_like_structural_match():
 
 
 def test_bandwidth_class_like_structural_match():
-    from runtime.contracts.evf import BandwidthClassLike
+    from src.protocols.runtime.contracts.evf import BandwidthClassLike
 
     class FakeBW:
         name = "HIGH"
@@ -113,7 +113,7 @@ def test_bandwidth_class_like_structural_match():
 
 
 def test_service_protocols_declare_methods():
-    from runtime.contracts.evf import (
+    from src.protocols.runtime.contracts.evf import (
         EVFDomainCompletionService,
         EVFSubmissionValidationService,
         EVFBandwidthClassifierService,
@@ -132,10 +132,10 @@ def test_service_protocols_declare_methods():
 
 
 def test_contracts_module_does_not_import_runtime_evf():
-    """The contracts module must not import from runtime.evf at top-level."""
+    """The contracts module must not import from src.protocols.runtime.evf at top-level."""
     import runtime.contracts.evf as evf_mod
     src_path = evf_mod.__file__
     with open(src_path, "r", encoding="utf-8") as f:
         src = f.read()
-    assert "from runtime.evf" not in src
+    assert "from src.protocols.runtime.evf" not in src
     assert "import runtime.evf" not in src

@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from enum import Enum
 from typing import Any, Iterable, Iterator, Mapping
 
-from runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
+from src.protocols.runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
 
 
 class ReflectionVerdict(str, Enum):
@@ -123,8 +123,8 @@ def reflect(
     cfg = config if config is not None else ReflectionGateConfig()
 
     if monitor_registry is not None:
-        from runtime.monitor.registry import UnknownMonitorError  # noqa: F811 — lazy local import
-        from runtime.monitor.verification import AssuranceStatus  # noqa: F811 — lazy local import
+        from src.protocols.runtime.monitor.registry import UnknownMonitorError  # noqa: F811 — lazy local import
+        from src.protocols.runtime.monitor.verification import AssuranceStatus  # noqa: F811 — lazy local import
 
     now = _utc_now_iso()
     window_start_dt = datetime.fromisoformat(now) - timedelta(days=cfg.drift_window_days)
@@ -250,7 +250,7 @@ def auto_enter_lifecycle(
     Structural constraint: DRIFTED x N MUST auto-enter learning lifecycle.
     No human gate. Returns proposal_id from submit_observation.
     """
-    from runtime.governance.resilience.learning_lifecycle import (
+    from src.protocols.runtime.governance.resilience.learning_lifecycle import (
         submit_observation as _submit,
     )
 
@@ -297,7 +297,7 @@ def export_results(
 
 
 def _load_from_default_store() -> Iterator[dict[str, Any]]:  # pragma: no cover — default-store delegation (tests inject)
-    from runtime.governance.resilience.store import get_default_store
+    from src.protocols.runtime.governance.resilience.store import get_default_store
     return get_default_store().iter_reflection_results()
 
 
@@ -308,17 +308,17 @@ def observe_drift(
     store: Any = None,
 ) -> str:
     """REQ-3384-003 — route DRIFTED result into WQ-UNI-3290 action memory."""
-    from runtime.governance.infrastructure.action_memory import (
+    from src.protocols.runtime.governance.infrastructure.action_memory import (
         ActionMemory,
         MemoryEntry,
         observe,
         persist_entry,
     )
-    from runtime.governance.infrastructure.pattern_signature import (
+    from src.protocols.runtime.governance.infrastructure.pattern_signature import (
         PatternKind,
         PatternSignature,
     )
-    from runtime.governance.infrastructure.store import get_default_store as get_infra_store
+    from src.protocols.runtime.governance.infrastructure.store import get_default_store as get_infra_store
 
     signature = PatternSignature(
         kind=PatternKind.rule_drift,

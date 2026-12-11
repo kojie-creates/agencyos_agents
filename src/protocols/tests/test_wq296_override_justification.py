@@ -22,14 +22,14 @@ import pytest
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from runtime.governance.override_request import (
+from src.protocols.runtime.governance.override_request import (
     OverrideClassification,
     OverrideRequest,
     OverrideStatus,
     validate_override_advisory,
     validate_override_request,
 )
-from runtime.governance.override_store import (
+from src.protocols.runtime.governance.override_store import (
     OverrideStore,
     _dict_to_override,
     _override_to_dict,

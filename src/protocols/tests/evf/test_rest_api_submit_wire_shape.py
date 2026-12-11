@@ -21,10 +21,10 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
-from runtime.evf._evf_domain_meta import DOMAIN_META, DOMAINS
-from runtime.evf.intake_instrument import EVFIntakeInstrument
-from runtime.evf.rest_api import create_app
-from runtime.evf.test_wq_uni_251_evf_api import _ALL_REQUIRED_10_DOMAIN_FIELDS
+from src.protocols.runtime.evf._evf_domain_meta import DOMAIN_META, DOMAINS
+from src.protocols.runtime.evf.intake_instrument import EVFIntakeInstrument
+from src.protocols.runtime.evf.rest_api import create_app
+from src.protocols.runtime.evf.test_wq_uni_251_evf_api import _ALL_REQUIRED_10_DOMAIN_FIELDS
 
 
 # ---------------------------------------------------------------------------
@@ -402,8 +402,8 @@ def test_instrument_submit_raises_on_genuine_mixed_shape(
     have caught this with a 422 first; this path is unreachable in
     normal flow.
     """
-    from runtime.evf.intake_instrument import EVFIntakeSession, IntakeSessionStatus
-    from runtime.evf.wire_shape import EVFAmbiguousPayloadError
+    from src.protocols.runtime.evf.intake_instrument import EVFIntakeSession, IntakeSessionStatus
+    from src.protocols.runtime.evf.wire_shape import EVFAmbiguousPayloadError
 
     session = instrument.open_session()
     with pytest.raises(EVFAmbiguousPayloadError):

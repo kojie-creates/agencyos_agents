@@ -18,14 +18,14 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from runtime.compliance.incident_response.engine import IncidentResponseEngine
-from runtime.compliance.incident_response.schema import (
+from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
+from src.protocols.runtime.compliance.incident_response.schema import (
     DetectionInput,
     IncidentCategory,
     IncidentSeverity,
     IncidentSource,
 )
-from runtime.compliance.control_violation_writer import (
+from src.protocols.runtime.compliance.control_violation_writer import (
     ControlViolationRecord,
     ControlViolationWriter,
 )
@@ -191,10 +191,10 @@ class TestIncidentResponseMapperEntry:
     """The violation_type must be resolvable via get_compliance_mapping."""
 
     def test_mapper_resolves_incident_response_violation(self) -> None:
-        from runtime.compliance.invariant.compliance_violation_mapper import (
+        from src.protocols.runtime.compliance.invariant.compliance_violation_mapper import (
             get_compliance_mapping,
         )
-        from runtime.compliance.invariant.enforcement_gate import ResolutionType
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import ResolutionType
 
         entry = get_compliance_mapping("incident_response_violation")
         assert entry.control_id == "UCL-014"

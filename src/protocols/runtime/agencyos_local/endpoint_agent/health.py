@@ -17,8 +17,8 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Optional, Sequence
 
-from runtime.agencyos_local.onboarding.modes import Mode
-from runtime.agencyos_local.onboarding.selection import current_mode
+from src.protocols.runtime.agencyos_local.onboarding.modes import Mode
+from src.protocols.runtime.agencyos_local.onboarding.selection import current_mode
 
 
 class HealthStatus(str, Enum):

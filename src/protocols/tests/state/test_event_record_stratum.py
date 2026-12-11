@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, fields
 
-from runtime.state.immutable_event_log import EventRecord
+from src.protocols.runtime.state.immutable_event_log import EventRecord
 
 
 def _base_kwargs() -> dict:

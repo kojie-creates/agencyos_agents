@@ -15,7 +15,7 @@ import sys
 import unittest
 
 sys.path.insert(0, ".")
-from runtime.signal.signal_engine import SignalEngine
+from src.protocols.runtime.signal.signal_engine import SignalEngine
 
 
 class TestFalsePositiveAudit(unittest.TestCase):

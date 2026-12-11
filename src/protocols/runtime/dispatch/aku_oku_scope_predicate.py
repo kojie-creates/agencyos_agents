@@ -21,7 +21,7 @@ import logging
 from pathlib import Path
 from typing import Callable, Optional
 
-from runtime.compliance.orchestrator.decision_context import (
+from src.protocols.runtime.compliance.orchestrator.decision_context import (
     load_tenant_config,
 )
 
@@ -100,7 +100,7 @@ def _load_config_or_none(
     Raises ScopePredicateError for load failures (corrupt JSON, permission
     errors) — these trigger fail-closed.
     """
-    from runtime.compliance.orchestrator.compliance_orchestrator import (
+    from src.protocols.runtime.compliance.orchestrator.compliance_orchestrator import (
         DEFAULT_TENANT_CONFIG_DIR,
     )
 

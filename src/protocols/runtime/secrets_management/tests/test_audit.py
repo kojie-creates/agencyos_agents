@@ -7,8 +7,8 @@ Unit tests for KeyAuditLog.
 import pytest
 from datetime import datetime, timezone, timedelta
 
-from runtime.secrets_management.audit import KeyAuditLog
-from runtime.secrets_management.key_schema import KeyState, SecretKey
+from src.protocols.runtime.secrets_management.audit import KeyAuditLog
+from src.protocols.runtime.secrets_management.key_schema import KeyState, SecretKey
 
 
 class TestKeyAuditLog:

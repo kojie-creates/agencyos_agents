@@ -20,9 +20,9 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from runtime.diagnostics.causal_trace import TraceEmitter
-    from runtime.governance.ai_system_store import AISystemClassificationStore
-    from runtime.governance.capability_readiness_store import CapabilityReadinessStore
+    from src.protocols.runtime.diagnostics.causal_trace import TraceEmitter
+    from src.protocols.runtime.governance.ai_system_store import AISystemClassificationStore
+    from src.protocols.runtime.governance.capability_readiness_store import CapabilityReadinessStore
 
 from .adversarial_schema import (
     AdversarialTestRecord,

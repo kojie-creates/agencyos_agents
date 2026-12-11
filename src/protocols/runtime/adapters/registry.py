@@ -9,12 +9,12 @@ from __future__ import annotations
 import threading
 from typing import List
 
-from runtime.adapters.capability import (
+from src.protocols.runtime.adapters.capability import (
     AdapterCapability,
     CapabilityFlag,
 )
-from runtime.adapters.errors import AdapterAlreadyRegistered, AdapterNotRegistered
-from runtime.adapters.schema import (
+from src.protocols.runtime.adapters.errors import AdapterAlreadyRegistered, AdapterNotRegistered
+from src.protocols.runtime.adapters.schema import (
     AdapterContract,
     AdapterContractManifest,
     AdapterIndustry,

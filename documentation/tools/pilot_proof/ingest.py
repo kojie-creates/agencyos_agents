@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional
 
-from runtime.pilot.contract import parse_input_row
+from src.protocols.runtime.pilot.contract import parse_input_row
 from tools.pilot_proof import warehouse
 
 ROW_CAP = 1_000_000

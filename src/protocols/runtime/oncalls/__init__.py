@@ -15,8 +15,8 @@ SLAViolationEscalator — escalates SLA violations via Notifier protocol
 OnCallEvidenceRecorder — produces evidence records for on-call events
 """
 
-from runtime.oncalls.rotation import OnCallRotation, OnCallShift
-from runtime.oncalls.schema import (
+from src.protocols.runtime.oncalls.rotation import OnCallRotation, OnCallShift
+from src.protocols.runtime.oncalls.schema import (
     SLATarget,
     SLATargetStore,
     ResponseTimeRecord,
@@ -24,9 +24,9 @@ from runtime.oncalls.schema import (
     OnCallRole,
     SLAPriority,
 )
-from runtime.oncalls.tracker import ResponseTracker
-from runtime.oncalls.escalation import SLAViolationEscalator
-from runtime.oncalls.evidence import OnCallEvidenceRecorder
+from src.protocols.runtime.oncalls.tracker import ResponseTracker
+from src.protocols.runtime.oncalls.escalation import SLAViolationEscalator
+from src.protocols.runtime.oncalls.evidence import OnCallEvidenceRecorder
 
 __all__ = [
     "OnCallRotation",

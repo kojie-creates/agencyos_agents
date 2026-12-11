@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 from typing import Any, Dict, List, Optional, Tuple
 
-from runtime.state.crypto_signer import CryptoSigner, sha256_hex
+from src.protocols.runtime.state.crypto_signer import CryptoSigner, sha256_hex
 
 
 GENESIS_PREV_HASH = ""

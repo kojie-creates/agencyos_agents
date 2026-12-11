@@ -9,13 +9,13 @@ from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 import pytest
 
-from runtime.reporting.delivery_dispatcher import (
+from src.protocols.runtime.reporting.delivery_dispatcher import (
     DeliveryDispatcher,
     DeliveryError,
     ApiPullStorageError,
     _API_PULL_ROOT,
 )
-from runtime.reporting.schemas import (
+from src.protocols.runtime.reporting.schemas import (
     ReportDeliveryConfig,
     TenantReportScope,
     DeliveryMechanism,

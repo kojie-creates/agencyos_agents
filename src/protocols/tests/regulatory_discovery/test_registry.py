@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-from runtime.regulatory_discovery.pack import PackVersion, RegulatoryPack
-from runtime.regulatory_discovery.registry import PackRegistry, verify_signature
+from src.protocols.runtime.regulatory_discovery.pack import PackVersion, RegulatoryPack
+from src.protocols.runtime.regulatory_discovery.registry import PackRegistry, verify_signature
 
 
 def _write_pack(dirpath, name="eu.pack.json", sig="ok"):

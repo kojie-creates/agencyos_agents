@@ -21,9 +21,8 @@ Check 5 creates the being's own reply queue, as a real sender would.
 
 import json
 import os
-import asyncio
+import pika
 import sys
-from pathlib import Path
 
 # FIX: Load .env file before using environment variables
 try:
@@ -39,17 +38,17 @@ except ImportError:
     pass
 
 try:
-    from pika.adapters.asyncio_connection import AsyncIOConnection
+    from pika.adapters.blocking_connection import BlockingConnection
 except ImportError:
-    from pika.adapters.asyncio.connection import AsyncIOConnection
+    from pika import BlockingConnection, ConnectionParameters
 from pika.exceptions import (
     AMQPError,
     ChannelClosedByBroker,
     ProbableAuthenticationError,
 )
 
-HOST = os.environ.get("RABBITMQ_HOST", "localhost")
-PORT = int(os.environ.get("RABBITMQ_PORT", "5672"))
+HOST = os.getenv("RABBITMQ_HOST", "localhost")
+PORT = int(os.getenv("RABBITMQ_PORT", "5672"))
 VHOST = "ISIG_AgentGateway_v4"
 EXCHANGE_DIRECT = "agents.direct"
 REPLY_TTL_MS = 15000
@@ -70,7 +69,7 @@ def load_password(agent_id: str) -> str:
     if key is None:
         raise SystemExit(f"No .env PASSWORD key mapped for {agent_id}")
 
-    value = os.environ.get(key)
+    value = os.getenv(key)
     if not value:
         # Debug: print what we're looking for
         print(f"DEBUG: Looking for key '{key}' in environment")
@@ -83,30 +82,30 @@ def load_password(agent_id: str) -> str:
     return value
 
 
-async def connect(user: str, password: str):
-    params = pika.ConnectionParameters(
+def connect(user: str, password: str):
+    """Establish connection to RabbitMQ (blocking)."""
+    params = ConnectionParameters(
         host=HOST,
         port=PORT,
         virtual_host=VHOST,
         credentials=pika.PlainCredentials(user, password),
         socket_timeout=5,
     )
-    connection = AsyncIOConnection(params)
-    await connection.connect()
+    connection = BlockingConnection(params)
     return connection
 
 
-async def run_check(name, user, password, action):
-    """Each check gets its own connection and channel, so a refusal can't leak into the next check (async)."""
+def run_check(name, user, password, action):
+    """Each check gets its own connection and channel, so a refusal can't leak into the next check (blocking)."""
     try:
-        conn = await connect(user, password)
+        conn = connect(user, password)
     except ProbableAuthenticationError:
         return {"check": name, "result": "FAIL", "detail": "authentication refused"}
     try:
-        ch = await conn.channel()
-        await ch.confirm_delivery()
+        ch = conn.channel()
+        ch.confirm_delivery()
         action(ch)
-        # Async call: surfaces any broker-side channel close from the action above.
+        # Blocking call: surfaces any broker-side channel close from the action above.
         ch.basic_qos(prefetch_count=1)
         return {"check": name, "result": "allowed"}
     except ChannelClosedByBroker as exc:
@@ -121,18 +120,18 @@ async def run_check(name, user, password, action):
         return {"check": name, "result": "error", "detail": str(exc)}
     finally:
         if getattr(conn, 'is_open', False):
-            await conn.close()
+            conn.close()
 
 
-async def main(agent_id: str) -> int:
+def main(agent_id: str) -> int:
     user = agent_id
     password = load_password(agent_id)
     own_queue = f"agents.reply.@{agent_id}"
 
     # Authentication is proven by any successful connect; check 1 reports it directly.
     try:
-        probe = await connect(user, password)
-        await probe.close()
+        probe = connect(user, password)
+        probe.close()
         auth = {"check": "authenticate", "result": "allowed"}
     except ProbableAuthenticationError:
         auth = {
@@ -143,7 +142,7 @@ async def main(agent_id: str) -> int:
 
     results = [
         auth,
-        await run_check(
+        run_check(
             "publish agents.direct",
             user,
             password,
@@ -153,7 +152,7 @@ async def main(agent_id: str) -> int:
                 body=b"{}",
             ),
         ),
-        await run_check(
+        run_check(
             "publish default exchange to agents.atlas",
             user,
             password,
@@ -161,13 +160,13 @@ async def main(agent_id: str) -> int:
                 exchange="", routing_key="agents.atlas", body=b"{}"
             ),
         ),
-        await run_check(
+        run_check(
             "declare agents.atlas",
             user,
             password,
             lambda ch: ch.queue_declare(queue="agents.atlas", durable=True),
         ),
-        await run_check(
+        run_check(
             "declare own reply queue",
             user,
             password,
@@ -177,13 +176,13 @@ async def main(agent_id: str) -> int:
                 arguments={"x-message-ttl": REPLY_TTL_MS},
             ),
         ),
-        await run_check(
+        run_check(
             "consume own reply queue",
             user,
             password,
             lambda ch: ch.basic_get(queue=own_queue, auto_ack=True),
         ),
-        await run_check(
+        run_check(
             "consume agents.reply.@bob",
             user,
             password,
@@ -221,5 +220,5 @@ async def main(agent_id: str) -> int:
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit("usage: python permission_check.py <agent_id>")
-    exit_code = asyncio.run(main(sys.argv[1]))
+    exit_code = main(sys.argv[1])
     sys.exit(exit_code)

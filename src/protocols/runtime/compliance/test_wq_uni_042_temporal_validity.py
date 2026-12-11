@@ -10,19 +10,19 @@ import pytest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import Mock
 
-from runtime.compliance.validity_window import (
+from src.protocols.runtime.compliance.validity_window import (
     ValidityCondition,
     TemporalValidityWindow,
     ValidityReport,
 )
-from runtime.compliance.temporal_validity import (
+from src.protocols.runtime.compliance.temporal_validity import (
     parse_iso_date,
     evaluate_temporal_validity,
     evaluate_framework_validity,
     evaluate_algorithm_validity,
     run_validity_scan,
 )
-from runtime.compliance.validity_evaluator import (
+from src.protocols.runtime.compliance.validity_evaluator import (
     DomainValidityResult,
     CrossDomainValidityReport,
     TemporalValidityEvaluator,

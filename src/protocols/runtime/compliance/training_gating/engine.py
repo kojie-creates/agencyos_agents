@@ -15,7 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional, Sequence, Tuple
 
-from runtime.compliance.security_training import (
+from src.protocols.runtime.compliance.security_training import (
     CompletionStatus,
     SecurityTrainingEngine,
 )

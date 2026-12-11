@@ -48,7 +48,7 @@ _CERTIFICATE_STATUS_UNAVAILABLE = "unavailable"
 class QualifiedValidationReport:
     """Per-signature Art 33 qualified validation report.
 
-    Distinct from runtime.governance.signature_schema.SignatureValidationReport
+    Distinct from src.protocols.runtime.governance.signature_schema.SignatureValidationReport
     (a fleet-compliance summary). Do not conflate.
 
     Fields:

@@ -24,25 +24,25 @@ import uuid
 import pytest
 from fastapi.testclient import TestClient
 
-from runtime.compliance.dynamic_frameworks import factory
-from runtime.compliance.dynamic_frameworks.tier_resolver import (
+from src.protocols.runtime.compliance.dynamic_frameworks import factory
+from src.protocols.runtime.compliance.dynamic_frameworks.tier_resolver import (
     derive_control_id,
     install_dynamic_resolver,
     severity_to_tier,
     severity_to_tier_capped,
 )
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     CriticalityTier,
     get_tier,
     register_dynamic_resolver,
 )
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementState,
     ResolutionType,
     ViolationTier,
 )
-from runtime.evf.rest_api import get_default_app
+from src.protocols.runtime.evf.rest_api import get_default_app
 
 
 FRAMEWORK_ID = "fw-arch08"
@@ -236,7 +236,7 @@ class TestRouterFailClosedNoAuthorizer:
 
     def test_no_authorizer_t1_write_403(self, monkeypatch, tmp_path):
         from fastapi import FastAPI
-        from runtime.compliance.dynamic_frameworks.router import create_router
+        from src.protocols.runtime.compliance.dynamic_frameworks.router import create_router
         import runtime.compliance.dynamic_frameworks.factory as factory_mod
 
         url = f"sqlite:///{tmp_path / 'noauth.db'}"

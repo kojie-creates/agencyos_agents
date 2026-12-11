@@ -48,7 +48,7 @@ from typing import Dict, List, Optional
 
 # WQ-UNI-423: Import control violation writer
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -58,11 +58,11 @@ except ImportError:
     ControlViolationRecord = None  # type: ignore
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 
-from runtime.compliance.gdpr.art20.schema import (
+from src.protocols.runtime.compliance.gdpr.art20.schema import (
     ControllerIdentity,
     DataScope,
     DeliveryMethod,
@@ -77,18 +77,18 @@ from runtime.compliance.gdpr.art20.schema import (
     RequestStatus,
     VerificationMethod,
 )
-from runtime.compliance.gdpr.art20.state_machine import (
+from src.protocols.runtime.compliance.gdpr.art20.state_machine import (
     InvalidStateTransitionError,
     PortabilityRequestLifecycle,
 )
-from runtime.compliance.gdpr.art20.exclusion_filter import apply_art20_3_exclusions
-from runtime.compliance.gdpr.art20.export_formats import (
+from src.protocols.runtime.compliance.gdpr.art20.exclusion_filter import apply_art20_3_exclusions
+from src.protocols.runtime.compliance.gdpr.art20.export_formats import (
     generate_json_export,
     generate_xml_export,
     verify_field_mapping_parity,
     compute_export_digest,
 )
-from runtime.compliance.gdpr.art20.attestation import PortabilityAttestationBuilder
+from src.protocols.runtime.compliance.gdpr.art20.attestation import PortabilityAttestationBuilder
 
 
 # ---------------------------------------------------------------------------

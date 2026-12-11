@@ -16,7 +16,7 @@ Public exports:
 
 from __future__ import annotations
 
-from runtime.usage_visibility.schemas import (
+from src.protocols.runtime.usage_visibility.schemas import (
     UsageEventCounts,
     UsagePeriodSummary,
     UsageTierUtilization,
@@ -25,7 +25,7 @@ from runtime.usage_visibility.schemas import (
     SuccessResponse,
     ErrorResponse,
 )
-from runtime.usage_visibility.exceptions import (
+from src.protocols.runtime.usage_visibility.exceptions import (
     UsageAPIError,
     TenantScopeMismatchError,
     UnauthorizedError,
@@ -36,10 +36,10 @@ from runtime.usage_visibility.exceptions import (
     MetricsNotAvailableError,
     SchemaVersionMismatchError,
 )
-from runtime.usage_visibility.auth import RBACEnforcer, SharedCanonicalRoleResolver
-from runtime.usage_visibility.metrics import get_usage_events, get_usage_summary
-from runtime.usage_visibility.tier import get_usage_tier
-from runtime.usage_visibility.trends import get_usage_trends
+from src.protocols.runtime.usage_visibility.auth import RBACEnforcer, SharedCanonicalRoleResolver
+from src.protocols.runtime.usage_visibility.metrics import get_usage_events, get_usage_summary
+from src.protocols.runtime.usage_visibility.tier import get_usage_tier
+from src.protocols.runtime.usage_visibility.trends import get_usage_trends
 
 __all__ = [
     # Schemas

@@ -31,7 +31,7 @@ import pytest
 class TestART72PostMarketAssessmentEngine:
 
     def test_a_engine_constructs_under_new_name(self):
-        from runtime.compliance.eu_ai_act.art72_post_market_assessment import (
+        from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_assessment import (
             ART72PostMarketAssessmentEngine,
         )
         engine = ART72PostMarketAssessmentEngine()
@@ -39,7 +39,7 @@ class TestART72PostMarketAssessmentEngine:
         assert engine.CONTROL_ID == "UCL-025"
 
     def test_a2_emits_new_violation_type_literal(self):
-        from runtime.compliance.eu_ai_act.art72_post_market_assessment import (
+        from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_assessment import (
             ART72PostMarketAssessmentEngine,
             ART72PostMarketAssessmentInput,
         )
@@ -75,7 +75,7 @@ class TestBackwardCompatShim:
             shim = importlib.import_module(
                 "runtime.compliance.eu_ai_act.art49_post_market_monitoring"
             )
-        from runtime.compliance.eu_ai_act.art72_post_market_assessment import (
+        from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_assessment import (
             ART72PostMarketAssessmentEngine,
             ART72PostMarketAssessmentInput,
             ART72PostMarketAssessment,
@@ -130,10 +130,10 @@ class _MockEventLog:
 class TestWQUNI210Isolation:
 
     def test_c_wq_uni_210_engine_still_importable_and_functional(self):
-        from runtime.compliance.eu_ai_act.art72_post_market_monitoring import (
+        from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_monitoring import (
             ART72PostMarketMonitoringEngine,
         )
-        from runtime.compliance.eu_ai_act.art72_post_market_monitoring_schema import (
+        from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_monitoring_schema import (
             TelemetrySourceKind,
         )
         engine = ART72PostMarketMonitoringEngine(
@@ -152,10 +152,10 @@ class TestWQUNI210Isolation:
         assert plan.plan_id
 
     def test_c2_two_engines_coexist_in_same_namespace(self):
-        from runtime.compliance.eu_ai_act.art72_post_market_assessment import (
+        from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_assessment import (
             ART72PostMarketAssessmentEngine,
         )
-        from runtime.compliance.eu_ai_act.art72_post_market_monitoring import (
+        from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_monitoring import (
             ART72PostMarketMonitoringEngine,
         )
         assert ART72PostMarketAssessmentEngine is not ART72PostMarketMonitoringEngine

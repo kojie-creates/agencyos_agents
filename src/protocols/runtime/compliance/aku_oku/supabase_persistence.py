@@ -17,20 +17,20 @@ from __future__ import annotations
 import logging
 from typing import Any, Optional
 
-from runtime.compliance.aku_oku.schema import (
+from src.protocols.runtime.compliance.aku_oku.schema import (
     AkuOkuClassificationResult,
     AuthorityValidationResult,
     AkuOkuTraceRecord,
     SplitHandlingDirective,
 )
-from runtime.compliance.aku_oku.escalation import (
+from src.protocols.runtime.compliance.aku_oku.escalation import (
     AuthorityAttestation,
     AuthorityHoldRecord,
     BlackProhibitionRecord,
     EscalationResult,
 )
-from runtime.persistence.backend import Backend, Filter
-from runtime.persistence.drivers.supabase_rest import SupabaseRESTBackend
+from src.protocols.runtime.persistence.backend import Backend, Filter
+from src.protocols.runtime.persistence.drivers.supabase_rest import SupabaseRESTBackend
 
 logger = logging.getLogger(__name__)
 

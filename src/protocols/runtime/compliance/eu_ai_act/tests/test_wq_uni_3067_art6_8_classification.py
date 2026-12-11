@@ -23,14 +23,14 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art6_8_classification_rules import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_8_classification_rules import (
     HighRiskClassifierEngine,
     classify,
     assess_substantial_modification,
     EU_AI_ACT_ART6_CLASSIFICATION,
     EU_AI_ACT_ART25_SUBSTANTIAL_MODIFICATION,
 )
-from runtime.compliance.eu_ai_act.art6_8_classification_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_8_classification_schema import (
     ClassificationAssessment,
     ClassificationRuleType,
     SubstantialModificationAssessment,

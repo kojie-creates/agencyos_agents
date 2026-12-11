@@ -10,7 +10,7 @@ from datetime import datetime
 
 import pytest
 
-from runtime.discovery.verification import (
+from src.protocols.runtime.discovery.verification import (
     EvidenceRef,
     Finding,
     TriageResult,

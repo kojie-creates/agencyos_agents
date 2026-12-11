@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from typing import Iterable
 
-from runtime.deployment.contract import DeploymentContract
-from runtime.deployment.metadata import EnvironmentMetadata
-from runtime.deployment.validator import validate_deployment
-from runtime.operational_integrity.score import clamp01
+from src.protocols.runtime.deployment.contract import DeploymentContract
+from src.protocols.runtime.deployment.metadata import EnvironmentMetadata
+from src.protocols.runtime.deployment.validator import validate_deployment
+from src.protocols.runtime.operational_integrity.score import clamp01
 
 
 def sample_failure_rate(failures: int, total: int) -> float:

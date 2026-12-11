@@ -20,19 +20,17 @@ from datetime import datetime
 import asyncio
 import json
 import pika
+from typing import Optional
 
 from src.core.db_gateway import SupabaseDatabaseGateway
-from src.services.MessageBusClient import MessageBusClient
-from src.services.ComplianceValidator import ComplianceValidator
-from src.services.EvidenceStore import EvidenceStore
-from src.services.KnowledgeLinker import KnowledgeLinker
-from src.services.StateEntry import StateService
+from src.services.message_bus_client.MessageBusClient import MessageBusClient
+from src.services.compliance_validator.ComplianceValidator import ComplianceValidator
+from src.services.evidence_store.EvidenceStore import EvidenceStore
+from src.services.knowledge_linker.KnowledgeLinker import KnowledgeLinker
+from src.services.state_service.StateEntry import StateService
 
 # Import our enhanced Runner Service from compliance_engine module
-try:
-    from src.services.compliance_engine.runner_service import RunnerService
-except ImportError:
-    from src.services.compliance_engine.runner_service import RunnerService
+from src.services.compliance_engine.runner_service import RunnerService
 
 logging.basicConfig(
     level=logging.INFO,
@@ -56,7 +54,7 @@ class ServiceOrchestrator:
         self.knowledge_linker = None
         self.runner = None
 
-    def initialize_message_bus(self, host: str = "None", port: int = 5672):
+    def initialize_message_bus(self, host: Optional[str] = None, port: int = 5672):
         """Initialize RabbitMQ message bus client.
 
         Args:

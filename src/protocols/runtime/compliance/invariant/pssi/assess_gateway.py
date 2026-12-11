@@ -28,7 +28,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.compliance.invariant.pssi.dsi_signal_vector import (
+from src.protocols.runtime.compliance.invariant.pssi.dsi_signal_vector import (
     DSISignalVector,
     DSISignalForAssess,
     AssessConfig,

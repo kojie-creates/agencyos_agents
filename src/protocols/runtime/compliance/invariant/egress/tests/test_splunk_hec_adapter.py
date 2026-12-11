@@ -5,8 +5,8 @@ Tests: Splunk HEC Adapter — WQ-UNI-202
 
 import pytest
 from unittest.mock import patch, MagicMock
-from runtime.compliance.invariant.egress.adapters.splunk_hec import SplunkHECAdapter
-from runtime.compliance.invariant.egress.sink_interface import (
+from src.protocols.runtime.compliance.invariant.egress.adapters.splunk_hec import SplunkHECAdapter
+from src.protocols.runtime.compliance.invariant.egress.sink_interface import (
     EgressEvent,
     OutputFormat,
 )

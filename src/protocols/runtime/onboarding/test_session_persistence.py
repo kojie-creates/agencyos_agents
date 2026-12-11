@@ -11,13 +11,13 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from runtime.onboarding.evf_intake import (
+from src.protocols.runtime.onboarding.evf_intake import (
     IntakeQuestion,
     IntakeSession,
     IntakeSessionStore,
     QuestionRegistry,
 )
-from runtime.onboarding.session_persistence import (
+from src.protocols.runtime.onboarding.session_persistence import (
     EVFSessionPersistenceEngine,
     SessionPersistenceStore,
     SessionSnapshot,

@@ -19,7 +19,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.workflow.upload_endpoint import (
+from src.protocols.runtime.workflow.upload_endpoint import (
     WorkflowUploadResult,
     handle_workflow_upload,
     STATUS_OK,
@@ -125,7 +125,7 @@ class TestHandleWorkflowUpload:
     @patch("runtime.workflow.upload_endpoint.put_object")
     @patch("runtime.workflow.upload_endpoint.emit_upload_event")
     def test_rate_limit_enforced(self, mock_emit, mock_put, mock_check):
-        from runtime.workflow.upload_endpoint import RateLimitExceeded
+        from src.protocols.runtime.workflow.upload_endpoint import RateLimitExceeded
 
         mock_check.side_effect = RateLimitExceeded("rate limited")
         pdf = _make_test_pdf("test")
@@ -237,14 +237,14 @@ class TestErrHelper:
     """_err produces expected error results."""
 
     def test_basic_error(self):
-        from runtime.workflow.upload_endpoint import _err
+        from src.protocols.runtime.workflow.upload_endpoint import _err
 
         result = _err(STATUS_BAD_REQUEST, 400, "test error")
         assert result.http_status == 400
         assert result.body["error"] == "test error"
 
     def test_error_with_extras(self):
-        from runtime.workflow.upload_endpoint import _err
+        from src.protocols.runtime.workflow.upload_endpoint import _err
 
         result = _err(STATUS_BAD_REQUEST, 400, "err", detail="extra")
         assert result.body["detail"] == "extra"

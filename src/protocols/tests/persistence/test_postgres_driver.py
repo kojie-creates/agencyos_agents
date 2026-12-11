@@ -34,8 +34,8 @@ pytestmark = pytest.mark.skipif(
     not DATABASE_URL, reason="DATABASE_URL required for live PostgresBackend tests"
 )
 
-from runtime.persistence.backend import Filter, Order  # noqa: E402
-from runtime.persistence.drivers.postgres import (  # noqa: E402
+from src.protocols.runtime.persistence.backend import Filter, Order  # noqa: E402
+from src.protocols.runtime.persistence.drivers.postgres import (  # noqa: E402
     PostgresBackend,
     _column_sql,
     _filter_clause,

@@ -23,10 +23,10 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.retention.deletion_engine import DeletionEngine
-from runtime.retention.hold_registry import LegalHoldRegistry
-from runtime.retention.policy_store import RetentionPolicyStore
-from runtime.retention.schema import (
+from src.protocols.runtime.retention.deletion_engine import DeletionEngine
+from src.protocols.runtime.retention.hold_registry import LegalHoldRegistry
+from src.protocols.runtime.retention.policy_store import RetentionPolicyStore
+from src.protocols.runtime.retention.schema import (
     DataCategory,
     DeletionRecord,
     LegalHold,

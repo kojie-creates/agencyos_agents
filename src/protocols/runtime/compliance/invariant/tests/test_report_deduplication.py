@@ -20,7 +20,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from runtime.compliance.invariant.scheduled_report_deduplicator import (
+from src.protocols.runtime.compliance.invariant.scheduled_report_deduplicator import (
     DeduplicationRecord,
     ScheduledReportDeduplicator,
     ImmutableEventLogDeduplicationAdapter,

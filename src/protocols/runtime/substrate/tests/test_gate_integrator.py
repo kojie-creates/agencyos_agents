@@ -7,9 +7,9 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.substrate.gate_integrator import GateIntegrator
-from runtime.substrate.gate import SubstrateGate, SubstrateGateConfig
-from runtime.substrate.schema import (
+from src.protocols.runtime.substrate.gate_integrator import GateIntegrator
+from src.protocols.runtime.substrate.gate import SubstrateGate, SubstrateGateConfig
+from src.protocols.runtime.substrate.schema import (
     EpistemicContext,
     GateVerdict,
     SubstrateIntegrityResult,
@@ -99,7 +99,7 @@ class TestTransportRouting:
     def test_invalid_env_transport_raises(self, monkeypatch: pytest.MonkeyPatch):
         import pytest
 
-        from runtime.substrate.gate_integrator import _resolve_transport
+        from src.protocols.runtime.substrate.gate_integrator import _resolve_transport
 
         monkeypatch.setenv("WITNESS_TRANSPORT", "carrier_pigeon")
         with pytest.raises(ValueError):
@@ -108,14 +108,14 @@ class TestTransportRouting:
     def test_invalid_explicit_transport_raises(self):
         import pytest
 
-        from runtime.substrate.gate_integrator import GateIntegrator
+        from src.protocols.runtime.substrate.gate_integrator import GateIntegrator
 
         with pytest.raises(ValueError):
             GateIntegrator(transport="carrier_pigeon")
 
     def test_in_process_with_observer_uses_observer(self):
-        from runtime.substrate.gate_integrator import GateIntegrator
-        from runtime.witness.observer import WitnessObserver
+        from src.protocols.runtime.substrate.gate_integrator import GateIntegrator
+        from src.protocols.runtime.witness.observer import WitnessObserver
 
         observer = WitnessObserver()
         integrator = GateIntegrator(
@@ -129,13 +129,13 @@ class TestTransportRouting:
     ):
         import logging
 
-        from runtime.substrate.gate_integrator import GateIntegrator
-        from runtime.substrate.witness_client import WitnessClient
-        from runtime.witness.observer import WitnessObserver
+        from src.protocols.runtime.substrate.gate_integrator import GateIntegrator
+        from src.protocols.runtime.substrate.witness_client import WitnessClient
+        from src.protocols.runtime.witness.observer import WitnessObserver
 
         # Stub WitnessClient.observe to a deterministic PASS so we don't hit
         # the network.
-        from runtime.substrate.schema import GateVerdict, WitnessObservation
+        from src.protocols.runtime.substrate.schema import GateVerdict, WitnessObservation
 
         def stub_observe(self, velocity_class="HUMAN_READABLE"):
             return WitnessObservation(
@@ -160,9 +160,9 @@ class TestTransportRouting:
     def test_ipc_default_constructs_witness_client(
         self, monkeypatch: pytest.MonkeyPatch
     ):
-        from runtime.substrate.gate_integrator import GateIntegrator
-        from runtime.substrate.schema import GateVerdict, WitnessObservation
-        from runtime.substrate.witness_client import WitnessClient
+        from src.protocols.runtime.substrate.gate_integrator import GateIntegrator
+        from src.protocols.runtime.substrate.schema import GateVerdict, WitnessObservation
+        from src.protocols.runtime.substrate.witness_client import WitnessClient
 
         seen: dict[str, str] = {}
 
@@ -183,9 +183,9 @@ class TestTransportRouting:
         assert seen["velocity"] == "SUB_SECOND"
 
     def test_ipc_block_propagates(self, monkeypatch: pytest.MonkeyPatch):
-        from runtime.substrate.gate_integrator import GateIntegrator
-        from runtime.substrate.schema import GateVerdict, WitnessObservation
-        from runtime.substrate.witness_client import WitnessClient
+        from src.protocols.runtime.substrate.gate_integrator import GateIntegrator
+        from src.protocols.runtime.substrate.schema import GateVerdict, WitnessObservation
+        from src.protocols.runtime.substrate.witness_client import WitnessClient
 
         def stub_observe(self, velocity_class="HUMAN_READABLE"):
             return WitnessObservation(
@@ -202,7 +202,7 @@ class TestTransportRouting:
         assert result.verdict == GateVerdict.BLOCK
 
     def test_in_process_no_observer_no_witness(self):
-        from runtime.substrate.gate_integrator import GateIntegrator
+        from src.protocols.runtime.substrate.gate_integrator import GateIntegrator
 
         integrator = GateIntegrator(transport="in_process")
         result = integrator.run_gate(_manifest(), {"field": "value"})
@@ -213,7 +213,7 @@ class TestTransportRouting:
     ):
         import pytest
 
-        from runtime.substrate.gate_integrator import GateIntegrator
+        from src.protocols.runtime.substrate.gate_integrator import GateIntegrator
 
         integrator = GateIntegrator(transport="in_process")
 
@@ -227,9 +227,9 @@ class TestTransportRouting:
     def test_witness_client_constructor_arg_used(
         self, monkeypatch: pytest.MonkeyPatch
     ):
-        from runtime.substrate.gate_integrator import GateIntegrator
-        from runtime.substrate.schema import GateVerdict, WitnessObservation
-        from runtime.substrate.witness_client import WitnessClient
+        from src.protocols.runtime.substrate.gate_integrator import GateIntegrator
+        from src.protocols.runtime.substrate.schema import GateVerdict, WitnessObservation
+        from src.protocols.runtime.substrate.witness_client import WitnessClient
 
         class StubClient:
             def __init__(self) -> None:

@@ -14,7 +14,7 @@ import unittest
 from datetime import datetime, timezone
 from unittest.mock import MagicMock
 
-from runtime.compliance.lgpd.article_33_cross_border import (
+from src.protocols.runtime.compliance.lgpd.article_33_cross_border import (
     CrossBorderTransferEngine,
     CrossBorderTransferRequest,
     CrossBorderTransferRecord,

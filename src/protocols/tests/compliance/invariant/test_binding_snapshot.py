@@ -18,14 +18,14 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.compliance.invariant.binding_snapshot import (
+from src.protocols.runtime.compliance.invariant.binding_snapshot import (
     BindingSnapshot,
     SnapshotReplayResult,
     Snapshotter,
     compute_snapshot_hash,
     replay_snapshot,
 )
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementGate,
     EnforcementState,
@@ -33,7 +33,7 @@ from runtime.compliance.invariant.enforcement_gate import (
     UnblockingCondition,
     ViolationTier,
 )
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionContext,
     ConditionType,
 )
@@ -411,7 +411,7 @@ class TestSerialization:
             source="gov_rule",
         )
         import json
-        from runtime.compliance.invariant.binding_snapshot import _serialize_snapshot
+        from src.protocols.runtime.compliance.invariant.binding_snapshot import _serialize_snapshot
 
         serialized = _serialize_snapshot(snapshot)
         parsed = json.loads(serialized)
@@ -434,7 +434,7 @@ class TestSerialization:
             unblocking_conditions=[],
             active_exception=False,
         )
-        from runtime.compliance.invariant.binding_snapshot import _serialize_snapshot
+        from src.protocols.runtime.compliance.invariant.binding_snapshot import _serialize_snapshot
 
         s1 = _serialize_snapshot(snapshot)
         s2 = _serialize_snapshot(snapshot)
@@ -452,7 +452,7 @@ class TestHostRouterIntegration:
     def test_snapshotter_is_singleton_in_host_router(self):
         """Verify Snapshotter can be instantiated once and reused."""
         import importlib
-        from runtime.compliance.invariant.binding_snapshot import Snapshotter
+        from src.protocols.runtime.compliance.invariant.binding_snapshot import Snapshotter
 
         s1 = Snapshotter()
         s2 = Snapshotter()

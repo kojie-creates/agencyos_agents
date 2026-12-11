@@ -6,25 +6,25 @@ Engine reads from requirement matrix as single source of truth for all coverage 
 
 from __future__ import annotations
 
-from runtime.compliance.iso_42001 import ISO42001Engine
-from runtime.compliance.iso_42001.ai_objectives import AIObjectivesEngine
-from runtime.compliance.iso_42001.change_planning import ChangePlanningEngine
-from runtime.compliance.iso_42001.communication import CommunicationEngine
-from runtime.compliance.iso_42001.documented_info import DocumentInfoEngine
-from runtime.compliance.iso_42001.impact_assessment import ImpactAssessmentEngine
-from runtime.compliance.iso_42001.internal_audit import InternalAuditEngine
-from runtime.compliance.iso_42001.lifecycle_documentation import (
+from src.protocols.runtime.compliance.iso_42001 import ISO42001Engine
+from src.protocols.runtime.compliance.iso_42001.ai_objectives import AIObjectivesEngine
+from src.protocols.runtime.compliance.iso_42001.change_planning import ChangePlanningEngine
+from src.protocols.runtime.compliance.iso_42001.communication import CommunicationEngine
+from src.protocols.runtime.compliance.iso_42001.documented_info import DocumentInfoEngine
+from src.protocols.runtime.compliance.iso_42001.impact_assessment import ImpactAssessmentEngine
+from src.protocols.runtime.compliance.iso_42001.internal_audit import InternalAuditEngine
+from src.protocols.runtime.compliance.iso_42001.lifecycle_documentation import (
     LifecycleDocumentationEngine,
 )
-from runtime.compliance.iso_42001.management_review import ManagementReviewEngine
-from runtime.compliance.iso_42001.monitoring import MonitoringEngine
-from runtime.compliance.iso_42001.operational_controls import OperationalControlsEngine
-from runtime.compliance.iso_42001.personnel_competence import (
+from src.protocols.runtime.compliance.iso_42001.management_review import ManagementReviewEngine
+from src.protocols.runtime.compliance.iso_42001.monitoring import MonitoringEngine
+from src.protocols.runtime.compliance.iso_42001.operational_controls import OperationalControlsEngine
+from src.protocols.runtime.compliance.iso_42001.personnel_competence import (
     PersonnelCompetenceEngine,
 )
-from runtime.compliance.iso_42001.requirement_matrix import ApplicabilityRegister
-from runtime.compliance.iso_42001.resources import ResourcesEngine
-from runtime.compliance.iso_42001.risk_assessment import RiskAssessmentEngine
+from src.protocols.runtime.compliance.iso_42001.requirement_matrix import ApplicabilityRegister
+from src.protocols.runtime.compliance.iso_42001.resources import ResourcesEngine
+from src.protocols.runtime.compliance.iso_42001.risk_assessment import RiskAssessmentEngine
 
 
 def test_engine_exposes_all_subengines() -> None:

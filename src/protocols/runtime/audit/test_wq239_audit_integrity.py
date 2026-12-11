@@ -10,12 +10,12 @@ from pathlib import Path
 
 import pytest
 
-from runtime.audit.snapshot_record import (
+from src.protocols.runtime.audit.snapshot_record import (
     SnapshotRecord,
     build_canonical_snapshot_bytes,
     compute_content_hash,
 )
-from runtime.audit.snapshot_verifier import (
+from src.protocols.runtime.audit.snapshot_verifier import (
     PhaseOutcome,
     VerificationResult,
     verify_bundle,
@@ -23,7 +23,7 @@ from runtime.audit.snapshot_verifier import (
     verify_content_hash,
     verify_signature,
 )
-from runtime.state.immutable_event_log import EventRecord
+from src.protocols.runtime.state.immutable_event_log import EventRecord
 
 
 # ---------------------------------------------------------------------------
@@ -368,7 +368,7 @@ def test_verify_chain_correct_link():
 
 def test_bundle_zip_structure(sample_snapshot_record, sample_trace_events, tmp_path):
     """export_bundle.zip contains manifest.json, snapshot.json, records/."""
-    from runtime.audit.snapshot_creator import _create_export_bundle
+    from src.protocols.runtime.audit.snapshot_creator import _create_export_bundle
 
     _create_export_bundle(
         bundle_id="bundle-001",
@@ -388,7 +388,7 @@ def test_bundle_zip_structure(sample_snapshot_record, sample_trace_events, tmp_p
 
 def test_bundle_manifest_schema(sample_snapshot_record, sample_trace_events, tmp_path):
     """manifest.json has all required fields per §3.2."""
-    from runtime.audit.snapshot_creator import _create_export_bundle
+    from src.protocols.runtime.audit.snapshot_creator import _create_export_bundle
 
     _create_export_bundle(
         bundle_id="bundle-001",
@@ -414,7 +414,7 @@ def test_bundle_manifest_schema(sample_snapshot_record, sample_trace_events, tmp
 
 def test_bundle_snapshot_json_matches_record(sample_snapshot_record, sample_trace_events, tmp_path):
     """bundle snapshot.json contains the exact SnapshotRecord fields."""
-    from runtime.audit.snapshot_creator import _create_export_bundle
+    from src.protocols.runtime.audit.snapshot_creator import _create_export_bundle
 
     _create_export_bundle(
         bundle_id="bundle-001",
@@ -434,7 +434,7 @@ def test_bundle_snapshot_json_matches_record(sample_snapshot_record, sample_trac
 
 def test_bundle_chain_linking(tmp_path):
     """Sequential snapshots have correct previous_snapshot_id in manifest."""
-    from runtime.audit.snapshot_record import SnapshotRecord
+    from src.protocols.runtime.audit.snapshot_record import SnapshotRecord
 
     snap1 = SnapshotRecord(
         snapshot_id="snap-001",
@@ -467,7 +467,7 @@ def test_bundle_chain_linking(tmp_path):
         signing_authority="orin-audit-key-2025",
     )
 
-    from runtime.audit.snapshot_creator import _create_export_bundle
+    from src.protocols.runtime.audit.snapshot_creator import _create_export_bundle
 
     _create_export_bundle(
         bundle_id="bundle-001",

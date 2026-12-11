@@ -13,15 +13,15 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.controls.registry import ControlRegistry
-from runtime.controls.schema import Control, ControlType
-from runtime.lifecycle.engine import LifecycleDocumentationEngine
-from runtime.lifecycle.schema import (
+from src.protocols.runtime.controls.registry import ControlRegistry
+from src.protocols.runtime.controls.schema import Control, ControlType
+from src.protocols.runtime.lifecycle.engine import LifecycleDocumentationEngine
+from src.protocols.runtime.lifecycle.schema import (
     LifecycleDocumentationArtifact,
     LifecyclePhase,
     PhaseControlMapping,
 )
-from runtime.model_inventory.schema import ModelRecord, ModelStatus, RiskTier
+from src.protocols.runtime.model_inventory.schema import ModelRecord, ModelStatus, RiskTier
 
 # ---------------------------------------------------------------------------
 # Helpers

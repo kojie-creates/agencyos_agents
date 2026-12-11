@@ -34,10 +34,10 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from runtime.boundary.schema import BoundaryVerdict, BoundaryCheckRecord
-from runtime.boundary.writer import BoundaryEnforcementWriter
-from runtime.boundary.reporter import BoundaryReporter, BoundaryDecisionSummary
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.boundary.schema import BoundaryVerdict, BoundaryCheckRecord
+from src.protocols.runtime.boundary.writer import BoundaryEnforcementWriter
+from src.protocols.runtime.boundary.reporter import BoundaryReporter, BoundaryDecisionSummary
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

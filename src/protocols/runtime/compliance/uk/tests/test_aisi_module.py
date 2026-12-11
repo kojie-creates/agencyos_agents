@@ -8,7 +8,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.uk.aisi_module import (
+from src.protocols.runtime.compliance.uk.aisi_module import (
     record_aisi_alignment,
     get_alignment_record,
     AISIAlignmentMissing,
@@ -252,7 +252,7 @@ class TestAISIEventEmission:
 
     def test_emit_aisi_alignment_event_success(self):
         """_emit_aisi_alignment_event emits event when log is available."""
-        from runtime.compliance.uk.schema import UKAISafetyInstituteAlignmentRecord
+        from src.protocols.runtime.compliance.uk.schema import UKAISafetyInstituteAlignmentRecord
 
         mock_log = MagicMock()
         mock_log.append_event.return_value = "event-aisi-001"
@@ -287,7 +287,7 @@ class TestAISIEventEmission:
 
     def test_emit_aisi_alignment_event_no_log_returns_empty(self):
         """_emit_aisi_alignment_event returns empty string when no log."""
-        from runtime.compliance.uk.schema import UKAISafetyInstituteAlignmentRecord
+        from src.protocols.runtime.compliance.uk.schema import UKAISafetyInstituteAlignmentRecord
 
         record = UKAISafetyInstituteAlignmentRecord(
             alignment_id="aisi-no-log-001",

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.governance.uncertainty.states import (
+from src.protocols.runtime.governance.uncertainty.states import (
     EPISTEMIC_STATE_LABELS,
     EpistemicState,
     all_state_values,

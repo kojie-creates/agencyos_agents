@@ -34,7 +34,7 @@ from .schema import (
     generate_decision_id,
     generate_timestamp,
 )
-from runtime.state.causal_trace_log import get_trace_events
+from src.protocols.runtime.state.causal_trace_log import get_trace_events
 
 
 # ---------------------------------------------------------------------------

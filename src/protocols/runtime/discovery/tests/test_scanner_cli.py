@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from runtime.discovery.scanners import cli as cli_mod
-from runtime.discovery.scanners.signatures import registry_fingerprint
+from src.protocols.runtime.discovery.scanners import cli as cli_mod
+from src.protocols.runtime.discovery.scanners.signatures import registry_fingerprint
 
 FIXTURES = Path(__file__).parent / "fixtures" / "sbom"
 
@@ -149,7 +149,7 @@ def test_cli_main_invokes_run(monkeypatch):
 
 
 def _planted_agent(agent_name="svc", metadata=None):
-    from runtime.discovery.schema import DiscoveredAgent
+    from src.protocols.runtime.discovery.schema import DiscoveredAgent
     return DiscoveredAgent(
         agent_id="planted-1",
         agent_name=agent_name,
@@ -202,7 +202,7 @@ def test_cli_text_output_redacts_planted_secret_in_agent_name(monkeypatch, capsy
 
 
 def test_cli_serialise_match_round_trip():
-    from runtime.discovery.schema import DiscoveredAgent
+    from src.protocols.runtime.discovery.schema import DiscoveredAgent
     a = DiscoveredAgent(
         agent_id="x",
         agent_name="n",

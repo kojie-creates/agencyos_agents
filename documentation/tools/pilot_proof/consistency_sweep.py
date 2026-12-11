@@ -25,8 +25,8 @@ import itertools
 from dataclasses import dataclass
 from typing import Iterator, Optional
 
-from runtime.pilot.contract import parse_input_row
-from runtime.pilot.receipt import (
+from src.protocols.runtime.pilot.contract import parse_input_row
+from src.protocols.runtime.pilot.receipt import (
     PilotEnforcementState,
     _AUTHORITY_STATES,
     _CLINICAL_RISK_TIERS,
@@ -34,7 +34,7 @@ from runtime.pilot.receipt import (
     _SOVEREIGNTY_CLASSES,
     _VENDOR_LOCATIONS,
 )
-from runtime.pilot.scenarios import scenario_decision
+from src.protocols.runtime.pilot.scenarios import scenario_decision
 from tools.pilot_proof.methodology_dataset import predict
 
 # ── Field domains (in-contract values + None for optional fields) ────────────

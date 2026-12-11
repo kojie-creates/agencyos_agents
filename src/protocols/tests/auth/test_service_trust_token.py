@@ -12,7 +12,7 @@ import time
 
 import pytest
 
-from runtime.auth.service_trust import (
+from src.protocols.runtime.auth.service_trust import (
     NonceCache,
     VerifyFailure,
     canonical_payload,

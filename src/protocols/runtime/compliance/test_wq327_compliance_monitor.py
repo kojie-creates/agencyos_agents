@@ -16,8 +16,8 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.compliance_monitor import ComplianceMonitor
-from runtime.compliance.compliance_schema import (
+from src.protocols.runtime.compliance.compliance_monitor import ComplianceMonitor
+from src.protocols.runtime.compliance.compliance_schema import (
     ComplianceLevel,
     ComplianceProcedure,
     ComplianceScore,
@@ -26,13 +26,13 @@ from runtime.compliance.compliance_schema import (
     ProcedureStep,
     ViolationKind,
 )
-from runtime.compliance.procedure_registry import (
+from src.protocols.runtime.compliance.procedure_registry import (
     DuplicateProcedureError,
     ProcedureNotFoundError,
     ProcedureRegistry,
 )
-from runtime.enforcement.outcome_store import OutcomeStore
-from runtime.enforcement.verification_schema import (
+from src.protocols.runtime.enforcement.outcome_store import OutcomeStore
+from src.protocols.runtime.enforcement.verification_schema import (
     ExecutionOutcomeRecord,
     VerificationStatus,
 )

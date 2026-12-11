@@ -9,7 +9,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.compliance.ccpa.schema import (
+from src.protocols.runtime.compliance.ccpa.schema import (
     CCPARight,
     CCPAComplianceStatus,
     CCPAVerificationMethod,
@@ -18,7 +18,7 @@ from runtime.compliance.ccpa.schema import (
     CCPAComplianceRecord,
     CCPAAssessmentResult,
 )
-from runtime.compliance.ccpa.engine import (
+from src.protocols.runtime.compliance.ccpa.engine import (
     CCPAComplianceEngine,
     configure_engine_control_writer,
     UCL_CONTROL_MAP,

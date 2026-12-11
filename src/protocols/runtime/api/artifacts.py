@@ -15,8 +15,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.api.auth import CallerContext
-from runtime.api.errors import (
+from src.protocols.runtime.api.auth import CallerContext
+from src.protocols.runtime.api.errors import (
     SubmissionNotFoundError,
     ValidationError,
 )
@@ -102,7 +102,7 @@ def handle_export(
         trace_id_fn = lambda: str(uuid.uuid4())
 
     if get_submission_fn is None:
-        from runtime.api.submissions import get_submission
+        from src.protocols.runtime.api.submissions import get_submission
         get_submission_fn = get_submission
 
     # Verify submission exists for evidence_package

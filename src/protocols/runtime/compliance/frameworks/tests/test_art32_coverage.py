@@ -14,8 +14,8 @@ Art 32 (Security of processing) requires:
 
 import pytest
 
-from runtime.compliance.frameworks.catalog import FrameworkCatalog
-from runtime.compliance.frameworks.schema import ComplianceFramework
+from src.protocols.runtime.compliance.frameworks.catalog import FrameworkCatalog
+from src.protocols.runtime.compliance.frameworks.schema import ComplianceFramework
 
 
 class TestArt32Coverage:

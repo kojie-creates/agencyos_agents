@@ -28,9 +28,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from runtime.state.witness_bandwidth import DEFAULT_LATENCY_BOUNDS
-from runtime.substrate.schema import GateVerdict, WitnessObservation
-from runtime.witness.protocol import (
+from src.protocols.runtime.state.witness_bandwidth import DEFAULT_LATENCY_BOUNDS
+from src.protocols.runtime.substrate.schema import GateVerdict, WitnessObservation
+from src.protocols.runtime.witness.protocol import (
     KIND_ERROR,
     KIND_HISTORY_QUERY_RESPONSE,
     KIND_OBSERVATION_RESPONSE,

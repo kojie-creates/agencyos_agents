@@ -9,7 +9,7 @@ import tempfile
 
 import pytest
 
-from runtime.compliance.audit_continuity import (
+from src.protocols.runtime.compliance.audit_continuity import (
     AuditContinuity,
     AuditEvent,
     DroppedEventReport,

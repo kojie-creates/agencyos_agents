@@ -21,7 +21,7 @@ import enum
 from dataclasses import dataclass, field
 from typing import Any, Dict, Optional
 
-from runtime.evf.bandwidth_classifier import (
+from src.protocols.runtime.evf.bandwidth_classifier import (
     AdmissionPolicy,
     BandwidthClass,
     VelocityClass,

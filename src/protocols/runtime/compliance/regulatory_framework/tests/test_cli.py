@@ -10,11 +10,11 @@ import tempfile
 
 import pytest
 
-from runtime.compliance.regulatory_framework import cli as cli_module
-from runtime.compliance.regulatory_framework.ingestion import IngestionEngine
-from runtime.compliance.regulatory_framework.mapping import MappingEngine
-from runtime.compliance.regulatory_framework.schema import FrameworkDefinition
-from runtime.compliance.regulatory_framework.staleness import StalenessDetector
+from src.protocols.runtime.compliance.regulatory_framework import cli as cli_module
+from src.protocols.runtime.compliance.regulatory_framework.ingestion import IngestionEngine
+from src.protocols.runtime.compliance.regulatory_framework.mapping import MappingEngine
+from src.protocols.runtime.compliance.regulatory_framework.schema import FrameworkDefinition
+from src.protocols.runtime.compliance.regulatory_framework.staleness import StalenessDetector
 
 
 # ---------------------------------------------------------------------------

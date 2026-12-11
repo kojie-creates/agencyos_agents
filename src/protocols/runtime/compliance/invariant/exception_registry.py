@@ -33,21 +33,21 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Optional
 
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     CriticalityTier,
     get_tier,
     is_exception_eligible,
 )
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     ResolutionType,
     GovernanceMutationType,
     governance_plane_authorization_gate,
     UnauthorizedGovernanceMutationError,
 )
-from runtime.compliance.invariant.concurrent_registry_error import (
+from src.protocols.runtime.compliance.invariant.concurrent_registry_error import (
     ConcurrentRegistryMutationError,
 )
-from runtime.admissibility.role_resolver import validate_role
+from src.protocols.runtime.admissibility.role_resolver import validate_role
 
 
 # ---------------------------------------------------------------------------

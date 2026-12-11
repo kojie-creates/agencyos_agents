@@ -13,7 +13,7 @@ from pathlib import Path
 
 import runtime.continuity as continuity_pkg
 import runtime.continuity.correction as correction
-from runtime.continuity.correction import claim_retraction, dispute_state
+from src.protocols.runtime.continuity.correction import claim_retraction, dispute_state
 
 import runtime.decision_artifact.correction_receipt as src_correction_receipt
 import runtime.evf.disputed_evidence as src_disputed_evidence

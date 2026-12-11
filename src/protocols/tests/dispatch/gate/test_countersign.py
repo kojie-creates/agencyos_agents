@@ -20,10 +20,10 @@ from pathlib import Path
 
 import pytest
 
-from runtime.dispatch.ledger.chain import verify_entry
-from runtime.dispatch.ledger.store import DispatchLedgerStore
-from runtime.state import role_keys as role_keys_mod
-from runtime.state.role_keys import RoleKeyNotProvisioned, bootstrap_role_keys
+from src.protocols.runtime.dispatch.ledger.chain import verify_entry
+from src.protocols.runtime.dispatch.ledger.store import DispatchLedgerStore
+from src.protocols.runtime.state import role_keys as role_keys_mod
+from src.protocols.runtime.state.role_keys import RoleKeyNotProvisioned, bootstrap_role_keys
 
 
 @pytest.fixture

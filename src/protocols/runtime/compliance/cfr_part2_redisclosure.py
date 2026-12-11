@@ -40,7 +40,7 @@ from datetime import datetime, timezone
 from typing import Dict, Optional
 
 try:
-    from runtime.compliance.control_violation_writer import ControlViolationWriter
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationWriter
     _CVW_AVAILABLE = True
 except ImportError:
     ControlViolationWriter = None  # type: ignore

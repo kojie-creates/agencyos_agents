@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 from unittest.mock import patch, MagicMock
-from runtime.dashboard_api.truth_state import (
+from src.protocols.runtime.dashboard_api.truth_state import (
     TruthFlag,
     RouteTruth,
     GlobalTruth,
@@ -120,7 +120,7 @@ class TestComputeTruthState:
 
     def test_all_routes_present(self):
         """Truth state includes all routes from PAGE_STATUS_REGISTRY."""
-        from runtime.dashboard_api.page_status import PAGE_STATUS_REGISTRY
+        from src.protocols.runtime.dashboard_api.page_status import PAGE_STATUS_REGISTRY
 
         sse_clients = {"org-1": set()}
         with patch("runtime.dashboard_api.truth_state._resolve_org") as mock_org:

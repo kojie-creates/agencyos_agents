@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.witness.emitter import emit_discovery_finding
+from src.protocols.runtime.witness.emitter import emit_discovery_finding
 
 
 def test_emit_discovery_finding_writes_jsonl_event(tmp_path: Path) -> None:

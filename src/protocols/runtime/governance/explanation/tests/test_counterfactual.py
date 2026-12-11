@@ -14,16 +14,16 @@ from pathlib import Path
 import pytest
 
 import runtime.governance.explanation as explanation_pkg
-from runtime.governance.explanation import counterfactual as cf_mod
-from runtime.governance.explanation.counterfactual import (
+from src.protocols.runtime.governance.explanation import counterfactual as cf_mod
+from src.protocols.runtime.governance.explanation.counterfactual import (
     DimensionEvaluator,
     DimensionEvaluatorSet,
     _evaluator_id,
     export_explanations,
     review,
 )
-from runtime.governance.explanation.dimension import Dimension, FlipDirection
-from runtime.governance.explanation.explanation_receipt import (
+from src.protocols.runtime.governance.explanation.dimension import Dimension, FlipDirection
+from src.protocols.runtime.governance.explanation.explanation_receipt import (
     CounterfactualReviewError,
     DimensionCounterfactual,
     EvaluatorCoverageError,
@@ -31,7 +31,7 @@ from runtime.governance.explanation.explanation_receipt import (
     FabricatedDeltaError,
     SourceDecisionMissingError,
 )
-from runtime.governance.explanation.store import (
+from src.protocols.runtime.governance.explanation.store import (
     ExplanationStore,
     get_default_store,
 )

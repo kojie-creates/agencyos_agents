@@ -18,8 +18,8 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.governance.signature_engine import QualifiedSignatureEngine
-from runtime.governance.signature_schema import (
+from src.protocols.runtime.governance.signature_engine import QualifiedSignatureEngine
+from src.protocols.runtime.governance.signature_schema import (
     HashAlgorithm,
     KeyType,
     SignatureError,
@@ -29,7 +29,7 @@ from runtime.governance.signature_schema import (
     TimestampToken,
     WallClockProvider,
 )
-from runtime.governance.signature_store import SignatureStore
+from src.protocols.runtime.governance.signature_store import SignatureStore
 
 
 @dataclass(frozen=True)

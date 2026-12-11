@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.discovery.scanners.cloud.rate_limit import (
+from src.protocols.runtime.discovery.scanners.cloud.rate_limit import (
     DEFAULTS,
     TokenBucket,
     default_bucket,

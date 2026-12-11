@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional, Protocol, runtime_checkable
 
-from runtime.governance.trust_lists.schema import (
+from src.protocols.runtime.governance.trust_lists.schema import (
     ServiceStatus,
     ServiceType,
     TrustAnchor,

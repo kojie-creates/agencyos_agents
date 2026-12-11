@@ -26,12 +26,12 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art72_post_market_monitoring import (
+from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_monitoring import (
     ART72PostMarketMonitoringEngine,
     ART73_REPORTING_WINDOW_DAYS,
     _compute_reportable_deadline,
 )
-from runtime.compliance.eu_ai_act.art72_post_market_monitoring_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art72_post_market_monitoring_schema import (
     ART72MonitoringPackage,
     IncidentSeverity,
     MonitoringPlan,
@@ -317,8 +317,8 @@ def test_collect_telemetry_appends_record_with_hash(
 def test_observe_exception_pattern_severities(
     engine: ART72PostMarketMonitoringEngine,
 ) -> None:
-    from runtime.compliance.invariant.exception_analytics import ViolationPattern
-    from runtime.compliance.invariant.exception_registry import (
+    from src.protocols.runtime.compliance.invariant.exception_analytics import ViolationPattern
+    from src.protocols.runtime.compliance.invariant.exception_registry import (
         ExceptionEscalationState,
     )
 
@@ -353,7 +353,7 @@ def test_observe_exception_pattern_severities(
 def test_observe_drift_maps_detected_flag_to_severity(
     engine: ART72PostMarketMonitoringEngine,
 ) -> None:
-    from runtime.diagnostics.drift_events import DriftReport
+    from src.protocols.runtime.diagnostics.drift_events import DriftReport
 
     detected = DriftReport(
         report_id="rep-1",
@@ -530,14 +530,14 @@ def test_supersede_raises_for_unknown_report(
 def test_trigger_art9_review_round_trip_with_wired_engine(
     event_log: MockImmutableEventLog,
 ) -> None:
-    from runtime.compliance.eu_ai_act.annex_iii_schema import (
+    from src.protocols.runtime.compliance.eu_ai_act.annex_iii_schema import (
         AnnexIIICategory,
         AnnexIIIClassificationResult,
     )
-    from runtime.compliance.eu_ai_act.art9_risk_management import (
+    from src.protocols.runtime.compliance.eu_ai_act.art9_risk_management import (
         ART9RiskManagementEngine,
     )
-    from runtime.compliance.eu_ai_act.art9_risk_management_schema import (
+    from src.protocols.runtime.compliance.eu_ai_act.art9_risk_management_schema import (
         RiskEntry,
         RiskManagementPhase,
     )

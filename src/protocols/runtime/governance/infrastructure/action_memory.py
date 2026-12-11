@@ -289,7 +289,7 @@ def recommend_from_alert(
     apply a policy change directly — every recommendation passes through 5b.
     """
     if submit_observation is None:  # pragma: no cover  (resolved at runtime; tests inject)
-        from runtime.governance.resilience.learning_lifecycle import (
+        from src.protocols.runtime.governance.resilience.learning_lifecycle import (
             submit_observation as _real_submit,
         )
         submit_fn: Callable[..., Any] = _real_submit

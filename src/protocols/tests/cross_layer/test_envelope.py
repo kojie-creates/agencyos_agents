@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.cross_layer.envelope import (
+from src.protocols.runtime.cross_layer.envelope import (
     EnterprisePayload,
     Envelope,
     EventKind,

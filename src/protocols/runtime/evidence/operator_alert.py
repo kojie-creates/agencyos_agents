@@ -400,7 +400,7 @@ class PermanentFailureMonitor:
         Integrates with LocalSyncRelay which returns None from
         record_retry() to signal permanent failure.
         """
-        from runtime.evidence.local_sync_relay import MAX_RETRIES
+        from src.protocols.runtime.evidence.local_sync_relay import MAX_RETRIES
 
         if retry_count > MAX_RETRIES:
             return self.report_retry_exhaustion(

@@ -19,7 +19,7 @@ from typing import Any, Dict
 
 import pytest
 
-from runtime.dispatch.ledger.store import (
+from src.protocols.runtime.dispatch.ledger.store import (
     DispatchLedgerStore,
     LedgerAuditReport,
 )

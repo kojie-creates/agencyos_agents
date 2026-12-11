@@ -15,7 +15,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.eu_ai_act.art10_data_quality import (
+from src.protocols.runtime.compliance.eu_ai_act.art10_data_quality import (
     ART10DataQualityEngine,
 )
 

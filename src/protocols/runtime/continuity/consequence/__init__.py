@@ -3,7 +3,7 @@
 REQ-3412-006. Re-exports the incident primitives from the existing
 implementation at ``runtime/compliance/incidents/`` (WQ-UNI-3277), so
 consumers can import the Memory-node consequence surface via
-``from runtime.continuity import consequence``.
+``from src.protocols.runtime.continuity import consequence``.
 
 Incident records ARE the consequence-side of institutional memory: they
 record what was executed against policy and become the durable
@@ -28,7 +28,7 @@ Source package: runtime/compliance/incidents/
 """
 from __future__ import annotations
 
-from runtime.compliance.incidents import (  # noqa: F401
+from src.protocols.runtime.compliance.incidents import (  # noqa: F401
     AccountabilityOwner,
     BypassState,
     BypassStateDowngradeError,

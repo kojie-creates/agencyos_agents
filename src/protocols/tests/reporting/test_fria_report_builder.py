@@ -9,23 +9,23 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from runtime.compliance.eu_ai_act.fria_questionnaire import (
+from src.protocols.runtime.compliance.eu_ai_act.fria_questionnaire import (
     FriaQuestionnaireEngine,
 )
-from runtime.compliance.eu_ai_act.fria_questionnaire_engine import (
+from src.protocols.runtime.compliance.eu_ai_act.fria_questionnaire_engine import (
     FriaOrchestrator,
     FriaQuestionnaireResult,
 )
-from runtime.reporting.bucket_registry import (
+from src.protocols.runtime.reporting.bucket_registry import (
     AssessmentQuestion,
     AssessmentSection,
     Bucket2Assessment,
 )
-from runtime.reporting.fria_report_builder import (
+from src.protocols.runtime.reporting.fria_report_builder import (
     FriaReportBuilder,
     FriaReportConfig,
 )
-from runtime.reporting.shared_chrome import (
+from src.protocols.runtime.reporting.shared_chrome import (
     ChromeConfig,
     ChromePalette,
     ChromeTypography,
@@ -243,7 +243,7 @@ class TestFriaOrchestrator(unittest.TestCase):
 
     def test_questionnaire_maps_assessment_with_evidence(self):
         """check_with_questionnaire with evidence record passes."""
-        from runtime.compliance.eu_ai_act.art29_fria import (
+        from src.protocols.runtime.compliance.eu_ai_act.art29_fria import (
             ART29FRIAEngine,
             ART29FRIAInput,
         )
@@ -281,7 +281,7 @@ class TestFriaOrchestrator(unittest.TestCase):
 
     def test_questionnaire_maps_assessment_no_evidence(self):
         """check_with_questionnaire without evidence returns not-passed."""
-        from runtime.compliance.eu_ai_act.art29_fria import (
+        from src.protocols.runtime.compliance.eu_ai_act.art29_fria import (
             ART29FRIAEngine,
             ART29FRIAInput,
         )
@@ -304,7 +304,7 @@ class TestFriaOrchestrator(unittest.TestCase):
 
     def test_orchestrator_to_dict(self):
         """FriaQuestionnaireResult.to_dict serializes correctly."""
-        from runtime.compliance.eu_ai_act.art29_fria import (
+        from src.protocols.runtime.compliance.eu_ai_act.art29_fria import (
             ART29FRIAEngine,
             ART29FRIAInput,
         )
@@ -327,7 +327,7 @@ class TestFriaOrchestrator(unittest.TestCase):
 
     def test_check_with_questionnaire_on_engine(self):
         """ART29FRIAEngine.check_with_questionnaire() returns tuple."""
-        from runtime.compliance.eu_ai_act.art29_fria import (
+        from src.protocols.runtime.compliance.eu_ai_act.art29_fria import (
             ART29FRIAEngine,
             ART29FRIAInput,
         )
@@ -345,7 +345,7 @@ class TestFriaOrchestrator(unittest.TestCase):
 
     def test_questionnaire_answers_mapped_correctly(self):
         """check_with_questionnaire maps all 13 questions."""
-        from runtime.compliance.eu_ai_act.art29_fria import (
+        from src.protocols.runtime.compliance.eu_ai_act.art29_fria import (
             ART29FRIAEngine,
             ART29FRIAInput,
         )

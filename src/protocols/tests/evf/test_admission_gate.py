@@ -19,7 +19,7 @@ from unittest.mock import MagicMock, patch, PropertyMock
 
 import pytest
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementState,
     EnforcementGate,
@@ -28,19 +28,19 @@ from runtime.compliance.invariant.enforcement_gate import (
 )
 
 try:
-    from runtime.evf.admission_gate import (
+    from src.protocols.runtime.evf.admission_gate import (
         EVFAdmissionGate,
         PerSystemResult,
         SystemAdmissionResult,
         FriaPreGateResult,
     )
-    from runtime.evf.normalized.schema import (
+    from src.protocols.runtime.evf.normalized.schema import (
         ArticleAssessment,
         AISystemAssessment,
         EUAIActAssessment,
         NormalizedEVFRecord,
     )
-    from runtime.compliance.eu_ai_act.art29_fria import (
+    from src.protocols.runtime.compliance.eu_ai_act.art29_fria import (
         ART29FRIAEngine,
         ART29FRIAInput,
         FRIAConstraintRecord,

@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import re
 
-from runtime.reporting.evf_matrix._eu_ai_act_articles import EU_AI_ACT_ARTICLES
-from runtime.reporting.evf_matrix._matrix import _DOMAIN_ARTICLE_MAP
+from src.protocols.runtime.reporting.evf_matrix._eu_ai_act_articles import EU_AI_ACT_ARTICLES
+from src.protocols.runtime.reporting.evf_matrix._matrix import _DOMAIN_ARTICLE_MAP
 
 _KEY_RE = re.compile(r"^Art\. \d+$")
 # In-scope-uncovered list per architect design §4.2

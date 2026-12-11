@@ -2,13 +2,13 @@
 
 import pytest
 
-from runtime.regulatory_discovery.gate import (
+from src.protocols.runtime.regulatory_discovery.gate import (
     DiscoveryResult,
     InsufficientPacksError,
     NoRegimeApplicableError,
     RegulatoryDiscoveryGate,
 )
-from runtime.regulatory_discovery.registry import PackRegistry
+from src.protocols.runtime.regulatory_discovery.registry import PackRegistry
 
 
 def test_discover_returns_non_empty_when_applicable(tmp_path, eu_pack, base_intake):

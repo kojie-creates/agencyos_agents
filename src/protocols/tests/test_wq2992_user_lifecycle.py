@@ -21,10 +21,10 @@ import json
 
 import pytest
 
-from runtime.auth.schema import User
-from runtime.auth.user_store import UserStore
-from runtime.auth.user_tombstones import UserTombstoneLog
-from runtime.authorization.schema import AuthorizationRole
+from src.protocols.runtime.auth.schema import User
+from src.protocols.runtime.auth.user_store import UserStore
+from src.protocols.runtime.auth.user_tombstones import UserTombstoneLog
+from src.protocols.runtime.authorization.schema import AuthorizationRole
 
 
 def _mk_user(uid: str, email: str, *, org="o1", active=True) -> User:

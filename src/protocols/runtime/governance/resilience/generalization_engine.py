@@ -41,18 +41,18 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from runtime.decision_artifact.pattern_link import resolve_signature
-from runtime.decision_artifact.storage.verdict_followup import (
+from src.protocols.runtime.decision_artifact.pattern_link import resolve_signature
+from src.protocols.runtime.decision_artifact.storage.verdict_followup import (
     ACTION_TYPE as VERDICT_ACTION_TYPE,
     FollowupVerdict,
     followups_for,
 )
-from runtime.governance.infrastructure.pattern_signature import PatternSignature
-from runtime.governance.resilience.learning_lifecycle import (
+from src.protocols.runtime.governance.infrastructure.pattern_signature import PatternSignature
+from src.protocols.runtime.governance.resilience.learning_lifecycle import (
     LearningReceiptLedger,
     submit_observation as _real_submit_observation,
 )
-from runtime.governance.resilience.learning_receipt import ProposalNotFoundError
+from src.protocols.runtime.governance.resilience.learning_receipt import ProposalNotFoundError
 
 # REQ-005 — single module-level threshold constant. Inclusive at N. Not
 # configurable, not per-signature (v2 deferral, REQ-012). N=3 aligns with the

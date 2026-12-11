@@ -28,7 +28,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Set, Tuple
 
-from runtime.compliance.uk.schema import (
+from src.protocols.runtime.compliance.uk.schema import (
     UKRegulatoryFramework,
     UKRegulatorySurfaceQueryResult,
     FCAAIRegistrationRecord,
@@ -112,7 +112,7 @@ def query_uk_regulatory_surface(
     Returns:
         UKRegulatorySurfaceQueryResult with all applicable records
     """
-    from runtime.compliance.uk import fca_module, pra_module, uk_gdpr_module, aisi_module
+    from src.protocols.runtime.compliance.uk import fca_module, pra_module, uk_gdpr_module, aisi_module
 
     # Query each module
     fca_registration = fca_module.get_fca_registration(system_id)
@@ -142,7 +142,7 @@ def query_uk_regulatory_surface(
     smcr_designations: tuple[SMFDesignationRecord, ...] = ()
     if include_smcr:
         try:
-            from runtime.compliance.uk.smcr_module import get_designations_for_system
+            from src.protocols.runtime.compliance.uk.smcr_module import get_designations_for_system
             smcr_designations = get_designations_for_system(system_id)
         except ImportError:
             pass
@@ -226,7 +226,7 @@ def _emit_surface_access_event(
     jurisdiction: str,
 ) -> str:
     """Emit uk_regulatory_surface_accessed to ImmutableEventLog."""
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     event_log = _get_event_log()
     if event_log is None:
@@ -254,7 +254,7 @@ def _emit_surface_access_event(
 def _get_event_log():
     """Get the ImmutableEventLog instance if available."""
     try:
-        from runtime.state.immutable_event_log import ImmutableEventLog
+        from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
         from pathlib import Path
         import os

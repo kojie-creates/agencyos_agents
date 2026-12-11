@@ -12,7 +12,7 @@ from datetime import datetime, timezone, timedelta
 
 import pytest
 
-from runtime.risk.persistence import RiskSnapshotStore
+from src.protocols.runtime.risk.persistence import RiskSnapshotStore
 
 
 # ---------------------------------------------------------------------------

@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
-from runtime.billing.partner import AttributionRecord, Partner, PartnerRepository
+from src.protocols.runtime.billing.partner import AttributionRecord, Partner, PartnerRepository
 
 ATTRIBUTION_WINDOW_DAYS = 90
 

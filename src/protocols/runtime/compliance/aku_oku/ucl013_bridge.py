@@ -30,20 +30,20 @@ from datetime import datetime, timezone
 from typing import Any, Optional
 from uuid import uuid4
 
-from runtime.compliance.aku_oku.schema import (
+from src.protocols.runtime.compliance.aku_oku.schema import (
     AkuOkuCategory,
     AkuOkuClassificationResult,
     AkuOkuTraceRecord,
     AuthorityValidationResult,
     SplitHandlingDirective,
 )
-from runtime.compliance.aku_oku.classifier import AkuOkuClassifierEngine
-from runtime.compliance.aku_oku.authority_gate import AkuOkuAuthorityGate
-from runtime.compliance.aku_oku.prism_integration import (
+from src.protocols.runtime.compliance.aku_oku.classifier import AkuOkuClassifierEngine
+from src.protocols.runtime.compliance.aku_oku.authority_gate import AkuOkuAuthorityGate
+from src.protocols.runtime.compliance.aku_oku.prism_integration import (
     build_o_category_trace,
     should_trace_classification,
 )
-from runtime.compliance.aku_oku.escalation import (
+from src.protocols.runtime.compliance.aku_oku.escalation import (
     AkuOkuClassificationView,
     GovernanceEscalationEngine,
     GovernanceEscalationLevel,
@@ -53,15 +53,15 @@ from runtime.compliance.aku_oku.escalation import (
     AuthorityAttestation,
     BlackProhibitionRecord,
 )
-from runtime.compliance.aku_oku.supabase_persistence import (
+from src.protocols.runtime.compliance.aku_oku.supabase_persistence import (
     AkuOkuSupabasePersistence,
 )
-from runtime.compliance.control_violation_writer import (
+from src.protocols.runtime.compliance.control_violation_writer import (
     ControlViolationRecord,
     ControlViolationWriter,
     canonical_incident_emit,
 )
-from runtime.compliance.incident_response.engine import IncidentResponseEngine
+from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 
 logger = logging.getLogger(__name__)
 
@@ -495,7 +495,7 @@ class AkuOkuBridge:
         tenant_context: dict[str, Any],
     ) -> _BlockedOutcome:
         """Produce a blocked outcome for an element that failed classification."""
-        from runtime.compliance.aku_oku.schema import AkuOkuCategory
+        from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuCategory
 
         now = _now_iso()
 

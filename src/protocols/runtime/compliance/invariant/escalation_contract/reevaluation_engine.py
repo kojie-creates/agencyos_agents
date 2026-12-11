@@ -16,8 +16,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.compliance.invariant.enforcement_gate import ViolationTier
-from runtime.compliance.invariant.escalation_contract.clustering_detector import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import ViolationTier
+from src.protocols.runtime.compliance.invariant.escalation_contract.clustering_detector import (
     ClusteringDetectionResult,
 )
 

@@ -15,7 +15,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 import runtime.compliance.invariant.derived_priority as dp_module
-from runtime.compliance.invariant.derived_priority import (
+from src.protocols.runtime.compliance.invariant.derived_priority import (
     _BUMP_UP,
     _DEADLINE_WINDOW_DAYS,
     _REGULATORY_DEADLINES,
@@ -24,8 +24,8 @@ from runtime.compliance.invariant.derived_priority import (
     _is_in_shadow,
     compute_derived_priority,
 )
-from runtime.compliance.invariant.shadow_control_registry import EnforcementMode
-from runtime.compliance.invariant.ucl_criticality_registry import CriticalityTier
+from src.protocols.runtime.compliance.invariant.shadow_control_registry import EnforcementMode
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import CriticalityTier
 
 
 # ---------------------------------------------------------------------------

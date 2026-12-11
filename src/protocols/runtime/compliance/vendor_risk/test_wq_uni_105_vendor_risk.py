@@ -17,7 +17,7 @@ import pytest
 from datetime import datetime, timezone, timedelta
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.vendor_risk.schema import (
+from src.protocols.runtime.compliance.vendor_risk.schema import (
     EscalationRecord,
     EscalationStatus,
     ReviewCadence,
@@ -25,7 +25,7 @@ from runtime.compliance.vendor_risk.schema import (
     VendorRiskLevel,
     VendorReviewRecord,
 )
-from runtime.compliance.vendor_risk.engine import (
+from src.protocols.runtime.compliance.vendor_risk.engine import (
     VendorRiskEngine,
     _compute_next_review_date,
     _determine_risk_level,
@@ -36,8 +36,8 @@ from runtime.compliance.vendor_risk.engine import (
 )
 
 # Import WQ-UNI-009 components for test fixtures
-from runtime.vendor_risk.schema import VendorRecord, VendorTier
-from runtime.vendor_risk.registry import VendorRegistry
+from src.protocols.runtime.vendor_risk.schema import VendorRecord, VendorTier
+from src.protocols.runtime.vendor_risk.registry import VendorRegistry
 
 
 # ---------------------------------------------------------------------------

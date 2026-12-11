@@ -5,11 +5,11 @@ from datetime import datetime, timezone, timedelta
 
 import pytest
 
-from runtime.governance.intelligence.envelope import (
+from src.protocols.runtime.governance.intelligence.envelope import (
     GovernedAction, GovernedActionAssessment,
 )
-from runtime.governance.intelligence.consequence_classifier import Severity
-from runtime.governance.intelligence.anomaly_detector import (
+from src.protocols.runtime.governance.intelligence.consequence_classifier import Severity
+from src.protocols.runtime.governance.intelligence.anomaly_detector import (
     AnomalyThresholds, ReviewerEvent, AnomalyFinding, AnomalyReport,
     detect_anomalies,
     KIND_APPROVAL_SPIKE, KIND_NEAR_THRESHOLD_ACTION, KIND_UNUSUAL_TOOL_CHAIN,

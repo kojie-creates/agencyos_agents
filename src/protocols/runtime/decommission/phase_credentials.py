@@ -7,8 +7,8 @@ Adapter over secrets_management.revocation_publisher.
 
 from __future__ import annotations
 
-from runtime.decommission.ceremony_record import PhaseName, PhaseResult
-from runtime.secrets_management.revocation_publisher import RevocationPublisher
+from src.protocols.runtime.decommission.ceremony_record import PhaseName, PhaseResult
+from src.protocols.runtime.secrets_management.revocation_publisher import RevocationPublisher
 
 
 def revoke_agent_credentials(

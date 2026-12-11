@@ -21,24 +21,24 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import yaml
 
-from runtime.reporting.schemas import (
+from src.protocols.runtime.reporting.schemas import (
     CadenceType,
     ReportCadence,
     ReportDeliveryConfig,
     DeliveryMechanism,
     TenantReportScope,
 )
-from runtime.reporting.cadence import should_fire_now, get_window
-from runtime.reporting.aggregator import ReportAggregator
-from runtime.reporting.executive_summary import (
+from src.protocols.runtime.reporting.cadence import should_fire_now, get_window
+from src.protocols.runtime.reporting.aggregator import ReportAggregator
+from src.protocols.runtime.reporting.executive_summary import (
     ExecutiveSummaryGenerator,
     ExecutiveSummaryHTMLRenderer,
     ExecutiveSummaryPDFRenderer,
     compute_content_hash,
 )
-from runtime.reporting.event_emitter import ExecutiveSummaryEventEmitter
-from runtime.reporting.delivery_dispatcher import DeliveryDispatcher
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.reporting.event_emitter import ExecutiveSummaryEventEmitter
+from src.protocols.runtime.reporting.delivery_dispatcher import DeliveryDispatcher
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

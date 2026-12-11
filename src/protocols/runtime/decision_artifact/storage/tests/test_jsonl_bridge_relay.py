@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.decision_artifact.storage.jsonl_bridge import (
+from src.protocols.runtime.decision_artifact.storage.jsonl_bridge import (
     RETRY_LADDER,
     JsonlSyncBridge,
 )

@@ -7,8 +7,8 @@ import sys
 
 import pytest
 
-from runtime.state import role_keys
-from runtime.state.role_keys import (
+from src.protocols.runtime.state import role_keys
+from src.protocols.runtime.state.role_keys import (
     RoleKeyAlreadyProvisioned,
     _main,
     bootstrap_role_keys,

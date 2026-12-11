@@ -27,7 +27,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Optional
 
-from runtime.metering.metering_models import (
+from src.protocols.runtime.metering.metering_models import (
     METERING_CATEGORIES,
     MeteringExport,
     MeteringCaptureError,
@@ -35,7 +35,7 @@ from runtime.metering.metering_models import (
 )
 
 if TYPE_CHECKING:
-    from runtime.persistence.backend import Backend
+    from src.protocols.runtime.persistence.backend import Backend
 
 
 class MeteringStoreError(RuntimeError):

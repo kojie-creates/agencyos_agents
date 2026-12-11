@@ -21,7 +21,7 @@ from __future__ import annotations
 import pytest
 from datetime import datetime, timezone, timedelta
 
-from runtime.data_lineage import (
+from src.protocols.runtime.data_lineage import (
     CrossBorderRuleRegistry,
     DataFlowEdge,
     DataFlowGraph,

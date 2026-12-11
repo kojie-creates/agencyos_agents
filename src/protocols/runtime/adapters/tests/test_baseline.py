@@ -1,7 +1,7 @@
 """Tests for baseline adapter set + idempotent seeder — WQ-UI-113."""
 from __future__ import annotations
 
-from runtime.adapters import (
+from src.protocols.runtime.adapters import (
     AdapterContract,
     AdapterRegistry,
     BASELINE_ADAPTERS,

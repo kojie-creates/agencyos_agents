@@ -8,15 +8,15 @@ from pathlib import Path
 
 import pytest
 
-from runtime.evf.intake_commit import (
+from src.protocols.runtime.evf.intake_commit import (
     CommitResult,
     ConfirmationRequiredError,
     IntakeFormShapeError,
     commit_uploaded_evf,
 )
-from runtime.evf.persistence import EVFSubmissionStore
-from runtime.state.immutable_event_log import ImmutableEventLog
-from runtime.storage.uploads import audit as audit_mod
+from src.protocols.runtime.evf.persistence import EVFSubmissionStore
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.storage.uploads import audit as audit_mod
 
 
 def _intake_form() -> dict:

@@ -5,7 +5,7 @@ import sqlite3
 
 import pytest
 
-from runtime.decision_artifact.storage.sequence_counter import SequenceCounter
+from src.protocols.runtime.decision_artifact.storage.sequence_counter import SequenceCounter
 
 
 @pytest.fixture

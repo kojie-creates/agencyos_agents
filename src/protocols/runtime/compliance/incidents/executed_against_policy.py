@@ -13,11 +13,11 @@ from enum import Enum
 from types import MappingProxyType
 from typing import Any, Mapping
 
-from runtime.compliance.incidents.exceptions import (
+from src.protocols.runtime.compliance.incidents.exceptions import (
     BypassStateDowngradeError,
     SelfVerificationError,
 )
-from runtime.compliance.incidents.state_machine import IncidentState
+from src.protocols.runtime.compliance.incidents.state_machine import IncidentState
 
 
 class DetectionTrigger(str, Enum):

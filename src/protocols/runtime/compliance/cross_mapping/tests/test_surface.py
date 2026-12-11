@@ -7,14 +7,14 @@ per-framework mappers via the shared internal_control_id bridge.
 
 import pytest
 
-from runtime.compliance.cross_mapping.schema import (
+from src.protocols.runtime.compliance.cross_mapping.schema import (
     CrossMappingQuery,
     CrossMappingReference,
     CrossMappingResult,
 )
-from runtime.compliance.cross_mapping.surface import CrossMappingSurface
-from runtime.compliance.frameworks.catalog import FrameworkCatalog
-from runtime.compliance.frameworks.schema import ComplianceFramework
+from src.protocols.runtime.compliance.cross_mapping.surface import CrossMappingSurface
+from src.protocols.runtime.compliance.frameworks.catalog import FrameworkCatalog
+from src.protocols.runtime.compliance.frameworks.schema import ComplianceFramework
 
 
 class TestCrossMappingSurface:

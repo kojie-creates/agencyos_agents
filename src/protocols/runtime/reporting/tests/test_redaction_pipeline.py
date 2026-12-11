@@ -7,8 +7,8 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.reporting.redaction_pipeline import RedactionPipeline
-from runtime.reporting.schemas import RedactionMetadata
+from src.protocols.runtime.reporting.redaction_pipeline import RedactionPipeline
+from src.protocols.runtime.reporting.schemas import RedactionMetadata
 
 
 class TestRedactionPipeline:

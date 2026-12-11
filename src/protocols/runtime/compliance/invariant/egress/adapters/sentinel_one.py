@@ -17,14 +17,14 @@ import urllib.request
 import urllib.error
 from typing import Optional
 
-from runtime.compliance.invariant.egress.exceptions import (
+from src.protocols.runtime.compliance.invariant.egress.exceptions import (
     EGRESS_REASON_AUTH_FAILURE,
     EGRESS_REASON_RATE_LIMITED,
     EGRESS_REASON_TIMEOUT,
     EGRESS_REASON_TRANSIENT_ERROR,
 )
-from runtime.compliance.invariant.egress.format_mapper import FormatMapper
-from runtime.compliance.invariant.egress.sink_interface import (
+from src.protocols.runtime.compliance.invariant.egress.format_mapper import FormatMapper
+from src.protocols.runtime.compliance.invariant.egress.sink_interface import (
     EgressEvent,
     EgressResult,
     OutputFormat,

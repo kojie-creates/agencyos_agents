@@ -31,7 +31,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Callable, Optional
 
-from runtime.compliance.invariant.ucl_criticality_registry import get_tier
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import get_tier
 
 logger = logging.getLogger(__name__)
 
@@ -226,7 +226,7 @@ class Arbiter:
         """S-004: validate resolution_type is a known ResolutionType."""
         # Avoid circular import at module level - import here at check time
         try:
-            from runtime.compliance.invariant.enforcement_gate import (
+            from src.protocols.runtime.compliance.invariant.enforcement_gate import (
                 ResolutionType as _RT,
             )
         except ImportError as exc:
@@ -278,7 +278,7 @@ class Arbiter:
             return (S_006, True, "")  # Skip - S-002/S-003 already handle this
 
         try:
-            from runtime.compliance.invariant.enforcement_gate import (
+            from src.protocols.runtime.compliance.invariant.enforcement_gate import (
                 ResolutionType as _RT,
                 ViolationTier as _VT,
             )
@@ -296,16 +296,16 @@ class Arbiter:
         # Check if this is T1
         try:
             criticality_tier = get_tier(control_id)
-            from runtime.compliance.invariant.ucl_criticality_registry import CriticalityTier
+            from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import CriticalityTier
             if criticality_tier == CriticalityTier.T1:
                 return (S_006, False,
                         "T1 violation with AUTHORITY resolution - not admissible")
             # Check ViolationTier too (the gate's internal mapping)
-            from runtime.compliance.invariant.enforcement_gate import (
+            from src.protocols.runtime.compliance.invariant.enforcement_gate import (
                 _CRITICALITY_TO_VIOLATION_TIER,
             )
             violation_tier = _CRITICALITY_TO_VIOLATION_TIER.get(criticality_tier)
-            from runtime.compliance.invariant.enforcement_gate import ViolationTier
+            from src.protocols.runtime.compliance.invariant.enforcement_gate import ViolationTier
             if violation_tier == ViolationTier.T1:
                 return (S_006, False,
                         "T1 violation with AUTHORITY resolution - not admissible")
@@ -323,7 +323,7 @@ class Arbiter:
     ) -> tuple[str, bool, str]:
         """S-007: STRUCTURAL resolution_type cannot have unblocking_conditions."""
         try:
-            from runtime.compliance.invariant.enforcement_gate import (
+            from src.protocols.runtime.compliance.invariant.enforcement_gate import (
                 ResolutionType as _RT,
             )
         except ImportError:

@@ -22,12 +22,12 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.regulatory_framework import (
+from src.protocols.runtime.compliance.regulatory_framework import (
     RegulatoryFramework,
     RegulatoryFrameworkStore,
 )
-from runtime.compliance.notification import NotificationService
-from runtime.compliance.update_orchestrator import (
+from src.protocols.runtime.compliance.notification import NotificationService
+from src.protocols.runtime.compliance.update_orchestrator import (
     PolicyReviewRequest,
     PolicyReviewStore,
     RegulatoryUpdateOrchestrator,
@@ -169,7 +169,7 @@ def test_process_framework_update_notification_linkage(tmp_path):
 
 def test_process_framework_update_with_impacted_rules(tmp_path):
     """Impacted rules are recorded in the review request and notification."""
-    from runtime.rule_engine.evaluation import Rule, RuleCondition
+    from src.protocols.runtime.rule_engine.evaluation import Rule, RuleCondition
     # A rule whose source_governance references our framework
     rule = Rule(
         rule_id="GOV-R-TEST",

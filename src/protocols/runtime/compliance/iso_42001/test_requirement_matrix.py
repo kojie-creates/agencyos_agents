@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.iso_42001.requirement_matrix import (
+from src.protocols.runtime.compliance.iso_42001.requirement_matrix import (
     ApplicabilityRegister,
     ClauseEntry,
     ClauseStatus,

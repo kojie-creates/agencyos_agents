@@ -21,7 +21,7 @@ try:
 except ImportError as exc:  # pragma: no cover - import guard
     pytest.fail(f"Failed to import dashboard.server: {exc}")
 
-from runtime.compliance.invariant.shadow_control_registry import (
+from src.protocols.runtime.compliance.invariant.shadow_control_registry import (
     ShadowControlRegistry,
     EnforcementMode,
 )

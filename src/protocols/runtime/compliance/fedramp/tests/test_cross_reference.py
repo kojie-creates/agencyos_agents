@@ -14,12 +14,12 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.fedramp.controls import CONTROLS_BY_ID
-from runtime.compliance.fedramp.cross_reference import (
+from src.protocols.runtime.compliance.fedramp.controls import CONTROLS_BY_ID
+from src.protocols.runtime.compliance.fedramp.cross_reference import (
     ALL_CROSS_REFERENCES,
     FedRAMPCrossReferenceEngine,
 )
-from runtime.compliance.fedramp.schema import FedRAMPCrossReference
+from src.protocols.runtime.compliance.fedramp.schema import FedRAMPCrossReference
 
 
 class TestFedRAMPCrossReferenceEngine:

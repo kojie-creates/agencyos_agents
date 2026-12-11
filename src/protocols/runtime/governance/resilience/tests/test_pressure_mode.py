@@ -10,14 +10,14 @@ from pathlib import Path
 
 import pytest
 
-from runtime.governance.intelligence.consequence_classifier import Severity
-from runtime.governance.resilience.pressure_signal import (
+from src.protocols.runtime.governance.intelligence.consequence_classifier import Severity
+from src.protocols.runtime.governance.resilience.pressure_signal import (
     PressureSignal,
     PressureSignalKind,
     PressureSignalSet,
     RelaxationToken,
 )
-from runtime.governance.resilience.pressure_mode import (
+from src.protocols.runtime.governance.resilience.pressure_mode import (
     GovernanceMode,
     ModePolicy,
     ModeTransition,
@@ -26,7 +26,7 @@ from runtime.governance.resilience.pressure_mode import (
     mode_policy_deltas,
     record_transition,
 )
-from runtime.governance.resilience.store import ResilienceStore, get_default_store
+from src.protocols.runtime.governance.resilience.store import ResilienceStore, get_default_store
 
 
 # -------------------------------------------------------------- helpers

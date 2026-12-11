@@ -24,7 +24,7 @@ from unittest.mock import MagicMock, create_autospec, patch
 
 import pytest
 
-from runtime.compliance.aku_oku.ucl013_bridge import (
+from src.protocols.runtime.compliance.aku_oku.ucl013_bridge import (
     AkuOkuBridge,
     AkuOkuBridgeResult,
     BlockedElement,
@@ -32,8 +32,8 @@ from runtime.compliance.aku_oku.ucl013_bridge import (
     DataElementInput,
     TaggedElement,
 )
-from runtime.compliance.aku_oku.schema import AkuOkuCategory
-from runtime.compliance.control_violation_writer import (
+from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuCategory
+from src.protocols.runtime.compliance.control_violation_writer import (
     ControlViolationRecord,
     ControlViolationWriter,
 )
@@ -58,7 +58,7 @@ def _classify_result(
     element_id: str | None = None,
 ) -> "AkuOkuClassificationResult":
     """Simple classification for test defaults."""
-    from runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
+    from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
     from datetime import datetime, timezone
     eid = element_id or f"{element_type}_test"
     now = datetime.now(timezone.utc).isoformat()
@@ -174,7 +174,7 @@ def _authority_result(
     body: str | None = None,
 ) -> "AuthorityValidationResult":
     """Create an authority validation result for testing."""
-    from runtime.compliance.aku_oku.schema import AuthorityValidationResult
+    from src.protocols.runtime.compliance.aku_oku.schema import AuthorityValidationResult
     from datetime import datetime, timezone
     return AuthorityValidationResult(
         data_element_id="test_elem",
@@ -214,7 +214,7 @@ class TestPassPaths:
         self, bridge: AkuOkuBridge, consent_all: ConsentContext
     ):
         """O-category element with individual + collective consent passes."""
-        from runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
+        from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
         from datetime import datetime, timezone
 
         now = datetime.now(timezone.utc).isoformat()
@@ -249,7 +249,7 @@ class TestPassPaths:
         self, bridge: AkuOkuBridge, consent_all: ConsentContext
     ):
         """O-category element produces a trace record."""
-        from runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
+        from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
         from datetime import datetime, timezone
 
         now = datetime.now(timezone.utc).isoformat()
@@ -288,7 +288,7 @@ class TestPassPaths:
         self, bridge: AkuOkuBridge, consent_all: ConsentContext
     ):
         """Split-handling element carries directive on tagged element."""
-        from runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
+        from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
         from datetime import datetime, timezone
 
         now = datetime.now(timezone.utc).isoformat()
@@ -306,7 +306,7 @@ class TestPassPaths:
         bridge._authority_gate.validate_authority.return_value = _authority_result(
             passed=True, category="a", collective=True
         )
-        from runtime.compliance.aku_oku.schema import SplitHandlingDirective
+        from src.protocols.runtime.compliance.aku_oku.schema import SplitHandlingDirective
         from datetime import datetime, timezone
         bridge._classifier.detect_split_handling.return_value = SplitHandlingDirective(
             data_element_id="split_test",
@@ -351,7 +351,7 @@ class TestBlockPaths:
         self, bridge: AkuOkuBridge, consent_all: ConsentContext
     ):
         """AMBIGUOUS classification blocks with stop-default."""
-        from runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
+        from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
         from datetime import datetime, timezone
 
         now = datetime.now(timezone.utc).isoformat()
@@ -379,7 +379,7 @@ class TestBlockPaths:
         self, bridge: AkuOkuBridge, consent_all: ConsentContext
     ):
         """AMBIGUOUS result writes UCL-013 violation."""
-        from runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
+        from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
         from datetime import datetime, timezone
 
         now = datetime.now(timezone.utc).isoformat()
@@ -407,7 +407,7 @@ class TestBlockPaths:
         self, bridge: AkuOkuBridge, consent_all: ConsentContext
     ):
         """AMBIGUOUS result produces trace record for audit trail."""
-        from runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
+        from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
         from datetime import datetime, timezone
 
         now = datetime.now(timezone.utc).isoformat()
@@ -447,7 +447,7 @@ class TestBlockPaths:
         self, bridge: AkuOkuBridge, consent_individual_only: ConsentContext
     ):
         """O-category without collective consent blocks."""
-        from runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
+        from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
         from datetime import datetime, timezone
 
         now = datetime.now(timezone.utc).isoformat()
@@ -521,7 +521,7 @@ class TestBatchEvaluation:
         persistence: MagicMock,
     ):
         """Mixed batch returns both passed and blocked elements."""
-        from runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
+        from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
         from datetime import datetime, timezone
 
         now = datetime.now(timezone.utc).isoformat()
@@ -609,7 +609,7 @@ class TestNonBlocking:
         authority_gate: MagicMock,
     ):
         """Violation writer failure must not raise."""
-        from runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
+        from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
         from datetime import datetime, timezone
 
         now = datetime.now(timezone.utc).isoformat()
@@ -654,7 +654,7 @@ class TestNonBlocking:
         self, bridge: AkuOkuBridge, consent_all: ConsentContext
     ):
         """Split directive persist failure logs, does not raise."""
-        from runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
+        from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
         from datetime import datetime, timezone
 
         now = datetime.now(timezone.utc).isoformat()
@@ -763,7 +763,7 @@ class TestCoverageEdges:
         self, classifier: MagicMock, authority_gate: MagicMock, violation_writer: MagicMock
     ):
         """Split directive with persistence=None hits early return."""
-        from runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
+        from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
         from datetime import datetime, timezone
 
         now = datetime.now(timezone.utc).isoformat()
@@ -793,7 +793,7 @@ class TestCoverageEdges:
         self, bridge: AkuOkuBridge, consent_all: ConsentContext
     ):
         """Trace persist failure is caught and logged."""
-        from runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
+        from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
         from datetime import datetime, timezone
 
         now = datetime.now(timezone.utc).isoformat()
@@ -817,7 +817,7 @@ class TestCoverageEdges:
         self, bridge: AkuOkuBridge
     ):
         """Consent with specific_authority and o_category_type flows through."""
-        from runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
+        from src.protocols.runtime.compliance.aku_oku.schema import AkuOkuClassificationResult
         from datetime import datetime, timezone
 
         now = datetime.now(timezone.utc).isoformat()

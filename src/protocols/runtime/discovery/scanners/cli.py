@@ -22,13 +22,13 @@ import sys
 import uuid
 from datetime import datetime, timezone
 
-from runtime.discovery.redaction import redact_agent
-from runtime.discovery.scanners.container import (
+from src.protocols.runtime.discovery.redaction import redact_agent
+from src.protocols.runtime.discovery.scanners.container import (
     ContainerImageScanner,
     ContainerScanInput,
 )
-from runtime.discovery.scanners.sbom import SbomScanner
-from runtime.discovery.scanners.signatures import (
+from src.protocols.runtime.discovery.scanners.sbom import SbomScanner
+from src.protocols.runtime.discovery.scanners.signatures import (
     REGISTRY_VERSION,
     registry_fingerprint,
 )

@@ -17,10 +17,10 @@ from pathlib import Path
 from threading import Lock
 from typing import Dict, List, Optional
 
-from runtime.dispatch.gate.rejection import LedgerUnavailable, LedgerUnsigned
-from runtime.dispatch.ledger.chain import verify_entry
-from runtime.dispatch.ledger.schema import SchemaError, validate_entry
-from runtime.dispatch.ledger.store import (
+from src.protocols.runtime.dispatch.gate.rejection import LedgerUnavailable, LedgerUnsigned
+from src.protocols.runtime.dispatch.ledger.chain import verify_entry
+from src.protocols.runtime.dispatch.ledger.schema import SchemaError, validate_entry
+from src.protocols.runtime.dispatch.ledger.store import (
     DispatchLedgerStore,
     LedgerAuditReport,
 )

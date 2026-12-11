@@ -1,5 +1,5 @@
 """Governance-Harness Orchestrator (WQ-HARNESS-05) — public surface."""
-from runtime.discovery.harness.orchestrator import (
+from src.protocols.runtime.discovery.harness.orchestrator import (
     HarnessResult,
     HarnessRunLog,
     run_harness,

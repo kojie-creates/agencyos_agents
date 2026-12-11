@@ -19,7 +19,7 @@ from unittest.mock import MagicMock, patch
 from datetime import datetime, timezone
 
 # Schema tests
-from runtime.compliance.eu_ai_act.art9_registration_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art9_registration_schema import (
     RegistrationState,
     Art9Registration,
     RegistrationLifecycleEvent,
@@ -30,12 +30,12 @@ from runtime.compliance.eu_ai_act.art9_registration_schema import (
 )
 
 # Store tests
-from runtime.compliance.eu_ai_act.art9_registration_store import (
+from src.protocols.runtime.compliance.eu_ai_act.art9_registration_store import (
     Art9RegistrationStore,
 )
 
 # Engine tests
-from runtime.compliance.eu_ai_act.art9_registration_engine import (
+from src.protocols.runtime.compliance.eu_ai_act.art9_registration_engine import (
     Art9RegistrationEngine,
     Art9RegistrationError as EngineError,
     ART9_REGISTRATION_CREATED,
@@ -45,7 +45,7 @@ from runtime.compliance.eu_ai_act.art9_registration_engine import (
 )
 
 # EU Database surface tests
-from runtime.compliance.eu_ai_act.art9_eu_database_surface import (
+from src.protocols.runtime.compliance.eu_ai_act.art9_eu_database_surface import (
     EUDatabaseSubmissionSurface,
     EUDatabaseSubmissionResult,
     StubEUDatabaseSubmissionSurface,

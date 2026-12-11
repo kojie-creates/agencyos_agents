@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 import pytest
 
-from runtime.regulatory_engagement import (
+from src.protocols.runtime.regulatory_engagement import (
     EngagementStatus,
     EngagementStore,
     EngagementArtifactLinkStore,
@@ -16,7 +16,7 @@ from runtime.regulatory_engagement import (
     EngagementWorkflowService,
     _reset_default_engagement_service,
 )
-from runtime.regulatory_interpretation import (
+from src.protocols.runtime.regulatory_interpretation import (
     DisputeEngagementBridge,
     DisputeStatus,
     DisputeStore,
@@ -28,7 +28,7 @@ from runtime.regulatory_interpretation import (
     default_dispute_bridge,
     default_dispute_store,
 )
-from runtime.prism.api.engagement_state import build_dispute_state_block
+from src.protocols.runtime.prism.api.engagement_state import build_dispute_state_block
 
 
 # --------------------------------------------------------------------------- #
@@ -239,7 +239,7 @@ def test_witness_emits_opened_and_resolved(tmp_path):
 
 
 def test_emit_dispute_event_soft_fails_on_write_error(tmp_path):
-    from runtime.witness import emitter
+    from src.protocols.runtime.witness import emitter
 
     with patch("runtime.witness.emitter.open", side_effect=OSError("boom")):
         eid = emitter.emit_dispute_event(

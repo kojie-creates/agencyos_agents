@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Callable, Optional
 
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     CriticalityTier,
     get_tier,
     ProvabilityBelowThresholdError,
@@ -35,16 +35,16 @@ from runtime.compliance.invariant.ucl_criticality_registry import (
     ProvabilityScorer,
     PROVABILITY_THRESHOLD_DEFAULT,
 )
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionEvaluator,
     ConditionContext,
     ConditionType,
     UnblockingCondition,
 )
-from runtime.compliance.control_violation_writer import ControlViolationWriter, ControlViolationRecord, canonical_incident_emit
-from runtime.compliance.incident_response.engine import IncidentResponseEngine
-from runtime.state.immutable_event_log import ImmutableEventLog, EventType
-from runtime.boundary.vendor_crypto_attestation import (
+from src.protocols.runtime.compliance.control_violation_writer import ControlViolationWriter, ControlViolationRecord, canonical_incident_emit
+from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventType
+from src.protocols.runtime.boundary.vendor_crypto_attestation import (
     VendorAttestationRegistry,
     VendorCryptoDriftEvent,
 )
@@ -56,13 +56,13 @@ def _get_topology_types():
     """Lazily import topology types to avoid circular import at module load."""
     global _topology_types
     if _topology_types is None:
-        from runtime.compliance.invariant.topology import (
+        from src.protocols.runtime.compliance.invariant.topology import (
             CryptographicPhase,
             RegionClassification,
             JurisdictionTopology,
             ExecutionTopology,
         )
-        from runtime.compliance.invariant.topology_registry import TopologyRegistry
+        from src.protocols.runtime.compliance.invariant.topology_registry import TopologyRegistry
         _topology_types = (CryptographicPhase, RegionClassification, JurisdictionTopology, ExecutionTopology, TopologyRegistry)
     return _topology_types
 
@@ -87,7 +87,7 @@ def _get_shadow_registry() -> "ShadowControlRegistry":
     """Lazily import and return the ShadowControlRegistry singleton."""
     global _shadow_registry
     if _shadow_registry is None:
-        from runtime.compliance.invariant.shadow_control_registry import get_shadow_registry
+        from src.protocols.runtime.compliance.invariant.shadow_control_registry import get_shadow_registry
         _shadow_registry = get_shadow_registry()
     return _shadow_registry
 
@@ -96,7 +96,7 @@ def _get_appeal_registry() -> "AppealRegistry":
     """Lazily import and return the AppealRegistry singleton."""
     global _appeal_registry
     if _appeal_registry is None:
-        from runtime.compliance.invariant.appeal_registry import AppealRegistry
+        from src.protocols.runtime.compliance.invariant.appeal_registry import AppealRegistry
         _appeal_registry = AppealRegistry()
     return _appeal_registry
 
@@ -112,7 +112,7 @@ def _get_incident_engine():
     """Lazily import and return the IncidentResponseEngine singleton."""
     global _incident_engine
     if _incident_engine is None:
-        from runtime.compliance.incident_response.engine import IncidentResponseEngine
+        from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
         _incident_engine = IncidentResponseEngine()
     return _incident_engine
 
@@ -276,7 +276,7 @@ def _init_enforcement_boundary_map() -> None:
     global _ENFORCEMENT_TO_BOUNDARY
     if _ENFORCEMENT_TO_BOUNDARY:
         return
-    from runtime.boundary.state import ExecutionBoundaryState
+    from src.protocols.runtime.boundary.state import ExecutionBoundaryState
     _ENFORCEMENT_TO_BOUNDARY.update({
         EnforcementState.ALLOWED: ExecutionBoundaryState.approve,
         EnforcementState.BLOCKED_WITH_PATH: ExecutionBoundaryState.hold,
@@ -292,7 +292,7 @@ def _enforcement_decision_to_boundary_result(
     mode: "SimulationMode | None" = None,
 ) -> "BoundaryResult":
     """Construct a BoundaryResult from an EnforcementDecision (WQ-UNI-3427)."""
-    from runtime.boundary.state import BoundaryResult, SimulationMode
+    from src.protocols.runtime.boundary.state import BoundaryResult, SimulationMode
     _init_enforcement_boundary_map()
     boundary_state = _ENFORCEMENT_TO_BOUNDARY[decision.enforcement_state]
     created_at = datetime.fromisoformat(decision.temporal_context)
@@ -340,8 +340,8 @@ def reflect_enforcement_decision(
     Returns the ``ReflectionResult`` if the gate was invoked, ``None``
     if bypassed (simulation/replay mode).
     """
-    from runtime.boundary.state import SimulationMode
-    from runtime.governance.reflection_gate import (
+    from src.protocols.runtime.boundary.state import SimulationMode
+    from src.protocols.runtime.governance.reflection_gate import (
         ReflectionGateConfig,
         ReflectionResult,
         ReflectionVerdict,
@@ -682,7 +682,7 @@ class EnforcementGate:
         # The verdict is informational-only - it never blocks execution.
         # =====================================================================
         try:
-            from runtime.compliance.invariant.arbiter import Arbiter  # noqa: PLC0415
+            from src.protocols.runtime.compliance.invariant.arbiter import Arbiter  # noqa: PLC0415
 
             # Build exception_lookup adapter if exception_registry is available
             _exception_lookup: object = None
@@ -822,8 +822,8 @@ class EnforcementGate:
         #   through to P5-1 TOPOLOGY_NOT_RESOLVED (fail-closed).
         # =====================================================================
         if condition_context is not None and not condition_context.topology_resolved:
-            from runtime.compliance.invariant.topology_registry import TopologyRegistry
-            from runtime.compliance.invariant.topology import ExecutionTopology
+            from src.protocols.runtime.compliance.invariant.topology_registry import TopologyRegistry
+            from src.protocols.runtime.compliance.invariant.topology import ExecutionTopology
 
             topology = condition_context.topology
             if topology is None:
@@ -1272,7 +1272,7 @@ class EnforcementGate:
         if self.witness_ack_timeout is None:
             return
 
-        from runtime.witness.ack import witness_ack_write, WitnessAckTimeoutError  # noqa: PLC0415
+        from src.protocols.runtime.witness.ack import witness_ack_write, WitnessAckTimeoutError  # noqa: PLC0415
 
         event_data = {
             "event_type": "enforcement_decision.ack",
@@ -1301,7 +1301,7 @@ class EnforcementGate:
 
         if not ack_ok:
             # Fallback: fire-and-forget emit so the audit trail is not empty
-            from runtime.witness.emitter import emit_witness_event  # noqa: PLC0415
+            from src.protocols.runtime.witness.emitter import emit_witness_event  # noqa: PLC0415
             try:
                 emit_witness_event(
                     session_id=decision.decision_id,

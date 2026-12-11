@@ -4,7 +4,7 @@ attention helpers per WQ-UNI-3274 design doc.
 Scope: schema + protocol stubs only. No transport, no storage backend.
 """
 
-from runtime.cross_layer.envelope import (
+from src.protocols.runtime.cross_layer.envelope import (
     Envelope,
     EventKind,
     EvidenceRef,
@@ -21,23 +21,23 @@ from runtime.cross_layer.envelope import (
     compute_payload_hash,
     compute_envelope_hash,
 )
-from runtime.cross_layer.custody import (
+from src.protocols.runtime.cross_layer.custody import (
     CustodyChain,
     CustodyHop,
     Transport,
 )
-from runtime.cross_layer.conflict import (
+from src.protocols.runtime.cross_layer.conflict import (
     ConflictClass,
     ConflictEnvelope,
     QuarantineState,
 )
-from runtime.cross_layer.sync import (
+from src.protocols.runtime.cross_layer.sync import (
     BackfillState,
     SyncProtocol,
     SyncOperation,
     INVALID_TRANSITION_MSG,
 )
-from runtime.cross_layer.regulatory_attention import (
+from src.protocols.runtime.cross_layer.regulatory_attention import (
     RegulatoryAttentionPropagator,
     DowngradeNotAllowed,
 )

@@ -50,9 +50,9 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Dict, List, Optional
 
 if TYPE_CHECKING:
-    from runtime.compliance.eu_ai_act.provider_jurisdiction import ProviderJurisdiction
+    from src.protocols.runtime.compliance.eu_ai_act.provider_jurisdiction import ProviderJurisdiction
 
-from runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
     Art1629ConformityPack,
     ConformityPackSection,
     ConformitySection,
@@ -532,7 +532,7 @@ class NotifiedBodySubmissionEnvelopeGenerator:
             # --- Build ProviderJurisdiction when domicile is provided ---
             pj: Optional[ProviderJurisdiction] = None
             if provider_domicile:
-                from runtime.compliance.eu_ai_act.provider_jurisdiction import (
+                from src.protocols.runtime.compliance.eu_ai_act.provider_jurisdiction import (
                     ProviderJurisdiction,
                 )
                 pj = ProviderJurisdiction(

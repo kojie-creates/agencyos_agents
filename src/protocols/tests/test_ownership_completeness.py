@@ -13,9 +13,9 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from runtime.ownership.registry import OwnershipRecord, OwnershipRegistry
-from runtime.ownership.resolver import OwnershipResolutionError, OwnershipResolver
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.ownership.registry import OwnershipRecord, OwnershipRegistry
+from src.protocols.runtime.ownership.resolver import OwnershipResolutionError, OwnershipResolver
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 def _make_log() -> ImmutableEventLog:

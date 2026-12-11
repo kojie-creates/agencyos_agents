@@ -6,7 +6,7 @@ from typing import Any, Dict
 
 import pytest
 
-from runtime.regulatory_discovery.pack import PackVersion, RegulatoryPack
+from src.protocols.runtime.regulatory_discovery.pack import PackVersion, RegulatoryPack
 
 
 def make_pack(

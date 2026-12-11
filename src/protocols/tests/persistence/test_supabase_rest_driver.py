@@ -33,8 +33,8 @@ pytestmark = pytest.mark.skipif(
     reason="SUPABASE_URL + SUPABASE_SECRET_KEY required for live driver tests",
 )
 
-from runtime.persistence.backend import Filter, Order  # noqa: E402
-from runtime.persistence.drivers.supabase_rest import (  # noqa: E402
+from src.protocols.runtime.persistence.backend import Filter, Order  # noqa: E402
+from src.protocols.runtime.persistence.drivers.supabase_rest import (  # noqa: E402
     SupabaseRESTBackend,
     _format_filter_value,
     _filters_to_params,

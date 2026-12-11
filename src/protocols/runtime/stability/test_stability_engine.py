@@ -10,7 +10,7 @@ import pytest
 from datetime import datetime, timezone
 from unittest.mock import Mock
 
-from runtime.stability.stability_schema import (
+from src.protocols.runtime.stability.stability_schema import (
     StabilityCondition,
     StabilityValidation,
     StabilityReport,
@@ -18,12 +18,12 @@ from runtime.stability.stability_schema import (
     SchemaContractValidation,
     STABILITY_CONDITIONS,
 )
-from runtime.stability.stability_store import (
+from src.protocols.runtime.stability.stability_store import (
     StabilityValidationStore,
     get_stability_validation_store,
     reset_store,
 )
-from runtime.stability.stability_engine import (
+from src.protocols.runtime.stability.stability_engine import (
     StabilityEngine,
     StabilityError,
     create_stability_engine,

@@ -42,7 +42,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from runtime.compliance.brazil.anpd_package_schema import (
+from src.protocols.runtime.compliance.brazil.anpd_package_schema import (
     ANPDCompliancePackage,
     ANPDExportResult,
     ANPDSubmissionMetadata,
@@ -58,11 +58,11 @@ from runtime.compliance.brazil.anpd_package_schema import (
     ANPDMissingEvidenceError,
     ANPDExportError,
 )
-from runtime.compliance.brazil.schema import BrazilClassificationResult
-from runtime.compliance.brazil.aia_schema import AIAReport
+from src.protocols.runtime.compliance.brazil.schema import BrazilClassificationResult
+from src.protocols.runtime.compliance.brazil.aia_schema import AIAReport
 
 try:
-    from runtime.compliance.control_violation_writer import ControlViolationWriter as _ControlViolationWriter
+    from src.protocols.runtime.compliance.control_violation_writer import ControlViolationWriter as _ControlViolationWriter
     _CVW_AVAILABLE = True
 except ImportError:
     _ControlViolationWriter = None  # type: ignore
@@ -91,7 +91,7 @@ class ANPDPackageGenerator:
 
     Usage::
 
-        from runtime.compliance.brazil import ANPDPackageGenerator
+        from src.protocols.runtime.compliance.brazil import ANPDPackageGenerator
 
         generator = ANPDPackageGenerator()
 

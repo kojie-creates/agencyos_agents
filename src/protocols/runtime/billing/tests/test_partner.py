@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.billing.partner import (
+from src.protocols.runtime.billing.partner import (
     AttributionRecord,
     CommissionSchedule,
     Partner,

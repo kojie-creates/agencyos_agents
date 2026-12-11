@@ -19,7 +19,7 @@ from typing import Any, Callable
 
 import pytest
 
-from runtime.witness.protocol import read_frame
+from src.protocols.runtime.witness.protocol import read_frame
 
 
 HandlerFn = Callable[[socket.socket, dict[str, Any]], None]

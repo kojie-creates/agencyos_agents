@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.diagnostics.cross_workflow_risk import (
+from src.protocols.runtime.diagnostics.cross_workflow_risk import (
     aggregate_violations_by_control,
     highlight_repeated_failure_patterns,
     identify_systemic_weaknesses,

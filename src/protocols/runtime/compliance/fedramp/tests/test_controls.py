@@ -16,14 +16,14 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.fedramp.controls import (
+from src.protocols.runtime.compliance.fedramp.controls import (
     CONTROLS_BY_ID,
     FEDRAMP_ENHANCEMENTS,
     get_control,
     get_control_families,
     get_controls_for_baseline,
 )
-from runtime.compliance.fedramp.schema import FedRAMPControlFamily
+from src.protocols.runtime.compliance.fedramp.schema import FedRAMPControlFamily
 
 
 class TestControlCatalogue:

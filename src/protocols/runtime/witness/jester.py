@@ -21,8 +21,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from runtime.substrate.schema import GateVerdict, WitnessObservation
-from runtime.witness.checks.registry import CheckRegistry
+from src.protocols.runtime.substrate.schema import GateVerdict, WitnessObservation
+from src.protocols.runtime.witness.checks.registry import CheckRegistry
 
 logger = logging.getLogger(__name__)
 

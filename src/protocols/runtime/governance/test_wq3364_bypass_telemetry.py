@@ -4,7 +4,7 @@ WQ-UNI-3364 tests: Governance Friction and Bypass Telemetry.
 
 import pytest
 from datetime import datetime, timezone, timedelta
-from runtime.governance.bypass_telemetry import (
+from src.protocols.runtime.governance.bypass_telemetry import (
     FrictionSignalType,
     SignalSeverity,
     BypassTelemetryStore,
@@ -288,7 +288,7 @@ class TestBypassTelemetryStore:
         assert d["evidence_id"] == "e"
 
     def test_pattern_summary_to_dict(self):
-        from runtime.governance.bypass_telemetry import FrictionPatternSummary
+        from src.protocols.runtime.governance.bypass_telemetry import FrictionPatternSummary
         p = FrictionPatternSummary(
             signal_type="x", event_count=3, distinct_actors=1,
             distinct_controls=1, first_event_at="t0", last_event_at="t1",
@@ -318,7 +318,7 @@ class TestBypassTelemetryStore:
         store = BypassTelemetryStore()
         now = datetime(2026, 5, 11, 12, 0, 0, tzinfo=timezone.utc)
         # Inject event with malformed timestamp via record_event with bad now_fn
-        from runtime.governance.bypass_telemetry import BypassEvent
+        from src.protocols.runtime.governance.bypass_telemetry import BypassEvent
         with store._lock:
             store._events.append(BypassEvent(
                 event_id="bad", signal_type="x", severity="info",

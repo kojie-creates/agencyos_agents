@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from typing import Any, Optional
 
 try:
-    from runtime.compliance.eu_ai_act.art29_fria import (
+    from src.protocols.runtime.compliance.eu_ai_act.art29_fria import (
         ART29FRIAEngine,
         ART29FRIAInput,
         ART29FRIAAssessment,
@@ -28,7 +28,7 @@ except ImportError:
     ART29FRIAAssessment = None  # type: ignore
 
 try:
-    from runtime.compliance.eu_ai_act.fria_questionnaire import (
+    from src.protocols.runtime.compliance.eu_ai_act.fria_questionnaire import (
         FriaQuestionnaireEngine,
     )
     _QUESTIONNAIRE_AVAILABLE = True

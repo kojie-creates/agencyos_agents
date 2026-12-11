@@ -7,7 +7,7 @@ Exports:
     AttributionWriter  — writes attribution events to ImmutableEventLog
 """
 
-from runtime.attribution.schema import ActorAttribution, AttributionRecord
-from runtime.attribution.writer import AttributionWriter
+from src.protocols.runtime.attribution.schema import ActorAttribution, AttributionRecord
+from src.protocols.runtime.attribution.writer import AttributionWriter
 
 __all__ = ["ActorAttribution", "AttributionRecord", "AttributionWriter"]

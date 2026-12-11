@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from typing import Optional
 
-from runtime.governance.override_request import OverrideRequest, OverrideStatus
-from runtime.prism.contestability.workflow import Contestation, ContestationStatus
+from src.protocols.runtime.governance.override_request import OverrideRequest, OverrideStatus
+from src.protocols.runtime.prism.contestability.workflow import Contestation, ContestationStatus
 
 from .trust_receipt import TrustReceipt, generate_trust_receipt
 

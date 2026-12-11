@@ -29,7 +29,7 @@ from tools.demo.medical_app_pilot.runner import (
     main,
     run_demo,
 )
-from runtime.evf.intake.session import IntakeSession, IntakeStatus
+from src.protocols.runtime.evf.intake.session import IntakeSession, IntakeStatus
 
 
 # ---------------------------------------------------------------------------
@@ -365,7 +365,7 @@ def test_teardown_handles_corrupted_orgs(tmp_path, monkeypatch):
     # directly with a synthetic org, which triggers the load_orgs() call that
     # will encounter the corrupted file.
     from monitor.schema import Organization
-    from runtime.evf.intake.session import IntakeSession
+    from src.protocols.runtime.evf.intake.session import IntakeSession
 
     demo_org = DemoOrg(
         org_id="test-org-id",

@@ -13,9 +13,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.discovery.agent_registry import AgentRegistry
-from runtime.discovery.scanners.cloud.auth import CloudCredentialResolver
-from runtime.discovery.scanners.cloud.iam import (
+from src.protocols.runtime.discovery.agent_registry import AgentRegistry
+from src.protocols.runtime.discovery.scanners.cloud.auth import CloudCredentialResolver
+from src.protocols.runtime.discovery.scanners.cloud.iam import (
     AwsIamCapabilityProvider,
     AzureIamCapabilityProvider,
     GcpIamCapabilityProvider,
@@ -26,7 +26,7 @@ from runtime.discovery.scanners.cloud.iam import (
     _gcp_member_kind,
     _gcp_project_id,
 )
-from runtime.discovery.scanners.cloud.rate_limit import TokenBucket
+from src.protocols.runtime.discovery.scanners.cloud.rate_limit import TokenBucket
 
 
 # --------------------------------------------------------------------------- #
@@ -456,7 +456,7 @@ class _StubProvider:
 
 
 def _agent(cloud: str, principal_id: str, tenant_id: str = "tenant-a") -> "DiscoveredAgent":
-    from runtime.discovery.schema import DiscoveredAgent
+    from src.protocols.runtime.discovery.schema import DiscoveredAgent
     return DiscoveredAgent(
         agent_id=f"iam_principal:{cloud}:{principal_id}",
         agent_name=principal_id,
@@ -548,7 +548,7 @@ class TestIamCapabilityOrchestrator:
         state_root = tmp_path / "state"
 
         # Force os.replace to blow up so the cleanup branch runs.
-        from runtime.discovery.scanners.cloud import iam as iam_mod
+        from src.protocols.runtime.discovery.scanners.cloud import iam as iam_mod
         original_replace = os.replace
 
         def _boom(*args, **kwargs):
@@ -581,7 +581,7 @@ class TestIamCapabilityOrchestrator:
         provider = _StubProvider("aws", [a])
         state_root = tmp_path / "state"
 
-        from runtime.discovery.scanners.cloud import iam as iam_mod
+        from src.protocols.runtime.discovery.scanners.cloud import iam as iam_mod
 
         def _boom_replace(*args, **kwargs):
             raise RuntimeError("replace failed")

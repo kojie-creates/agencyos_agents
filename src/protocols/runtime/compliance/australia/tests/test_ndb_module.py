@@ -9,7 +9,7 @@ import pytest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.australia.ndb_module import (
+from src.protocols.runtime.compliance.australia.ndb_module import (
     register_notifiable_breach,
     query_breach_status,
     get_open_breaches,
@@ -21,7 +21,7 @@ from runtime.compliance.australia.ndb_module import (
     _emit_ndb_violation,
     configure_ndb_control_writer,
 )
-from runtime.compliance.australia.schema import (
+from src.protocols.runtime.compliance.australia.schema import (
     NDBNotificationRecord,
     AUSTRALIA_FAILURE_TYPES,
     is_within_ndb_notification_window,

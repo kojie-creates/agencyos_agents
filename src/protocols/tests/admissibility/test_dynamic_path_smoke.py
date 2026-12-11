@@ -43,7 +43,7 @@ def client_and_log(monkeypatch, tmp_path) -> Iterator[tuple[TestClient, Path]]:
     # singleton + idempotency cache + auth config) pick up the per-test environment.
     import importlib
 
-    from runtime.compliance.admissibility import (  # noqa: F401
+    from src.protocols.runtime.compliance.admissibility import (  # noqa: F401
         dynamic_path as _dp_mod,
         event_emission as _ev_mod,
         witness_keys as _wk_mod,
@@ -105,7 +105,7 @@ def test_smoke_200_signature_verifies_and_ledger_row_exists(client_and_log):
     public_key = ed25519.Ed25519PublicKey.from_public_bytes(pub_bytes)
 
     # Re-canonicalise exactly as the server did.
-    from runtime.compliance.admissibility import witness_keys
+    from src.protocols.runtime.compliance.admissibility import witness_keys
 
     canonical_for_hash = witness_keys.canonicalise(
         {
@@ -154,7 +154,7 @@ def test_smoke_signature_tamper_detected(client_and_log):
     public_key = ed25519.Ed25519PublicKey.from_public_bytes(
         _b64url_pad(jwks["keys"][0]["x"])
     )
-    from runtime.compliance.admissibility import witness_keys
+    from src.protocols.runtime.compliance.admissibility import witness_keys
 
     tampered = witness_keys.canonicalise(
         {
@@ -189,7 +189,7 @@ def test_smoke_mldsa_signature_tamper_detected(client_and_log):
     mldsa_public_key = mldsa.MLDSA65PublicKey.from_public_bytes(
         _b64url_pad(mldsa_key["x"])
     )
-    from runtime.compliance.admissibility import witness_keys
+    from src.protocols.runtime.compliance.admissibility import witness_keys
 
     tampered = witness_keys.canonicalise(
         {
@@ -328,7 +328,7 @@ def test_jwks_shape(client_and_log):
 
 def test_pipeline_adapter_always_deny():
     """pipeline_adapter.evaluate is always-deny in the smoke skeleton."""
-    from runtime.compliance.admissibility import pipeline_adapter
+    from src.protocols.runtime.compliance.admissibility import pipeline_adapter
 
     v = pipeline_adapter.evaluate(action_type="tool_call", calling_system_id="x")
     assert v.admitted is False
@@ -343,7 +343,7 @@ def test_witness_keys_bootstrap_idempotent(monkeypatch, tmp_path):
     monkeypatch.setenv("WITNESS_KEY_DIR", str(tmp_path / "wk"))
     import importlib
 
-    from runtime.compliance.admissibility import witness_keys as wk
+    from src.protocols.runtime.compliance.admissibility import witness_keys as wk
 
     importlib.reload(wk)
     priv1, pub1, mpriv1, mpub1 = wk.bootstrap_keypair()
@@ -378,8 +378,8 @@ def test_event_emission_reset_for_tests_seam(monkeypatch, tmp_path):
     monkeypatch.setenv("R2_REGION", "EU")
     monkeypatch.setenv("UPLOAD_JURISDICTION", "EU")
     import importlib
-    from runtime.compliance.admissibility import event_emission
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.compliance.admissibility import event_emission
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     importlib.reload(event_emission)
     fresh = ImmutableEventLog(str(tmp_path / "fresh.jsonl"), enable_crypto=False)
@@ -412,7 +412,7 @@ def test_witness_keys_load_rejects_non_ed25519_pem(monkeypatch, tmp_path):
     (key_dir / "wkey-dev-001.pub").write_bytes(pub_pem)
 
     import importlib
-    from runtime.compliance.admissibility import witness_keys
+    from src.protocols.runtime.compliance.admissibility import witness_keys
 
     importlib.reload(witness_keys)
     with pytest.raises(RuntimeError, match="not an Ed25519"):
@@ -461,7 +461,7 @@ def test_witness_keys_load_rejects_non_mldsa65_pem(monkeypatch, tmp_path):
     (key_dir / "wkey-dev-001.mldsa65.pub").write_bytes(rsa_pub_pem)
 
     import importlib
-    from runtime.compliance.admissibility import witness_keys
+    from src.protocols.runtime.compliance.admissibility import witness_keys
 
     importlib.reload(witness_keys)
     with pytest.raises(RuntimeError, match="not an ML-DSA-65"):
@@ -474,7 +474,7 @@ def test_witness_keys_mldsa_keypair_on_disk(monkeypatch, tmp_path):
     monkeypatch.setenv("WITNESS_KEY_DIR", str(key_dir))
 
     import importlib
-    from runtime.compliance.admissibility import witness_keys as wk
+    from src.protocols.runtime.compliance.admissibility import witness_keys as wk
 
     importlib.reload(wk)
     wk.bootstrap_keypair()
@@ -501,7 +501,7 @@ def test_event_emission_writes_subsystem_dynamic_action(monkeypatch, tmp_path):
     monkeypatch.setenv("R2_REGION", "EU")
     monkeypatch.setenv("UPLOAD_JURISDICTION", "EU")
     import importlib
-    from runtime.compliance.admissibility import event_emission
+    from src.protocols.runtime.compliance.admissibility import event_emission
 
     importlib.reload(event_emission)
     eid = event_emission.emit_dynamic_action_event(
@@ -526,7 +526,7 @@ def test_event_emission_writes_subsystem_dynamic_action(monkeypatch, tmp_path):
 
 def test_auth_config_from_env_defaults(monkeypatch):
     """REQ-SEC-011-001: AuthConfig.from_env() reads sensible defaults."""
-    from runtime.compliance.admissibility.auth import AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import AuthConfig
 
     for key in list(os.environ):
         if key.startswith("OBEXGATE_AUTH_"):
@@ -544,7 +544,7 @@ def test_auth_config_from_env_defaults(monkeypatch):
 
 def test_auth_config_from_env_dev_mode(monkeypatch):
     """REQ-SEC-011-001: AuthConfig.from_env() reads dev-mode settings."""
-    from runtime.compliance.admissibility.auth import AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import AuthConfig
 
     monkeypatch.setenv("OBEXGATE_AUTH_MODE", "dev")
     monkeypatch.setenv("OBEXGATE_AUTH_DEV_SYSTEM_ID", "my-system")
@@ -565,7 +565,7 @@ def test_auth_config_from_env_dev_mode(monkeypatch):
 
 def test_extract_bearer_token_missing():
     """_extract_bearer_token returns None when no Authorization header."""
-    from runtime.compliance.admissibility.auth import _extract_bearer_token
+    from src.protocols.runtime.compliance.admissibility.auth import _extract_bearer_token
     from starlette.requests import Request
 
     scope = {
@@ -586,7 +586,7 @@ def test_extract_bearer_token_missing():
 
 def test_extract_bearer_token_non_bearer():
     """_extract_bearer_token returns None for non-Bearer Authorization."""
-    from runtime.compliance.admissibility.auth import _extract_bearer_token
+    from src.protocols.runtime.compliance.admissibility.auth import _extract_bearer_token
     from starlette.requests import Request
 
     scope = {
@@ -607,7 +607,7 @@ def test_extract_bearer_token_non_bearer():
 
 def test_extract_bearer_token_present():
     """_extract_bearer_token returns the token string."""
-    from runtime.compliance.admissibility.auth import _extract_bearer_token
+    from src.protocols.runtime.compliance.admissibility.auth import _extract_bearer_token
     from starlette.requests import Request
 
     scope = {
@@ -628,7 +628,7 @@ def test_extract_bearer_token_present():
 
 def test_validate_mtls_no_ca_path():
     """REQ-SEC-011-002: _validate_mtls raises 401 when CA path not configured."""
-    from runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
     from fastapi import HTTPException
 
     config = AuthConfig(ca_cert_path=None)
@@ -640,7 +640,7 @@ def test_validate_mtls_no_ca_path():
 
 def test_validate_mtls_invalid_cert_bytes():
     """REQ-SEC-011-002: _validate_mtls raises 401 for invalid cert encoding."""
-    from runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
     from fastapi import HTTPException
 
     config = AuthConfig(ca_cert_path="/nonexistent/ca.pem")
@@ -652,7 +652,7 @@ def test_validate_mtls_invalid_cert_bytes():
 
 def test_validate_mtls_ca_file_not_found():
     """REQ-SEC-011-002: _validate_mtls raises 401 when CA file missing."""
-    from runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
     from fastapi import HTTPException
     from cryptography import x509
     from cryptography.hazmat.primitives import hashes
@@ -685,7 +685,7 @@ def test_validate_mtls_ca_file_not_found():
 
 def test_validate_mtls_expired_cert(tmp_path):
     """REQ-SEC-011-002: _validate_mtls raises 401 for expired client cert."""
-    from runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
     from fastapi import HTTPException
     from cryptography import x509
     from cryptography.hazmat.primitives import hashes
@@ -735,7 +735,7 @@ def test_validate_mtls_expired_cert(tmp_path):
 
 def test_validate_mtls_not_yet_valid(tmp_path):
     """REQ-SEC-011-002: _validate_mtls raises 401 for not-yet-valid client cert."""
-    from runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
     from fastapi import HTTPException
     from cryptography import x509
     from cryptography.hazmat.primitives import hashes
@@ -783,7 +783,7 @@ def test_validate_mtls_not_yet_valid(tmp_path):
 
 def test_validate_mtls_wrong_ca(tmp_path):
     """REQ-SEC-011-002: _validate_mtls raises 401 when signed by different CA."""
-    from runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
     from fastapi import HTTPException
     from cryptography import x509
     from cryptography.hazmat.primitives import hashes
@@ -848,7 +848,7 @@ def test_validate_mtls_wrong_ca(tmp_path):
 
 def test_validate_mtls_happy_path_cn(tmp_path):
     """REQ-SEC-011-002: _validate_mtls returns CN when cert chain is valid."""
-    from runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
     from cryptography import x509
     from cryptography.hazmat.primitives import hashes
     from cryptography.hazmat.primitives.asymmetric import ec
@@ -892,7 +892,7 @@ def test_validate_mtls_happy_path_cn(tmp_path):
 
 def test_validate_mtls_happy_path_san(tmp_path):
     """REQ-SEC-011-002: _validate_mtls falls back to first DNS SAN when no CN."""
-    from runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
     from cryptography import x509
     from cryptography.hazmat.primitives import hashes
     from cryptography.hazmat.primitives.asymmetric import ec
@@ -941,7 +941,7 @@ def test_validate_mtls_happy_path_san(tmp_path):
 
 def test_validate_mtls_no_cn_or_san(tmp_path):
     """REQ-SEC-011-002: _validate_mtls raises 401 when cert has no CN or SAN."""
-    from runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
     from fastapi import HTTPException
     from cryptography import x509
     from cryptography.hazmat.primitives import hashes
@@ -989,7 +989,7 @@ def test_validate_mtls_no_cn_or_san(tmp_path):
 
 def test_validate_mtls_pem_encoding(tmp_path):
     """REQ-SEC-011-002: _validate_mtls handles PEM-encoded certs (DER fails -> PEM succeeds)."""
-    from runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
     from cryptography import x509
     from cryptography.hazmat.primitives import hashes
     from cryptography.hazmat.primitives.asymmetric import ec
@@ -1033,7 +1033,7 @@ def test_validate_mtls_pem_encoding(tmp_path):
 
 def test_validate_es256_jwt_no_jwks_url():
     """REQ-SEC-011-003: _validate_es256_jwt raises 401 when JWKS URL not set."""
-    from runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
     from fastapi import HTTPException
 
     config = AuthConfig(jwks_url=None)
@@ -1045,7 +1045,7 @@ def test_validate_es256_jwt_no_jwks_url():
 
 def test_validate_es256_jwt_invalid_token():
     """REQ-SEC-011-003: _validate_es256_jwt raises 401 for malformed JWT."""
-    from runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
     from fastapi import HTTPException
     from unittest.mock import patch, MagicMock
 
@@ -1064,7 +1064,7 @@ def test_validate_es256_jwt_invalid_token():
 
 def test_validate_es256_jwt_expired():
     """REQ-SEC-011-003: _validate_es256_jwt raises 401 for expired JWT."""
-    from runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
     from fastapi import HTTPException
     from unittest.mock import patch, MagicMock
     from cryptography.hazmat.primitives.asymmetric import ec
@@ -1104,7 +1104,7 @@ def test_validate_es256_jwt_expired():
 
 def test_validate_es256_jwt_wrong_audience():
     """REQ-SEC-011-003: _validate_es256_jwt raises 401 for audience mismatch."""
-    from runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
     from fastapi import HTTPException
     from unittest.mock import patch, MagicMock
     from cryptography.hazmat.primitives.asymmetric import ec
@@ -1142,7 +1142,7 @@ def test_validate_es256_jwt_wrong_audience():
 
 def test_validate_es256_jwt_wrong_issuer():
     """REQ-SEC-011-003: _validate_es256_jwt raises 401 for issuer mismatch."""
-    from runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
     from fastapi import HTTPException
     from unittest.mock import patch, MagicMock
     from cryptography.hazmat.primitives.asymmetric import ec
@@ -1184,7 +1184,7 @@ def test_validate_es256_jwt_wrong_issuer():
 
 def test_validate_es256_jwt_max_ttl_exceeded():
     """REQ-SEC-011-003: _validate_es256_jwt raises 401 when iat+max_ttl exceeded."""
-    from runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
     from fastapi import HTTPException
     from unittest.mock import patch, MagicMock
     from cryptography.hazmat.primitives.asymmetric import ec
@@ -1223,7 +1223,7 @@ def test_validate_es256_jwt_max_ttl_exceeded():
 
 def test_validate_es256_jwt_happy_path():
     """REQ-SEC-011-003: _validate_es256_jwt returns sub when JWT is valid."""
-    from runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
     from unittest.mock import patch, MagicMock
     from cryptography.hazmat.primitives.asymmetric import ec
     import time
@@ -1262,7 +1262,7 @@ def test_validate_es256_jwt_happy_path():
 
 def test_validate_es256_jwt_missing_sub():
     """REQ-SEC-011-003: _validate_es256_jwt raises 401 when sub claim missing."""
-    from runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
     from fastapi import HTTPException
     from unittest.mock import patch, MagicMock
     from cryptography.hazmat.primitives.asymmetric import ec
@@ -1301,7 +1301,7 @@ def test_validate_es256_jwt_missing_sub():
 
 def test_calling_system_auth_dev_mode(monkeypatch):
     """REQ-SEC-011-004/005: CallingSystemAuth returns dev_system_id in dev mode."""
-    from runtime.compliance.admissibility.auth import CallingSystemAuth, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import CallingSystemAuth, AuthConfig
     from starlette.requests import Request
 
     config = AuthConfig(dev_mode=True, dev_system_id="dev-system-007")
@@ -1319,7 +1319,7 @@ def test_calling_system_auth_dev_mode(monkeypatch):
 
 def test_calling_system_auth_no_auth_returns_401():
     """REQ-SEC-011-004: CallingSystemAuth raises 401 with no mTLS cert or JWT."""
-    from runtime.compliance.admissibility.auth import CallingSystemAuth, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import CallingSystemAuth, AuthConfig
     from fastapi import HTTPException
     from starlette.requests import Request
 
@@ -1340,7 +1340,7 @@ def test_calling_system_auth_no_auth_returns_401():
 
 def test_extract_client_cert_transport_bytes():
     """_extract_client_cert returns transport bytes from ASGI scope."""
-    from runtime.compliance.admissibility.auth import _extract_client_cert
+    from src.protocols.runtime.compliance.admissibility.auth import _extract_client_cert
     from starlette.requests import Request
 
     scope = {
@@ -1363,7 +1363,7 @@ def test_extract_client_cert_transport_bytes():
 
 def test_extract_client_cert_ssl_pem():
     """_extract_client_cert returns PEM string as bytes from ssl_client_cert."""
-    from runtime.compliance.admissibility.auth import _extract_client_cert
+    from src.protocols.runtime.compliance.admissibility.auth import _extract_client_cert
     from starlette.requests import Request
 
     pem = "-----BEGIN CERTIFICATE-----\nMIIDfake\n-----END CERTIFICATE-----"
@@ -1387,7 +1387,7 @@ def test_extract_client_cert_ssl_pem():
 
 def test_extract_client_cert_none():
     """_extract_client_cert returns None when no cert data in scope."""
-    from runtime.compliance.admissibility.auth import _extract_client_cert
+    from src.protocols.runtime.compliance.admissibility.auth import _extract_client_cert
     from starlette.requests import Request
 
     scope = {
@@ -1409,7 +1409,7 @@ def test_extract_client_cert_none():
 
 def test_calling_system_auth_mtls_path(tmp_path):
     """REQ-SEC-011-004: CallingSystemAuth uses mTLS when client cert present."""
-    from runtime.compliance.admissibility.auth import CallingSystemAuth, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import CallingSystemAuth, AuthConfig
     from cryptography import x509
     from cryptography.hazmat.primitives import hashes
     from cryptography.hazmat.primitives.asymmetric import ec
@@ -1469,7 +1469,7 @@ def test_calling_system_auth_mtls_path(tmp_path):
 
 def test_calling_system_auth_jwt_path():
     """REQ-SEC-011-004: CallingSystemAuth uses JWT when no mTLS cert but Bearer present."""
-    from runtime.compliance.admissibility.auth import CallingSystemAuth, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import CallingSystemAuth, AuthConfig
     from unittest.mock import patch, MagicMock
     from cryptography.hazmat.primitives.asymmetric import ec
     from starlette.requests import Request
@@ -1520,7 +1520,7 @@ def test_calling_system_auth_jwt_path():
 
 def test_calling_system_auth_uses_default_config_from_env(monkeypatch):
     """REQ-SEC-011-004: CallingSystemAuth() without arg calls AuthConfig.from_env()."""
-    from runtime.compliance.admissibility.auth import CallingSystemAuth, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import CallingSystemAuth, AuthConfig
     from starlette.requests import Request
 
     monkeypatch.setenv("OBEXGATE_AUTH_MODE", "dev")
@@ -1539,7 +1539,7 @@ def test_calling_system_auth_uses_default_config_from_env(monkeypatch):
 
 def test_validate_es256_jwt_jwks_client_error():
     """REQ-SEC-011-003: _validate_es256_jwt raises 401 on PyJWKClientError."""
-    from runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
     from fastapi import HTTPException
     from unittest.mock import patch, MagicMock
 
@@ -1558,7 +1558,7 @@ def test_validate_es256_jwt_jwks_client_error():
 
 def test_validate_es256_jwt_invalid_signature():
     """REQ-SEC-011-003: _validate_es256_jwt raises 401 on InvalidSignatureError."""
-    from runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
     from fastapi import HTTPException
     from unittest.mock import patch, MagicMock
     from cryptography.hazmat.primitives.asymmetric import ec
@@ -1598,7 +1598,7 @@ def test_validate_es256_jwt_invalid_signature():
 
 def test_validate_mtls_invalid_ca_cert(tmp_path):
     """REQ-SEC-011-002: _validate_mtls raises 401 when CA file contains bad data."""
-    from runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
     from fastapi import HTTPException
     from cryptography import x509
     from cryptography.hazmat.primitives import hashes
@@ -1633,7 +1633,7 @@ def test_validate_mtls_invalid_ca_cert(tmp_path):
 
 def test_extract_bearer_token_empty_after_strip():
     """_extract_bearer_token returns None when Bearer token is empty/whitespace."""
-    from runtime.compliance.admissibility.auth import _extract_bearer_token
+    from src.protocols.runtime.compliance.admissibility.auth import _extract_bearer_token
     from starlette.requests import Request
 
     scope = {
@@ -1654,7 +1654,7 @@ def test_extract_bearer_token_empty_after_strip():
 
 def test_validate_mtls_cryptography_import_error():
     """_validate_mtls raises 401 when cryptography is not installed."""
-    from runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_mtls, AuthConfig
     from fastapi import HTTPException
     from unittest.mock import patch
 
@@ -1677,7 +1677,7 @@ def test_validate_mtls_cryptography_import_error():
 
 def test_validate_es256_jwt_pyjwt_import_error():
     """_validate_es256_jwt raises 401 when pyjwt is not installed."""
-    from runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
     from fastapi import HTTPException
     from unittest.mock import patch
 
@@ -1700,7 +1700,7 @@ def test_validate_es256_jwt_pyjwt_import_error():
 
 def test_validate_es256_jwt_generic_decode_error():
     """_validate_es256_jwt raises 401 on a non-JWT-specific decode exception."""
-    from runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
     from fastapi import HTTPException
     from unittest.mock import patch, MagicMock
 
@@ -1720,7 +1720,7 @@ def test_validate_es256_jwt_generic_decode_error():
 
 def test_validate_es256_jwt_empty_sub():
     """_validate_es256_jwt raises 401 when sub claim is empty."""
-    from runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
+    from src.protocols.runtime.compliance.admissibility.auth import _validate_es256_jwt, AuthConfig
     from fastapi import HTTPException
     from unittest.mock import patch, MagicMock
     from cryptography.hazmat.primitives.asymmetric import ec

@@ -21,8 +21,8 @@ from unittest.mock import patch
 import pypdf
 import pytest
 
-from runtime.evf import upload_parser
-from runtime.evf._evf_domain_meta import (
+from src.protocols.runtime.evf import upload_parser
+from src.protocols.runtime.evf._evf_domain_meta import (
     DOMAINS,
     DOMAIN_META,
     NITI_INSTRUMENT_ID,
@@ -31,7 +31,7 @@ from runtime.evf._evf_domain_meta import (
     SESSION_LABEL_MAP,
     all_expected_field_ids,
 )
-from runtime.evf.upload_parser import (
+from src.protocols.runtime.evf.upload_parser import (
     ParseError,
     ParseResult,
     _apply_label_based_extraction,
@@ -43,7 +43,7 @@ from runtime.evf.upload_parser import (
     _validate_partial_form,
     parse_evf_pdf,
 )
-from runtime.upload.sanitizer import (
+from src.protocols.runtime.upload.sanitizer import (
     CorruptPDFError,
     EncryptedPDFError,
     MissingTextLayerError,
@@ -263,7 +263,7 @@ class TestHeuristicPath:
         # Construct text that fills > 50% of expected fields. Iterate every
         # session field + every domain's full set of fields (questions +
         # notesField + riskSignalField).
-        from runtime.evf._evf_domain_meta import RISK_SIGNAL_LITERALS  # noqa: WPS433
+        from src.protocols.runtime.evf._evf_domain_meta import RISK_SIGNAL_LITERALS  # noqa: WPS433
 
         lines: list[str] = []
         for sf in SESSION_FIELDS:
@@ -507,7 +507,7 @@ class TestInternalHelpers:
         # PDF with no metadata writes default reportlab metadata; ensure helper
         # doesn't raise. (Use heuristic pdf which has only reportlab default info.)
         pdf = build_heuristic_text_pdf("hi\n")
-        from runtime.upload.sanitizer import PDFSanitizer as _San
+        from src.protocols.runtime.upload.sanitizer import PDFSanitizer as _San
 
         clean = _San().sanitize(pdf)
         reader = pypdf.PdfReader(io.BytesIO(clean))
@@ -516,7 +516,7 @@ class TestInternalHelpers:
 
     def test_read_acroform_fields_no_form_returns_empty(self) -> None:
         pdf = build_heuristic_text_pdf("hi\n")
-        from runtime.upload.sanitizer import PDFSanitizer as _San
+        from src.protocols.runtime.upload.sanitizer import PDFSanitizer as _San
 
         clean = _San().sanitize(pdf)
         reader = pypdf.PdfReader(io.BytesIO(clean))
@@ -569,7 +569,7 @@ class TestInternalHelpers:
         assert out == {"a": "via-dict"}
 
     def test_all_question_field_ids_covers_every_domain(self) -> None:
-        from runtime.evf._evf_domain_meta import all_question_field_ids
+        from src.protocols.runtime.evf._evf_domain_meta import all_question_field_ids
 
         ids = all_question_field_ids()
         # One concatenation per domain in DOMAINS order.

@@ -18,11 +18,11 @@ from typing import Any
 
 import pytest
 
-from runtime.evidence.shared_envelope import (
+from src.protocols.runtime.evidence.shared_envelope import (
     SharedEvidenceEnvelope,
     SyncStatus,
 )
-from runtime.evidence.local_sync_relay import (
+from src.protocols.runtime.evidence.local_sync_relay import (
     LocalSyncRelay,
     MAX_RETRIES,
     RETRY_SCHEDULE_MS,

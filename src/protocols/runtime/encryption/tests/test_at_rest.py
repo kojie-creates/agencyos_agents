@@ -11,14 +11,14 @@ import pytest
 
 os.environ["INNERLIGHT_MASTER_KEY"] = "test-master-key-for-wq349-at-rest-tests-only"
 
-from runtime.encryption.at_rest import (
+from src.protocols.runtime.encryption.at_rest import (
     AtRestEncryptor,
     DataEncryptionKey,
     DekManager,
     EncryptionError,
 )
-from runtime.secrets_management.key_store import KeyStore
-from runtime.secrets_management.key_lifecycle import KeyLifecycleManager
+from src.protocols.runtime.secrets_management.key_store import KeyStore
+from src.protocols.runtime.secrets_management.key_lifecycle import KeyLifecycleManager
 
 
 @pytest.fixture

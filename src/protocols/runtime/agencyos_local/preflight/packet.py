@@ -6,7 +6,7 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Optional
 
-from runtime.agencyos_local.onboarding.modes import Mode
+from src.protocols.runtime.agencyos_local.onboarding.modes import Mode
 
 COMPONENT_ORDER = (
     "endpoint_agent",

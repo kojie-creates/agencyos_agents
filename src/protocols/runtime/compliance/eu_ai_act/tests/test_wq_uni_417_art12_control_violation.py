@@ -21,8 +21,8 @@ from dataclasses import dataclass, replace
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.eu_ai_act.art12_transparency_engine import Art12TransparencyEngine
-from runtime.compliance.eu_ai_act.art12_transparency_store import DecisionTransparencyStore
+from src.protocols.runtime.compliance.eu_ai_act.art12_transparency_engine import Art12TransparencyEngine
+from src.protocols.runtime.compliance.eu_ai_act.art12_transparency_store import DecisionTransparencyStore
 
 
 # ---------------------------------------------------------------------------
@@ -267,7 +267,7 @@ class TestArt12TransparencyRecord:
 
     def _real_generator_with_explanation(self, decision_id, trace_id):
         """Seed a REAL ExplanationGenerator (faithful integration, not a fake)."""
-        from runtime.prism.explanation_generator import ExplanationGenerator, DataItem
+        from src.protocols.runtime.prism.explanation_generator import ExplanationGenerator, DataItem
         gen = ExplanationGenerator()
         gen.generate_explanation(
             decision_id=decision_id, trace_id=trace_id,

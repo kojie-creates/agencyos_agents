@@ -16,8 +16,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone, timedelta
 from typing import Callable, Optional
 
-from runtime.compliance.invariant.enforcement_gate import ViolationTier
-from runtime.compliance.invariant.escalation_contract.escalation_config import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import ViolationTier
+from src.protocols.runtime.compliance.invariant.escalation_contract.escalation_config import (
     CLUSTER_WINDOW_DAYS,
     T2_CLUSTER_THRESHOLD,
     T3_CLUSTER_THRESHOLD,

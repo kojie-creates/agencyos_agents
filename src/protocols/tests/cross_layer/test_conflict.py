@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.cross_layer.conflict import (
+from src.protocols.runtime.cross_layer.conflict import (
     ConflictClass,
     ConflictEnvelope,
     QuarantineState,

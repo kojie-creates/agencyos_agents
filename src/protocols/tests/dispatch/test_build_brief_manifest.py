@@ -9,11 +9,11 @@ from pathlib import Path
 
 import pytest
 
-from runtime.governance.context_fidelity.manifest import (
+from src.protocols.runtime.governance.context_fidelity.manifest import (
     ManifestSelfCheckError,
     build_manifest,
 )
-from runtime.governance.context_fidelity.schema import LastVerifiedGroundTruth
+from src.protocols.runtime.governance.context_fidelity.schema import LastVerifiedGroundTruth
 from tools.dispatch.build_brief import (
     build_brief,
     check_manifest_before_send,

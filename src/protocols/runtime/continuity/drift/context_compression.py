@@ -5,7 +5,7 @@ re-exported verbatim; no behavior duplication.
 """
 from __future__ import annotations
 
-from runtime.governance.context_fidelity import (  # noqa: F401
+from src.protocols.runtime.governance.context_fidelity import (  # noqa: F401
     REQUIRED_FIELDS,
     ContextDriftEvent,
     ContextManifest,

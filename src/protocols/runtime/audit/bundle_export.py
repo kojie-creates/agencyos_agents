@@ -52,7 +52,7 @@ Every artifact in decision_artifacts/ is signed with Ed25519.
    - Verify Ed25519 signature against the public key
 
    (Python example using the OBEXGATE runtime):
-     from runtime.decision_artifact import verify_artifact
+     from src.protocols.runtime.decision_artifact import verify_artifact
      import json
      with open("decision_artifacts/<id>.json") as f:
          result = verify_artifact_dict(json.load(f))
@@ -219,7 +219,7 @@ def export_audit_bundle(
     )
 
     for artifact in artifacts:
-        from runtime.decision_artifact.schema import compute_artifact_content_hash
+        from src.protocols.runtime.decision_artifact.schema import compute_artifact_content_hash
         artifact_dict = artifact.for_export()
         out_path = artifacts_dir / f"{artifact.decision_id}.json"
         with open(out_path, "w", encoding="utf-8") as fh:

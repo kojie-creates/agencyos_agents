@@ -11,11 +11,11 @@ from pathlib import Path
 
 import pytest
 
-from runtime.dispatch.gate.ledger_reader import (
+from src.protocols.runtime.dispatch.gate.ledger_reader import (
     LedgerReader,
     get_default_reader,
 )
-from runtime.dispatch.gate.rejection import LedgerUnavailable, LedgerUnsigned
+from src.protocols.runtime.dispatch.gate.rejection import LedgerUnavailable, LedgerUnsigned
 
 
 def test_missing_file(tmp_path: Path):

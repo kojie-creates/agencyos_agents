@@ -6,7 +6,7 @@ import hashlib
 
 import pytest
 
-from runtime.storage.uploads.primitives import put_object
+from src.protocols.runtime.storage.uploads.primitives import put_object
 
 
 def test_put_object_builds_key_and_returns_result(fake_client, clean_pdf):

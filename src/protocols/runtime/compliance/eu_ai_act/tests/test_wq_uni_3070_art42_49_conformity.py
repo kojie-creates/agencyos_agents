@@ -26,12 +26,12 @@ from unittest.mock import MagicMock, patch
 import pytest
 from datetime import datetime, timezone
 
-from runtime.compliance.eu_ai_act.art42_49_conformity_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art42_49_conformity_schema import (
     CertificateOfCompliance,
     ConformityAssessment,
     NotifiedBodyDesignation,
 )
-from runtime.compliance.eu_ai_act.art42_49_conformity import ART4249ConformityEngine
+from src.protocols.runtime.compliance.eu_ai_act.art42_49_conformity import ART4249ConformityEngine
 
 
 # =====================================================================
@@ -733,6 +733,6 @@ def test_valid_cert_statuses_coverage():
 
 def test_module_loads():
     """Verify the engine module loads without ImportError."""
-    from runtime.compliance.eu_ai_act import art42_49_conformity  # noqa: F811
+    from src.protocols.runtime.compliance.eu_ai_act import art42_49_conformity  # noqa: F811
 
     assert art42_49_conformity.ART4249ConformityEngine is not None

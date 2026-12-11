@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 # ---------------------------------------------------------------------------
-# Event-type constants (mirrored from runtime.audit.compliance_report)
+# Event-type constants (mirrored from src.protocols.runtime.audit.compliance_report)
 # ---------------------------------------------------------------------------
 
 _BLOCKED_EVENT_TYPES: set[str] = {

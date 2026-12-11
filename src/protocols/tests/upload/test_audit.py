@@ -4,7 +4,7 @@ Tests for runtime/upload/audit.py
 
 import pytest
 
-from runtime.upload.audit import (
+from src.protocols.runtime.upload.audit import (
     UploadEventKind,
     build_received_event,
     build_parsed_event,

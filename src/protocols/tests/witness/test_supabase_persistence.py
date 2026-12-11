@@ -16,12 +16,12 @@ from unittest.mock import MagicMock, patch
 import pytest
 import requests
 
-from runtime.witness.evf_emitter import (
+from src.protocols.runtime.witness.evf_emitter import (
     EVFSubmitTestimony,
     WITNESS_GENESIS_HASH,
     chain_hash,
 )
-from runtime.witness.supabase_persistence import SupabaseWitnessPersistence
+from src.protocols.runtime.witness.supabase_persistence import SupabaseWitnessPersistence
 
 
 # ---------------------------------------------------------------------------
@@ -443,7 +443,7 @@ class TestVerifyChainBreakPaths:
 # ===========================================================================
 
 
-from runtime.witness.evf_emitter import (  # noqa: E402
+from src.protocols.runtime.witness.evf_emitter import (  # noqa: E402
     EVFDraftSavedTestimony,
     chain_hash_for_draft,
 )

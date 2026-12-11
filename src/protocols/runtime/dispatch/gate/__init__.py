@@ -17,14 +17,14 @@ emits ``stratum="dispatch"`` audit events. Must not import from
 ``runtime/compliance/invariant/``.
 """
 
-from runtime.dispatch.gate.brief import Brief  # noqa: F401
-from runtime.dispatch.gate.gate import evaluate_brief  # noqa: F401
-from runtime.dispatch.gate.ledger_reader import (  # noqa: F401
+from src.protocols.runtime.dispatch.gate.brief import Brief  # noqa: F401
+from src.protocols.runtime.dispatch.gate.gate import evaluate_brief  # noqa: F401
+from src.protocols.runtime.dispatch.gate.ledger_reader import (  # noqa: F401
     CustodyRecord,
     LedgerReader,
     UnknownInvariant,
 )
-from runtime.dispatch.gate.rejection import (  # noqa: F401
+from src.protocols.runtime.dispatch.gate.rejection import (  # noqa: F401
     GatePass,
     GateReject,
     GateVerdict,
@@ -32,7 +32,7 @@ from runtime.dispatch.gate.rejection import (  # noqa: F401
     LedgerUnsigned,
     Violation,
 )
-from runtime.dispatch.gate.testimony import (  # noqa: F401
+from src.protocols.runtime.dispatch.gate.testimony import (  # noqa: F401
     SCHEMA_VERSION as DISPATCH_ADMISSION_TESTIMONY_SCHEMA_VERSION,
     build_dispatch_admission_testimony,
     emit_dispatch_admission_testimony,

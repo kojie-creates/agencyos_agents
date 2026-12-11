@@ -10,7 +10,7 @@ Tests verify:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.lifecycle_coverage_engine import (
+from src.protocols.runtime.compliance.lifecycle_coverage_engine import (
     generate_lifecycle_coverage_report,
     LifecycleStage,
 )

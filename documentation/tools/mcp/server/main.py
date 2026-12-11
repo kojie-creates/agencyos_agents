@@ -80,9 +80,9 @@ from tools.secret_loader import get_secret as _get_secret  # noqa: E402
 # constraint: DEMO_MODE must be set consistently for both processes.
 _DEMO_MODE = os.environ.get("DEMO_MODE", "0") in ("1", "true", "yes")
 
-from runtime.persistence import Filter  # noqa: E402
+from src.protocols.runtime.persistence import Filter  # noqa: E402
 
-from runtime.entry.runtime_entrypoint_wired import (
+from src.protocols.runtime.entry.runtime_entrypoint_wired import (
     handle_user_turn,
     router as _runtime_router,
 )
@@ -91,79 +91,79 @@ from runtime.entry.runtime_entrypoint_wired import (
 _VERIFICATION_KEY_PATH = (
     REPO_ROOT / "context" / "keys" / "orin-decision-artifact-verification.pub"
 )
-from runtime.providers.factory import ProviderFactory, build_host_registry
-from runtime.signal.signal_engine import SignalEngine
-from runtime.decommission.orchestrator import execute_ceremony as _execute_ceremony
-from runtime.decommission.ceremony_store import CeremonyStore as _CeremonyStore
-from runtime.state.immutable_event_log import ImmutableEventLog
-from runtime.state.causal_trace_log import (
+from src.protocols.runtime.providers.factory import ProviderFactory, build_host_registry
+from src.protocols.runtime.signal.signal_engine import SignalEngine
+from src.protocols.runtime.decommission.orchestrator import execute_ceremony as _execute_ceremony
+from src.protocols.runtime.decommission.ceremony_store import CeremonyStore as _CeremonyStore
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.causal_trace_log import (
     get_trace_events as _get_causal_trace_events,
     get_first_failure as _get_causal_first_failure,
 )
-from runtime.governance.override_store import OverrideStore as _OverrideStore
-from runtime.governance.override_service import OverrideService as _OverrideService
-from runtime.audit.compliance_report import (
+from src.protocols.runtime.governance.override_store import OverrideStore as _OverrideStore
+from src.protocols.runtime.governance.override_service import OverrideService as _OverrideService
+from src.protocols.runtime.audit.compliance_report import (
     generate_compliance_report as _generate_compliance_report,
     ComplianceReportInput,
 )
-from runtime.audit.access_log import (
+from src.protocols.runtime.audit.access_log import (
     AccessLog as _AccessLog,
     AccessLogEntry as _AccessLogEntry,
 )
-from runtime.attribution import AttributionWriter as _AttributionWriter
-from runtime.decision_graph.builder import DecisionGraphBuilder as _DecisionGraphBuilder
-from runtime.decision_graph.query import DecisionGraphQuery as _DecisionGraphQuery
-from runtime.decision_graph.chain_store import InMemoryChainStore as _InMemoryChainStore
-from runtime.decision_graph.causal_trace_adapter import (
+from src.protocols.runtime.attribution import AttributionWriter as _AttributionWriter
+from src.protocols.runtime.decision_graph.builder import DecisionGraphBuilder as _DecisionGraphBuilder
+from src.protocols.runtime.decision_graph.query import DecisionGraphQuery as _DecisionGraphQuery
+from src.protocols.runtime.decision_graph.chain_store import InMemoryChainStore as _InMemoryChainStore
+from src.protocols.runtime.decision_graph.causal_trace_adapter import (
     CausalTraceLogAdapter as _CausalTraceLogAdapter,
 )
-from runtime.rule_engine.version_store import RuleVersionStore as _RuleVersionStore
-from runtime.policy_binding.registry import (
+from src.protocols.runtime.rule_engine.version_store import RuleVersionStore as _RuleVersionStore
+from src.protocols.runtime.policy_binding.registry import (
     PolicyBindingRegistry as _PolicyBindingRegistry,
 )
-from runtime.policy_binding.trace_enricher import TraceEnricher as _TraceEnricher
-from runtime.scope.registry import ScopeRegistry as _ScopeRegistry
-from runtime.scope.gap_detector import ScopeGapDetector as _ScopeGapDetector
-from runtime.boundary.reporter import BoundaryReporter as _BoundaryReporter
-from runtime.evidence import (
+from src.protocols.runtime.policy_binding.trace_enricher import TraceEnricher as _TraceEnricher
+from src.protocols.runtime.scope.registry import ScopeRegistry as _ScopeRegistry
+from src.protocols.runtime.scope.gap_detector import ScopeGapDetector as _ScopeGapDetector
+from src.protocols.runtime.boundary.reporter import BoundaryReporter as _BoundaryReporter
+from src.protocols.runtime.evidence import (
     EvidenceIngester as _EvidenceIngester,
     ExternalEventKind as _ExternalEventKind,
     NormalizedEvent as _NormalizedEvent,
     NormalizedEventStore as _NormalizedEventStore,
     NORMALIZATION_VERSION as _NORMALIZATION_VERSION,
 )
-from runtime.snapshot import (
+from src.protocols.runtime.snapshot import (
     InMemorySnapshotStore as _InMemorySnapshotStore,
     SnapshotCapturer as _SnapshotCapturer,
     SnapshotReconstructor as _SnapshotReconstructor,
 )
-from runtime.governance_change import (
+from src.protocols.runtime.governance_change import (
     InMemoryChangeStore as _InMemoryChangeStore,
     ChangeApprovalWorkflow as _ChangeApprovalWorkflow,
     ChangeKind as _ChangeKind,
 )
-from runtime.retention import (
+from src.protocols.runtime.retention import (
     LegalHoldRegistry as _LegalHoldRegistry,
     DataCategory as _DataCategory,
 )
-from runtime.decision_artifact import (
+from src.protocols.runtime.decision_artifact import (
     InMemoryDecisionArtifactStore as _InMemoryDecisionArtifactStore,
     AccountabilityLevel as _AccountabilityLevel,
     ArtifactReplayEngine as _ArtifactReplayEngine,
 )
-from runtime.decision_artifact.accountability import (
+from src.protocols.runtime.decision_artifact.accountability import (
     generate_binding as _generate_binding,
 )
-from runtime.regulator_proof import (
+from src.protocols.runtime.regulator_proof import (
     RegulatorProofGenerator as _RegulatorProofGenerator,
 )
-from runtime.regulator_proof.exporter import (
+from src.protocols.runtime.regulator_proof.exporter import (
     export_proof_to_json as _export_proof_to_json,
     export_proof_to_pdf as _export_proof_to_pdf,
     export_proof_to_pdf_text as _export_proof_to_pdf_text,
 )
-from runtime.metrics.collector import get_metrics_summary as _get_metrics_summary
-from runtime.metrics.event_logger import (
+from src.protocols.runtime.metrics.collector import get_metrics_summary as _get_metrics_summary
+from src.protocols.runtime.metrics.event_logger import (
     CriticalEventLogger as _CriticalEventLogger,
     CriticalEventKind as _CriticalEventKind,
 )
@@ -171,7 +171,7 @@ from runtime.metrics.event_logger import (
 # ── Config validation — WQ-354 ───────────────────────────────────────────────
 # Fail fast: raises ConfigurationError immediately if any required env var is
 # missing or holds an invalid value. Must run before any service state is built.
-from runtime.config import (
+from src.protocols.runtime.config import (
     load_config as _load_config,
     ConfigurationError as _ConfigurationError,
 )
@@ -218,7 +218,7 @@ _LEGACY_ENV_TOKEN_DEPRECATION_WARNED = False
 # ── WQ-UNI-3039 service-trust HMAC verify (layered with mTLS) ───────────────
 # Per-process nonce LRU; production must run single-worker uvicorn until a
 # shared store is added (architect design §6 #6).
-from runtime.auth.service_trust import (  # noqa: E402
+from src.protocols.runtime.auth.service_trust import (  # noqa: E402
     NonceCache as _ServiceTrustNonceCache,
     parse_secrets as _service_trust_parse_secrets,
     verify_trust_token as _service_trust_verify,
@@ -229,7 +229,7 @@ _SERVICE_TRUST_NONCE_CACHE = _ServiceTrustNonceCache()
 
 import asyncio as _asyncio
 from queue import Empty as _Empty
-from runtime.events.event_bus import EventBus as _EventBus
+from src.protocols.runtime.events.event_bus import EventBus as _EventBus
 
 # ── Real-time event bus ──────────────────────────────────────────────
 # In-memory pub/sub for WebSocket push. Subscribers receive events for
@@ -241,7 +241,7 @@ _EVENT_BUS: _EventBus = _EventBus()
 # the full allow/escalate/hold/block flow. Additive telemetry: the gate's
 # ImmutableEventLog remains authoritative and the publish is fail-soft, so this
 # registration never affects enforcement behavior.
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     set_decision_event_publisher as _set_decision_event_publisher,
 )
 
@@ -758,7 +758,7 @@ def _get_regulator_proof_generator() -> _RegulatorProofGenerator:
     """Lazily build the RegulatorProofGenerator singleton."""
     global _REGULATOR_PROOF_GENERATOR
     if _REGULATOR_PROOF_GENERATOR is None:
-        from runtime.regulator_proof.generator import RegulatorProofGenerator
+        from src.protocols.runtime.regulator_proof.generator import RegulatorProofGenerator
 
         _REGULATOR_PROOF_GENERATOR = RegulatorProofGenerator(
             artifact_store=_DECISION_ARTIFACT_STORE,
@@ -776,7 +776,7 @@ def _get_artifact_replay_engine() -> _ArtifactReplayEngine:
     """Lazily build the ArtifactReplayEngine singleton."""
     global _ARTIFACT_REPLAY_ENGINE
     if _ARTIFACT_REPLAY_ENGINE is None:
-        from runtime.decision_artifact import (
+        from src.protocols.runtime.decision_artifact import (
             ArtifactReplayEngine,
             InMemoryReplayResultStore,
         )
@@ -1098,7 +1098,7 @@ async def _on_startup() -> None:
     # 100% on this block is enforced via the WQ-UNI-3037 wiring tests.
     if getattr(app.state, "event_r2_client", None) is None:
         try:
-            from runtime.storage.uploads.client import (
+            from src.protocols.runtime.storage.uploads.client import (
                 R2ConfigError as _R2ConfigError,
                 r2_client as _r2_client,
             )
@@ -1853,7 +1853,7 @@ def _resolve_rule_id_from_trace(trace_id: str) -> str | None:
     Returns None when the trace is absent or has no RULE_DECISION event.
     """
     try:
-        from runtime.state.causal_trace_log import get_trace_events
+        from src.protocols.runtime.state.causal_trace_log import get_trace_events
 
         for e in get_trace_events(trace_id=trace_id) or []:
             if e.event_type == "RULE_DECISION":
@@ -1881,7 +1881,7 @@ def _resolve_policy_references_for_rule(rule_id: str | None) -> list[dict]:
     if not rule_id:
         return []
     try:
-        from runtime.governance.policy_binding_store import PolicyBindingStore
+        from src.protocols.runtime.governance.policy_binding_store import PolicyBindingStore
 
         store = PolicyBindingStore(bindings_path=str(_POLICY_BINDINGS_PATH))
         actives = store.get_current_bindings_for_rule(rule_id)
@@ -2014,7 +2014,7 @@ async def ws_events(websocket: WebSocket):
         return
 
     # Validate token against per-org keys
-    from runtime.auth.api_key_auth import resolve_api_key as _resolve_api_key
+    from src.protocols.runtime.auth.api_key_auth import resolve_api_key as _resolve_api_key
 
     key_record = _resolve_api_key(token)
     if key_record is None:
@@ -2247,7 +2247,7 @@ def get_eu_ai_act_alignment(
         return report.eu_ai_act_alignment
 
     # Standalone EU AI Act assessment (no window required)
-    from runtime.audit.compliance_report import _assess_eu_ai_act_alignment
+    from src.protocols.runtime.audit.compliance_report import _assess_eu_ai_act_alignment
 
     alignment = _assess_eu_ai_act_alignment()
     return alignment
@@ -2337,7 +2337,7 @@ def get_sla_metrics(
 # /api/coverage/* — WQ-250 Policy Coverage & Control Status Tracking
 # ---------------------------------------------------------------------------
 
-from runtime.audit.control_coverage import (
+from src.protocols.runtime.audit.control_coverage import (
     sync_with_framework_mappings as _sync_coverage,
     get_current_status as _get_control_status,
     get_control_history as _get_control_history,
@@ -2485,7 +2485,7 @@ def list_snapshots(
 
     Auth: x_user_id header.
     """
-    from runtime.audit.control_coverage import _SNAPSHOTS_DIR
+    from src.protocols.runtime.audit.control_coverage import _SNAPSHOTS_DIR
 
     safe_fw = framework.replace("/", "_")
     pattern = f"{safe_fw}_*.json"
@@ -2548,7 +2548,7 @@ def get_coverage_dashboard(x_user_id: str = Header(default="default")):
 
     Auth: x_user_id header.
     """
-    from runtime.audit.control_coverage import (
+    from src.protocols.runtime.audit.control_coverage import (
         _STATUS_DIR,
         _STATUS_COVERED,
         _STATUS_FAIL,
@@ -2725,8 +2725,8 @@ def approve_override(
         { "success": bool, "governance_decision_id": str | null, "error": str | null }
     """
     # Import here to avoid circular reference at module level
-    from runtime.governance.override_request import ApproverAuthorityContext
-    from runtime.governance.legitimacy_evaluator import (
+    from src.protocols.runtime.governance.override_request import ApproverAuthorityContext
+    from src.protocols.runtime.governance.legitimacy_evaluator import (
         legitimacy_evaluate,
         LegitimacyOutcome,
     )
@@ -2776,7 +2776,7 @@ def approve_override(
     # is what /api/trace reads from.
     if success:
         try:
-            from runtime.state.causal_trace_log import (
+            from src.protocols.runtime.state.causal_trace_log import (
                 append_trace_events,
                 get_trace_events,
             )
@@ -2816,8 +2816,8 @@ def approve_override(
     # access log.  Overrides are high_impact by construction.
     if success:
         try:
-            from runtime.decision_artifact.generator import generate_artifact
-            from runtime.decision_artifact.accountability import (
+            from src.protocols.runtime.decision_artifact.generator import generate_artifact
+            from src.protocols.runtime.decision_artifact.accountability import (
                 AccountabilityBinding,
                 AccountabilityLevel,
             )
@@ -2907,7 +2907,7 @@ def reject_override(
     # Mirror the rejection as a trace event (see approve_override for rationale).
     if success:
         try:
-            from runtime.state.causal_trace_log import (
+            from src.protocols.runtime.state.causal_trace_log import (
                 append_trace_events,
                 get_trace_events,
             )
@@ -2941,8 +2941,8 @@ def reject_override(
     # the rejection is preserved in the audit bundle alongside approvals.
     if success:
         try:
-            from runtime.decision_artifact.generator import generate_artifact
-            from runtime.decision_artifact.accountability import (
+            from src.protocols.runtime.decision_artifact.generator import generate_artifact
+            from src.protocols.runtime.decision_artifact.accountability import (
                 AccountabilityBinding,
                 AccountabilityLevel,
             )
@@ -3084,10 +3084,10 @@ def get_governance_activity(
         # Get all causal trace records that ended in a block
         # We retrieve all traces and filter for rule_decision events with
         # verdict=block whose output_state.decision=BLOCK
-        from runtime.state.causal_trace_log import get_trace_events as _get_ct_events
+        from src.protocols.runtime.state.causal_trace_log import get_trace_events as _get_ct_events
 
         # Collect all trace records; the causal_trace_log keeps them in memory
-        from runtime.state import causal_trace_log as _ctl_module
+        from src.protocols.runtime.state import causal_trace_log as _ctl_module
 
         # Pull every trace_id registered in the module-level registry
         all_trace_ids = list(_ctl_module._trace_by_id.keys())
@@ -3217,7 +3217,7 @@ def simulate_blocked_action(body: _SimulateBlockedActionBody):
     tagged with would_block=true but blocked=false; in enforce mode the
     block is authoritative. Same downstream evaluation path.
     """
-    from runtime.state.causal_trace_log import append_trace_events
+    from src.protocols.runtime.state.causal_trace_log import append_trace_events
 
     scenario = _DEMO_SCENARIOS.get(body.scenario)
     if scenario is None:
@@ -3301,7 +3301,7 @@ def simulate_blocked_action(body: _SimulateBlockedActionBody):
     state_id = f"state_{body.workflow_id}"
     override = _OverrideStore.__mro__[0]  # satisfy linter reference
     del override
-    from runtime.governance.override_request import OverrideRequest
+    from src.protocols.runtime.governance.override_request import OverrideRequest
 
     req = OverrideRequest(
         requesting_actor_id=body.actor_id,
@@ -3384,9 +3384,9 @@ def evaluate_action(
     body: _EvaluateBody,
     principal: _Principal = Depends(require_scope("evaluate")),
 ):
-    from runtime.rule_engine.registry import GAP_TAXONOMY_RULES
-    from runtime.rule_engine.evaluation import evaluate_rule
-    from runtime.state.causal_trace_log import append_trace_events
+    from src.protocols.runtime.rule_engine.registry import GAP_TAXONOMY_RULES
+    from src.protocols.runtime.rule_engine.evaluation import evaluate_rule
+    from src.protocols.runtime.state.causal_trace_log import append_trace_events
 
     # WQ-UNI-2990 — principal.org is guaranteed non-None for non-legacy keys
     # and the legacy env token cannot reach `evaluate` scope (gated by
@@ -3501,7 +3501,7 @@ def demo_reset():
     Leaves runtime_state/events.jsonl alone (the backfilled legacy entries
     should not be disturbed). Intended for repeated demo walkthroughs.
     """
-    from runtime.state.causal_trace_log import _trace_by_id, _trace_ids_by_turn
+    from src.protocols.runtime.state.causal_trace_log import _trace_by_id, _trace_ids_by_turn
 
     # 1. Override store — wipe via store API so in-memory and file stay in sync
     store_path = _OVERRIDE_STORE_PATH
@@ -3514,7 +3514,7 @@ def demo_reset():
         raise HTTPException(status_code=500, detail=f"override wipe failed: {exc}")
 
     # 2. Causal trace log — truncate file and clear module-level caches
-    from runtime.state import causal_trace_log as _ctl
+    from src.protocols.runtime.state import causal_trace_log as _ctl
 
     try:
         p = _ctl._log_path()
@@ -3571,7 +3571,7 @@ def get_predictive_alerts(
 
     Returns an empty alerts list when the event log does not exist or has no events.
     """
-    from runtime.diagnostics.predictive_alerts import generate_predictive_alerts
+    from src.protocols.runtime.diagnostics.predictive_alerts import generate_predictive_alerts
 
     try:
         result = generate_predictive_alerts(
@@ -3768,8 +3768,8 @@ def export_audit_bundle_endpoint(
     import tempfile as _tempfile
     import zipfile as _zipfile
     import shutil as _shutil
-    from runtime.audit.auditor import AuditorAccessLayer, AuditorQueryFilter
-    from runtime.audit.bundle_export import export_audit_bundle
+    from src.protocols.runtime.audit.auditor import AuditorAccessLayer, AuditorQueryFilter
+    from src.protocols.runtime.audit.bundle_export import export_audit_bundle
 
     access_layer = AuditorAccessLayer(
         artifact_store=_DECISION_ARTIFACT_STORE,
@@ -4055,12 +4055,12 @@ def export_audit_bundle(
 # /api/replay — WQ-262 Decision Replay & Reproducibility
 # ---------------------------------------------------------------------------
 
-from runtime.replay import (
+from src.protocols.runtime.replay import (
     ReplayEngine as _ReplayEngine,
     ReplayNotFound as _ReplayNotFound,
     ReplayBlocker as _ReplayBlocker,
 )
-from runtime.state.causal_trace_log import (
+from src.protocols.runtime.state.causal_trace_log import (
     get_trace_events as _get_causal_trace_events_fn,
 )
 
@@ -4072,7 +4072,7 @@ class _CausalTraceLogAdapter:
         return _get_causal_trace_events_fn(trace_id=trace_id)
 
 
-from runtime.rule_engine.version_store import RuleVersionStore as _RuleVersionStore
+from src.protocols.runtime.rule_engine.version_store import RuleVersionStore as _RuleVersionStore
 
 _REPLAY_ENGINE = _ReplayEngine(
     event_log=_CausalTraceLogAdapter(),
@@ -4122,11 +4122,11 @@ def replay_decision(
 # /api/reports/:report_id/reproduce — WQ-272 Report Reproducibility
 # ---------------------------------------------------------------------------
 
-from runtime.report_registry import (
+from src.protocols.runtime.report_registry import (
     ReportRegistry as _ReportRegistry,
     ReportReproducer as _ReportReproducer,
 )
-from runtime.determinism.hasher import ExecutionHasher as _ExecutionHasher
+from src.protocols.runtime.determinism.hasher import ExecutionHasher as _ExecutionHasher
 
 _REPORT_REGISTRY = _ReportRegistry()
 _REPORT_REPRODUCER = _ReportReproducer(
@@ -5387,8 +5387,8 @@ async def get_rule_conflicts(
     offset: int = Query(0, ge=0, description="Skip first N conflicts"),
 ):
     """Return all detected conflicts between active governance rules."""
-    from runtime.rule_engine.conflict_detector import detect_conflicts
-    from runtime.rule_engine.registry import GAP_TAXONOMY_RULES
+    from src.protocols.runtime.rule_engine.conflict_detector import detect_conflicts
+    from src.protocols.runtime.rule_engine.registry import GAP_TAXONOMY_RULES
 
     conflicts = detect_conflicts(GAP_TAXONOMY_RULES)
     total = len(conflicts)
@@ -5864,7 +5864,7 @@ def replay_decision(
 
     Auth (WQ-UNI-2990): scope=`admin`.
     """
-    from runtime.decision_artifact import DeterminismMode, ReplayParams
+    from src.protocols.runtime.decision_artifact import DeterminismMode, ReplayParams
 
     # Validate determinism_mode
     mode_str = body.determinism_mode.upper()
@@ -5884,7 +5884,7 @@ def replay_decision(
 
     engine = _get_artifact_replay_engine()
 
-    from runtime.decision_artifact import (
+    from src.protocols.runtime.decision_artifact import (
         DecisionArtifactNotFound,
         ReplayDependencyMissing,
         ReplayEngineError,
@@ -6100,8 +6100,8 @@ def verify_regulator_proof(
 
     Auth: x_user_id header (internal service-to-service).
     """
-    from runtime.regulator_proof.verifier import verify_proof
-    from runtime.regulator_proof.schema import RegulatorProofArtifact
+    from src.protocols.runtime.regulator_proof.verifier import verify_proof
+    from src.protocols.runtime.regulator_proof.schema import RegulatorProofArtifact
 
     artifact = _DECISION_ARTIFACT_STORE.get(decision_id)
     if artifact is None:
@@ -6205,12 +6205,12 @@ def export_regulator_proof(
 # field. R2 client is module-scoped and injectable for tests
 # (app.state.event_r2_client + app.state.event_r2_bucket).
 # ---------------------------------------------------------------------------
-from runtime.event.upload_endpoint import (  # noqa: E402
+from src.protocols.runtime.event.upload_endpoint import (  # noqa: E402
     eventUploadResult,
     handle_event_upload,
     STATUS_PAYLOAD_TOO_LARGE,
 )
-from runtime.event.upload_rate_limit import OrgUploadRateLimiter  # noqa: E402
+from src.protocols.runtime.event.upload_rate_limit import OrgUploadRateLimiter  # noqa: E402
 
 # Single shared rate limiter for the running process. Tests reset via
 # `_event_UPLOAD_RATE_LIMITER.reset()`.
@@ -6267,7 +6267,7 @@ def _event_dual_write_to_immutable_log(event: dict) -> None:
     matching 3030's "author cannot be verifier" rule (confirmed is reserved
     for the intake-commit path and is emitted there directly).
     """
-    from runtime.storage.uploads import (
+    from src.protocols.runtime.storage.uploads import (
         UploadEventKind,
         emit_upload_event,
     )
@@ -6516,20 +6516,20 @@ async def event_upload_endpoint(
 # a non-secret upload_id is a different surface and 403 is the conventional
 # code, per coordinator disposition for WQ-UNI-3028.
 # ---------------------------------------------------------------------------
-from runtime.compliance.admissibility.deprecation import (
+from src.protocols.runtime.compliance.admissibility.deprecation import (
     get_deprecation_headers,
 )  # noqa: E402
-from runtime.event.intake_commit import (  # noqa: E402
+from src.protocols.runtime.event.intake_commit import (  # noqa: E402
     ConfirmationRequiredError,
     IntakeFormShapeError,
     commit_uploaded_event,
 )
-from runtime.event.intake_discard import discard_uploaded_event  # noqa: E402
-from runtime.event.persistence import eventSubmissionStore  # noqa: E402
-from runtime.storage.uploads import (
+from src.protocols.runtime.event.intake_discard import discard_uploaded_event  # noqa: E402
+from src.protocols.runtime.event.persistence import eventSubmissionStore  # noqa: E402
+from src.protocols.runtime.storage.uploads import (
     IsolationViolation as _UploadsIsolationViolation,
 )  # noqa: E402
-from runtime.storage.uploads.client import R2Client as _R2ClientWrapper  # noqa: E402
+from src.protocols.runtime.storage.uploads.client import R2Client as _R2ClientWrapper  # noqa: E402
 
 _event_INTAKE_DEFAULT_STORAGE_DIR: str = os.environ.get(
     "ORIN_event_INTAKE_STORAGE_DIR",
@@ -6577,7 +6577,7 @@ def _resolve_event_persistence():
     if not url or not key:
         return None
     try:
-        from runtime.event.intake.supabase_persistence import SupabasePersistenceAdapter
+        from src.protocols.runtime.event.intake.supabase_persistence import SupabasePersistenceAdapter
 
         _event_PERSISTENCE = SupabasePersistenceAdapter(url, key)
     except Exception as exc:  # pragma: no cover  # construction is straight-line
@@ -6598,7 +6598,7 @@ def _resolve_action_log_persistence():
     if not url or not key:
         return None
     try:
-        from runtime.event.intake.action_log_persistence import SupabaseActionLogAdapter
+        from src.protocols.runtime.event.intake.action_log_persistence import SupabaseActionLogAdapter
 
         _ACTION_LOG_PERSISTENCE = SupabaseActionLogAdapter(url, key)
     except Exception as exc:  # pragma: no cover
@@ -6665,7 +6665,7 @@ def _persist_event_session_mirror(
     ):
         field_values["customer_id"] = org_id
     try:
-        from runtime.event.intake.session import IntakeSession, IntakeStatus
+        from src.protocols.runtime.event.intake.session import IntakeSession, IntakeStatus
 
         now_iso = datetime.now(timezone.utc).isoformat()
         sess = IntakeSession(
@@ -6760,7 +6760,7 @@ def _persist_prism_package(
     if not _supabase_env_present():
         return
     try:
-        from runtime.prism.api.pipeline_persister import (
+        from src.protocols.runtime.prism.api.pipeline_persister import (
             persist_prism_package,
             PipelinePersistError,
         )
@@ -6839,7 +6839,7 @@ def _persist_action_attribution(
     if adapter is None:
         return
     try:
-        from runtime.event.intake.action_logger import ActionAttributionLogger
+        from src.protocols.runtime.event.intake.action_logger import ActionAttributionLogger
 
         logger_obj = ActionAttributionLogger(
             rbac_engine=None,  # unknown role → defaults to "unknown"
@@ -6921,7 +6921,7 @@ async def event_upload_confirm_endpoint(
     if "org_id" in body and body["org_id"] != org_id:
         # Cross-org body claim → 403 + isolation_violation.
         try:
-            from runtime.storage.uploads import emit_upload_event, UploadEventKind
+            from src.protocols.runtime.storage.uploads import emit_upload_event, UploadEventKind
 
             emit_upload_event(
                 subsystem="event",
@@ -7001,15 +7001,15 @@ async def event_upload_confirm_endpoint(
     # ---- PRISM pipeline: auto-generate decision package after commit ----
     prism_report = None
     try:
-        from runtime.prism.api.prism_pipeline import PRISMPipeline
-        from runtime.prism.api.types import eventSubmission as PRISMeventSubmission
+        from src.protocols.runtime.prism.api.prism_pipeline import PRISMPipeline
+        from src.protocols.runtime.prism.api.types import eventSubmission as PRISMeventSubmission
 
         session_fields = (
             intake_form.get("session", {}) if isinstance(intake_form, dict) else {}
         )
         field_values: dict = {}
         if isinstance(intake_form, dict):
-            from runtime.event.wire_shape import flatten_nested_field_values
+            from src.protocols.runtime.event.wire_shape import flatten_nested_field_values
 
             field_values = flatten_nested_field_values(
                 {
@@ -7035,8 +7035,8 @@ async def event_upload_confirm_endpoint(
         # regulatory perspective has data regardless of generation mode.
         _mode_blocks: list[Any] = []
         try:
-            from runtime.prism.regulatory_map_reader import read_regulatory_map
-            from runtime.prism.regulatory_block_builder import build_regulatory_blocks
+            from src.protocols.runtime.prism.regulatory_map_reader import read_regulatory_map
+            from src.protocols.runtime.prism.regulatory_block_builder import build_regulatory_blocks
 
             _map_entries = read_regulatory_map()
             _mode_blocks = list(build_regulatory_blocks(package, _map_entries))
@@ -7044,8 +7044,8 @@ async def event_upload_confirm_endpoint(
             _mode_blocks = []
 
         # Persist to filesystem via ReportPersistence
-        from runtime.prism.api.report_persistence import ReportPersistence
-        from runtime.prism.schema import PrismReport, PrismMode
+        from src.protocols.runtime.prism.api.report_persistence import ReportPersistence
+        from src.protocols.runtime.prism.schema import PrismReport, PrismMode
         import uuid as _uuid
         from datetime import datetime as _dt, timezone as _tz
 
@@ -7195,7 +7195,7 @@ async def event_delete_session_endpoint(
         return JSONResponse(status_code=404, content={"error": "session not found"})
     # Also remove associated PRISM report file if present
     try:
-        from runtime.prism.api.report_persistence import ReportPersistence
+        from src.protocols.runtime.prism.api.report_persistence import ReportPersistence
         import json as _json
 
         rp = ReportPersistence()
@@ -7276,8 +7276,8 @@ async def prism_report_create_endpoint(
         field_values.update({k: v for k, v in diag.items() if not isinstance(v, list)})
 
     # Run PRISM pipeline (same pattern as confirm handler lines 6567-6622)
-    from runtime.prism.api.prism_pipeline import PRISMPipeline
-    from runtime.prism.api.types import eventSubmission as PRISMeventSubmission
+    from src.protocols.runtime.prism.api.prism_pipeline import PRISMPipeline
+    from src.protocols.runtime.prism.api.types import eventSubmission as PRISMeventSubmission
 
     prism_input = PRISMeventSubmission(
         session_id=submission_id,
@@ -7292,8 +7292,8 @@ async def prism_report_create_endpoint(
     # Build mode_render_blocks
     _mode_blocks: list[Any] = []
     try:
-        from runtime.prism.regulatory_map_reader import read_regulatory_map
-        from runtime.prism.regulatory_block_builder import build_regulatory_blocks
+        from src.protocols.runtime.prism.regulatory_map_reader import read_regulatory_map
+        from src.protocols.runtime.prism.regulatory_block_builder import build_regulatory_blocks
 
         _map_entries = read_regulatory_map()
         _mode_blocks = list(build_regulatory_blocks(package, _map_entries))
@@ -7301,8 +7301,8 @@ async def prism_report_create_endpoint(
         _mode_blocks = []
 
     # Persist to filesystem
-    from runtime.prism.api.report_persistence import ReportPersistence
-    from runtime.prism.schema import PrismReport, PrismMode
+    from src.protocols.runtime.prism.api.report_persistence import ReportPersistence
+    from src.protocols.runtime.prism.schema import PrismReport, PrismMode
     import uuid as _uuid
     from datetime import datetime as _dt, timezone as _tz
 
@@ -7333,7 +7333,7 @@ async def prism_report_by_session_endpoint(
     principal: _Principal = Depends(require_scope("submit")),
 ):
     """GET /api/prism/reports/by-session/{submission_id} — fetch PRISM report by event submission ID."""
-    from runtime.prism.api.report_persistence import ReportPersistence
+    from src.protocols.runtime.prism.api.report_persistence import ReportPersistence
     import os, json as _json
 
     persistence = ReportPersistence()
@@ -7399,7 +7399,7 @@ async def event_upload_discard_endpoint(
 
     if "org_id" in body and body["org_id"] != org_id:
         try:
-            from runtime.storage.uploads import emit_upload_event, UploadEventKind
+            from src.protocols.runtime.storage.uploads import emit_upload_event, UploadEventKind
 
             emit_upload_event(
                 subsystem="event",

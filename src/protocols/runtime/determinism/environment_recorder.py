@@ -12,7 +12,7 @@ Design rules:
   - No I/O — reads only sys, platform, and os.environ.
   - git_sha is sourced from os.environ.get("ORIN_GIT_SHA") or
     os.environ.get("GIT_SHA"); None when both are absent.
-  - Must not import from runtime.snapshot (no circular dependency).
+  - Must not import from src.protocols.runtime.snapshot (no circular dependency).
   - Must not introduce any new event types or stores.
 """
 

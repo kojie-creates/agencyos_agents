@@ -17,8 +17,8 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from runtime.metering.store import MeteringStore, MeteringStoreError
-from runtime.metering.metering_models import (
+from src.protocols.runtime.metering.store import MeteringStore, MeteringStoreError
+from src.protocols.runtime.metering.metering_models import (
     METERING_CATEGORY_ADMISSION,
     METERING_CATEGORY_ENFORCEMENT,
     METERING_CATEGORY_VIOLATION,

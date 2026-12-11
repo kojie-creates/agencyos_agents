@@ -20,10 +20,10 @@ from datetime import datetime, timezone
 
 import psutil
 
-from runtime.discovery.scanner import ScannerProvider
-from runtime.discovery.schema import DiscoveredAgent
-from runtime.discovery.schema_extensions import HostProcessObservation
-from runtime.discovery.classify import classify
+from src.protocols.runtime.discovery.scanner import ScannerProvider
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.schema_extensions import HostProcessObservation
+from src.protocols.runtime.discovery.classify import classify
 
 
 # SDK token → canonical provider name. Token matching is case-insensitive

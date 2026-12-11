@@ -12,7 +12,7 @@ Cases:
   5. Marker with empty source_of_unverifiability — rejected.
 """
 
-from runtime.admissibility.construction_gates import (
+from src.protocols.runtime.admissibility.construction_gates import (
     CandidateConstructionGate,
     MISSING_NON_AUTHORITATIVE_MARKER,
     _get_value_bearing_fields,

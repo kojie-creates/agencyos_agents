@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Any
 
-from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
 
 
 # ---------------------------------------------------------------------------

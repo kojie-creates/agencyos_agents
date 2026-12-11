@@ -17,8 +17,8 @@ import pytest
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from runtime.rule_engine.conflict_detector import RuleConflict, detect_conflicts
-from runtime.rule_engine.registry import GAP_TAXONOMY_RULES
+from src.protocols.runtime.rule_engine.conflict_detector import RuleConflict, detect_conflicts
+from src.protocols.runtime.rule_engine.registry import GAP_TAXONOMY_RULES
 
 
 # ---------------------------------------------------------------------------

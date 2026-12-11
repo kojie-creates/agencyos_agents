@@ -6,20 +6,20 @@ Public surface:
     - detector: detect_context_drift
 """
 
-from runtime.governance.context_fidelity.schema import (
+from src.protocols.runtime.governance.context_fidelity.schema import (
     ContextDriftEvent,
     ContextManifest,
     LastVerifiedGroundTruth,
     RequiredFields,
     Severity,
 )
-from runtime.governance.context_fidelity.manifest import (
+from src.protocols.runtime.governance.context_fidelity.manifest import (
     REQUIRED_FIELDS,
     ManifestSelfCheckError,
     build_manifest,
     manifest_self_check,
 )
-from runtime.governance.context_fidelity.detector import detect_context_drift
+from src.protocols.runtime.governance.context_fidelity.detector import detect_context_drift
 
 __all__ = [
     "ContextManifest",

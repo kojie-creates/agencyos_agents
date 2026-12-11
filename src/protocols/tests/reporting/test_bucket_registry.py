@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import pytest
 
-from runtime.reporting.bucket_registry import (
+from src.protocols.runtime.reporting.bucket_registry import (
     AssessmentQuestion,
     AssessmentSection,
     Bucket1Matrix,

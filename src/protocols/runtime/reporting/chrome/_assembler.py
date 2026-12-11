@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from runtime.reporting.chrome._context import ChromeContext
+from src.protocols.runtime.reporting.chrome._context import ChromeContext
 
 _PARTIALS_DIR = Path(__file__).parent / "_partials"
 

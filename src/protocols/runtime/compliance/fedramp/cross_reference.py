@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional, Tuple
 
-from runtime.compliance.fedramp.schema import FedRAMPCrossReference
+from src.protocols.runtime.compliance.fedramp.schema import FedRAMPCrossReference
 
 # ---------------------------------------------------------------------------
 # Cross-reference catalogue: NIST 800-53 control -> SOC 2 / ISO 27001 / NIST CSF

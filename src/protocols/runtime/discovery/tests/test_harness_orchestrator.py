@@ -9,16 +9,16 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.discovery.action_profile import ActionProfile
-from runtime.discovery.agent_contracts import ContractViolation, HarnessAgentKind
-from runtime.discovery.harness import HarnessResult, HarnessRunLog, run_harness
-from runtime.discovery.schema import (
+from src.protocols.runtime.discovery.action_profile import ActionProfile
+from src.protocols.runtime.discovery.agent_contracts import ContractViolation, HarnessAgentKind
+from src.protocols.runtime.discovery.harness import HarnessResult, HarnessRunLog, run_harness
+from src.protocols.runtime.discovery.schema import (
     DiscoveredAgent,
     ScanResult,
     ScanSummary,
     ShadowAgentDiscoveryReport,
 )
-from runtime.discovery.verification import EvidenceRef, Finding
+from src.protocols.runtime.discovery.verification import EvidenceRef, Finding
 
 
 # ---------------------------------------------------------------------------

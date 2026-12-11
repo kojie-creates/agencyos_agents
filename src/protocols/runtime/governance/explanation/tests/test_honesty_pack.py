@@ -16,8 +16,8 @@ from unittest.mock import patch
 
 import pytest
 
-from runtime.governance.explanation import honesty_pack as hp
-from runtime.governance.explanation.claim_tag import (
+from src.protocols.runtime.governance.explanation import honesty_pack as hp
+from src.protocols.runtime.governance.explanation.claim_tag import (
     ClaimTag,
     ClaimTagSet,
     ClaimType,
@@ -30,13 +30,13 @@ from runtime.governance.explanation.claim_tag import (
     default_keyword_tagger,
     tag_claim,
 )
-from runtime.governance.explanation.hygiene_rule import (
+from src.protocols.runtime.governance.explanation.hygiene_rule import (
     HygieneRule,
     HygieneRulePolicy,
     HygieneRuleResult,
     default_hygiene_rules,
 )
-from runtime.governance.explanation.honesty_pack import (
+from src.protocols.runtime.governance.explanation.honesty_pack import (
     HonestyPack,
     HygieneApplicationResult,
     OutboundChannel,
@@ -48,13 +48,13 @@ from runtime.governance.explanation.honesty_pack import (
     export_send_gate,
     propose_hygiene_rule_change,
 )
-from runtime.governance.explanation.source_tier import (
+from src.protocols.runtime.governance.explanation.source_tier import (
     PUBLISHER_KIND_TO_TIER,
     SourceDescriptor,
     SourceTier,
     classify_source,
 )
-from runtime.governance.explanation.store import ExplanationStore
+from src.protocols.runtime.governance.explanation.store import ExplanationStore
 
 
 # ---------------------------------------------------------------- fixtures

@@ -31,7 +31,7 @@ import os
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Tuple
 
-from runtime.compliance.invariant.data_classification_registry import (
+from src.protocols.runtime.compliance.invariant.data_classification_registry import (
     DataClass,
     FieldClassification,
     HandlingRule,

@@ -10,7 +10,7 @@ Covers:
 """
 
 import pytest
-from runtime.onboarding.handover_certification import (
+from src.protocols.runtime.onboarding.handover_certification import (
     HandoverCertificate,
     HandoverCertificateStore,
     HandoverCertificationEngine,

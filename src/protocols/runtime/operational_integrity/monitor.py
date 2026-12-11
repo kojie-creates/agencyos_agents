@@ -19,18 +19,18 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Callable, Optional
 
-from runtime.deployment.contract import DeploymentContract
-from runtime.deployment.metadata import EnvironmentMetadata
-from runtime.governance_monitor.schema import AlertSeverity, MonitoringAlert
-from runtime.operational_integrity.attestation_store import AttestationStore
-from runtime.operational_integrity.collectors import sample_config_validity
-from runtime.operational_integrity.schema import (
+from src.protocols.runtime.deployment.contract import DeploymentContract
+from src.protocols.runtime.deployment.metadata import EnvironmentMetadata
+from src.protocols.runtime.governance_monitor.schema import AlertSeverity, MonitoringAlert
+from src.protocols.runtime.operational_integrity.attestation_store import AttestationStore
+from src.protocols.runtime.operational_integrity.collectors import sample_config_validity
+from src.protocols.runtime.operational_integrity.schema import (
     IntegrityAttestation,
     IntegrityBand,
     IntegrityMonitorConfig,
     IntegritySubScores,
 )
-from runtime.operational_integrity.score import (
+from src.protocols.runtime.operational_integrity.score import (
     classify_band,
     compute_integrity_score,
 )

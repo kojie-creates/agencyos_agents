@@ -17,15 +17,15 @@ from datetime import datetime
 from unittest.mock import MagicMock
 import pytest
 
-from runtime.compliance.privacy_governance.schema import (
+from src.protocols.runtime.compliance.privacy_governance.schema import (
     ControlStatus,
     PrivacyCriterionId,
     PrivacyControlMapping,
     PrivacyScope,
 )
 import runtime.compliance.privacy_governance.engine as _engine_module
-from runtime.compliance.privacy_governance.engine import PrivacyGovernanceEngine
-from runtime.compliance.control_violation_writer import (
+from src.protocols.runtime.compliance.privacy_governance.engine import PrivacyGovernanceEngine
+from src.protocols.runtime.compliance.control_violation_writer import (
     ControlViolationRecord,
     ControlViolationWriter,
 )

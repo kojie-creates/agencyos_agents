@@ -29,7 +29,7 @@ import enum
 from dataclasses import dataclass
 from typing import Optional
 
-from runtime.discovery.verification import Finding
+from src.protocols.runtime.discovery.verification import Finding
 
 
 class HarnessAgentKind(str, enum.Enum):

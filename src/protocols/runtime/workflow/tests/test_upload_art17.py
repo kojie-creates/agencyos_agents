@@ -16,8 +16,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.gdpr.art17.schema import StoreErasureStatus
-from runtime.workflow.upload_art17 import (
+from src.protocols.runtime.compliance.gdpr.art17.schema import StoreErasureStatus
+from src.protocols.runtime.workflow.upload_art17 import (
     WORKFLOW_UPLOAD_STORE_ID,
     WorkflowErasureResult,
     _build_purged_event,

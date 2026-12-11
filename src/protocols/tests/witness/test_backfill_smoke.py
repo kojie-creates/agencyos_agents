@@ -12,7 +12,7 @@ import uuid
 
 import pytest
 
-from runtime.witness.supabase_persistence import SupabaseWitnessPersistence
+from src.protocols.runtime.witness.supabase_persistence import SupabaseWitnessPersistence
 from tools.witness import backfill_evf as runner
 
 

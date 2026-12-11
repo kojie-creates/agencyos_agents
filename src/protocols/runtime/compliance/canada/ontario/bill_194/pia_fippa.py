@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from typing import Any, Optional
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -25,7 +25,7 @@ except ImportError:
     ControlViolationWriter = None  # type: ignore
     ControlViolationRecord = None  # type: ignore
 
-from runtime.compliance.canada.ontario.bill_194.schema import OntarioApplicabilityContext
+from src.protocols.runtime.compliance.canada.ontario.bill_194.schema import OntarioApplicabilityContext
 
 PENDING_PROCLAMATION: bool = False
 
@@ -61,7 +61,7 @@ class FIPPAPrivacyImpactAssessment:
         self._started: dict[str, str] = {}  # processing_activity_id -> workflow_id
 
         # Lazy-import engine to avoid circular imports at module load time
-        from runtime.compliance.gdpr.art35.engine import DPIAWorkflowEngine
+        from src.protocols.runtime.compliance.gdpr.art35.engine import DPIAWorkflowEngine
         self._engine = DPIAWorkflowEngine(control_writer=control_writer)
 
     def start_assessment(
@@ -74,7 +74,7 @@ class FIPPAPrivacyImpactAssessment:
 
         Returns the workflow_id for subsequent advance() calls.
         """
-        from runtime.compliance.gdpr.art35.triggers import (
+        from src.protocols.runtime.compliance.gdpr.art35.triggers import (
             DPIARequirementResult,
             DPIARequirementStatus,
             TriggerCriterion,

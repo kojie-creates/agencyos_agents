@@ -14,12 +14,12 @@ import logging
 import pytest
 from fastapi.testclient import TestClient
 
-from runtime.evf.intake_instrument import (
+from src.protocols.runtime.evf.intake_instrument import (
     EVFIntakeInstrument,
     EVFIntakeSession,
     IntakeSessionStatus,
 )
-from runtime.evf.rest_api import create_app
+from src.protocols.runtime.evf.rest_api import create_app
 
 
 # ---------------------------------------------------------------------------
@@ -28,7 +28,7 @@ from runtime.evf.rest_api import create_app
 # added to the schema.
 # ---------------------------------------------------------------------------
 
-from runtime.evf.test_wq_uni_251_evf_api import (
+from src.protocols.runtime.evf.test_wq_uni_251_evf_api import (
     _ALL_REQUIRED_10_DOMAIN_FIELDS,  # noqa: F401 -- re-exported below
 )
 
@@ -134,7 +134,7 @@ def _to_nested_payload(flat: dict, **session_overrides) -> dict:
     EVFDomain), with `risk_signal` / `session_notes` lifted out and
     `question_answers` keyed by full field-id.
     """
-    from runtime.evf._evf_domain_meta import DOMAIN_META
+    from src.protocols.runtime.evf._evf_domain_meta import DOMAIN_META
 
     domain_responses = []
     for domain, meta in DOMAIN_META.items():

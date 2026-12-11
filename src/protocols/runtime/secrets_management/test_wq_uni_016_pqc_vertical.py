@@ -44,7 +44,7 @@ from __future__ import annotations
 import pytest
 from datetime import datetime, timezone, timedelta
 
-from runtime.secrets_management.pqc_control_vertical import (
+from src.protocols.runtime.secrets_management.pqc_control_vertical import (
     PQCControlLayer,
     PQCReadinessLevel,
     PQCControlStatus,

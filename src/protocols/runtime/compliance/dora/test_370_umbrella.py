@@ -5,7 +5,7 @@ import unittest
 
 sys.path.insert(0, ".")
 
-from runtime.compliance.dora._370_umbrella import (
+from src.protocols.runtime.compliance.dora._370_umbrella import (
     DORAComplianceCoordinator,
     DORACoordinationState,
 )
@@ -13,10 +13,10 @@ from runtime.compliance.dora._370_umbrella import (
 
 class TestDORACoordinationState(unittest.TestCase):
     def test_state_creation(self):
-        from runtime.compliance.dora._371_ict_risk import ICTRiskEngine
-        from runtime.compliance.dora._372_incident import DORAIncidentEngine
-        from runtime.compliance.dora._373_resilience import ResilienceTestingEngine
-        from runtime.compliance.dora._374_third_party import ThirdPartyRiskEngine
+        from src.protocols.runtime.compliance.dora._371_ict_risk import ICTRiskEngine
+        from src.protocols.runtime.compliance.dora._372_incident import DORAIncidentEngine
+        from src.protocols.runtime.compliance.dora._373_resilience import ResilienceTestingEngine
+        from src.protocols.runtime.compliance.dora._374_third_party import ThirdPartyRiskEngine
 
         state = DORACoordinationState(
             entity_id="entity-001",

@@ -20,8 +20,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
-from runtime.compliance.gdpr.art5.events import StorageLimitationBreach
-from runtime.compliance.gdpr.art17.schema import (
+from src.protocols.runtime.compliance.gdpr.art5.events import StorageLimitationBreach
+from src.protocols.runtime.compliance.gdpr.art17.schema import (
     ErasureRequest,
     ErasureRequestTrigger,
     ErasurePhase,

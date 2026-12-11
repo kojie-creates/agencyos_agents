@@ -10,8 +10,8 @@ from __future__ import annotations
 from html import escape
 from typing import Any
 
-from runtime.evf.engine._result import EVFResult
-from runtime.reporting.chrome import ChromeContext, DocType, build_pdf
+from src.protocols.runtime.evf.engine._result import EVFResult
+from src.protocols.runtime.reporting.chrome import ChromeContext, DocType, build_pdf
 
 
 def _build_assessment_body(result: EVFResult) -> str:

@@ -21,22 +21,22 @@ Validates:
 
 import pytest
 
-from runtime.admissibility.construction_gates import UNAUTHORIZED_GOVERNANCE_MUTATION
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.admissibility.construction_gates import UNAUTHORIZED_GOVERNANCE_MUTATION
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     GovernanceMutationType,
     UnauthorizedGovernanceMutationError,
     governance_plane_authorization_gate,
 )
-from runtime.compliance.invariant.exception_registry import (
+from src.protocols.runtime.compliance.invariant.exception_registry import (
     ExceptionRegistry,
     ExceptionAuthorizationError,
 )
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     get_tier,
     is_exception_eligible,
     CriticalityTier,
 )
-from runtime.compliance.invariant.violation_control_map import (
+from src.protocols.runtime.compliance.invariant.violation_control_map import (
     get_mapping,
 )
 
@@ -57,7 +57,7 @@ class TestSuccessCriteria:
 
     def test_authorization_matrix_specified(self):
         """Criterion 1: Authorization matrix specified in enforcement_gate.py."""
-        from runtime.compliance.invariant import enforcement_gate
+        from src.protocols.runtime.compliance.invariant import enforcement_gate
         assert hasattr(enforcement_gate, "_AUTHORIZATION_MATRIX")
         matrix = enforcement_gate._AUTHORIZATION_MATRIX
         # Check all 8 registries are present
@@ -72,7 +72,7 @@ class TestSuccessCriteria:
 
     def test_separation_of_duties_rules_specified(self):
         """Criterion 2: SoD rules specified (SoD-EXC-01, SoD-CTRL-01, SoD-MAP-01, SoD-ROLE-01)."""
-        from runtime.compliance.invariant import enforcement_gate
+        from src.protocols.runtime.compliance.invariant import enforcement_gate
         assert hasattr(enforcement_gate, "_SOD_RULES")
         sod = enforcement_gate._SOD_RULES
         # SoD-EXC-01
@@ -360,8 +360,8 @@ class TestExceptionRegistryGovernanceAuthorization:
         authorization matrix. This test confirms the authorization gate enforces
         that only Architect may call authorize_exception.
         """
-        from runtime.compliance.invariant.enforcement_gate import ResolutionType
-        from runtime.compliance.invariant.exception_registry import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import ResolutionType
+        from src.protocols.runtime.compliance.invariant.exception_registry import (
             JustificationType,
         )
         from datetime import datetime, timezone, timedelta
@@ -403,8 +403,8 @@ class TestExceptionRegistryGovernanceAuthorization:
         Self-authorization protection for AUTHORITY/EMERGENCY types is delegated to
         validate_authorization() and is covered by separate tests.
         """
-        from runtime.compliance.invariant.enforcement_gate import ResolutionType
-        from runtime.compliance.invariant.exception_registry import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import ResolutionType
+        from src.protocols.runtime.compliance.invariant.exception_registry import (
             ExceptionEscalationState,
             JustificationType,
         )

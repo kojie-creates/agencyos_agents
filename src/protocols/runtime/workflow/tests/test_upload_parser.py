@@ -15,7 +15,7 @@ import io
 
 import pytest
 
-from runtime.workflow.upload_parser import (
+from src.protocols.runtime.workflow.upload_parser import (
     STEP_FIELD_IDS,
     ParseError,
     WorkflowParseResult,
@@ -308,7 +308,7 @@ class TestEnumCoercion:
     """Enum coercion helpers produce valid values."""
 
     def test_input_source_maps(self):
-        from runtime.workflow.upload_parser import _coerce_input_source
+        from src.protocols.runtime.workflow.upload_parser import _coerce_input_source
 
         assert _coerce_input_source("human_provided") != ""
         assert _coerce_input_source("system_generated") != ""
@@ -316,14 +316,14 @@ class TestEnumCoercion:
         assert _coerce_input_source("bogus_value") == ""
 
     def test_verification_maps(self):
-        from runtime.workflow.upload_parser import _coerce_verification
+        from src.protocols.runtime.workflow.upload_parser import _coerce_verification
 
         assert _coerce_verification("automated_check") != ""
         assert _coerce_verification("human_review") != ""
         assert _coerce_verification("bogus_value") == ""
 
     def test_handoff_maps(self):
-        from runtime.workflow.upload_parser import _coerce_handoff
+        from src.protocols.runtime.workflow.upload_parser import _coerce_handoff
 
         assert _coerce_handoff("documented") != ""
         assert _coerce_handoff("implicit") != ""
@@ -403,7 +403,7 @@ class TestExtractTextException:
         """Individual page failure yields empty chunk, does not crash."""
         from unittest.mock import MagicMock
 
-        from runtime.workflow.upload_parser import _extract_text
+        from src.protocols.runtime.workflow.upload_parser import _extract_text
 
         good_page = MagicMock()
         good_page.extract_text.return_value = "page content"

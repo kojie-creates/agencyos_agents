@@ -10,7 +10,7 @@ import os
 import json
 from datetime import datetime, timezone
 
-from runtime.governance.policy_schema import (
+from src.protocols.runtime.governance.policy_schema import (
     PolicyObject,
     PolicyVersionEntry,
     PolicyBinding,
@@ -171,7 +171,7 @@ class TestPolicyVersionStore:
         shutil.rmtree(self._tmpdir, ignore_errors=True)
 
     def test_add_and_get_current_version(self):
-        from runtime.governance.policy_version_store import PolicyVersionStore, _now_iso
+        from src.protocols.runtime.governance.policy_version_store import PolicyVersionStore, _now_iso
         store = PolicyVersionStore(history_path=self._tmp_path())
 
         now = _now_iso()
@@ -190,7 +190,7 @@ class TestPolicyVersionStore:
         assert current.lifecycle_state == PolicyLifecycleState.ACTIVE
 
     def test_get_history(self):
-        from runtime.governance.policy_version_store import PolicyVersionStore, _now_iso
+        from src.protocols.runtime.governance.policy_version_store import PolicyVersionStore, _now_iso
         store = PolicyVersionStore(history_path=self._tmp_path())
 
         now = _now_iso()
@@ -202,7 +202,7 @@ class TestPolicyVersionStore:
         assert history[0].version == "1.0.0"
 
     def test_lifecycle_transition_blocked(self):
-        from runtime.governance.policy_version_store import PolicyVersionStore, _now_iso
+        from src.protocols.runtime.governance.policy_version_store import PolicyVersionStore, _now_iso
         store = PolicyVersionStore(history_path=self._tmp_path())
 
         now = _now_iso()
@@ -211,7 +211,7 @@ class TestPolicyVersionStore:
         store.add_entry(active)
 
         # Try to add another ACTIVE for same version — should raise
-        from runtime.governance.policy_schema import PolicyLifecycleTransitionError
+        from src.protocols.runtime.governance.policy_schema import PolicyLifecycleTransitionError
         with pytest.raises(PolicyLifecycleTransitionError):
             duplicate = PolicyVersionEntry("POL-001", "1.0.0", PolicyLifecycleState.ACTIVE, now, author="bob")
             store.add_entry(duplicate)
@@ -233,7 +233,7 @@ class TestPolicyBindingStore:
         shutil.rmtree(self._tmpdir, ignore_errors=True)
 
     def test_add_binding(self):
-        from runtime.governance.policy_binding_store import PolicyBindingStore
+        from src.protocols.runtime.governance.policy_binding_store import PolicyBindingStore
         store = PolicyBindingStore(bindings_path=self._tmp_path())
 
         binding = PolicyBinding(
@@ -253,7 +253,7 @@ class TestPolicyBindingStore:
         assert bindings[0].binding_id == "bid-001"
 
     def test_get_bindings_for_rule(self):
-        from runtime.governance.policy_binding_store import PolicyBindingStore
+        from src.protocols.runtime.governance.policy_binding_store import PolicyBindingStore
         store = PolicyBindingStore(bindings_path=self._tmp_path())
 
         store.add_binding(PolicyBinding(
@@ -273,7 +273,7 @@ class TestPolicyBindingStore:
         assert len(rule_bindings) == 2
 
     def test_get_policy_map(self):
-        from runtime.governance.policy_binding_store import PolicyBindingStore
+        from src.protocols.runtime.governance.policy_binding_store import PolicyBindingStore
         store = PolicyBindingStore(bindings_path=self._tmp_path())
 
         store.add_binding(PolicyBinding(
@@ -294,7 +294,7 @@ class TestPolicyBindingStore:
         assert len(pm["POL-001"]) == 2  # two rules bound to POL-001
 
     def test_get_rule_map(self):
-        from runtime.governance.policy_binding_store import PolicyBindingStore
+        from src.protocols.runtime.governance.policy_binding_store import PolicyBindingStore
         store = PolicyBindingStore(bindings_path=self._tmp_path())
 
         store.add_binding(PolicyBinding(
@@ -310,7 +310,7 @@ class TestPolicyBindingStore:
 
     def test_org_filter_isolates_bindings(self):
         # WQ-UNI-2993 AT-1: org filter on read.
-        from runtime.governance.policy_binding_store import (
+        from src.protocols.runtime.governance.policy_binding_store import (
             PolicyBindingStore,
             ALL_ORGS_SENTINEL,
         )
@@ -349,7 +349,7 @@ class TestPolicyBindingStore:
 
 class TestResolutionResultPolicyReferences:
     def test_policy_references_field_present(self):
-        from runtime.admissibility.decision_packet import ResolutionResult, AdmissibilityDecision
+        from src.protocols.runtime.admissibility.decision_packet import ResolutionResult, AdmissibilityDecision
 
         result = ResolutionResult(
             decision=AdmissibilityDecision.admitted,
@@ -366,8 +366,8 @@ class TestResolutionResultPolicyReferences:
         assert result.policy_references == []
 
     def test_policy_references_settable(self):
-        from runtime.admissibility.decision_packet import ResolutionResult, AdmissibilityDecision
-        from runtime.governance.policy_schema import PolicyReference
+        from src.protocols.runtime.admissibility.decision_packet import ResolutionResult, AdmissibilityDecision
+        from src.protocols.runtime.governance.policy_schema import PolicyReference
 
         ref = PolicyReference(
             policy_id="POL-001",
@@ -392,7 +392,7 @@ class TestResolutionResultPolicyReferences:
         assert result.policy_references[0]["policy_id"] == "POL-001"
 
     def test_evaluate_packet_default_empty(self):
-        from runtime.admissibility.decision_packet import (
+        from src.protocols.runtime.admissibility.decision_packet import (
             evaluate_packet,
             AdmissibilityDecisionPacket,
             FreshnessToken,

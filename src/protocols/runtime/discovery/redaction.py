@@ -43,7 +43,7 @@ from collections import Counter
 from dataclasses import replace
 from typing import Any
 
-from runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
 
 
 _MARKER_KEY_NAME = "[REDACTED:key-name]"

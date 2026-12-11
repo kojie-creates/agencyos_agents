@@ -18,11 +18,11 @@ if str(DASHBOARD_DIR) not in sys.path:
     sys.path.insert(0, str(DASHBOARD_DIR))
 
 import server as dashboard_server  # noqa: E402
-from runtime.compliance.invariant.criticality_review_queue import (  # noqa: E402
+from src.protocols.runtime.compliance.invariant.criticality_review_queue import (  # noqa: E402
     REVIEW_QUEUE,
     CriticalityReviewQueue,
 )
-from runtime.compliance.invariant.exception_registry import (  # noqa: E402
+from src.protocols.runtime.compliance.invariant.exception_registry import (  # noqa: E402
     ExceptionEscalationState,
 )
 

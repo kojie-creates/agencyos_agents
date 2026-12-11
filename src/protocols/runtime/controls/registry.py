@@ -10,7 +10,7 @@ from __future__ import annotations
 import threading
 from typing import Dict, List
 
-from runtime.controls.schema import Control
+from src.protocols.runtime.controls.schema import Control
 
 
 class ControlNotFoundError(Exception):

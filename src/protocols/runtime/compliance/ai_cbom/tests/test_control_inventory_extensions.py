@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.control_inventory import (
+from src.protocols.runtime.compliance.control_inventory import (
     ControlEntry,
     ControlInventoryStore,
     ControlStatus,

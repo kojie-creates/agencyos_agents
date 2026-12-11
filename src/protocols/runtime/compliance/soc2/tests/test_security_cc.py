@@ -9,7 +9,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock, call
 
-from runtime.compliance.soc2.security_cc import (
+from src.protocols.runtime.compliance.soc2.security_cc import (
     ComplianceResult,
     SecurityCCReport,
     SOC2SecurityCCEngine,

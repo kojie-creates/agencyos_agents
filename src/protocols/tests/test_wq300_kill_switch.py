@@ -19,7 +19,7 @@ import pytest
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from runtime.governance.kill_switch import (
+from src.protocols.runtime.governance.kill_switch import (
     KillSwitch,
     KillSwitchEvent,
     KillSwitchStore,

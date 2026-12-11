@@ -16,9 +16,9 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Optional
 
-from runtime.pilot.contract import PilotInputRow
-from runtime.pilot.receipt import PilotEnforcementState, PilotTrustReceipt, build_pilot_receipt
-from runtime.pilot.scenarios import scenario_decision
+from src.protocols.runtime.pilot.contract import PilotInputRow
+from src.protocols.runtime.pilot.receipt import PilotEnforcementState, PilotTrustReceipt, build_pilot_receipt
+from src.protocols.runtime.pilot.scenarios import scenario_decision
 
 _RESOLVABLE_SOVEREIGNTY = frozenset({"Ōku", "Mixed"})
 

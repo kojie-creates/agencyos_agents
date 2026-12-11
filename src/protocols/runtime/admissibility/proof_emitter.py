@@ -17,7 +17,7 @@ Authority:
   context/governance/external_origin_grounding_invariant.md (WQ-129)
 
 Usage:
-  from runtime.admissibility.proof_emitter import ProofEmitter, EmissionResult
+  from src.protocols.runtime.admissibility.proof_emitter import ProofEmitter, EmissionResult
 
   emitter = ProofEmitter()
   result = emitter.emit(

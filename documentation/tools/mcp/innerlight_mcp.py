@@ -415,8 +415,8 @@ def _run_domain_adaptation(slug: str) -> dict[str, Any]:
         sys.path.insert(0, str(runtime_root))
 
     try:
-        from runtime.resolution.domain_adapter import generate_adapted_agents
-        from runtime.resolution.profile_resolver import AGENT_SPECS
+        from src.protocols.runtime.resolution.domain_adapter import generate_adapted_agents
+        from src.protocols.runtime.resolution.profile_resolver import AGENT_SPECS
     except ImportError:
         return {"ok": False, "reason": "import_error"}
 

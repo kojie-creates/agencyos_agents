@@ -15,7 +15,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.eu_ai_act.art4_ai_literacy import (
+from src.protocols.runtime.compliance.eu_ai_act.art4_ai_literacy import (
     ART4AILiteracyEngine,
     ART4AILiteracyInput,
     ART4AILiteracyAssessment,

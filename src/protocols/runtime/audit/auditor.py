@@ -21,20 +21,20 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-from runtime.decision_artifact.store import InMemoryDecisionArtifactStore
-from runtime.decision_artifact.schema import CanonicalDecisionArtifact
-from runtime.decision_artifact.accountability import AccountabilityBinding
-from runtime.audit.access_log import AccessLog
-from runtime.snapshot.snapshot_store import InMemorySnapshotStore
-from runtime.snapshot.schema import SystemStateSnapshot
-from runtime.governance_change.change_store import InMemoryChangeStore as ChangeStore
-from runtime.governance_change.schema import (
+from src.protocols.runtime.decision_artifact.store import InMemoryDecisionArtifactStore
+from src.protocols.runtime.decision_artifact.schema import CanonicalDecisionArtifact
+from src.protocols.runtime.decision_artifact.accountability import AccountabilityBinding
+from src.protocols.runtime.audit.access_log import AccessLog
+from src.protocols.runtime.snapshot.snapshot_store import InMemorySnapshotStore
+from src.protocols.runtime.snapshot.schema import SystemStateSnapshot
+from src.protocols.runtime.governance_change.change_store import InMemoryChangeStore as ChangeStore
+from src.protocols.runtime.governance_change.schema import (
     ChangeProposal,
     ChangeApproval,
     VersionedChange,
 )
-from runtime.evidence.store import NormalizedEventStore
-from runtime.evidence.schema import NormalizedEvent
+from src.protocols.runtime.evidence.store import NormalizedEventStore
+from src.protocols.runtime.evidence.schema import NormalizedEvent
 
 
 # ---------------------------------------------------------------------------
@@ -256,7 +256,7 @@ class AuditorAccessLayer:
         Filters by decision_id anchored snapshots whose decision belongs
         to the given org.
         """
-        from runtime.snapshot.schema import SnapshotKind
+        from src.protocols.runtime.snapshot.schema import SnapshotKind
 
         all_snapshots = self._snapshot_store.list_all(kind=SnapshotKind.decision_point)
         # Join via decision artifacts to check org scope

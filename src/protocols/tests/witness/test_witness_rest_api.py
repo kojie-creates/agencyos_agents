@@ -13,13 +13,13 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from runtime.witness.evf_emitter import (
+from src.protocols.runtime.witness.evf_emitter import (
     EVFSubmitTestimony,
     InMemoryWitnessPersistence,
     WITNESS_GENESIS_HASH,
     chain_hash,
 )
-from runtime.witness import rest_api as witness_rest
+from src.protocols.runtime.witness import rest_api as witness_rest
 
 
 # ---------------------------------------------------------------------------
@@ -266,7 +266,7 @@ def test_persistence_exception_returns_502():
 
 def test_build_response_shape_matches_cli_helper():
     """The shared _build_response is the contract surface for §4 schema."""
-    from runtime.witness.evf_emitter import ChainVerificationResult
+    from src.protocols.runtime.witness.evf_emitter import ChainVerificationResult
 
     result = ChainVerificationResult(
         chain_id="evf:z", verified_count=0, first_break_index=None, break_reason=None

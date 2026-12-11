@@ -10,7 +10,7 @@ Tests verify:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.eu_ai_act.art10_data_governance import (
+from src.protocols.runtime.compliance.eu_ai_act.art10_data_governance import (
     ART10DataGovernanceEngine,
     DatasetType,
     DataGovernancePractice,

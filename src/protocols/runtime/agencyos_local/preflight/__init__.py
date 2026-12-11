@@ -5,7 +5,7 @@ Session-entry checkpoint that verifies all lower OBEXGATE Local layers
 before a builder session starts. Failure blocks the session.
 """
 
-from runtime.agencyos_local.preflight.checks import (
+from src.protocols.runtime.agencyos_local.preflight.checks import (
     AgentHealthProbe,
     PrivacyBoundaryProbe,
     ProxyReachabilityProbe,
@@ -17,16 +17,16 @@ from runtime.agencyos_local.preflight.checks import (
     check_rule_pack_validity,
     check_threat_model_preconditions,
 )
-from runtime.agencyos_local.preflight.packet import (
+from src.protocols.runtime.agencyos_local.preflight.packet import (
     ComponentStatus,
     PacketInvariantError,
     PreflightPacket,
 )
-from runtime.agencyos_local.preflight.remediation import (
+from src.protocols.runtime.agencyos_local.preflight.remediation import (
     FailureReason,
     remediation_for,
 )
-from runtime.agencyos_local.preflight.runner import (
+from src.protocols.runtime.agencyos_local.preflight.runner import (
     Trigger,
     run_preflight,
 )

@@ -20,10 +20,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from runtime.decision_artifact.trust_receipt import BoundaryState, TrustReceipt
+from src.protocols.runtime.decision_artifact.trust_receipt import BoundaryState, TrustReceipt
 
 if TYPE_CHECKING:  # pragma: no cover
-    from runtime.decision_artifact.schema import CanonicalDecisionArtifact
+    from src.protocols.runtime.decision_artifact.schema import CanonicalDecisionArtifact
 
 
 HIGH_RISK_BOUNDARY_STATES = frozenset(

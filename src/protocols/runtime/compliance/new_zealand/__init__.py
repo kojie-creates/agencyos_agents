@@ -54,7 +54,7 @@ Exports (Surface):
 """
 
 # IPP module (WQ-UNI-3079)
-from runtime.compliance.new_zealand.schema import (
+from src.protocols.runtime.compliance.new_zealand.schema import (
     NZPrivacyFramework,
     NZ_FAILURE_TYPES,
     IPPComplianceRecord,
@@ -62,7 +62,7 @@ from runtime.compliance.new_zealand.schema import (
     IPP_PRINCIPLE_LABELS,
 )
 
-from runtime.compliance.new_zealand.ipps_module import (
+from src.protocols.runtime.compliance.new_zealand.ipps_module import (
     IPPComplianceError,
     NZCrossBorderDataViolation,
     NZUniqueIdentifierViolation,
@@ -77,7 +77,7 @@ from runtime.compliance.new_zealand.ipps_module import (
 )
 
 # NPB module (WQ-UNI-3080)
-from runtime.compliance.new_zealand.npb_module import (
+from src.protocols.runtime.compliance.new_zealand.npb_module import (
     NewZealandRegulatoryFramework,
     NEW_ZEALAND_FAILURE_TYPES,
     NPBAssessmentEngine,
@@ -94,7 +94,7 @@ from runtime.compliance.new_zealand.npb_module import (
 )
 
 # Surface
-from runtime.compliance.new_zealand.regulatory_surface import (
+from src.protocols.runtime.compliance.new_zealand.regulatory_surface import (
     query_new_zealand_regulatory_surface,
     get_applicable_nz_frameworks,
 )

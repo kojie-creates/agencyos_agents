@@ -26,7 +26,7 @@ Public surface (kept narrow on purpose):
     UCL_050_CONTROL_ID
 """
 
-from runtime.compliance.orchestrator.decision_context import (
+from src.protocols.runtime.compliance.orchestrator.decision_context import (
     AggregatedComplianceResult,
     ComplianceDecisionContext,
     FrameworkDecision,
@@ -36,20 +36,20 @@ from runtime.compliance.orchestrator.decision_context import (
     load_tenant_config,
     precedence_key,
 )
-from runtime.compliance.orchestrator.engine_selector import (
+from src.protocols.runtime.compliance.orchestrator.engine_selector import (
     EngineDescriptor,
     EngineSelector,
 )
-from runtime.compliance.orchestrator.jurisdiction_registry import (
+from src.protocols.runtime.compliance.orchestrator.jurisdiction_registry import (
     JURISDICTION_REGISTRY,
     jurisdictions_for,
 )
-from runtime.compliance.orchestrator.orchestration_event import (
+from src.protocols.runtime.compliance.orchestrator.orchestration_event import (
     UCL_050_CONTROL_ID,
     build_orchestration_event_payload,
     register_orchestration_event_type,
 )
-from runtime.compliance.orchestrator.compliance_orchestrator import (
+from src.protocols.runtime.compliance.orchestrator.compliance_orchestrator import (
     ComplianceOrchestrator,
 )
 

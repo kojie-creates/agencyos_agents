@@ -8,9 +8,9 @@ from __future__ import annotations
 
 from typing import List
 
-from runtime.adapters.errors import AdapterAlreadyRegistered
-from runtime.adapters.registry import AdapterRegistry
-from runtime.adapters.schema import (
+from src.protocols.runtime.adapters.errors import AdapterAlreadyRegistered
+from src.protocols.runtime.adapters.registry import AdapterRegistry
+from src.protocols.runtime.adapters.schema import (
     AdapterContract,
     AdapterIndustry,
     AuthorityLevel,

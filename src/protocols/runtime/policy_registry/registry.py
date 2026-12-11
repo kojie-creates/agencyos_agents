@@ -17,7 +17,7 @@ from __future__ import annotations
 import threading
 from typing import Dict, List, Optional
 
-from runtime.governance.policy_schema import (
+from src.protocols.runtime.governance.policy_schema import (
     PolicyLifecycleState,
     PolicyObject,
     PolicyVersionEntry,

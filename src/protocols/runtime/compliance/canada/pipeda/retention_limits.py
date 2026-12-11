@@ -25,7 +25,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from runtime.compliance.canada.pipeda.retention_limits_schema import (
+from src.protocols.runtime.compliance.canada.pipeda.retention_limits_schema import (
     PIPEDARetentionStatus,
     PIPEDARetentionComplianceResult,
     PIPEDARetentionPolicyRecord,

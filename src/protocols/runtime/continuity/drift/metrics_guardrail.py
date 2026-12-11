@@ -5,7 +5,7 @@ optimises for). Surface re-exported verbatim; no behavior duplication.
 """
 from __future__ import annotations
 
-from runtime.governance.incentive_guardrail import (  # noqa: F401
+from src.protocols.runtime.governance.incentive_guardrail import (  # noqa: F401
     DriftPattern,
     GuardrailMetric,
     GuardrailMetricStore,

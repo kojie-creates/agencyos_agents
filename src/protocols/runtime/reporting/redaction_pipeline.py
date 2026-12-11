@@ -13,11 +13,11 @@ from __future__ import annotations
 
 from typing import Any, Dict, Tuple
 
-from runtime.compliance.invariant.redaction_layer import (
+from src.protocols.runtime.compliance.invariant.redaction_layer import (
     RedactionLayer,
     RedactionResult,
 )
-from runtime.reporting.schemas import RedactionMetadata as RedactionMetadataBase
+from src.protocols.runtime.reporting.schemas import RedactionMetadata as RedactionMetadataBase
 
 
 # ---------------------------------------------------------------------------

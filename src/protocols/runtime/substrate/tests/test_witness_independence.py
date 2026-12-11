@@ -17,15 +17,15 @@ from pathlib import Path
 
 import pytest
 
-from runtime.substrate.gate import SubstrateGate
-from runtime.substrate.gate_integrator import GateIntegrator
-from runtime.substrate.schema import (
+from src.protocols.runtime.substrate.gate import SubstrateGate
+from src.protocols.runtime.substrate.gate_integrator import GateIntegrator
+from src.protocols.runtime.substrate.schema import (
     GateVerdict,
     SubstrateIntegrityError,
     SubstrateManifest,
     WitnessObservation,
 )
-from runtime.witness.observer import WitnessObserver
+from src.protocols.runtime.witness.observer import WitnessObserver
 
 
 def _now() -> str:

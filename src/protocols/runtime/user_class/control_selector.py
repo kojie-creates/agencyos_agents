@@ -20,8 +20,8 @@ Design decisions:
   application. The profile itself does not apply controls.
 
 Usage:
-    from runtime.user_class.control_selector import ControlProfile, ControlSelector
-    from runtime.user_class.schema import UserClass
+    from src.protocols.runtime.user_class.control_selector import ControlProfile, ControlSelector
+    from src.protocols.runtime.user_class.schema import UserClass
 
     profiles = {
         UserClass.STANDARD:   ControlProfile(UserClass.STANDARD,   frozenset(["CTL-001", "CTL-002"])),
@@ -38,7 +38,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import FrozenSet
 
-from runtime.user_class.schema import UserClass, UserClassification, UserClassificationError
+from src.protocols.runtime.user_class.schema import UserClass, UserClassification, UserClassificationError
 
 
 # ---------------------------------------------------------------------------

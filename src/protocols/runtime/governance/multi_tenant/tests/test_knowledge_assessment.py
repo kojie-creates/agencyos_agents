@@ -4,7 +4,7 @@ from uuid import uuid4
 
 import pytest
 
-from runtime.governance.multi_tenant.knowledge_assessment import (
+from src.protocols.runtime.governance.multi_tenant.knowledge_assessment import (
     AuthorityKind,
     CrossTenantDenied,
     KnowledgeMissing,

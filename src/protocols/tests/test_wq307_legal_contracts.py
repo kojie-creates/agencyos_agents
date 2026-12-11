@@ -28,19 +28,19 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from runtime.legal_contracts.schema import (
+from src.protocols.runtime.legal_contracts.schema import (
     ContractArtifactRef,
     ContractPolicyLink,
     ContractRecord,
     ContractRuleLink,
     ContractStatus,
 )
-from runtime.legal_contracts.registry import (
+from src.protocols.runtime.legal_contracts.registry import (
     ContractAlreadyRegisteredError,
     ContractNotFoundError,
     ContractRegistry,
 )
-from runtime.legal_contracts.mapper import ContractMapper
+from src.protocols.runtime.legal_contracts.mapper import ContractMapper
 
 
 # ---------------------------------------------------------------------------

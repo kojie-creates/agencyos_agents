@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from runtime.governance.incentive_guardrail.detector import (
+from src.protocols.runtime.governance.incentive_guardrail.detector import (
     GAMING_PATTERN,
     DriftPattern,
     detect_drift,
 )
-from runtime.governance.incentive_guardrail.schema import (
+from src.protocols.runtime.governance.incentive_guardrail.schema import (
     GuardrailMetric,
     MetricId,
     Severity,

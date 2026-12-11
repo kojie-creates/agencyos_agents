@@ -7,8 +7,8 @@ import tempfile
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 
-from runtime.state.immutable_event_log import ImmutableEventLog, EventType
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventType
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementState,
     ViolationTier,
@@ -72,7 +72,7 @@ class ConditionContext:
 
 def test_host_router_accepts_event_log_kwarg():
     """HostRouter.__init__ accepts event_log keyword argument."""
-    from runtime.router.host_router import HostRouter
+    from src.protocols.runtime.router.host_router import HostRouter
 
     log_path = tempfile.mktemp(suffix=".jsonl")
     event_log = ImmutableEventLog(log_path, enable_crypto=False)
@@ -83,7 +83,7 @@ def test_host_router_accepts_event_log_kwarg():
 
 def test_host_router_event_log_defaults_to_none():
     """HostRouter._event_log defaults to None when not provided."""
-    from runtime.router.host_router import HostRouter
+    from src.protocols.runtime.router.host_router import HostRouter
 
     router = HostRouter(runtime_root=".")
     assert router._event_log is None
@@ -91,7 +91,7 @@ def test_host_router_event_log_defaults_to_none():
 
 def test_host_router_without_event_log_still_blocks_on_blocked_hard():
     """HostRouter with event_log=None still returns blocked RouteResult."""
-    from runtime.router.host_router import HostRouter
+    from src.protocols.runtime.router.host_router import HostRouter
 
     router = HostRouter(runtime_root=".", event_log=None)
     router.route_log = []
@@ -141,7 +141,7 @@ def test_host_router_without_event_log_still_blocks_on_blocked_hard():
 
 def test_host_router_allows_dispatch_when_enforcement_decision_allowed():
     """ALLOWED enforcement decision returns None (dispatch proceeds)."""
-    from runtime.router.host_router import HostRouter
+    from src.protocols.runtime.router.host_router import HostRouter
 
     router = HostRouter(runtime_root=".", event_log=None)
     router.route_log = []
@@ -188,7 +188,7 @@ def test_host_router_allows_dispatch_when_enforcement_decision_allowed():
 
 def test_host_router_event_log_write_raises_are_swallowed():
     """ImmutableEventLog exceptions during dispatch_blocked emit are caught silently."""
-    from runtime.router.host_router import HostRouter
+    from src.protocols.runtime.router.host_router import HostRouter
 
     router = HostRouter(runtime_root=".", event_log=None)
     router.route_log = []

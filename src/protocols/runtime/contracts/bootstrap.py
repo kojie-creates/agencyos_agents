@@ -22,7 +22,7 @@ from __future__ import annotations
 import logging
 import threading
 
-from runtime.contracts.errors import ContractViolation
+from src.protocols.runtime.contracts.errors import ContractViolation
 
 logger = logging.getLogger(__name__)
 
@@ -60,7 +60,7 @@ def ensure_bootstrapped() -> bool:
             return _outcome
 
         try:
-            from runtime.evf import _contract_registration as _niti_registration
+            from src.protocols.runtime.evf import _contract_registration as _niti_registration
         except ImportError:
             logger.debug(
                 "ensure_bootstrapped: Niti _contract_registration not importable; "

@@ -15,15 +15,15 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.log_retention.engine import LogRetentionEngine
-from runtime.compliance.log_retention.schema import (
+from src.protocols.runtime.compliance.log_retention.engine import LogRetentionEngine
+from src.protocols.runtime.compliance.log_retention.schema import (
     ComplianceFramework,
     LogRetentionPolicy,
     LogType,
     RetentionPeriod,
     RetentionTier,
 )
-from runtime.compliance.control_violation_writer import (
+from src.protocols.runtime.compliance.control_violation_writer import (
     ControlViolationRecord,
     ControlViolationWriter,
 )
@@ -166,10 +166,10 @@ class TestLogRetentionMapperEntry:
     """The violation_type must be resolvable via get_compliance_mapping."""
 
     def test_mapper_resolves_log_retention_violation(self) -> None:
-        from runtime.compliance.invariant.compliance_violation_mapper import (
+        from src.protocols.runtime.compliance.invariant.compliance_violation_mapper import (
             get_compliance_mapping,
         )
-        from runtime.compliance.invariant.enforcement_gate import ResolutionType
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import ResolutionType
 
         entry = get_compliance_mapping("log_retention_violation")
         assert entry.control_id == "UCL-014"

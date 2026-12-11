@@ -10,7 +10,7 @@ import pytest
 # Ensure the env var is set before the module is imported inside tests.
 os.environ["ORIN_CRYPTO_ATTESTATION_KEY"] = "test-key-32-bytes-long-padded!!"
 
-from runtime.encryption.crypto_attestation import (  # noqa: E402
+from src.protocols.runtime.encryption.crypto_attestation import (  # noqa: E402
     CryptoAttestationEngine,
     CryptoAttestationRecord,
     CryptoOperationType,

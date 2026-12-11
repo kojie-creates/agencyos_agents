@@ -35,7 +35,7 @@ def main() -> int:
     os.environ["INNERLIGHT_VISIBLE_PATH_IS_USER_VISIBLE"] = "1"
 
     try:
-        from runtime.host_shims.gpt.gpt_host_wrapper import process_user_turn
+        from src.protocols.runtime.host_shims.gpt.gpt_host_wrapper import process_user_turn
     except Exception as exc:
         logger.warning("gpt_handoff_validation_sweep: import failed: %s", exc)
         print("GPT HANDOFF VALIDATION SWEEP")

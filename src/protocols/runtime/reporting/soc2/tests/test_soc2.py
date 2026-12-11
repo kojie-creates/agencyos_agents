@@ -3,14 +3,14 @@ from __future__ import annotations
 
 from unittest.mock import ANY, patch
 
-from runtime.evf.engine._result import (
+from src.protocols.runtime.evf.engine._result import (
     CompositeIndicators,
     DomainResult,
     EVFResult,
     RiskSignal,
 )
-from runtime.reporting.chrome import DocType
-from runtime.reporting.soc2 import SOC2Renderer
+from src.protocols.runtime.reporting.chrome import DocType
+from src.protocols.runtime.reporting.soc2 import SOC2Renderer
 
 
 class TestSOC2Renderer:

@@ -5,8 +5,8 @@ import sys
 
 import pytest
 
-from runtime.decision_artifact.storage import keychain as kc_mod
-from runtime.decision_artifact.storage.keychain import (
+from src.protocols.runtime.decision_artifact.storage import keychain as kc_mod
+from src.protocols.runtime.decision_artifact.storage.keychain import (
     InMemoryKeychain,
     KeychainUnsupported,
     LinuxKeychain,

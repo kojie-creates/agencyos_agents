@@ -12,8 +12,8 @@ from pathlib import Path
 
 import pytest
 
-from runtime.dispatch.ledger.schema import SchemaError
-from runtime.dispatch.ledger.store import DispatchLedgerStore
+from src.protocols.runtime.dispatch.ledger.schema import SchemaError
+from src.protocols.runtime.dispatch.ledger.store import DispatchLedgerStore
 
 
 def _signed_entry(invariant_id: str = "G1") -> dict:

@@ -78,22 +78,22 @@ from typing import (
 
 import yaml
 
-from runtime.admissibility.role_resolver import validate_role
-from runtime.compliance.invariant.role_to_human_escalation import (
+from src.protocols.runtime.admissibility.role_resolver import validate_role
+from src.protocols.runtime.compliance.invariant.role_to_human_escalation import (
     EscalationTriggerEvent,
     emit_escalation_trigger,
 )
-from runtime.compliance.invariant.transports import (
+from src.protocols.runtime.compliance.invariant.transports import (
     UnknownAdapterKind,
     get_adapter_factory,
     supported_adapter_kinds,
 )
-from runtime.compliance.invariant.transports.credential_resolver import (
+from src.protocols.runtime.compliance.invariant.transports.credential_resolver import (
     CREDENTIAL_SCHEME,
     CredentialResolverError,
     resolve_credential_reference,
 )
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

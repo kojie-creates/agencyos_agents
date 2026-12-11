@@ -19,7 +19,7 @@ Regulatory basis:
   - GDPR Art 20 — right to data portability
 """
 
-from runtime.compliance.invariant.gdpr_art13_v1.schema import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.schema import (
     NoticeDeliveryRecord,
     LayeredNotice,
     Layer1Notice,
@@ -33,7 +33,7 @@ from runtime.compliance.invariant.gdpr_art13_v1.schema import (
     EnforcementResult,
     IntakeEvent,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.scope_classifier import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.scope_classifier import (
     ArtScopeClassifier,
     DATA_SOURCE_DIRECT_FROM_SUBJECT,
     DATA_SOURCE_THIRD_PARTY,
@@ -41,27 +41,27 @@ from runtime.compliance.invariant.gdpr_art13_v1.scope_classifier import (
     DATA_SOURCE_DERIVED,
     DATA_SOURCE_INFERRED,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.notice_tracker import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.notice_tracker import (
     NoticeTracker,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.layered_notice import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.layered_notice import (
     LayeredNoticeResolver,
     LayeredNoticeError,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.transparency_label import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.transparency_label import (
     TransparencyLabelGenerator,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.consent_record import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.consent_record import (
     ConsentRecordManager,
     ConsentRecordError,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.conditions import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.conditions import (
     GdprArt13Conditions,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.enforcement_gate import (
     GdprArt13EnforcementGate,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.engine import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.engine import (
     GdprArt13Engine,
 )
 

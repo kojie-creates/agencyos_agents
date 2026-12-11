@@ -16,14 +16,14 @@ import zipfile
 
 import pytest
 
-from runtime.evf._evf_domain_meta import (
+from src.protocols.runtime.evf._evf_domain_meta import (
     DOMAINS,
     DOMAIN_META,
     NITI_INSTRUMENT_ID,
     NITI_INSTRUMENT_VERSION,
     all_expected_field_ids,
 )
-from runtime.evf.upload_docx_parser import (
+from src.protocols.runtime.evf.upload_docx_parser import (
     _coerce_assessment_type,
     _coerce_prequal_gate,
     _coerce_risk_signal,
@@ -316,7 +316,7 @@ class TestSchemaValidation:
         docx = build_synthetic_niti_docx(field_values=vals)
         result = parse_evf_docx(docx)
         assert result.parse_error is None
-        from runtime.evf.upload_parser import _validate_partial_form
+        from src.protocols.runtime.evf.upload_parser import _validate_partial_form
         err = _validate_partial_form(result.partial_form)
         assert err is None
 
@@ -327,7 +327,7 @@ class TestSchemaValidation:
         docx = build_synthetic_niti_docx(field_values=half)
         result = parse_evf_docx(docx)
         assert result.parse_error is None
-        from runtime.evf.upload_parser import _validate_partial_form
+        from src.protocols.runtime.evf.upload_parser import _validate_partial_form
         err = _validate_partial_form(result.partial_form)
         assert err is None
 
@@ -335,7 +335,7 @@ class TestSchemaValidation:
         docx = build_untagged_niti_docx()
         result = parse_evf_docx(docx)
         if result.confidence != "failed":
-            from runtime.evf.upload_parser import _validate_partial_form
+            from src.protocols.runtime.evf.upload_parser import _validate_partial_form
             err = _validate_partial_form(result.partial_form)
             assert err is None
 
@@ -343,7 +343,7 @@ class TestSchemaValidation:
         vals = build_full_niti_docx_field_values()
         docx = build_synthetic_niti_docx(field_values=vals)
         result = parse_evf_docx(docx)
-        from runtime.evf._evf_domain_meta import SESSION_FIELDS
+        from src.protocols.runtime.evf._evf_domain_meta import SESSION_FIELDS
         for sf in SESSION_FIELDS:
             assert sf in result.partial_form["session"]
 
@@ -616,7 +616,7 @@ class TestHelpers:
         )
         import xml.etree.ElementTree as ET
         doc = ET.fromstring(document_xml)
-        from runtime.evf._evf_domain_meta import all_expected_field_ids
+        from src.protocols.runtime.evf._evf_domain_meta import all_expected_field_ids
         known = set(all_expected_field_ids())
         fields = _extract_table_fields(doc, known)
         assert fields.get("session_organisation") == "Niti Logic"
@@ -637,7 +637,7 @@ class TestHelpers:
         )
         import xml.etree.ElementTree as ET
         doc = ET.fromstring(document_xml)
-        from runtime.evf._evf_domain_meta import all_expected_field_ids
+        from src.protocols.runtime.evf._evf_domain_meta import all_expected_field_ids
         known = set(all_expected_field_ids())
         fields = _extract_table_fields(doc, known)
         assert "unknown_field_xyz" not in fields
@@ -739,7 +739,7 @@ class TestRiskSignalCoercion:
     def test_checkbox_risk_signals_extracted_from_full_docx(self):
         """Full parse with checkbox-format risk_signal values reaches template confidence."""
         from tests.evf._synthetic_niti_docx_fixture import build_full_niti_docx_field_values, build_synthetic_niti_docx
-        from runtime.evf._evf_domain_meta import DOMAINS, DOMAIN_META
+        from src.protocols.runtime.evf._evf_domain_meta import DOMAINS, DOMAIN_META
 
         values = build_full_niti_docx_field_values()
         # Replace literal risk_signal values with checkbox-format strings

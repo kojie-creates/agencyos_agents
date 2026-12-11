@@ -6,9 +6,9 @@ from unittest.mock import patch
 
 import pytest
 
-from runtime.discovery.daemon import DiscoveryDaemon, PID_FILE_RELPATH
-from runtime.discovery.scanner import ScannerEngine, ScannerProvider
-from runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.daemon import DiscoveryDaemon, PID_FILE_RELPATH
+from src.protocols.runtime.discovery.scanner import ScannerEngine, ScannerProvider
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
 
 
 class _FakeScanner(ScannerProvider):

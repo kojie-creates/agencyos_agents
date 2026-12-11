@@ -265,7 +265,7 @@ def propose_hygiene_rule_change(
     `proposal_id`. The honesty pack has NO direct rule-mutation API.
     """
     try:
-        from runtime.governance.resilience import learning_lifecycle
+        from src.protocols.runtime.governance.resilience import learning_lifecycle
     except ImportError as exc:  # pragma: no cover  (defensive only)
         raise PackRoutingError(f"learning_lifecycle import failed: {exc}") from exc
 

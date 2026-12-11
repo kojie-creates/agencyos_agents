@@ -14,7 +14,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.ftc.health_breach_notification import (
+from src.protocols.runtime.compliance.ftc.health_breach_notification import (
     ComplianceResult,
     HealthBreachNotificationEngine,
 )

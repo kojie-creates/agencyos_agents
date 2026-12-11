@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.lgpd.article_18_workflow import (
+from src.protocols.runtime.compliance.lgpd.article_18_workflow import (
     RIGHT_ID,
     RIGHT_ID_values,
     Article18IntakeRequest,

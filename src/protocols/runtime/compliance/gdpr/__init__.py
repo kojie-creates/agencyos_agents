@@ -10,11 +10,11 @@ Article enforcement engines:
   art20/ — Art 20 Data Portability enforcement (WQ-UNI-401)
 """
 
-from runtime.compliance.gdpr import art5
-from runtime.compliance.gdpr import art17
-from runtime.compliance.gdpr import art22
-from runtime.compliance.gdpr import art25
-from runtime.compliance.gdpr import art35
-from runtime.compliance.gdpr import art20
+from src.protocols.runtime.compliance.gdpr import art5
+from src.protocols.runtime.compliance.gdpr import art17
+from src.protocols.runtime.compliance.gdpr import art22
+from src.protocols.runtime.compliance.gdpr import art25
+from src.protocols.runtime.compliance.gdpr import art35
+from src.protocols.runtime.compliance.gdpr import art20
 
 __all__ = ["art5", "art17", "art22", "art25", "art35", "art20"]

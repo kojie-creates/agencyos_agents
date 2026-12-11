@@ -22,7 +22,7 @@ from typing import Any, Optional
 
 import pytest
 
-from runtime.decision_artifact import (
+from src.protocols.runtime.decision_artifact import (
     DeterminismMode,
     ReplayParams,
     ReplayResultRecord,
@@ -286,7 +286,7 @@ class TestArtifactReplayEngineMatchEvaluation:
         # Use a minimal mock setup — engine with None stores
         # _evaluate_match is tested directly via a private method call
         # using a real ArtifactReplayEngine instance with safe mock stores
-        from runtime.decision_artifact.replay_store import InMemoryReplayResultStore
+        from src.protocols.runtime.decision_artifact.replay_store import InMemoryReplayResultStore
 
         class _DummyArtifactStore:
             def get(self, decision_id):
@@ -387,7 +387,7 @@ class TestArtifactReplayEngineMatchEvaluation:
 
 class TestArtifactReplayEngineReplay:
     def _make_engine(self, artifact_store, version_store, event_log):
-        from runtime.decision_artifact.replay_store import InMemoryReplayResultStore
+        from src.protocols.runtime.decision_artifact.replay_store import InMemoryReplayResultStore
 
         class _DummyReplayEngine:
             def __init__(self, result_to_return):
@@ -417,14 +417,14 @@ class TestArtifactReplayEngineReplay:
             event_log=None,
         )
 
-        from runtime.decision_artifact import ReplayParams
+        from src.protocols.runtime.decision_artifact import ReplayParams
 
         with pytest.raises(DecisionArtifactNotFound):
             engine.replay("nonexistent-decision", ReplayParams())
 
     def test_empty_rule_set_raises_dependency_missing(self):
-        from runtime.decision_artifact import ReplayParams
-        from runtime.decision_artifact.schema import CanonicalDecisionArtifact
+        from src.protocols.runtime.decision_artifact import ReplayParams
+        from src.protocols.runtime.decision_artifact.schema import CanonicalDecisionArtifact
         from datetime import datetime, timezone
 
         artifact = CanonicalDecisionArtifact(

@@ -25,7 +25,7 @@ from typing import Optional
 
 import pytest
 
-from runtime.compliance.gdpr.art17 import (
+from src.protocols.runtime.compliance.gdpr.art17 import (
     # Schema
     ErasureAttestation,
     ErasureRefusalAttestation,
@@ -53,7 +53,7 @@ from runtime.compliance.gdpr.art17 import (
     Art17Engine,
     Art17EngineResult,
 )
-from runtime.compliance.gdpr.art5.events import StorageLimitationBreach
+from src.protocols.runtime.compliance.gdpr.art5.events import StorageLimitationBreach
 
 
 # ---------------------------------------------------------------------------

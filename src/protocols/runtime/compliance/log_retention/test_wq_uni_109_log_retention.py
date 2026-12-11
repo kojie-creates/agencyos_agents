@@ -18,7 +18,7 @@ from __future__ import annotations
 import pytest
 from datetime import datetime, timezone
 
-from runtime.compliance.log_retention.schema import (
+from src.protocols.runtime.compliance.log_retention.schema import (
     ComplianceFramework,
     LogRetentionPolicy,
     LogType,
@@ -26,7 +26,7 @@ from runtime.compliance.log_retention.schema import (
     RetentionPeriod,
     RetentionTier,
 )
-from runtime.compliance.log_retention.engine import (
+from src.protocols.runtime.compliance.log_retention.engine import (
     LogRetentionEngine,
     create_hitrust_compliant_engine,
     get_minimum_retention_requirements,

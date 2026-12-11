@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 import pytest
-from runtime.evasion.detector import EvasionEvent
-from runtime.evasion.scorer import (
+from src.protocols.runtime.evasion.detector import EvasionEvent
+from src.protocols.runtime.evasion.scorer import (
     SEVERITY_THRESHOLD_HIGH,
     SEVERITY_THRESHOLD_LOW,
     SEVERITY_THRESHOLD_MEDIUM,

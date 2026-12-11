@@ -21,8 +21,8 @@ Design:
 """
 from __future__ import annotations
 
-from runtime.quota.schema import QuotaConfig, QuotaDecision, QuotaExceededError
-from runtime.quota.store import QuotaStore, _QuotaAtLimitSignal
+from src.protocols.runtime.quota.schema import QuotaConfig, QuotaDecision, QuotaExceededError
+from src.protocols.runtime.quota.store import QuotaStore, _QuotaAtLimitSignal
 
 
 class QuotaEnforcer:
@@ -31,7 +31,7 @@ class QuotaEnforcer:
 
     Usage::
 
-        from runtime.quota import QuotaEnforcer, QuotaConfig, QuotaExceededError
+        from src.protocols.runtime.quota import QuotaEnforcer, QuotaConfig, QuotaExceededError
 
         enforcer = QuotaEnforcer(
             config=QuotaConfig(

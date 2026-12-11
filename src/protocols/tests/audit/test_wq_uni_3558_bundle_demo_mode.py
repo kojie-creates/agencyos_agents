@@ -20,8 +20,8 @@ _PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
-from runtime.audit.auditor import AuditorQueryFilter  # noqa: E402
-from runtime.audit.bundle_export import (  # noqa: E402
+from src.protocols.runtime.audit.auditor import AuditorQueryFilter  # noqa: E402
+from src.protocols.runtime.audit.bundle_export import (  # noqa: E402
     AuditBundleManifest,
     build_bundle_content_hash,
     export_audit_bundle,

@@ -13,13 +13,13 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.invariant.compliance_violation_mapper import (
+from src.protocols.runtime.compliance.invariant.compliance_violation_mapper import (
     COMPLIANCE_VIOLATION_MAP,
     ComplianceViolationEntry,
     UnmappedViolationTypeError,
     get_compliance_mapping,
 )
-from runtime.compliance.invariant.enforcement_gate import ResolutionType
+from src.protocols.runtime.compliance.invariant.enforcement_gate import ResolutionType
 
 
 # ---------------------------------------------------------------------------

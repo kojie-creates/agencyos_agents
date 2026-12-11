@@ -20,13 +20,13 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.audit_surface_registry import (
+from src.protocols.runtime.compliance.audit_surface_registry import (
     MUST_LOG_SURFACES,
     MustLogSurface,
     get_active_surfaces,
     is_registered,
 )
-from runtime.compliance.audit_markers import discover_marked_surfaces
+from src.protocols.runtime.compliance.audit_markers import discover_marked_surfaces
 
 
 # ---------------------------------------------------------------------------
@@ -60,7 +60,7 @@ def test_registry_entries_have_valid_event_types():
     Failure: INVALID_EVENT_TYPE
     """
     # Import EventType to validate against
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     valid_types = {e.value for e in EventType}
     # Allow N/A for exempt surfaces

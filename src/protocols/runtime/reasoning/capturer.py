@@ -8,8 +8,8 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.reasoning.schema import ModelReasoning
-from runtime.reasoning.config import ReasoningConfig
+from src.protocols.runtime.reasoning.schema import ModelReasoning
+from src.protocols.runtime.reasoning.config import ReasoningConfig
 
 
 class ReasoningCapturer:

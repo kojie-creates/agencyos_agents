@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 try:
-    from runtime.compliance.eu_ai_act.art16_29_conformity_pack import (
+    from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack import (
         Art1629ConformityPack,
     )
     _CONFORMITY_AVAILABLE = True
@@ -27,7 +27,7 @@ except ImportError:
     Art1629ConformityPack = None  # type: ignore[assignment]
 
 try:
-    from runtime.compliance.gdpr.art35.schema import (
+    from src.protocols.runtime.compliance.gdpr.art35.schema import (
         RiskAssessment,
         MitigationMeasure,
     )
@@ -38,7 +38,7 @@ except ImportError:
     MitigationMeasure = None  # type: ignore
 
 try:
-    from runtime.reporting.bucket_registry import (
+    from src.protocols.runtime.reporting.bucket_registry import (
         Bucket3FixedFormat,
         FixedSection,
         default_registry,

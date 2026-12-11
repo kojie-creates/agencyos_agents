@@ -7,7 +7,7 @@ tier/resolution interaction matrix, error handling, and structural invariants.
 
 import pytest
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     ConditionType,
     EnforcementDecision,
     EnforcementGate,
@@ -539,8 +539,8 @@ class TestReflectEnforcementDecision:
 
     @pytest.fixture
     def rules(self):
-        from runtime.governance.reflection_gate import RuleDef
-        from runtime.boundary.state import ExecutionBoundaryState
+        from src.protocols.runtime.governance.reflection_gate import RuleDef
+        from src.protocols.runtime.boundary.state import ExecutionBoundaryState
         return {
             "UCL-003": RuleDef(
                 rule_id="UCL-003",
@@ -554,8 +554,8 @@ class TestReflectEnforcementDecision:
 
     @pytest.fixture
     def monitor_registry(self):
-        from runtime.monitor.registry import MonitorRegistry, MonitorTarget
-        from runtime.monitor.verification import (
+        from src.protocols.runtime.monitor.registry import MonitorRegistry, MonitorTarget
+        from src.protocols.runtime.monitor.verification import (
             AssuranceStatus,
             VerificationResult,
         )
@@ -583,7 +583,7 @@ class TestReflectEnforcementDecision:
 
     def test_production_mode_invokes_reflect(self, gate, rules):
         """Production mode calls reflect() and returns a ReflectionResult."""
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             reflect_enforcement_decision,
         )
         decision = gate.evaluate(
@@ -598,8 +598,8 @@ class TestReflectEnforcementDecision:
 
     def test_simulated_mode_bypasses_reflect(self, gate, rules):
         """Simulation mode returns None (explicit bypass)."""
-        from runtime.boundary.state import SimulationMode
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.boundary.state import SimulationMode
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             reflect_enforcement_decision,
         )
         decision = gate.evaluate(
@@ -615,8 +615,8 @@ class TestReflectEnforcementDecision:
 
     def test_replay_mode_bypasses_reflect(self, gate, rules):
         """Replay mode returns None (explicit bypass)."""
-        from runtime.boundary.state import SimulationMode
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.boundary.state import SimulationMode
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             reflect_enforcement_decision,
         )
         decision = gate.evaluate(
@@ -632,10 +632,10 @@ class TestReflectEnforcementDecision:
 
     def test_drifted_result_triggers_observe_drift(self, gate, rules):
         """DRIFTED verdict calls observe_drift()."""
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             reflect_enforcement_decision,
         )
-        from runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
         # Use UCL-001 which is T1 → BLOCKED_HARD, mapped to ExecutionBoundaryState.block
         # Rule expects 'block' so this should CONFIRM (no drift).
         # To get DRIFTED, use UCL-003 with BLOCKED_HARD → block but rule expects approve
@@ -653,12 +653,12 @@ class TestReflectEnforcementDecision:
 
     def test_drifted_unreliable_with_stale_monitor(self, gate, rules, monitor_registry):
         """DRIFTED_UNRELIABLE produced when monitor is stale."""
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             reflect_enforcement_decision,
         )
-        from runtime.governance.reflection_gate import ReflectionVerdict
-        from runtime.monitor.verification import AssuranceStatus, VerificationResult
-        from runtime.monitor.registry import MonitorTarget
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.monitor.verification import AssuranceStatus, VerificationResult
+        from src.protocols.runtime.monitor.registry import MonitorTarget
         # Mark UCL-003 monitor as stale
         monitor_registry.record_verification(
             VerificationResult(
@@ -684,12 +684,12 @@ class TestReflectEnforcementDecision:
 
     def test_drifted_unreliable_with_failed_monitor(self, gate, rules, monitor_registry):
         """DRIFTED_UNRELIABLE produced when monitor is failed."""
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             reflect_enforcement_decision,
         )
-        from runtime.governance.reflection_gate import ReflectionVerdict
-        from runtime.monitor.verification import AssuranceStatus, VerificationResult
-        from runtime.monitor.registry import MonitorTarget
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.monitor.verification import AssuranceStatus, VerificationResult
+        from src.protocols.runtime.monitor.registry import MonitorTarget
         monitor_registry.record_verification(
             VerificationResult(
                 monitor_id="UCL-003",
@@ -712,12 +712,12 @@ class TestReflectEnforcementDecision:
 
     def test_drifted_unreliable_with_saturated_monitor(self, gate, rules, monitor_registry):
         """DRIFTED_UNRELIABLE produced when monitor is saturated."""
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             reflect_enforcement_decision,
         )
-        from runtime.governance.reflection_gate import ReflectionVerdict
-        from runtime.monitor.verification import AssuranceStatus, VerificationResult
-        from runtime.monitor.registry import MonitorTarget
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.monitor.verification import AssuranceStatus, VerificationResult
+        from src.protocols.runtime.monitor.registry import MonitorTarget
         monitor_registry.record_verification(
             VerificationResult(
                 monitor_id="UCL-003",
@@ -740,10 +740,10 @@ class TestReflectEnforcementDecision:
 
     def test_drifted_unreliable_with_unknown_monitor(self, gate, rules, monitor_registry):
         """DRIFTED_UNRELIABLE produced when monitor status is unknown."""
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             reflect_enforcement_decision,
         )
-        from runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
         # UCL-001 has no verification recorded → status_for returns unknown
         decision = gate.evaluate(
             violation_id="v-reflect-unknown",
@@ -754,8 +754,8 @@ class TestReflectEnforcementDecision:
         # UCL-001 is T1 → BLOCKED_HARD → ExecutionBoundaryState.block
         # Rule expects block → match, CONFIRMED.
         # Force drift by using a rule that expects approve for UCL-001
-        from runtime.governance.reflection_gate import RuleDef
-        from runtime.boundary.state import ExecutionBoundaryState
+        from src.protocols.runtime.governance.reflection_gate import RuleDef
+        from src.protocols.runtime.boundary.state import ExecutionBoundaryState
         drift_rules = {
             "UCL-001": RuleDef(
                 rule_id="UCL-001",
@@ -771,10 +771,10 @@ class TestReflectEnforcementDecision:
 
     def test_no_registry_preserves_drifted(self, gate, rules):
         """monitor_registry=None with drift produces DRIFTED (not UNRELIABLE)."""
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             reflect_enforcement_decision,
         )
-        from runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
         decision = gate.evaluate(
             violation_id="v-reflect-no-reg",
             control_id="UCL-003",
@@ -789,10 +789,10 @@ class TestReflectEnforcementDecision:
 
     def test_with_registry_current_monitor_drifted(self, gate, rules, monitor_registry):
         """Current monitor + drift = DRIFTED (not UNRELIABLE)."""
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             reflect_enforcement_decision,
         )
-        from runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
         decision = gate.evaluate(
             violation_id="v-reflect-current",
             control_id="UCL-003",
@@ -807,15 +807,15 @@ class TestReflectEnforcementDecision:
 
     def test_confirmed_result_no_side_effects(self, gate, rules):
         """CONFIRMED verdict returns cleanly without observe_drift."""
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             reflect_enforcement_decision,
         )
-        from runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
         # UCL-003 T2 EXISTENCE → BLOCKED_WITH_PATH → hold
         # But rule expects approve → drift
         # To get CONFIRMED: use ALLOWED path with matching rule
-        from runtime.governance.reflection_gate import RuleDef
-        from runtime.boundary.state import ExecutionBoundaryState
+        from src.protocols.runtime.governance.reflection_gate import RuleDef
+        from src.protocols.runtime.boundary.state import ExecutionBoundaryState
         confirmed_rules = {
             "UCL-003": RuleDef(
                 rule_id="UCL-003",
@@ -836,12 +836,12 @@ class TestReflectEnforcementDecision:
 
     def test_enforcement_to_boundary_mapping_all_states(self, gate):
         """Every EnforcementState maps to a valid ExecutionBoundaryState."""
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             _enforcement_decision_to_boundary_result,
             _init_enforcement_boundary_map,
         )
         _init_enforcement_boundary_map()
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             _ENFORCEMENT_TO_BOUNDARY,
         )
         # Every EnforcementState must have a mapping
@@ -852,7 +852,7 @@ class TestReflectEnforcementDecision:
 
     def test_boundary_result_has_source_rule_refs(self, gate):
         """BoundaryResult constructed from enforcement decision has source_rule_refs."""
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             _enforcement_decision_to_boundary_result,
         )
         decision = gate.evaluate(
@@ -867,7 +867,7 @@ class TestReflectEnforcementDecision:
 
     def test_next_action_from_conditions(self):
         """_next_action_from_conditions extracts descriptions."""
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             _next_action_from_conditions,
         )
         cond = make_condition()
@@ -885,7 +885,7 @@ class TestReflectEnforcementDecision:
     def test_reflect_exception_is_caught(self, gate, rules):
         """When reflect() raises, the function logs and returns None."""
         from unittest.mock import patch
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             reflect_enforcement_decision,
         )
         decision = gate.evaluate(
@@ -904,10 +904,10 @@ class TestReflectEnforcementDecision:
     def test_observe_drift_exception_is_caught_on_drifted(self, gate, rules):
         """When observe_drift() raises after DRIFTED, the function logs and continues."""
         from unittest.mock import patch
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             reflect_enforcement_decision,
         )
-        from runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
         decision = gate.evaluate(
             violation_id="v-reflect-obs-err",
             control_id="UCL-003",
@@ -928,12 +928,12 @@ class TestReflectEnforcementDecision:
     ):
         """When observe_drift() raises after DRIFTED_UNRELIABLE, the function logs and continues."""
         from unittest.mock import patch
-        from runtime.compliance.invariant.enforcement_gate import (
+        from src.protocols.runtime.compliance.invariant.enforcement_gate import (
             reflect_enforcement_decision,
         )
-        from runtime.governance.reflection_gate import ReflectionVerdict
-        from runtime.monitor.verification import AssuranceStatus, VerificationResult
-        from runtime.monitor.registry import MonitorTarget
+        from src.protocols.runtime.governance.reflection_gate import ReflectionVerdict
+        from src.protocols.runtime.monitor.verification import AssuranceStatus, VerificationResult
+        from src.protocols.runtime.monitor.registry import MonitorTarget
         monitor_registry.record_verification(
             VerificationResult(
                 monitor_id="UCL-003",

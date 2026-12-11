@@ -41,7 +41,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from runtime.compliance.interop.schema import (
+from src.protocols.runtime.compliance.interop.schema import (
     InteropResult,
     InteropEvidenceBundle,
     SUPPORTED_PROTOCOLS,

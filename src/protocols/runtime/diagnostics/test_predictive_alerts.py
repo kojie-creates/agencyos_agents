@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.diagnostics.predictive_alerts import (
+from src.protocols.runtime.diagnostics.predictive_alerts import (
     generate_predictive_alerts,
     _bucket_by_day,
     _rolling_average,

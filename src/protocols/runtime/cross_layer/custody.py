@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
 
-from runtime.cross_layer.envelope import Layer
+from src.protocols.runtime.cross_layer.envelope import Layer
 
 
 class Transport(str, Enum):

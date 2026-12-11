@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
 
 
 @dataclass(frozen=True)

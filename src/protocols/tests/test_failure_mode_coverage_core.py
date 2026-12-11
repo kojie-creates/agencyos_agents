@@ -16,7 +16,7 @@ from typing import Any
 
 import pytest
 
-from runtime.decision_artifact.claim_provenance import (
+from src.protocols.runtime.decision_artifact.claim_provenance import (
     ClaimOrigin,
     ClaimSupportStatus,
     GenerationProvenanceCategory,
@@ -36,7 +36,7 @@ class TestIngestionVerificationState:
     """IngestionVerificationState enum has required values."""
 
     def test_enum_values_present(self) -> None:
-        from runtime.evidence.shared_envelope import IngestionVerificationState
+        from src.protocols.runtime.evidence.shared_envelope import IngestionVerificationState
 
         assert IngestionVerificationState.not_ingested.value == "not_ingested"
         assert IngestionVerificationState.partially_ingested.value == "partially_ingested"
@@ -49,7 +49,7 @@ class TestIngestionVerificationState:
     def test_default_is_not_ingested(self) -> None:
         """New envelope defaults to not_ingested — model self-attestation
         is never accepted as ingestion proof without independent gate."""
-        from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+        from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
 
         env = SharedEvidenceEnvelope(
             evidence_id="e-001",
@@ -61,7 +61,7 @@ class TestIngestionVerificationState:
         assert env.ingestion_verification == "not_ingested"
 
     def test_explicit_ingestion_verification(self) -> None:
-        from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+        from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
 
         env = SharedEvidenceEnvelope(
             evidence_id="e-002",
@@ -74,7 +74,7 @@ class TestIngestionVerificationState:
         assert env.ingestion_verification == "human_adjudicated"
 
     def test_ingestion_verification_in_to_dict(self) -> None:
-        from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+        from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
 
         env = SharedEvidenceEnvelope(
             evidence_id="e-003",
@@ -88,13 +88,13 @@ class TestIngestionVerificationState:
         assert d["ingestion_verification"] == "partially_ingested"
 
     def test_ingestion_verification_in_shared_fields(self) -> None:
-        from runtime.evidence.shared_envelope import is_shared_field
+        from src.protocols.runtime.evidence.shared_envelope import is_shared_field
 
         assert is_shared_field("ingestion_verification")
 
     def test_claim_provenance_with_ingestion_verified(self) -> None:
         """make_claim_record accepts ingestion_verified and ref."""
-        from runtime.decision_artifact.claim_provenance import (
+        from src.protocols.runtime.decision_artifact.claim_provenance import (
             ClaimOrigin,
             make_claim_record,
         )
@@ -111,7 +111,7 @@ class TestIngestionVerificationState:
 
     def test_claim_provenance_default_ingestion_not_verified(self) -> None:
         """Default is ingestion not verified — must opt in via independent gate."""
-        from runtime.decision_artifact.claim_provenance import (
+        from src.protocols.runtime.decision_artifact.claim_provenance import (
             ClaimOrigin,
             make_claim_record,
         )
@@ -125,7 +125,7 @@ class TestIngestionVerificationState:
         assert record.ingestion_verification_ref is None
 
     def test_canonical_json_includes_ingestion_fields(self) -> None:
-        from runtime.decision_artifact.claim_provenance import (
+        from src.protocols.runtime.decision_artifact.claim_provenance import (
             ClaimOrigin,
             make_claim_record,
         )
@@ -151,7 +151,7 @@ class TestGenerationProvenanceCategory:
     """GenerationProvenanceCategory covers all required provenance states."""
 
     def test_enum_values_present(self) -> None:
-        from runtime.decision_artifact.claim_provenance import GenerationProvenanceCategory
+        from src.protocols.runtime.decision_artifact.claim_provenance import GenerationProvenanceCategory
 
         assert GenerationProvenanceCategory.human_authored.value == "human_authored"
         assert GenerationProvenanceCategory.model_assisted.value == "model_assisted"
@@ -163,7 +163,7 @@ class TestGenerationProvenanceCategory:
 
     def test_prompt_provenance_record_human(self) -> None:
         """Human-authored content has human_authored category."""
-        from runtime.decision_artifact.claim_provenance import (
+        from src.protocols.runtime.decision_artifact.claim_provenance import (
             GenerationProvenanceCategory,
             PromptProvenanceRecord,
         )
@@ -182,7 +182,7 @@ class TestGenerationProvenanceCategory:
 
     def test_prompt_provenance_record_model_generated(self) -> None:
         """Model-generated content tracks model_id and ingestion state."""
-        from runtime.decision_artifact.claim_provenance import (
+        from src.protocols.runtime.decision_artifact.claim_provenance import (
             GenerationProvenanceCategory,
             PromptProvenanceRecord,
         )
@@ -200,7 +200,7 @@ class TestGenerationProvenanceCategory:
 
     def test_prompt_provenance_with_parent_chain(self) -> None:
         """Chained generations track parent prompt."""
-        from runtime.decision_artifact.claim_provenance import (
+        from src.protocols.runtime.decision_artifact.claim_provenance import (
             GenerationProvenanceCategory,
             PromptProvenanceRecord,
         )
@@ -218,7 +218,7 @@ class TestGenerationProvenanceCategory:
 
     def test_claim_provenance_with_generation_provenance(self) -> None:
         """ClaimProvenanceRecord accepts generation_provenance."""
-        from runtime.decision_artifact.claim_provenance import (
+        from src.protocols.runtime.decision_artifact.claim_provenance import (
             ClaimOrigin,
             GenerationProvenanceCategory,
             make_claim_record,
@@ -233,7 +233,7 @@ class TestGenerationProvenanceCategory:
         assert record.generation_provenance == GenerationProvenanceCategory.model_generated
 
     def test_canonical_json_includes_generation_provenance(self) -> None:
-        from runtime.decision_artifact.claim_provenance import (
+        from src.protocols.runtime.decision_artifact.claim_provenance import (
             ClaimOrigin,
             GenerationProvenanceCategory,
             make_claim_record,
@@ -258,7 +258,7 @@ class TestUncertaintyState:
     """UncertaintyState enum covers all required uncertainty states."""
 
     def test_enum_values_present(self) -> None:
-        from runtime.evidence.shared_envelope import UncertaintyState
+        from src.protocols.runtime.evidence.shared_envelope import UncertaintyState
 
         assert UncertaintyState.unknown.value == "unknown"
         assert UncertaintyState.disputed.value == "disputed"
@@ -270,7 +270,7 @@ class TestUncertaintyState:
 
     def test_default_is_unknown(self) -> None:
         """New envelope defaults to unknown uncertainty — never silently green."""
-        from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+        from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
 
         env = SharedEvidenceEnvelope(
             evidence_id="e-010",
@@ -282,7 +282,7 @@ class TestUncertaintyState:
         assert env.uncertainty_state == "unknown"
 
     def test_explicit_uncertainty(self) -> None:
-        from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+        from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
 
         env = SharedEvidenceEnvelope(
             evidence_id="e-011",
@@ -295,7 +295,7 @@ class TestUncertaintyState:
         assert env.uncertainty_state == "disputed"
 
     def test_uncertainty_in_to_dict(self) -> None:
-        from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+        from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
 
         env = SharedEvidenceEnvelope(
             evidence_id="e-012",
@@ -309,7 +309,7 @@ class TestUncertaintyState:
         assert d["uncertainty_state"] == "stale"
 
     def test_uncertainty_in_shared_fields(self) -> None:
-        from runtime.evidence.shared_envelope import is_shared_field
+        from src.protocols.runtime.evidence.shared_envelope import is_shared_field
 
         assert is_shared_field("uncertainty_state")
 
@@ -323,7 +323,7 @@ class TestAuditExportNewSections:
     """AuditExport has 4 new sections for independent auditor review."""
 
     def test_audit_export_has_new_sections(self) -> None:
-        from runtime.evidence.audit_export import AuditExport
+        from src.protocols.runtime.evidence.audit_export import AuditExport
 
         export = AuditExport(
             metadata={},
@@ -345,7 +345,7 @@ class TestAuditExportNewSections:
         assert hasattr(export, "limitations")
 
     def test_audit_export_to_dict_includes_new_sections(self) -> None:
-        from runtime.evidence.audit_export import AuditExport
+        from src.protocols.runtime.evidence.audit_export import AuditExport
 
         export = AuditExport(
             metadata={},
@@ -380,7 +380,7 @@ class TestAuditExportAssemblerSections:
     """AuditExportAssembler builds new provenance/ingestion/uncertainty/limitation sections."""
 
     def test_provenance_status_includes_generation_provenance(self) -> None:
-        from runtime.evidence.audit_export import AuditExportAssembler
+        from src.protocols.runtime.evidence.audit_export import AuditExportAssembler
 
         assembler = AuditExportAssembler()
         evidence: list[dict[str, Any]] = [
@@ -404,7 +404,7 @@ class TestAuditExportAssemblerSections:
         assert ps["generation_provenance"] == "model_generated"
 
     def test_ingestion_verification_section(self) -> None:
-        from runtime.evidence.audit_export import AuditExportAssembler
+        from src.protocols.runtime.evidence.audit_export import AuditExportAssembler
 
         assembler = AuditExportAssembler()
         evidence: list[dict[str, Any]] = [
@@ -427,7 +427,7 @@ class TestAuditExportAssemblerSections:
         assert iv["ingestion_verification"] == "human_adjudicated"
 
     def test_uncertainty_status_section(self) -> None:
-        from runtime.evidence.audit_export import AuditExportAssembler
+        from src.protocols.runtime.evidence.audit_export import AuditExportAssembler
 
         assembler = AuditExportAssembler()
         evidence: list[dict[str, Any]] = [
@@ -451,7 +451,7 @@ class TestAuditExportAssemblerSections:
 
     def test_limitations_section_counts_non_verified(self) -> None:
         """Limitations section reports non-verified ingestion as a limit."""
-        from runtime.evidence.audit_export import AuditExportAssembler
+        from src.protocols.runtime.evidence.audit_export import AuditExportAssembler
 
         assembler = AuditExportAssembler()
         evidence: list[dict[str, Any]] = [
@@ -474,7 +474,7 @@ class TestAuditExportAssemblerSections:
         assert "ingestion_not_verified" in categories
 
     def test_limitations_reports_weak_origins(self) -> None:
-        from runtime.evidence.audit_export import AuditExportAssembler
+        from src.protocols.runtime.evidence.audit_export import AuditExportAssembler
 
         assembler = AuditExportAssembler()
         evidence: list[dict[str, Any]] = [
@@ -497,7 +497,7 @@ class TestAuditExportAssemblerSections:
         assert "weak_evidence_origin" in categories
 
     def test_limitations_reports_uncertain_evidence(self) -> None:
-        from runtime.evidence.audit_export import AuditExportAssembler
+        from src.protocols.runtime.evidence.audit_export import AuditExportAssembler
 
         assembler = AuditExportAssembler()
         evidence: list[dict[str, Any]] = [
@@ -520,7 +520,7 @@ class TestAuditExportAssemblerSections:
         assert "evidence_uncertainty" in categories
 
     def test_limitations_reports_generation_provenance_unknown(self) -> None:
-        from runtime.evidence.audit_export import AuditExportAssembler
+        from src.protocols.runtime.evidence.audit_export import AuditExportAssembler
 
         assembler = AuditExportAssembler()
         evidence: list[dict[str, Any]] = [
@@ -545,7 +545,7 @@ class TestAuditExportAssemblerSections:
     def test_limitations_fallback_when_clean(self) -> None:
         """Clean evidence with only unknown uncertainty gets evidence_uncertainty limit,
         not empty list. Unknown uncertainty is a meaningful limitation."""
-        from runtime.evidence.audit_export import AuditExportAssembler
+        from src.protocols.runtime.evidence.audit_export import AuditExportAssembler
 
         assembler = AuditExportAssembler()
         evidence: list[dict[str, Any]] = [
@@ -571,7 +571,7 @@ class TestAuditExportAssemblerSections:
 
     def test_limitations_multiple_categories(self) -> None:
         """Evidence with multiple issues reports all relevant limitation categories."""
-        from runtime.evidence.audit_export import AuditExportAssembler
+        from src.protocols.runtime.evidence.audit_export import AuditExportAssembler
 
         assembler = AuditExportAssembler()
         evidence: list[dict[str, Any]] = [
@@ -598,7 +598,7 @@ class TestAuditExportAssemblerSections:
 
     def test_disclaimer_updated_with_aggregation_warning(self) -> None:
         """Disclaimer warns against aggregating per-evidence states."""
-        from runtime.evidence.audit_export import AuditExportAssembler
+        from src.protocols.runtime.evidence.audit_export import AuditExportAssembler
 
         assembler = AuditExportAssembler()
         export = assembler.assemble([])
@@ -614,7 +614,7 @@ class TestGenerationProvenanceOnEnvelope:
     """SharedEvidenceEnvelope carries generation_provenance field."""
 
     def test_default_is_unknown(self) -> None:
-        from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+        from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
 
         env = SharedEvidenceEnvelope(
             evidence_id="e-060",
@@ -626,7 +626,7 @@ class TestGenerationProvenanceOnEnvelope:
         assert env.generation_provenance == "unknown"
 
     def test_explicit_generation_provenance(self) -> None:
-        from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+        from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
 
         env = SharedEvidenceEnvelope(
             evidence_id="e-061",
@@ -639,7 +639,7 @@ class TestGenerationProvenanceOnEnvelope:
         assert env.generation_provenance == "source_backed"
 
     def test_generation_provenance_in_to_dict(self) -> None:
-        from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+        from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
 
         env = SharedEvidenceEnvelope(
             evidence_id="e-062",
@@ -653,7 +653,7 @@ class TestGenerationProvenanceOnEnvelope:
         assert d["generation_provenance"] == "model_generated"
 
     def test_generation_provenance_in_shared_fields(self) -> None:
-        from runtime.evidence.shared_envelope import is_shared_field
+        from src.protocols.runtime.evidence.shared_envelope import is_shared_field
 
         assert is_shared_field("generation_provenance")
 
@@ -667,7 +667,7 @@ class TestIngestionVerificationInAuditExport:
     """AuditExport inventory includes ingestion_verification in evidence items."""
 
     def test_accepted_evidence_includes_ingestion_verification(self) -> None:
-        from runtime.evidence.audit_export import AuditExportAssembler
+        from src.protocols.runtime.evidence.audit_export import AuditExportAssembler
 
         assembler = AuditExportAssembler()
         evidence: list[dict[str, Any]] = [
@@ -946,7 +946,7 @@ class TestAuditExportIngestionGateLimitation:
     """AuditExport limitation section reports ingestion gate blockages."""
 
     def test_ingestion_gate_blocked_limitation_reported(self) -> None:
-        from runtime.evidence.audit_export import AuditExportAssembler
+        from src.protocols.runtime.evidence.audit_export import AuditExportAssembler
 
         assembler = AuditExportAssembler()
         # Source-backed evidence with blocked ingestion
@@ -971,7 +971,7 @@ class TestAuditExportIngestionGateLimitation:
 
     def test_ingestion_gate_blocked_counts_only_source_backed(self) -> None:
         """Model-derived evidence with not_ingested should NOT count as gate blocked."""
-        from runtime.evidence.audit_export import AuditExportAssembler
+        from src.protocols.runtime.evidence.audit_export import AuditExportAssembler
 
         assembler = AuditExportAssembler()
         evidence: list[dict[str, Any]] = [

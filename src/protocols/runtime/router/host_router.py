@@ -1272,7 +1272,7 @@ class HostRouter:
             # No facts passed — extraction checkpoint marks the session so
             # handle_session_end can make an informed decision at termination.
             # The extraction call uses the same WQ-073 path which is idempotent.
-            from runtime.entry import runtime_entrypoint_wired as _ep
+            from src.protocols.runtime.entry import runtime_entrypoint_wired as _ep
 
             result = _ep.handle_session_end(
                 facts=None,
@@ -4520,7 +4520,7 @@ def demo_model_executor(ctx: CommandContext) -> str:
 
 if __name__ == "__main__":
     import argparse
-    from runtime.entry.runtime_entrypoint_wired import handle_user_turn
+    from src.protocols.runtime.entry.runtime_entrypoint_wired import handle_user_turn
 
     parser = argparse.ArgumentParser(
         description="Run the context InnerLight wired entrypoint."

@@ -23,8 +23,8 @@ from datetime import datetime, timezone, timedelta
 from enum import Enum
 from typing import Optional
 
-from runtime.compliance.invariant.enforcement_gate import EnforcementState
-from runtime.state.immutable_event_log import ImmutableEventLog, EventType
+from src.protocols.runtime.compliance.invariant.enforcement_gate import EnforcementState
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventType
 
 
 # ---------------------------------------------------------------------------

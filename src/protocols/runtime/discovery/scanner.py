@@ -19,23 +19,23 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
-from runtime.discovery.activation.schema import DiscoveryActivationConfig, LogSources
-from runtime.discovery.cloud_providers.base import CloudProvider, DiscoveryQuotaError
-from runtime.discovery.cloud_providers.aws import AWSProvider
-from runtime.discovery.config_source import ConfigAuditConfig, ConfigSourceResolver, discover_config_files
-from runtime.discovery.fingerprints import (
+from src.protocols.runtime.discovery.activation.schema import DiscoveryActivationConfig, LogSources
+from src.protocols.runtime.discovery.cloud_providers.base import CloudProvider, DiscoveryQuotaError
+from src.protocols.runtime.discovery.cloud_providers.aws import AWSProvider
+from src.protocols.runtime.discovery.config_source import ConfigAuditConfig, ConfigSourceResolver, discover_config_files
+from src.protocols.runtime.discovery.fingerprints import (
     PortFingerprint,
     get_port_fingerprint,
     match_banner_to_runtime,
 )
-from runtime.discovery.redaction import redact_agent
-from runtime.discovery.schema import (
+from src.protocols.runtime.discovery.redaction import redact_agent
+from src.protocols.runtime.discovery.schema import (
     DiscoveredAgent,
     RiskClassification,
     ScanResult,
     ScanSummary,
 )
-from runtime.reflect.reader import WitnessStreamReader
+from src.protocols.runtime.reflect.reader import WitnessStreamReader
 
 
 # ---------------------------------------------------------------------------
@@ -335,7 +335,7 @@ def get_all_fingerprints() -> tuple[PortFingerprint, ...]:
 
     Imported here to avoid circular imports at module level.
     """
-    from runtime.discovery.fingerprints import PORT_FINGERPRINTS  # noqa: F811
+    from src.protocols.runtime.discovery.fingerprints import PORT_FINGERPRINTS  # noqa: F811
     return PORT_FINGERPRINTS
 
 
@@ -616,23 +616,23 @@ class ConfigAuditScanner(ScannerProvider):
         name = file_path.name.lower()
 
         if suffix == ".tf":
-            from runtime.discovery.config_parsers.terraform import parse_tf
+            from src.protocols.runtime.discovery.config_parsers.terraform import parse_tf
             return parse_tf(content, source_path)
 
         if suffix == ".json" and name.endswith(".tf.json"):
-            from runtime.discovery.config_parsers.terraform import parse_tf_json
+            from src.protocols.runtime.discovery.config_parsers.terraform import parse_tf_json
             return parse_tf_json(content, source_path)
 
         if name == "values.yaml":
-            from runtime.discovery.config_parsers.helm import parse_helm_values
+            from src.protocols.runtime.discovery.config_parsers.helm import parse_helm_values
             return parse_helm_values(content, source_path)
 
         if name == "kustomization.yaml" or name == "kustomization.yml":
-            from runtime.discovery.config_parsers.helm import parse_kustomize
+            from src.protocols.runtime.discovery.config_parsers.helm import parse_kustomize
             return parse_kustomize(content, source_path)
 
         if suffix in (".yml", ".yaml"):
-            from runtime.discovery.config_parsers.ansible import parse_playbook
+            from src.protocols.runtime.discovery.config_parsers.ansible import parse_playbook
             return parse_playbook(content, source_path)
 
         return []
@@ -733,7 +733,7 @@ class ScannerEngine:
                 cloud_creds = config.identity_fabric.iam_credential_scope
                 provider_list.append(CloudAPIScanner(credentials=cloud_creds))
             if config.deployment_context.topology_tier == 1:
-                from runtime.discovery.scanners.host_process import HostProcessScanner
+                from src.protocols.runtime.discovery.scanners.host_process import HostProcessScanner
                 provider_list.append(HostProcessScanner())
             provider_list.append(network_scanner)
             provider_list.append(log_scanner)

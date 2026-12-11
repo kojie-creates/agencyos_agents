@@ -25,15 +25,15 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable, Optional
 
-from runtime.compliance.admissibility import pipeline_adapter, witness_keys
-from runtime.compliance.admissibility.deprecation import get_deprecation_headers
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
-from runtime.workflow.upload_parser import parse_workflow_pdf, WorkflowParseResult
-from runtime.storage.uploads.primitives import put_object
-from runtime.storage.uploads.audit import UploadEventKind, emit_upload_event
-from runtime.storage.uploads.rate_limit import RateLimitExceeded, check_and_record
-from runtime.storage.uploads.retention import RetentionPolicy, register_retention_policy
-from runtime.storage.uploads.sanitizer import (
+from src.protocols.runtime.compliance.admissibility import pipeline_adapter, witness_keys
+from src.protocols.runtime.compliance.admissibility.deprecation import get_deprecation_headers
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.workflow.upload_parser import parse_workflow_pdf, WorkflowParseResult
+from src.protocols.runtime.storage.uploads.primitives import put_object
+from src.protocols.runtime.storage.uploads.audit import UploadEventKind, emit_upload_event
+from src.protocols.runtime.storage.uploads.rate_limit import RateLimitExceeded, check_and_record
+from src.protocols.runtime.storage.uploads.retention import RetentionPolicy, register_retention_policy
+from src.protocols.runtime.storage.uploads.sanitizer import (
     CorruptPdfError,
     EncryptedPdfError,
     NotPdfError,

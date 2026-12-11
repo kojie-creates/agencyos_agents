@@ -12,7 +12,7 @@ from pathlib import Path
 
 import runtime.continuity as continuity_pkg
 import runtime.continuity.drift as drift
-from runtime.continuity.drift import (
+from src.protocols.runtime.continuity.drift import (
     context_compression,
     metrics_guardrail,
     public_claim,

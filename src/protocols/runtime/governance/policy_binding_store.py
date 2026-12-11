@@ -76,7 +76,7 @@ class PolicyBindingStore:
         Admit the envelope through the governance isolation gate, construct a
         PolicyBinding from the payload, and append it via add_binding().
         """
-        from runtime.isolation.input_gate import admit
+        from src.protocols.runtime.isolation.input_gate import admit
         payload = admit(envelope, sod_enforcer=sod_enforcer)
         binding = PolicyBinding(**payload)
         return self.add_binding(binding)

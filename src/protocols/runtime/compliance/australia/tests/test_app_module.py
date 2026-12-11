@@ -9,7 +9,7 @@ import pytest
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.australia.app_module import (
+from src.protocols.runtime.compliance.australia.app_module import (
     register_app_compliance,
     assess_app_principle,
     get_app_compliance_record,
@@ -22,7 +22,7 @@ from runtime.compliance.australia.app_module import (
     configure_app_control_writer,
     _app_control_writer,
 )
-from runtime.compliance.australia.schema import (
+from src.protocols.runtime.compliance.australia.schema import (
     APPComplianceRecord,
     AUSTRALIA_FAILURE_TYPES,
 )

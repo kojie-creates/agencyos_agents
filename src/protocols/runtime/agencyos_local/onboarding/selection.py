@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import threading
 
-from runtime.agencyos_local.onboarding.eligibility import is_mode_change_allowed
-from runtime.agencyos_local.onboarding.modes import DEFAULT_MODE, Mode
+from src.protocols.runtime.agencyos_local.onboarding.eligibility import is_mode_change_allowed
+from src.protocols.runtime.agencyos_local.onboarding.modes import DEFAULT_MODE, Mode
 
 _lock = threading.RLock()
 _selected: Mode | None = None

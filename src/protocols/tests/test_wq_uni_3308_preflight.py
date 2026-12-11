@@ -9,27 +9,27 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.agencyos_local import preflight as pf
-from runtime.agencyos_local.endpoint_agent.health import (
+from src.protocols.runtime.agencyos_local import preflight as pf
+from src.protocols.runtime.agencyos_local.endpoint_agent.health import (
     HealthPayload,
     HealthStatus,
     agent_health,
 )
-from runtime.agencyos_local.onboarding import selection as selection_mod
-from runtime.agencyos_local.onboarding.modes import Mode
-from runtime.agencyos_local.preflight.packet import (
+from src.protocols.runtime.agencyos_local.onboarding import selection as selection_mod
+from src.protocols.runtime.agencyos_local.onboarding.modes import Mode
+from src.protocols.runtime.agencyos_local.preflight.packet import (
     COMPONENT_ORDER,
     ComponentStatus,
     PacketInvariantError,
     PreflightPacket,
     build_packet,
 )
-from runtime.agencyos_local.preflight.remediation import (
+from src.protocols.runtime.agencyos_local.preflight.remediation import (
     REMEDIATION_HINTS,
     FailureReason,
     remediation_for,
 )
-from runtime.agencyos_local.preflight.runner import Trigger, run_preflight
+from src.protocols.runtime.agencyos_local.preflight.runner import Trigger, run_preflight
 
 
 @pytest.fixture(autouse=True)
@@ -247,7 +247,7 @@ def test_build_packet_invariant_violation_wrong_order():
 
 def test_build_packet_invariant_violation_invalid_status_string():
     # Construct packet bypassing build_packet to force invariant check directly.
-    from runtime.agencyos_local.preflight.packet import (
+    from src.protocols.runtime.agencyos_local.preflight.packet import (
         PreflightPacket,
         _enforce_invariants,
     )
@@ -272,7 +272,7 @@ def test_build_packet_invariant_violation_invalid_status_string():
 
 
 def test_build_packet_invariant_result_mismatch():
-    from runtime.agencyos_local.preflight.packet import (
+    from src.protocols.runtime.agencyos_local.preflight.packet import (
         PreflightPacket,
         _enforce_invariants,
     )
@@ -297,7 +297,7 @@ def test_build_packet_invariant_result_mismatch():
 
 
 def test_build_packet_invariant_decision_mismatch():
-    from runtime.agencyos_local.preflight.packet import (
+    from src.protocols.runtime.agencyos_local.preflight.packet import (
         PreflightPacket,
         _enforce_invariants,
     )

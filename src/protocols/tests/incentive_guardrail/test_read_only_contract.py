@@ -151,5 +151,5 @@ def test_self_store_append_is_allowed_baseline() -> None:
     # Just confirm that the store file owns an `append` method definition.
     store_src = (PACKAGE_ROOT / "store.py").read_text(encoding="utf-8")
     assert "def append(" in store_src, "Guardrail store must define append"
-    # And that we never import from runtime.evf inside store.py.
+    # And that we never import from src.protocols.runtime.evf inside store.py.
     assert "runtime.evf" not in store_src

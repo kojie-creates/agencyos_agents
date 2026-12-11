@@ -15,7 +15,7 @@ symbols.
 """
 from __future__ import annotations
 
-from runtime.continuity.expiry import (  # noqa: F401
+from src.protocols.runtime.continuity.expiry import (  # noqa: F401
     claim_window,
 )
 

@@ -16,7 +16,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.reporting.schemas import (
+from src.protocols.runtime.reporting.schemas import (
     CompliancePostureScheduledReport,
     ViolationSummaryScheduledReport,
     ExceptionActivityScheduledReport,
@@ -29,7 +29,7 @@ from runtime.reporting.schemas import (
     FlaggedViolation,
     RedactionMetadata,
 )
-from runtime.reporting.executive_summary import (
+from src.protocols.runtime.reporting.executive_summary import (
     ExecutiveSummaryReport,
     TopViolation as ExecTopViolation,
     ExecutiveSummaryGenerator,
@@ -562,7 +562,7 @@ class TestContentHash:
         mock_delivery = ReportDeliveryConfig(mechanism="email", transport_id="t1", endpoint="a@b.com")
 
         # Use actual TopViolation class from schemas
-        from runtime.reporting.schemas import TopViolation as SchemaTopViolation
+        from src.protocols.runtime.reporting.schemas import TopViolation as SchemaTopViolation
 
         compliance_posture = MagicMock(
             metadata=mock_metadata,
@@ -671,7 +671,7 @@ class TestRemediationSummaryFromRows:
         assert result == "No open remediation tracks this period."
 
     def test_all_closed(self) -> None:
-        from runtime.reporting.remediation.remediation_row import (
+        from src.protocols.runtime.reporting.remediation.remediation_row import (
             AffectedScope,
             ClosureSignoff,
             RemediationRow,
@@ -697,7 +697,7 @@ class TestRemediationSummaryFromRows:
         assert result == "All remediation tracks have been closed this period."
 
     def test_single_open(self) -> None:
-        from runtime.reporting.remediation.remediation_row import (
+        from src.protocols.runtime.reporting.remediation.remediation_row import (
             AffectedScope,
             RemediationRow,
         )
@@ -718,7 +718,7 @@ class TestRemediationSummaryFromRows:
         assert "approaching deadline" in result
 
     def test_mixed_statuses(self) -> None:
-        from runtime.reporting.remediation.remediation_row import (
+        from src.protocols.runtime.reporting.remediation.remediation_row import (
             AffectedScope,
             CorrectiveAction,
             RemediationRow,
@@ -781,12 +781,12 @@ class TestRemediationSummaryFromRows:
     def test_format_report_accepts_remediation_rows(self, scope) -> None:
         """Verify format_report() accepts remediation_rows and uses them."""
         from unittest.mock import MagicMock
-        from runtime.reporting.remediation.remediation_row import (
+        from src.protocols.runtime.reporting.remediation.remediation_row import (
             AffectedScope,
             RemediationRow,
         )
 
-        from runtime.reporting.schemas import (
+        from src.protocols.runtime.reporting.schemas import (
             CompliancePostureScheduledReport,
             ViolationSummaryScheduledReport,
             ExceptionActivityScheduledReport,

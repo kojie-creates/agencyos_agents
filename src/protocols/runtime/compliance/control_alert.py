@@ -25,14 +25,14 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
-from runtime.compliance.audit_markers import must_emit
-from runtime.compliance.notification import NotificationService
-from runtime.controls.evaluator import ControlEvaluator
-from runtime.controls.schema import ControlResult
-from runtime.diagnostics.causal_trace import RTK_CONTROL_ALERT
+from src.protocols.runtime.compliance.audit_markers import must_emit
+from src.protocols.runtime.compliance.notification import NotificationService
+from src.protocols.runtime.controls.evaluator import ControlEvaluator
+from src.protocols.runtime.controls.schema import ControlResult
+from src.protocols.runtime.diagnostics.causal_trace import RTK_CONTROL_ALERT
 
 if TYPE_CHECKING:
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 @dataclass(frozen=True)
@@ -178,7 +178,7 @@ class ControlAlertService:
                 sequence=sequence,
             )
             # Notify via NotificationService — failure propagates
-            from runtime.compliance.impact_detector import ImpactedRule
+            from src.protocols.runtime.compliance.impact_detector import ImpactedRule
             impacted = [
                 ImpactedRule(
                     rule_id=control_id,

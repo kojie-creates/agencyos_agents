@@ -6,12 +6,12 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.uk.duaa.scope import (
+from src.protocols.runtime.compliance.uk.duaa.scope import (
     is_duaa_in_scope,
     is_significant_decision,
     meaningful_human_involvement,
 )
-from runtime.compliance.uk.duaa.schema import (
+from src.protocols.runtime.compliance.uk.duaa.schema import (
     DecisionType,
     ScopeDetermination,
 )

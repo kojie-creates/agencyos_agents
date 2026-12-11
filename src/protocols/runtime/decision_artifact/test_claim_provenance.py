@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from runtime.decision_artifact.claim_provenance import (
+from src.protocols.runtime.decision_artifact.claim_provenance import (
     EVIDENCE_ORIGIN_BRIDGE,
     HIGH_RISK_INSUFFICIENT_ORIGINS,
     ClaimOrigin,

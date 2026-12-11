@@ -1,6 +1,6 @@
 """Test impact assessment — find evaluations referencing an article."""
 import pytest
-from runtime.compliance.dynamic_frameworks.impact import (
+from src.protocols.runtime.compliance.dynamic_frameworks.impact import (
     ImpactAssessor,
     ArticleImpact,
 )

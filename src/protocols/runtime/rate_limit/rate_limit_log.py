@@ -22,7 +22,7 @@ import threading
 from collections import deque
 from typing import Iterable, Optional
 
-from runtime.rate_limit.schema import RateLimitDecision, RateLimitEvent, RateLimitOutcome
+from src.protocols.runtime.rate_limit.schema import RateLimitDecision, RateLimitEvent, RateLimitOutcome
 
 
 _DEFAULT_MAX_RECORDS: int = 10_000

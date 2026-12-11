@@ -9,17 +9,17 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_substantial_modification_schema import (
     EngineState,
     GateResponse,
 )
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementDecision,
     EnforcementState,
     ResolutionType,
     ViolationTier,
 )
-from runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
+from src.protocols.runtime.dispatch.enforcement_bridge import DispatchEnforcementBridge
 
 
 def _allowed_decision():

@@ -22,10 +22,10 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from runtime.boundary.state import ExecutionBoundaryState, SimulationMode
-from runtime.scenario.catalog import ScenarioCatalog
-from runtime.scenario.mvp_scenarios import MVP_SCENARIOS, seed_mvp_scenarios
-from runtime.scenario.schema import ScenarioDef, ScenarioResult
+from src.protocols.runtime.boundary.state import ExecutionBoundaryState, SimulationMode
+from src.protocols.runtime.scenario.catalog import ScenarioCatalog
+from src.protocols.runtime.scenario.mvp_scenarios import MVP_SCENARIOS, seed_mvp_scenarios
+from src.protocols.runtime.scenario.schema import ScenarioDef, ScenarioResult
 
 
 # ---------------------------------------------------------------------------

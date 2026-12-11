@@ -24,25 +24,25 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.invariant import enforcement_gate as eg
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant import enforcement_gate as eg
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementState,
     ResolutionType,
     set_witness_verifier,
 )
-from runtime.compliance.invariant.condition_evaluator import ConditionContext
-from runtime.state.immutable_event_log import ImmutableEventLog
-from runtime.state.integrity_breach_handler import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionContext
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.integrity_breach_handler import (
     EventLogIntegrityError,
     get_breach_handler,
 )
-from runtime.substrate.schema import GateVerdict
-from runtime.witness.bootstrap import (
+from src.protocols.runtime.substrate.schema import GateVerdict
+from src.protocols.runtime.witness.bootstrap import (
     make_event_log_witness,
     register_event_log_witness,
 )
-from runtime.witness.verifier import verify_chain_independently
+from src.protocols.runtime.witness.verifier import verify_chain_independently
 
 
 # --------------------------------------------------------------------------- #
@@ -247,7 +247,7 @@ def test_raising_verifier_does_not_break_evaluate(real_log):
 
 def test_verifier_module_does_not_import_enforcement_gate():
     """Independence: runtime.witness.verifier imports no enforcement_gate."""
-    from runtime.witness import verifier as verifier_mod
+    from src.protocols.runtime.witness import verifier as verifier_mod
 
     tree = ast.parse(inspect.getsource(verifier_mod))
     imported: set[str] = set()

@@ -496,7 +496,7 @@ class CFRPart2ConsentStore:
 # Import the notice generator from WQ-UNI-092.
 # This import is at module level because CFRPart2NoticeGenerator is defined
 # in runtime/compliance/cfr_part2_redisclosure.py.
-from runtime.compliance.cfr_part2_redisclosure import (
+from src.protocols.runtime.compliance.cfr_part2_redisclosure import (
     CFRPart2NoticeGenerator,
     RedisclosureNoticeType,
 )

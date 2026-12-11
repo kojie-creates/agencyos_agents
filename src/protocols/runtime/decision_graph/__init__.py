@@ -9,6 +9,6 @@ Public surface:
     query.py    — DecisionGraphQuery (stub; full implementation in Engineering pass)
 
 Usage (after Engineering pass):
-    from runtime.decision_graph.builder import DecisionGraphBuilder
-    from runtime.decision_graph.query import DecisionGraphQuery
+    from src.protocols.runtime.decision_graph.builder import DecisionGraphBuilder
+    from src.protocols.runtime.decision_graph.query import DecisionGraphQuery
 """

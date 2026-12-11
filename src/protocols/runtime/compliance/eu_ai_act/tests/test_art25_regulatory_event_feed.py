@@ -9,11 +9,11 @@ and feed aggregation (merge with and without landscape monitor).
 
 from __future__ import annotations
 
-from runtime.compliance.eu_ai_act.art25_regulatory_event_feed import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_regulatory_event_feed import (
     RegulatoryEventStore,
     get_regulatory_event_feed,
 )
-from runtime.compliance.eu_ai_act.art25_regulatory_events import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_regulatory_events import (
     RegulatoryEvent,
     RegulatoryEventKind,
 )
@@ -125,7 +125,7 @@ class TestGetRegulatoryEventFeed:
         # Create a mock landscape monitor that returns one change
         class MockLandscapeMonitor:
             def check_for_changes(self):
-                from runtime.risk.regulatory_monitor import (
+                from src.protocols.runtime.risk.regulatory_monitor import (
                     LandscapeChangeEvent,
                     LandscapeChangeType,
                 )

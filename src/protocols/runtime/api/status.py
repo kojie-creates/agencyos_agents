@@ -12,8 +12,8 @@ import hashlib
 from dataclasses import dataclass
 from typing import Optional
 
-from runtime.api.auth import CallerContext
-from runtime.api.errors import SubmissionNotFoundError
+from src.protocols.runtime.api.auth import CallerContext
+from src.protocols.runtime.api.errors import SubmissionNotFoundError
 
 
 # ---------------------------------------------------------------------------
@@ -77,7 +77,7 @@ def handle_status(
         SubmissionNotFoundError -- if submission not found
     """
     if get_submission_fn is None:
-        from runtime.api.submissions import get_submission
+        from src.protocols.runtime.api.submissions import get_submission
         get_submission_fn = get_submission
 
     submission = get_submission_fn(submission_id)

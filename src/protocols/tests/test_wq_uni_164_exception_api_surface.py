@@ -24,14 +24,14 @@ from unittest.mock import MagicMock, patch
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from runtime.compliance.invariant.exception_registry import (
+from src.protocols.runtime.compliance.invariant.exception_registry import (
     ExceptionRegistry,
     ExceptionNotEligibleError,
     ExceptionExhaustedError,
     JustificationType,
     ExceptionEscalationState,
 )
-from runtime.compliance.invariant.enforcement_gate import ResolutionType
+from src.protocols.runtime.compliance.invariant.enforcement_gate import ResolutionType
 
 
 # ---------------------------------------------------------------------------

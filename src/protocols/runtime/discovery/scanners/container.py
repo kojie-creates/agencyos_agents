@@ -30,9 +30,9 @@ from io import BytesIO
 from pathlib import Path
 from typing import Iterable, Protocol
 
-from runtime.discovery.scanner import ScannerProvider
-from runtime.discovery.schema import DiscoveredAgent
-from runtime.discovery.scanners.signatures import (
+from src.protocols.runtime.discovery.scanner import ScannerProvider
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.scanners.signatures import (
     Signature,
     make_image_host_id,
     match,

@@ -12,8 +12,8 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.api.auth import CallerContext
-from runtime.api.errors import SubmissionNotFoundError
+from src.protocols.runtime.api.auth import CallerContext
+from src.protocols.runtime.api.errors import SubmissionNotFoundError
 
 
 # ---------------------------------------------------------------------------
@@ -157,7 +157,7 @@ def handle_violations(
         SubmissionNotFoundError -- if submission not found
     """
     if get_submission_fn is None:
-        from runtime.api.submissions import get_submission
+        from src.protocols.runtime.api.submissions import get_submission
         get_submission_fn = get_submission
 
     if get_violations_fn is None:

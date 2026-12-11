@@ -12,13 +12,13 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.versioning import (
+from src.protocols.runtime.versioning import (
     CURRENT_VERSIONS,
     UnmigratableArtifactError,
     load,
 )
-from runtime.versioning.migrator import Migrator
-from runtime.versioning.registry import version_field
+from src.protocols.runtime.versioning.migrator import Migrator
+from src.protocols.runtime.versioning.registry import version_field
 
 
 # ---------------------------------------------------------------------------
@@ -94,7 +94,7 @@ def test_unmigratable_raises():
 
 
 def test_canonical_decision_artifact_version_excluded_from_canonical_bytes():
-    from runtime.decision_artifact.schema import build_canonical_artifact_bytes
+    from src.protocols.runtime.decision_artifact.schema import build_canonical_artifact_bytes
 
     common = dict(
         decision_id="d-1",
@@ -124,7 +124,7 @@ def test_canonical_decision_artifact_version_excluded_from_canonical_bytes():
 
 
 def test_admissibility_packet_hash_stable_at_target_1_0():
-    from runtime.admissibility.decision_packet import (
+    from src.protocols.runtime.admissibility.decision_packet import (
         AdmissibilityDecisionPacket,
         FreshnessToken,
         compute_packet_hash,

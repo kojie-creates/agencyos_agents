@@ -18,8 +18,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Dict, Tuple
 
-from runtime.compliance.frameworks.iso_27001.controls import ISO_27001_CONTROLS
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.iso_27001.controls import ISO_27001_CONTROLS
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     ComplianceStatus,
     FrameworkControlMapping,

@@ -21,7 +21,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.resource_pool.manager import TenantResourcePoolManager
+from src.protocols.runtime.resource_pool.manager import TenantResourcePoolManager
 
 
 @pytest.fixture

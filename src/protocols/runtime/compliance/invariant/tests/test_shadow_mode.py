@@ -25,14 +25,14 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementState,
     ResolutionType,
     ViolationTier,
     UnblockingCondition,
     ConditionType,
 )
-from runtime.compliance.invariant.shadow_mode import (
+from src.protocols.runtime.compliance.invariant.shadow_mode import (
     ShadowDecisionRecord,
     ShadowDecisionStore,
     ShadowMode,

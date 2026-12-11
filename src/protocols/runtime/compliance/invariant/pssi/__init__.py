@@ -11,7 +11,7 @@
 # Phase 1 (WQ-UNI-403): DSI derivation, Assess gateway schema, integration doc.
 # Phase 3 (WQ-UNI-406): Persistent storage and access control.
 
-from runtime.compliance.invariant.pssi.dsi_derivation import (
+from src.protocols.runtime.compliance.invariant.pssi.dsi_derivation import (
     DSISignalVector,
     DSIOutput,
     DSIWeights,
@@ -19,13 +19,13 @@ from runtime.compliance.invariant.pssi.dsi_derivation import (
     DEFAULT_DSI_WEIGHTS,
 )
 
-from runtime.compliance.invariant.pssi.assess_gateway_schema import (
+from src.protocols.runtime.compliance.invariant.pssi.assess_gateway_schema import (
     DSISignalForAssess,
     DSIConsultationOption,
     PSSIAssessGatewayContract,
 )
 
-from runtime.compliance.invariant.pssi.storage_schema import (
+from src.protocols.runtime.compliance.invariant.pssi.storage_schema import (
     # Retention policy types
     DSILogType,
     DSIRetentionTier,
@@ -39,9 +39,9 @@ from runtime.compliance.invariant.pssi.storage_schema import (
     DSIKeyStoreLinkage,
 )
 
-from runtime.compliance.invariant.pssi.dsi_signal_store import DSISignalStore
+from src.protocols.runtime.compliance.invariant.pssi.dsi_signal_store import DSISignalStore
 
-from runtime.compliance.invariant.pssi.capture import (
+from src.protocols.runtime.compliance.invariant.pssi.capture import (
     HesitationTracker,
     RevisionTracker,
     ConfidenceCapture,

@@ -49,8 +49,8 @@ def ensure_runtime_dirs(runtime_root: str | Path) -> dict[str, Path]:
 
 
 def _load_runtime_modules():
-    from runtime.state.runtime_bootstrap import ensure_runtime_dirs
-    from runtime.diagnostics.host_environment import resolve_host_environment
+    from src.protocols.runtime.state.runtime_bootstrap import ensure_runtime_dirs
+    from src.protocols.runtime.diagnostics.host_environment import resolve_host_environment
 
     return ensure_runtime_dirs, resolve_host_environment
 
@@ -80,7 +80,7 @@ def _init_tenant_resource_pools() -> None:
     Runs silently if PostgresBackend is not yet configured.
     """
     try:
-        from runtime.resource_pool import TenantResourcePoolManager
+        from src.protocols.runtime.resource_pool import TenantResourcePoolManager
 
         pool_manager = TenantResourcePoolManager(
             max_workers_per_tenant=4,
@@ -125,14 +125,14 @@ def _render_env_summary(env: dict[str, object]) -> str:
 
 def _load_runtime_handler():
     try:
-        from runtime.host_shims.gpt.gpt_host_wrapper import process_user_turn
+        from src.protocols.runtime.host_shims.gpt.gpt_host_wrapper import process_user_turn
 
         return process_user_turn, "gpt_host_wrapper"
     except Exception:
         pass
 
     try:
-        from runtime.entry.runtime_entrypoint_wired import handle_user_turn
+        from src.protocols.runtime.entry.runtime_entrypoint_wired import handle_user_turn
 
         return handle_user_turn, "wired_entrypoint"
     except Exception as exc:

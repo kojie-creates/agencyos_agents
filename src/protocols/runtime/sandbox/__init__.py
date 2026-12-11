@@ -13,10 +13,10 @@ Public surface:
     StubSandboxAdapter   — example no-op adapter for testing and documentation
 """
 
-from runtime.sandbox.interface import SandboxAdapter, SandboxStatus
-from runtime.sandbox.metadata import SandboxMetadata
-from runtime.sandbox.trace_linker import SandboxTraceLinker
-from runtime.sandbox.stub_adapter import StubSandboxAdapter
+from src.protocols.runtime.sandbox.interface import SandboxAdapter, SandboxStatus
+from src.protocols.runtime.sandbox.metadata import SandboxMetadata
+from src.protocols.runtime.sandbox.trace_linker import SandboxTraceLinker
+from src.protocols.runtime.sandbox.stub_adapter import StubSandboxAdapter
 
 __all__ = [
     "SandboxAdapter",

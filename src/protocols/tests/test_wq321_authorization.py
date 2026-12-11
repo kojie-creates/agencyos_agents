@@ -31,7 +31,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.authorization import (
+from src.protocols.runtime.authorization import (
     ActionAuthorizer,
     AuthorizationAction,
     AuthorizationDecision,
@@ -40,9 +40,9 @@ from runtime.authorization import (
     AuthorizationRole,
     PermissionRule,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
-from runtime.sod.schema import SoDConstraint, SoDRole
-from runtime.sod.enforcer import SoDEnforcer, SoDViolationError
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.sod.schema import SoDConstraint, SoDRole
+from src.protocols.runtime.sod.enforcer import SoDEnforcer, SoDViolationError
 
 
 # ---------------------------------------------------------------------------
@@ -579,15 +579,15 @@ class TestPackageImports:
     """Tests that all public exports are accessible from the package."""
 
     def test_import_authorization_role(self):
-        from runtime.authorization import AuthorizationRole
+        from src.protocols.runtime.authorization import AuthorizationRole
         assert AuthorizationRole.ADMIN.value == "admin"
 
     def test_import_authorization_action(self):
-        from runtime.authorization import AuthorizationAction
+        from src.protocols.runtime.authorization import AuthorizationAction
         assert AuthorizationAction.SUBMIT_EVF.value == "submit_evf"
 
     def test_import_permission_rule(self):
-        from runtime.authorization import PermissionRule
+        from src.protocols.runtime.authorization import PermissionRule
         rule = PermissionRule(
             role=AuthorizationRole.ADMIN,
             action=AuthorizationAction.ASSIGN_ROLES,
@@ -596,7 +596,7 @@ class TestPackageImports:
         assert rule.allowed is True
 
     def test_import_authorization_decision(self):
-        from runtime.authorization import AuthorizationDecision
+        from src.protocols.runtime.authorization import AuthorizationDecision
         d = AuthorizationDecision(
             actor_id="test",
             action=AuthorizationAction.VIEW_GOVERNANCE,
@@ -609,7 +609,7 @@ class TestPackageImports:
         assert d.actor_id == "test"
 
     def test_import_authorization_error(self):
-        from runtime.authorization import AuthorizationError
+        from src.protocols.runtime.authorization import AuthorizationError
         d = AuthorizationDecision(
             actor_id="test",
             action=AuthorizationAction.VIEW_GOVERNANCE,
@@ -623,10 +623,10 @@ class TestPackageImports:
         assert err.decision is d
 
     def test_import_action_authorizer(self):
-        from runtime.authorization import ActionAuthorizer
+        from src.protocols.runtime.authorization import ActionAuthorizer
         auth = ActionAuthorizer(rules=[])
         assert auth is not None
 
     def test_import_authorization_log(self):
-        from runtime.authorization import AuthorizationLog
+        from src.protocols.runtime.authorization import AuthorizationLog
         assert AuthorizationLog.EVENT_TYPE == "authorization_decision"

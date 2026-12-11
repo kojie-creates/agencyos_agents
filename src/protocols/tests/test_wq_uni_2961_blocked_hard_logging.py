@@ -12,15 +12,15 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementState,
     ResolutionType,
     UnblockingCondition,
     ConditionType,
 )
-from runtime.compliance.invariant.condition_evaluator import ConditionContext
-from runtime.state.immutable_event_log import ImmutableEventLog, EventType
+from src.protocols.runtime.compliance.invariant.condition_evaluator import ConditionContext
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventType
 
 
 class TestBlockedHardEnforcementDecisionLogged:

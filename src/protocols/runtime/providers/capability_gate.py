@@ -19,7 +19,7 @@ Gate logic (in order):
   3. all requirements met → allow
 
 Usage:
-  from runtime.providers.capability_gate import CapabilityGate
+  from src.protocols.runtime.providers.capability_gate import CapabilityGate
 
   gate = CapabilityGate()
   result = gate.check(provider="grok", required_capability="artifact_handoff")

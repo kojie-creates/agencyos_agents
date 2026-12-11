@@ -22,19 +22,19 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.compliance.evidence_manifest.manifest import (
+from src.protocols.runtime.compliance.evidence_manifest.manifest import (
     ArtifactRecord,
     EvidenceManifest,
     ManifestEngine,
     RequirementEvidence,
 )
-from runtime.reporting.evidence_packager import (
+from src.protocols.runtime.reporting.evidence_packager import (
     CSVExporter,
     EvidenceBundle,
     EvidenceBundleExporter,
     JSONExporter,
 )
-from runtime.reporting.evidence_packager.bundle_schema import _compute_bundle_hash
+from src.protocols.runtime.reporting.evidence_packager.bundle_schema import _compute_bundle_hash
 
 
 # ---------------------------------------------------------------------------
@@ -121,7 +121,7 @@ def sample_executive_summary():
 @pytest.fixture
 def bundle(now_iso, sample_manifest_dict, sample_enforcement_records):
     """Create a valid EvidenceBundle with hash chain."""
-    from runtime.reporting.evidence_packager.bundle_schema import _compute_bundle_hash
+    from src.protocols.runtime.reporting.evidence_packager.bundle_schema import _compute_bundle_hash
 
     bundle_id = "test-bundle-001"
     generated_at = now_iso
@@ -494,7 +494,7 @@ class TestCSVExporter:
 @pytest.fixture
 def mock_manifest_engine():
     """ManifestEngine that returns an EvidenceManifest for any framework."""
-    from runtime.compliance.evidence_manifest.frameworks import FrameworkRequirement
+    from src.protocols.runtime.compliance.evidence_manifest.frameworks import FrameworkRequirement
 
     engine = MagicMock(spec=ManifestEngine)
 
@@ -728,7 +728,7 @@ class TestEvidenceBundleExporter:
 
     def test_export_with_remediation_rows(self, exporter):
         """export() accepts remediation_rows and includes section in bundle."""
-        from runtime.reporting.remediation.remediation_row import (
+        from src.protocols.runtime.reporting.remediation.remediation_row import (
             AffectedScope, ContainmentAction, CorrectiveAction,
             RemediationRow,
         )
@@ -1235,7 +1235,7 @@ class TestEvidenceManifestExportDict:
 class TestEvidenceAPI:
     def test_get_bundle_endpoint(self):
         """GET /evidence/bundle/{framework_id} returns JSON."""
-        from runtime.reporting.evidence_packager.evidence_api import app
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import app
         from fastapi.testclient import TestClient
 
         # Configure exporter
@@ -1255,7 +1255,7 @@ class TestEvidenceAPI:
             manifest_engine=manifest_engine,
             compliance_monitor=compliance,
         )
-        from runtime.reporting.evidence_packager.evidence_api import configure_exporter
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import configure_exporter
         configure_exporter(exporter=exp)
 
         client = TestClient(app)
@@ -1268,7 +1268,7 @@ class TestEvidenceAPI:
 
     def test_get_bundle_invalid_framework(self):
         """GET /evidence/bundle/{framework_id} returns 400 for unknown framework."""
-        from runtime.reporting.evidence_packager.evidence_api import app
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import app
         from fastapi.testclient import TestClient
 
         manifest_engine = MagicMock(spec=ManifestEngine)
@@ -1282,7 +1282,7 @@ class TestEvidenceAPI:
             manifest_engine=manifest_engine,
             compliance_monitor=compliance,
         )
-        from runtime.reporting.evidence_packager.evidence_api import configure_exporter
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import configure_exporter
         configure_exporter(exporter=exp)
 
         client = TestClient(app)
@@ -1291,7 +1291,7 @@ class TestEvidenceAPI:
 
     def test_get_bundle_internal_error(self):
         """GET /evidence/bundle returns 500 on unexpected error."""
-        from runtime.reporting.evidence_packager.evidence_api import app
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import app
         from fastapi.testclient import TestClient
 
         manifest_engine = MagicMock(spec=ManifestEngine)
@@ -1302,7 +1302,7 @@ class TestEvidenceAPI:
             manifest_engine=manifest_engine,
             compliance_monitor=compliance,
         )
-        from runtime.reporting.evidence_packager.evidence_api import configure_exporter
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import configure_exporter
         configure_exporter(exporter=exp)
 
         client = TestClient(app)
@@ -1311,7 +1311,7 @@ class TestEvidenceAPI:
 
     def test_get_bundle_json_export(self):
         """GET /evidence/bundle/{fw_id}/export?format=json returns JSON."""
-        from runtime.reporting.evidence_packager.evidence_api import app
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import app
         from fastapi.testclient import TestClient
 
         manifest_engine = MagicMock(spec=ManifestEngine)
@@ -1330,7 +1330,7 @@ class TestEvidenceAPI:
             manifest_engine=manifest_engine,
             compliance_monitor=compliance,
         )
-        from runtime.reporting.evidence_packager.evidence_api import configure_exporter
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import configure_exporter
         configure_exporter(exporter=exp)
 
         client = TestClient(app)
@@ -1341,7 +1341,7 @@ class TestEvidenceAPI:
 
     def test_get_bundle_csv_export(self):
         """GET /evidence/bundle/{fw_id}/export?format=csv returns CSV."""
-        from runtime.reporting.evidence_packager.evidence_api import app
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import app
         from fastapi.testclient import TestClient
 
         manifest_engine = MagicMock(spec=ManifestEngine)
@@ -1360,7 +1360,7 @@ class TestEvidenceAPI:
             manifest_engine=manifest_engine,
             compliance_monitor=compliance,
         )
-        from runtime.reporting.evidence_packager.evidence_api import configure_exporter
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import configure_exporter
         configure_exporter(exporter=exp)
 
         client = TestClient(app)
@@ -1372,7 +1372,7 @@ class TestEvidenceAPI:
 
     def test_get_summary_endpoint(self):
         """GET /evidence/summary returns cross-framework overview."""
-        from runtime.reporting.evidence_packager.evidence_api import app
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import app
         from fastapi.testclient import TestClient
 
         manifest_engine = MagicMock(spec=ManifestEngine)
@@ -1391,7 +1391,7 @@ class TestEvidenceAPI:
             manifest_engine=manifest_engine,
             compliance_monitor=compliance,
         )
-        from runtime.reporting.evidence_packager.evidence_api import configure_exporter
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import configure_exporter
         configure_exporter(exporter=exp)
 
         client = TestClient(app)
@@ -1402,7 +1402,7 @@ class TestEvidenceAPI:
 
     def test_get_summary_internal_error(self):
         """GET /evidence/summary returns 500 on unexpected error."""
-        from runtime.reporting.evidence_packager.evidence_api import app
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import app
         from fastapi.testclient import TestClient
 
         compliance = MagicMock()
@@ -1420,7 +1420,7 @@ class TestEvidenceAPI:
             manifest_engine=manifest_engine,
             compliance_monitor=compliance,
         )
-        from runtime.reporting.evidence_packager.evidence_api import configure_exporter
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import configure_exporter
         configure_exporter(exporter=exp)
 
         client = TestClient(app)
@@ -1429,7 +1429,7 @@ class TestEvidenceAPI:
 
     def test_configure_exporter(self):
         """configure_exporter sets the module-level exporter."""
-        from runtime.reporting.evidence_packager import evidence_api
+        from src.protocols.runtime.reporting.evidence_packager import evidence_api
 
         compliance = MagicMock()
         manifest_engine = MagicMock(spec=ManifestEngine)
@@ -1448,7 +1448,7 @@ class TestEvidenceAPI:
 
     def test_get_bundle_export_value_error(self):
         """GET /evidence/bundle/{fw_id}/export returns 400 on ValueError."""
-        from runtime.reporting.evidence_packager.evidence_api import app
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import app
         from fastapi.testclient import TestClient
 
         manifest_engine = MagicMock(spec=ManifestEngine)
@@ -1460,7 +1460,7 @@ class TestEvidenceAPI:
             manifest_engine=manifest_engine,
             compliance_monitor=compliance,
         )
-        from runtime.reporting.evidence_packager.evidence_api import configure_exporter
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import configure_exporter
         configure_exporter(exporter=exp)
 
         client = TestClient(app)
@@ -1469,7 +1469,7 @@ class TestEvidenceAPI:
 
     def test_get_bundle_export_internal_error(self):
         """GET /evidence/bundle/{fw_id}/export returns 500 on unexpected error."""
-        from runtime.reporting.evidence_packager.evidence_api import app
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import app
         from fastapi.testclient import TestClient
 
         manifest_engine = MagicMock(spec=ManifestEngine)
@@ -1481,7 +1481,7 @@ class TestEvidenceAPI:
             manifest_engine=manifest_engine,
             compliance_monitor=compliance,
         )
-        from runtime.reporting.evidence_packager.evidence_api import configure_exporter
+        from src.protocols.runtime.reporting.evidence_packager.evidence_api import configure_exporter
         configure_exporter(exporter=exp)
 
         client = TestClient(app)
@@ -1490,7 +1490,7 @@ class TestEvidenceAPI:
 
     def test_get_exporter_default_creation(self):
         """_get_exporter() creates default exporter when None."""
-        from runtime.reporting.evidence_packager import evidence_api
+        from src.protocols.runtime.reporting.evidence_packager import evidence_api
         evidence_api._exporter = None
         exporter = evidence_api._get_exporter()
         assert exporter is not None
@@ -1506,17 +1506,17 @@ class TestHelperCoverage:
 
     def test_report_to_dict_none(self):
         """_report_to_dict returns None for None input."""
-        from runtime.reporting.evidence_packager.packager import _report_to_dict
+        from src.protocols.runtime.reporting.evidence_packager.packager import _report_to_dict
         assert _report_to_dict(None) is None
 
     def test_report_to_dict_unknown_type(self):
         """_report_to_dict returns None for unrecognised input."""
-        from runtime.reporting.evidence_packager.packager import _report_to_dict
+        from src.protocols.runtime.reporting.evidence_packager.packager import _report_to_dict
         assert _report_to_dict(42) is None
 
     def test_report_to_dict_has_asdict_method(self):
         """_report_to_dict calls as_dict() when available."""
-        from runtime.reporting.evidence_packager.packager import _report_to_dict
+        from src.protocols.runtime.reporting.evidence_packager.packager import _report_to_dict
 
         class WithAsDict:
             def as_dict(self):
@@ -1526,7 +1526,7 @@ class TestHelperCoverage:
 
     def test_report_to_dict_has_dataclass_fields(self):
         """_report_to_dict handles real dataclass instances."""
-        from runtime.reporting.evidence_packager.packager import _report_to_dict
+        from src.protocols.runtime.reporting.evidence_packager.packager import _report_to_dict
 
         @dataclass
         class SampleReport:
@@ -1538,20 +1538,20 @@ class TestHelperCoverage:
 
     def test_report_to_dict_is_dict(self):
         """_report_to_dict returns dict directly."""
-        from runtime.reporting.evidence_packager.packager import _report_to_dict
+        from src.protocols.runtime.reporting.evidence_packager.packager import _report_to_dict
         data = {"report_id": "r-001"}
         assert _report_to_dict(data) is data
 
     def test_tenant_scope_class_imports(self):
         """_get_tenant_scope_class imports TenantReportScope successfully."""
-        from runtime.reporting.evidence_packager.packager import _get_tenant_scope_class
+        from src.protocols.runtime.reporting.evidence_packager.packager import _get_tenant_scope_class
         cls = _get_tenant_scope_class()
         assert cls is not None
         assert cls.__name__ == "TenantReportScope"
 
     def test_tenant_scope_class_import_failure(self):
         """_get_tenant_scope_class returns None on import failure."""
-        from runtime.reporting.evidence_packager.packager import _get_tenant_scope_class
+        from src.protocols.runtime.reporting.evidence_packager.packager import _get_tenant_scope_class
         # Simulate import failure by patching __import__ for the schemas module
         with patch("builtins.__import__") as mock_import:
             mock_import.side_effect = ImportError("No module named schemas")
@@ -1654,7 +1654,7 @@ class TestTrustReceiptIntegration:
 
     def test_integrity_with_trust_receipts(self, bundle, prod_receipt):
         """verify_integrity works with trust receipts."""
-        from runtime.reporting.evidence_packager.bundle_schema import _compute_bundle_hash
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import _compute_bundle_hash
 
         bundle.trust_receipts = [prod_receipt]
         bundle.hash_chain = _compute_bundle_hash(
@@ -1674,7 +1674,7 @@ class TestTrustReceiptIntegration:
 
     def test_integrity_changes_when_receipt_content_changes(self, bundle, prod_receipt):
         """Hash changes when trust receipt content changes."""
-        from runtime.reporting.evidence_packager.bundle_schema import _compute_bundle_hash
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import _compute_bundle_hash
 
         bundle.trust_receipts = [prod_receipt]
         bundle.hash_chain = _compute_bundle_hash(
@@ -1710,7 +1710,7 @@ class TestTrustReceiptIntegration:
 
     def test_integrity_empty_vs_populated_differ(self, bundle, prod_receipt):
         """Hash differs between empty and populated trust_receipts."""
-        from runtime.reporting.evidence_packager.bundle_schema import _compute_bundle_hash
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import _compute_bundle_hash
 
         hash_empty = _compute_bundle_hash(
             bundle_id=bundle.bundle_id,
@@ -1742,7 +1742,7 @@ class TestTrustReceiptIntegration:
 
     def test_multiple_receipts(self, bundle, prod_receipt, sim_receipt):
         """Bundle handles multiple trust receipts."""
-        from runtime.reporting.evidence_packager.bundle_schema import _compute_bundle_hash
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import _compute_bundle_hash
 
         bundle.trust_receipts = [prod_receipt, sim_receipt]
         bundle.hash_chain = _compute_bundle_hash(
@@ -1763,7 +1763,7 @@ class TestTrustReceiptIntegration:
 
     def test_trust_receipts_serialize_json(self, bundle, prod_receipt):
         """JSON export includes trust receipts."""
-        from runtime.reporting.evidence_packager.export_formats import JSONExporter
+        from src.protocols.runtime.reporting.evidence_packager.export_formats import JSONExporter
 
         bundle.trust_receipts = [prod_receipt]
         exporter = JSONExporter()
@@ -1774,7 +1774,7 @@ class TestTrustReceiptIntegration:
 
     def test_trust_receipts_serialize_csv(self, bundle, prod_receipt):
         """CSV export includes trust receipt rows."""
-        from runtime.reporting.evidence_packager.export_formats import CSVExporter
+        from src.protocols.runtime.reporting.evidence_packager.export_formats import CSVExporter
 
         bundle.trust_receipts = [prod_receipt]
         exporter = CSVExporter()
@@ -1923,7 +1923,7 @@ class TestIntegrityPosture:
 
     def test_build_posture_empty(self):
         """Empty trust receipts produce zero-count posture."""
-        from runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
 
         posture = build_integrity_posture(
             trust_receipts=[],
@@ -1936,7 +1936,7 @@ class TestIntegrityPosture:
 
     def test_build_posture_mixed_modes(self):
         """Posture counts observe/warn/gate receipts correctly."""
-        from runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
 
         receipts = [
             {"receipt_id": "r1", "mode": "observe"},
@@ -1955,7 +1955,7 @@ class TestIntegrityPosture:
 
     def test_build_posture_unknown_origin(self):
         """Posture detects unknown/disputed origins."""
-        from runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
 
         receipts = [
             {"receipt_id": "r1", "boundary_state": "unknown"},
@@ -1970,7 +1970,7 @@ class TestIntegrityPosture:
 
     def test_build_posture_degraded_warn(self):
         """Posture flags degraded warn (delivery not confirmed)."""
-        from runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
 
         receipts = [
             {"receipt_id": "r1", "mode": "warn", "delivery_confirmed": False},
@@ -1985,7 +1985,7 @@ class TestIntegrityPosture:
 
     def test_build_posture_provider_status(self):
         """Posture captures provider skipped/failed from audit trail."""
-        from runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
 
         audit = [
             {"event": "trust_receipts_skipped", "reason": "no_provider_configured"},
@@ -2001,7 +2001,7 @@ class TestIntegrityPosture:
 
     def test_build_posture_overdue_observe(self):
         """Posture counts overdue observe receipts."""
-        from runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
 
         receipts = [
             {"receipt_id": "r1", "mode": "observe", "overdue_observe": True},
@@ -2016,7 +2016,7 @@ class TestIntegrityPosture:
 
     def test_tca_summary_empty(self):
         """Empty trust receipts produce zero TCA summary."""
-        from runtime.reporting.evidence_packager.bundle_schema import build_tca_summary
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import build_tca_summary
 
         summary = build_tca_summary(trust_receipts=[])
         assert summary["total_receipts"] == 0
@@ -2024,7 +2024,7 @@ class TestIntegrityPosture:
 
     def test_tca_summary_mixed(self):
         """TCA summary counts hash-linked receipts."""
-        from runtime.reporting.evidence_packager.bundle_schema import build_tca_summary
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import build_tca_summary
 
         receipts = [
             {"receipt_id": "r1", "truth_record_hash": "abc"},
@@ -2101,7 +2101,7 @@ class TestIntegrityPosture:
 
     def test_csv_includes_posture_rows(self, bundle):
         """CSV export includes posture rows when posture is set."""
-        from runtime.reporting.evidence_packager.export_formats import CSVExporter
+        from src.protocols.runtime.reporting.evidence_packager.export_formats import CSVExporter
 
         bundle.integrity_posture = {
             "total_trust_receipts": 0,
@@ -2147,7 +2147,7 @@ class TestModeSplitValidation:
 
     def test_observe_only_receipt_accepted(self):
         """Observe-mode receipt without enforcement claims passes validation."""
-        from runtime.reporting.evidence_packager.bundle_schema import validate_mode_split
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import validate_mode_split
 
         receipts = [{
             "receipt_id": "r-obs-001",
@@ -2160,7 +2160,7 @@ class TestModeSplitValidation:
     @pytest.mark.parametrize("entitlement", ["blocked", "prevented", "enforced", "compliant-by-enforcement"])
     def test_observe_receipt_with_enforcement_claim_rejected(self, entitlement):
         """Observe-mode receipt claiming enforcement entitlement raises ValueError."""
-        from runtime.reporting.evidence_packager.bundle_schema import validate_mode_split
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import validate_mode_split
 
         receipts = [{
             "receipt_id": "r-obs-bad",
@@ -2173,7 +2173,7 @@ class TestModeSplitValidation:
 
     def test_warn_receipt_without_delivery_rejected(self):
         """Warn-mode receipt claiming enforcement without delivery_confirmed raises ValueError."""
-        from runtime.reporting.evidence_packager.bundle_schema import validate_mode_split
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import validate_mode_split
 
         receipts = [{
             "receipt_id": "r-warn-bad",
@@ -2187,7 +2187,7 @@ class TestModeSplitValidation:
 
     def test_warn_receipt_with_delivery_accepted(self):
         """Warn-mode receipt with delivery_confirmed and enforcement passes."""
-        from runtime.reporting.evidence_packager.bundle_schema import validate_mode_split
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import validate_mode_split
 
         receipts = [{
             "receipt_id": "r-warn-ok",
@@ -2200,7 +2200,7 @@ class TestModeSplitValidation:
 
     def test_gate_receipt_with_enforcement_accepted(self):
         """Gate-mode receipt with enforcement entitlements passes."""
-        from runtime.reporting.evidence_packager.bundle_schema import validate_mode_split
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import validate_mode_split
 
         receipts = [{
             "receipt_id": "r-gate-001",
@@ -2212,7 +2212,7 @@ class TestModeSplitValidation:
 
     def test_mixed_observe_and_gate_rejected(self):
         """Same decision_id with both observe and gate receipts raises ValueError."""
-        from runtime.reporting.evidence_packager.bundle_schema import validate_mode_split
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import validate_mode_split
 
         receipts = [
             {"receipt_id": "r-obs-001", "decision_id": "dec-005", "mode": "observe", "claim_entitlements": ["observed"]},
@@ -2223,7 +2223,7 @@ class TestModeSplitValidation:
 
     def test_categorize_receipts_by_mode(self):
         """_categorize_receipts_by_mode splits correctly."""
-        from runtime.reporting.evidence_packager.bundle_schema import _categorize_receipts_by_mode
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import _categorize_receipts_by_mode
 
         receipts = [
             {"receipt_id": "r1", "mode": "observe"},
@@ -2427,7 +2427,7 @@ class TestWqUni3399CoverageBackfill:
 
     def test_integrity_posture_counts_outcomes_and_provider_visibility(self):
         """Outcome reasons and provider visibility details are aggregated."""
-        from runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
 
         posture = build_integrity_posture(
             trust_receipts=[
@@ -2480,7 +2480,7 @@ class TestExternalReviewPacketCoverage:
     """Cover ExternalReviewPacket.as_dict, verify_integrity, _compute_packet_hash."""
 
     def _make_packet(self, hash_chain: str = ""):
-        from runtime.reporting.evidence_packager.bundle_schema import (
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import (
             ExternalReviewPacket,
             _compute_packet_hash,
         )
@@ -2538,7 +2538,7 @@ class TestExternalReviewPacketCoverage:
         assert packet.verify_integrity() is False
 
     def test_compute_packet_hash_deterministic_across_key_order(self):
-        from runtime.reporting.evidence_packager.bundle_schema import (
+        from src.protocols.runtime.reporting.evidence_packager.bundle_schema import (
             _compute_packet_hash,
         )
         h1 = _compute_packet_hash(

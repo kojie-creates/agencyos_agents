@@ -13,7 +13,7 @@ import logging
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
-from runtime.compliance.audit_markers import must_emit
+from src.protocols.runtime.compliance.audit_markers import must_emit
 
 if TYPE_CHECKING:
     from ..state.immutable_event_log import ImmutableEventLog

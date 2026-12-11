@@ -16,9 +16,9 @@ from pathlib import Path
 
 import pytest
 
-from runtime.dispatch.ledger import closure_proof as cp_mod
-from runtime.dispatch.ledger import replay as replay_mod
-from runtime.state import role_keys as role_keys_mod
+from src.protocols.runtime.dispatch.ledger import closure_proof as cp_mod
+from src.protocols.runtime.dispatch.ledger import replay as replay_mod
+from src.protocols.runtime.state import role_keys as role_keys_mod
 
 
 # ---------------------------------------------------------------------------
@@ -51,8 +51,8 @@ class TestArtifactShapeConformance:
         populated_genesis: Path,
         audit_log_factory,
     ):
-        from runtime.dispatch.gate import Brief
-        from runtime.dispatch.gate.ledger_reader import LedgerReader
+        from src.protocols.runtime.dispatch.gate import Brief
+        from src.protocols.runtime.dispatch.gate.ledger_reader import LedgerReader
         from tests.dispatch.gate.conftest import COMPLIANT_BRIEF_MARKDOWN
 
         _, public_dir = isolated_key_dirs
@@ -159,8 +159,8 @@ class TestEntrySignatureNonEmpty:
         populated_genesis: Path,
         audit_log_factory,
     ):
-        from runtime.dispatch.gate import Brief
-        from runtime.dispatch.gate.ledger_reader import LedgerReader
+        from src.protocols.runtime.dispatch.gate import Brief
+        from src.protocols.runtime.dispatch.gate.ledger_reader import LedgerReader
         from tests.dispatch.gate.conftest import COMPLIANT_BRIEF_MARKDOWN
 
         _, public_dir = isolated_key_dirs
@@ -227,8 +227,8 @@ class TestAggregatedCounting:
         populated_genesis: Path,
         audit_log_factory,
     ):
-        from runtime.dispatch.gate import Brief
-        from runtime.dispatch.gate.ledger_reader import LedgerReader
+        from src.protocols.runtime.dispatch.gate import Brief
+        from src.protocols.runtime.dispatch.gate.ledger_reader import LedgerReader
 
         _, public_dir = isolated_key_dirs
         reader = LedgerReader(
@@ -334,8 +334,8 @@ class TestAggregatedCounting:
         populated_genesis: Path,
         audit_log_factory,
     ):
-        from runtime.dispatch.gate import Brief
-        from runtime.dispatch.gate.ledger_reader import LedgerReader
+        from src.protocols.runtime.dispatch.gate import Brief
+        from src.protocols.runtime.dispatch.gate.ledger_reader import LedgerReader
         from tests.dispatch.gate.conftest import COMPLIANT_BRIEF_MARKDOWN
 
         _, public_dir = isolated_key_dirs
@@ -406,8 +406,8 @@ class TestSignatureVerification:
         populated_genesis: Path,
         audit_log_factory,
     ):
-        from runtime.dispatch.gate import Brief
-        from runtime.dispatch.gate.ledger_reader import LedgerReader
+        from src.protocols.runtime.dispatch.gate import Brief
+        from src.protocols.runtime.dispatch.gate.ledger_reader import LedgerReader
         from tests.dispatch.gate.conftest import COMPLIANT_BRIEF_MARKDOWN
 
         _, public_dir = isolated_key_dirs
@@ -461,7 +461,7 @@ class TestSignatureVerification:
         signed = cp_mod.sign(proof)
 
         # Verify signature using CryptoSigner.verify.
-        from runtime.state.crypto_signer import CryptoSigner
+        from src.protocols.runtime.state.crypto_signer import CryptoSigner
 
         # Load architect public key from registry.
         pubkey_files = sorted(public_dir.glob("architect-*.pub"))

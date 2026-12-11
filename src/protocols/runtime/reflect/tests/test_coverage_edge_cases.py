@@ -11,10 +11,10 @@ from pathlib import Path
 
 import pytest
 
-from runtime.reflect import _action_drift, _outcome_drift, _semantic_drift
-from runtime.reflect import _target_drift, _temporal_drift
-from runtime.reflect import config, reader, trust_calibration
-from runtime.reflect import witness_bridge as wb
+from src.protocols.runtime.reflect import _action_drift, _outcome_drift, _semantic_drift
+from src.protocols.runtime.reflect import _target_drift, _temporal_drift
+from src.protocols.runtime.reflect import config, reader, trust_calibration
+from src.protocols.runtime.reflect import witness_bridge as wb
 
 
 # =========================================================================
@@ -604,8 +604,8 @@ class TestDriftDetectorExceptions:
 
     def test_unknown_dimension(self):
         """Unknown dimension returns None via module lookup (line 117-119)."""
-        from runtime.reflect.drift_detector import Detector
-        from runtime.reflect.reader import WitnessStreamReader
+        from src.protocols.runtime.reflect.drift_detector import Detector
+        from src.protocols.runtime.reflect.reader import WitnessStreamReader
         det = Detector(WitnessStreamReader())
         # Don't mock the reader — let the detector re-query
         result = det.detect_dimension("a1", "nonexistent_dim", (datetime(2024, 1, 1), datetime(2024, 12, 31)))
@@ -613,8 +613,8 @@ class TestDriftDetectorExceptions:
 
     def test_exception_in_detect_dimension(self, caplog):
         """Exception in dimension detect() is caught (lines 123-129)."""
-        from runtime.reflect.drift_detector import Detector
-        from runtime.reflect.reader import WitnessStreamReader
+        from src.protocols.runtime.reflect.drift_detector import Detector
+        from src.protocols.runtime.reflect.reader import WitnessStreamReader
         caplog.set_level(logging.ERROR)
 
         det = Detector(WitnessStreamReader())
@@ -628,9 +628,9 @@ class TestDriftDetectorExceptions:
 
     def test_exception_in_dimension_module_is_caught(self, monkeypatch):
         """Exception inside dimension module caught (line 123-129)."""
-        from runtime.reflect import drift_detector as dd_module
-        from runtime.reflect.drift_detector import Detector
-        from runtime.reflect.reader import WitnessStreamReader
+        from src.protocols.runtime.reflect import drift_detector as dd_module
+        from src.protocols.runtime.reflect.drift_detector import Detector
+        from src.protocols.runtime.reflect.reader import WitnessStreamReader
 
         def failing_detect(*args, **kwargs):
             raise ValueError("test error")
@@ -647,16 +647,16 @@ class TestDriftDetectorExceptions:
 
     def test_detect_all_no_events(self):
         """detect_all with no events returns empty list."""
-        from runtime.reflect.drift_detector import Detector
-        from runtime.reflect.reader import WitnessStreamReader
+        from src.protocols.runtime.reflect.drift_detector import Detector
+        from src.protocols.runtime.reflect.reader import WitnessStreamReader
         det = Detector(WitnessStreamReader())
         result = det.detect_all("nonexistent", (datetime(2024, 1, 1), datetime(2024, 12, 31)))
         assert result == []
 
     def test_detect_all_empty_events_returns_empty(self):
         """detect_all when reader returns empty list."""
-        from runtime.reflect.drift_detector import Detector
-        from runtime.reflect.reader import WitnessStreamReader
+        from src.protocols.runtime.reflect.drift_detector import Detector
+        from src.protocols.runtime.reflect.reader import WitnessStreamReader
         det = Detector(WitnessStreamReader())
         with tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl", delete=False, encoding="utf-8") as f:
             f.write('{"event_id":"e1","session_id":"other"}\n')
@@ -680,8 +680,8 @@ class TestReviewerMonitorEdgeCases:
 
     def test_check_overrides_total_zero(self):
         """_check_overrides: no events with both statuses -> None (line 120)."""
-        from runtime.reflect.reviewer_monitor import ReviewerMonitor
-        from runtime.reflect.reader import WitnessStreamReader
+        from src.protocols.runtime.reflect.reviewer_monitor import ReviewerMonitor
+        from src.protocols.runtime.reflect.reader import WitnessStreamReader
         mon = ReviewerMonitor(WitnessStreamReader())
         now = datetime.now(timezone.utc)
         events = [
@@ -694,8 +694,8 @@ class TestReviewerMonitorEdgeCases:
 
     def test_time_to_review_bad_timestamp(self):
         """Bad timestamp in event -> skip (lines 153-154)."""
-        from runtime.reflect.reviewer_monitor import ReviewerMonitor
-        from runtime.reflect.reader import WitnessStreamReader
+        from src.protocols.runtime.reflect.reviewer_monitor import ReviewerMonitor
+        from src.protocols.runtime.reflect.reader import WitnessStreamReader
         mon = ReviewerMonitor(WitnessStreamReader())
         now = datetime.now(timezone.utc)
         events = [
@@ -709,8 +709,8 @@ class TestReviewerMonitorEdgeCases:
 
     def test_time_to_review_zero_mean_gap(self):
         """mean_gap < 1e-6 -> None (line 168)."""
-        from runtime.reflect.reviewer_monitor import ReviewerMonitor
-        from runtime.reflect.reader import WitnessStreamReader
+        from src.protocols.runtime.reflect.reviewer_monitor import ReviewerMonitor
+        from src.protocols.runtime.reflect.reader import WitnessStreamReader
         mon = ReviewerMonitor(WitnessStreamReader())
         now = datetime.now(timezone.utc)
         events = [
@@ -724,8 +724,8 @@ class TestReviewerMonitorEdgeCases:
 
     def test_fatigue_span_bad_timestamp(self):
         """Bad timestamp in _span -> skip (line 262-263)."""
-        from runtime.reflect.reviewer_monitor import ReviewerMonitor
-        from runtime.reflect.reader import WitnessStreamReader
+        from src.protocols.runtime.reflect.reviewer_monitor import ReviewerMonitor
+        from src.protocols.runtime.reflect.reader import WitnessStreamReader
         mon = ReviewerMonitor(WitnessStreamReader())
         now = datetime.now(timezone.utc)
         events = [
@@ -741,8 +741,8 @@ class TestReviewerMonitorEdgeCases:
 
     def test_fatigue_single_timestamp_per_half(self):
         """_span with < 2 timestamps returns 1.0 fallback (line 265)."""
-        from runtime.reflect.reviewer_monitor import ReviewerMonitor
-        from runtime.reflect.reader import WitnessStreamReader
+        from src.protocols.runtime.reflect.reviewer_monitor import ReviewerMonitor
+        from src.protocols.runtime.reflect.reader import WitnessStreamReader
         mon = ReviewerMonitor(WitnessStreamReader())
         now = datetime.now(timezone.utc)
         events = [
@@ -757,8 +757,8 @@ class TestReviewerMonitorEdgeCases:
 
     def test_fatigue_rate_first_zero(self):
         """rate_first <= 0 -> None (line 275)."""
-        from runtime.reflect.reviewer_monitor import ReviewerMonitor
-        from runtime.reflect.reader import WitnessStreamReader
+        from src.protocols.runtime.reflect.reviewer_monitor import ReviewerMonitor
+        from src.protocols.runtime.reflect.reader import WitnessStreamReader
         mon = ReviewerMonitor(WitnessStreamReader())
         now = datetime.now(timezone.utc)
         events = [
@@ -773,8 +773,8 @@ class TestReviewerMonitorEdgeCases:
 
     def test_fatigue_severity_below_threshold(self):
         """Fatigue below threshold -> None (line 285)."""
-        from runtime.reflect.reviewer_monitor import ReviewerMonitor
-        from runtime.reflect.reader import WitnessStreamReader
+        from src.protocols.runtime.reflect.reviewer_monitor import ReviewerMonitor
+        from src.protocols.runtime.reflect.reader import WitnessStreamReader
         mon = ReviewerMonitor(WitnessStreamReader(), config={"drift_severity_threshold": 0.99})
         now = datetime.now(timezone.utc)
         events = [

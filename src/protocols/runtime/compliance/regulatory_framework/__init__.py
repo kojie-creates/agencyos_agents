@@ -19,11 +19,11 @@ package level.
 
 Usage::
 
-    from runtime.compliance.regulatory_framework import (
+    from src.protocols.runtime.compliance.regulatory_framework import (
         IngestionEngine, MappingEngine, StalenessDetector,
     )
     # New schema types:
-    from runtime.compliance.regulatory_framework.schema import FrameworkVersion
+    from src.protocols.runtime.compliance.regulatory_framework.schema import FrameworkVersion
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ from pathlib import Path
 
 # New WQ-UNI-3545 schema exports (no FrameworkVersion at package level to
 # avoid shadowing the legacy class of the same name).
-from runtime.compliance.regulatory_framework.schema import (
+from src.protocols.runtime.compliance.regulatory_framework.schema import (
     Control,
     ControlCategory,
     ControlMapping,
@@ -47,15 +47,15 @@ from runtime.compliance.regulatory_framework.schema import (
     VersionDiff,
 )
 
-from runtime.compliance.regulatory_framework.ingestion import IngestionEngine
-from runtime.compliance.regulatory_framework.mapping import MappingEngine
-from runtime.compliance.regulatory_framework.staleness import StalenessDetector
+from src.protocols.runtime.compliance.regulatory_framework.ingestion import IngestionEngine
+from src.protocols.runtime.compliance.regulatory_framework.mapping import MappingEngine
+from src.protocols.runtime.compliance.regulatory_framework.staleness import StalenessDetector
 
 # ---------------------------------------------------------------------------
 # Backward-compatibility: load the legacy regulatory_framework.py module
 # that this package shadows.  Its symbols (RegulatoryFramework,
 # FrameworkVersion, RegulatoryFrameworkStore) must remain importable
-# via ``from runtime.compliance.regulatory_framework import ...``
+# via ``from src.protocols.runtime.compliance.regulatory_framework import ...``
 # for the existing compliance module to work.
 # ---------------------------------------------------------------------------
 

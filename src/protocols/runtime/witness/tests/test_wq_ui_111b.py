@@ -5,13 +5,13 @@ from __future__ import annotations
 from unittest.mock import MagicMock
 from fastapi.testclient import TestClient
 
-from runtime.witness.rest_api import (
+from src.protocols.runtime.witness.rest_api import (
     register_witness_routes,
     ERR_WITNESS_NOT_AUTHORIZED,
     ERR_WITNESS_PERSISTENCE_UNAVAILABLE,
     ERR_RECEIPT_NOT_FOUND,
 )
-from runtime.decision_artifact.trust_receipt import (
+from src.protocols.runtime.decision_artifact.trust_receipt import (
     TrustReceipt,
     BoundaryState,
     generate_trust_receipt,

@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import yaml
 
-from runtime.reporting.schemas import (
+from src.protocols.runtime.reporting.schemas import (
     ReportType,
     ReportCadence,
     ReportDeliveryConfig,
@@ -32,22 +32,22 @@ from runtime.reporting.schemas import (
     TenantReportScope,
     DeliveryMechanism,
 )
-from runtime.reporting.cadence import should_fire_now, get_window
-from runtime.reporting.aggregator import ReportAggregator
-from runtime.reporting.redaction_pipeline import RedactionPipeline
-from runtime.reporting.delivery_dispatcher import DeliveryDispatcher
-from runtime.reporting.event_emitter import (
+from src.protocols.runtime.reporting.cadence import should_fire_now, get_window
+from src.protocols.runtime.reporting.aggregator import ReportAggregator
+from src.protocols.runtime.reporting.redaction_pipeline import RedactionPipeline
+from src.protocols.runtime.reporting.delivery_dispatcher import DeliveryDispatcher
+from src.protocols.runtime.reporting.event_emitter import (
     ReportEventEmitter,
     ExecutiveSummaryEventEmitter,
 )
-from runtime.reporting.executive_summary import (
+from src.protocols.runtime.reporting.executive_summary import (
     ExecutiveSummaryGenerator,
     ExecutiveSummaryHTMLRenderer,
     ExecutiveSummaryPDFRenderer,
     ExecutiveSummaryGenerationError,
     compute_content_hash,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog, ImmutableLogError
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, ImmutableLogError
 
 
 # ---------------------------------------------------------------------------

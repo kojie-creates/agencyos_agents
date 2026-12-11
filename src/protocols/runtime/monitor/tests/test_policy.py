@@ -7,12 +7,12 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.monitor import (
+from src.protocols.runtime.monitor import (
     AssuranceClaimRejected,
     AssuranceStatus,
     assured_verdict_allowed,
 )
-from runtime.monitor.policy import require_assured
+from src.protocols.runtime.monitor.policy import require_assured
 
 
 @pytest.mark.parametrize(

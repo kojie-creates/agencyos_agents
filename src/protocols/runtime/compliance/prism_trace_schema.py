@@ -31,7 +31,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-from runtime.admissibility.role_resolver import validate_role
+from src.protocols.runtime.admissibility.role_resolver import validate_role
 
 
 # ---------------------------------------------------------------------------

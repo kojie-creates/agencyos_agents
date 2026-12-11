@@ -1,15 +1,15 @@
 """runtime.evidence — External Evidence Ingestion Layer (WQ-266)."""
 
-from runtime.evidence.schema import (
+from src.protocols.runtime.evidence.schema import (
     ExternalEvidenceRecord,
     ExternalEventKind,
     NormalizedEvent,
     NORMALIZATION_VERSION,
 )
-from runtime.evidence.ingester import EvidenceIngester
-from runtime.evidence.store import NormalizedEventStore
-from runtime.evidence.webhook_replay_guard import WebhookReplayGuard, WebhookReplayDecision
-from runtime.evidence.shared_envelope import (
+from src.protocols.runtime.evidence.ingester import EvidenceIngester
+from src.protocols.runtime.evidence.store import NormalizedEventStore
+from src.protocols.runtime.evidence.webhook_replay_guard import WebhookReplayGuard, WebhookReplayDecision
+from src.protocols.runtime.evidence.shared_envelope import (
     EvidenceOrigin,
     EvidenceType,
     IngestionVerificationState,
@@ -19,11 +19,11 @@ from runtime.evidence.shared_envelope import (
     UncertaintyState,
     is_shared_field,
 )
-from runtime.evidence.envelope_validator import (
+from src.protocols.runtime.evidence.envelope_validator import (
     EnvelopeValidationResult,
     validate_envelope,
 )
-from runtime.evidence.local_sync_relay import (
+from src.protocols.runtime.evidence.local_sync_relay import (
     LocalSyncRelay,
     MAX_RETRIES,
     RETRY_SCHEDULE_MS,
@@ -31,23 +31,23 @@ from runtime.evidence.local_sync_relay import (
     SyncBatchResult,
     SyncTarget,
 )
-from runtime.evidence.enterprise_sync_relay import (
+from src.protocols.runtime.evidence.enterprise_sync_relay import (
     AcknowledgementError,
     BatchAcknowledgement,
     EnterpriseSyncRelay,
 )
-from runtime.evidence.idempotency import (
+from src.protocols.runtime.evidence.idempotency import (
     BatchIdempotencyRecord,
     EnterpriseIdempotencyLayer,
     EvidenceIdempotencyRecord,
 )
-from runtime.evidence.regulatory_propagator import (
+from src.protocols.runtime.evidence.regulatory_propagator import (
     DiscoveryAdvisory,
     DiscoveryState,
     DiscoveryUnreachableClassification,
     RegulatoryAttentionPropagator,
 )
-from runtime.evidence.conflict_detector import (
+from src.protocols.runtime.evidence.conflict_detector import (
     ConflictCoverageImpact,
     ConflictDetector,
     ConflictDimension,
@@ -55,11 +55,11 @@ from runtime.evidence.conflict_detector import (
     ConflictReport,
     ConflictResolutionStatus,
 )
-from runtime.evidence.audit_export import (
+from src.protocols.runtime.evidence.audit_export import (
     AuditExport,
     AuditExportAssembler,
 )
-from runtime.evidence.lan_sync_relay import (
+from src.protocols.runtime.evidence.lan_sync_relay import (
     ForwardBatchResult,
     LanSyncRelay,
     LocalBatchIngestResult,
@@ -67,7 +67,7 @@ from runtime.evidence.lan_sync_relay import (
     RETRY_SCHEDULE_MS,
     RetryRecord,
 )
-from runtime.evidence.gap_detector import (
+from src.protocols.runtime.evidence.gap_detector import (
     CoverageImpact,
     DEFAULT_CONFIG,
     GapCategory,

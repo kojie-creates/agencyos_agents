@@ -5,13 +5,13 @@ from typing import Dict, List, Optional
 from unittest.mock import MagicMock, patch
 import pytest
 from audit.schema import WorkflowAuditInput, WorkflowStep, InputSource, VerificationMethod, HandoffType
-from runtime.governance_monitor.config import MonitoringConfig, OrgMonitoringConfig, PlanTier
-from runtime.governance_monitor.schema import (
+from src.protocols.runtime.governance_monitor.config import MonitoringConfig, OrgMonitoringConfig, PlanTier
+from src.protocols.runtime.governance_monitor.schema import (
     MonitoringSnapshot, MonitoringAlert, MonitoringEvent, MonitoringEventKind, AlertSeverity
 )
-from runtime.governance_monitor.snapshot_store import SnapshotStore
-from runtime.governance_monitor.alert_engine import AlertEngine, _compute_severity
-from runtime.governance_monitor.monitor_loop import MonitorLoop, _detect_drift
+from src.protocols.runtime.governance_monitor.snapshot_store import SnapshotStore
+from src.protocols.runtime.governance_monitor.alert_engine import AlertEngine, _compute_severity
+from src.protocols.runtime.governance_monitor.monitor_loop import MonitorLoop, _detect_drift
 
 
 def _make_step(step_id='s1'):

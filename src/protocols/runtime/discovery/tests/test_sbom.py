@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.discovery.scanners.sbom import (
+from src.protocols.runtime.discovery.scanners.sbom import (
     SbomObservation,
     SbomScanner,
     _iter_manifests,
@@ -273,7 +273,7 @@ def test_sbom_scanner_handles_manifest_outside_scope(tmp_path, monkeypatch):
     manifest = outside / "requirements.txt"
     manifest.write_text("anthropic==1\n")
 
-    from runtime.discovery.scanners import sbom as sbom_mod
+    from src.protocols.runtime.discovery.scanners import sbom as sbom_mod
 
     monkeypatch.setattr(sbom_mod, "_iter_manifests", lambda _scope: [manifest])
 

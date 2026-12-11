@@ -38,11 +38,11 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Tuple
 
-from runtime.state.immutable_event_log import ImmutableEventLog, EventRecord
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventRecord
 
 # Import ControlViolationWriter from WQ-UNI-007 (WQ-UNI-176 integration)
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -55,7 +55,7 @@ except ImportError:
 
 # IncidentResponseEngine for canonical incident promotion (WQ-UNI-3171)
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _INCIDENT_ENGINE_AVAILABLE = True
 except ImportError:
     _INCIDENT_ENGINE_AVAILABLE = False

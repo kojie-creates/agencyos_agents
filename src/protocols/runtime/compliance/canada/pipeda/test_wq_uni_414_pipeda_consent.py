@@ -10,7 +10,7 @@ Tests verify:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.canada.pipeda.consent_framework import (
+from src.protocols.runtime.compliance.canada.pipeda.consent_framework import (
     PIPEDAConsentFramework,
     PIPEDAConsentForm,
 )

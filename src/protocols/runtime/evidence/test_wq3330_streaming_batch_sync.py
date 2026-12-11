@@ -21,9 +21,9 @@ from typing import Any
 
 import pytest
 
-from runtime.evidence.envelope_validator import validate_envelope
-from runtime.evidence.idempotency import EnterpriseIdempotencyLayer
-from runtime.evidence.streaming_batch_sync import (
+from src.protocols.runtime.evidence.envelope_validator import validate_envelope
+from src.protocols.runtime.evidence.idempotency import EnterpriseIdempotencyLayer
+from src.protocols.runtime.evidence.streaming_batch_sync import (
     DEFAULT_CHUNK_SIZE,
     MAX_RETRIES_PER_CHUNK,
     STREAMING_THRESHOLD,

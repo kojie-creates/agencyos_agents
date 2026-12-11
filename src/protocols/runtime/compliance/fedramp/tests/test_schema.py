@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.fedramp.schema import (
+from src.protocols.runtime.compliance.fedramp.schema import (
     FedRAMPAssessmentResult,
     FedRAMPBaseline,
     FedRAMPBaselineProfile,

@@ -8,9 +8,9 @@ from os import environ
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from runtime.compliance.dynamic_frameworks.interfaces import FrameworkStore
-from runtime.compliance.dynamic_frameworks.sqlite_store import SqliteFrameworkStore
-from runtime.compliance.dynamic_frameworks.models import Base
+from src.protocols.runtime.compliance.dynamic_frameworks.interfaces import FrameworkStore
+from src.protocols.runtime.compliance.dynamic_frameworks.sqlite_store import SqliteFrameworkStore
+from src.protocols.runtime.compliance.dynamic_frameworks.models import Base
 
 
 # WQ-FWL-02-PERSIST-WIRE: Phase 1 is GLOBAL — there is ONE framework set shared

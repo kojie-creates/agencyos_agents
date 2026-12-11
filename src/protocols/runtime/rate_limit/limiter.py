@@ -42,7 +42,7 @@ from typing import Optional
 
 logger = logging.getLogger(__name__)
 
-from runtime.rate_limit.schema import (
+from src.protocols.runtime.rate_limit.schema import (
     RateLimitDecision,
     RateLimitOutcome,
     RateLimitViolation,
@@ -50,7 +50,7 @@ from runtime.rate_limit.schema import (
 )
 
 try:
-    from runtime.rate_limit.redis_backend import RedisSlidingWindow
+    from src.protocols.runtime.rate_limit.redis_backend import RedisSlidingWindow
 except ImportError:
     RedisSlidingWindow = None  # type: ignore[assignment,misc]
 

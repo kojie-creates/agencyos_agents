@@ -21,7 +21,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.canada.aida.prohibited_practices import (
+from src.protocols.runtime.compliance.canada.aida.prohibited_practices import (
     AIDAProhibitedPracticesEngine,
     AIDAProhibition,
     AIDAViolationRecord,
@@ -579,7 +579,7 @@ class TestAIDAIndependenceFromEUArt5:
 
     def test_aida_unique_provisions_not_in_art5(self):
         """AIDA-unique provisions should not trigger Art 5."""
-        from runtime.compliance.eu_ai_act.art5_prohibited_practices import check_art5
+        from src.protocols.runtime.compliance.eu_ai_act.art5_prohibited_practices import check_art5
 
         # Drift-based manipulation — AIDA unique
         aida_result = check_aida(
@@ -602,7 +602,7 @@ class TestAIDAIndependenceFromEUArt5:
 
     def test_broader_scope_than_art5(self):
         """AIDA real-time biometric ID is broader — no law enforcement required."""
-        from runtime.compliance.eu_ai_act.art5_prohibited_practices import check_art5
+        from src.protocols.runtime.compliance.eu_ai_act.art5_prohibited_practices import check_art5
 
         # Private company real-time biometric ID — AIDA catches it
         aida_result = check_aida(

@@ -19,8 +19,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Optional
 
-from runtime.claims.store import Claim, ClaimStore, claim_store as default_claim_store
-from runtime.decision_artifact.correction_receipt import (
+from src.protocols.runtime.claims.store import Claim, ClaimStore, claim_store as default_claim_store
+from src.protocols.runtime.decision_artifact.correction_receipt import (
     CorrectionKind,
     CorrectionReceipt,
 )

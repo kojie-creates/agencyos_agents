@@ -7,11 +7,11 @@ generation used by ConfigAuditScanner.
 
 from __future__ import annotations
 
-from runtime.discovery.config_parsers.signature import compute_agent_signature
-from runtime.discovery.config_parsers.terraform import parse_tf, parse_tf_json
-from runtime.discovery.config_parsers.helm import parse_helm_values, parse_kustomize
-from runtime.discovery.config_parsers.ansible import parse_playbook
-from runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.config_parsers.signature import compute_agent_signature
+from src.protocols.runtime.discovery.config_parsers.terraform import parse_tf, parse_tf_json
+from src.protocols.runtime.discovery.config_parsers.helm import parse_helm_values, parse_kustomize
+from src.protocols.runtime.discovery.config_parsers.ansible import parse_playbook
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
 
 
 class TestSignature:

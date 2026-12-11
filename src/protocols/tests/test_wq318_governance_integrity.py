@@ -5,7 +5,7 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from runtime.diagnostics.governance_integrity_monitor import (
+from src.protocols.runtime.diagnostics.governance_integrity_monitor import (
     check_rule_engine_health,
     detect_silent_failures,
     emit_health_attestation,

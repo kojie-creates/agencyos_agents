@@ -3,13 +3,13 @@ WQ-UNI-3345 tests: content review state machine and coordinator.
 """
 
 import pytest
-from runtime.governance.content_review_state import (
+from src.protocols.runtime.governance.content_review_state import (
     ReviewState,
     is_valid_transition,
     get_valid_transitions,
     can_transition,
 )
-from runtime.governance.content_review_coordinator import (
+from src.protocols.runtime.governance.content_review_coordinator import (
     ContentReviewCoordinator,
     ClaimAnnotation,
     LinterOutput,

@@ -1,5 +1,5 @@
 # ADR-003: ComplianceValidator Service Interface Contract v1.0
-**Status:** Draft - Awaiting Review
+**Status:** ✅ Approved - Phase 3 Hardening Complete  
 **Related Contracts:** AgencyOSMessageEnvelope, governance_rules, interaction_log
 
 ## 📝 Context and Problem Statement

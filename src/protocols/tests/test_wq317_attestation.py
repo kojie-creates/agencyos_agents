@@ -9,7 +9,7 @@ import tempfile
 
 import pytest
 
-from runtime.compliance.attestation import AttestationEngine
+from src.protocols.runtime.compliance.attestation import AttestationEngine
 
 
 WINDOW_START = "2026-01-01T00:00:00+00:00"

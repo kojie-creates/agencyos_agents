@@ -2,12 +2,12 @@
 from __future__ import annotations
 
 import pytest
-from runtime.governance.classification_gate import (
+from src.protocols.runtime.governance.classification_gate import (
     classify_governed_input,
     ensure_classified,
     ClassificationResult,
 )
-from runtime.governance.data_classification import DataClassification
+from src.protocols.runtime.governance.data_classification import DataClassification
 
 
 def test_classify_governed_input_creates_classification():

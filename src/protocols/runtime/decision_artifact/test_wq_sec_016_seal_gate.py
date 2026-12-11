@@ -10,7 +10,7 @@ import dataclasses
 
 import pytest
 
-from runtime.decision_artifact.schema import (
+from src.protocols.runtime.decision_artifact.schema import (
     CanonicalDecisionArtifact,
     compute_artifact_content_hash,
     compute_input_hash,
@@ -18,13 +18,13 @@ from runtime.decision_artifact.schema import (
     generate_decision_id,
     generate_timestamp,
 )
-from runtime.decision_artifact.seal_gate import (
+from src.protocols.runtime.decision_artifact.seal_gate import (
     ReasoningSealError,
     enforce_reasoning_seal,
     is_high_risk,
 )
-from runtime.decision_artifact.tca_receipt_mapper import build_tca_receipt
-from runtime.decision_artifact.trust_receipt import (
+from src.protocols.runtime.decision_artifact.tca_receipt_mapper import build_tca_receipt
+from src.protocols.runtime.decision_artifact.trust_receipt import (
     BoundaryState,
     TrustReceipt,
     generate_trust_receipt,

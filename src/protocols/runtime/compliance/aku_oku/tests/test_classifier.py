@@ -15,10 +15,10 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.aku_oku.schema import (
+from src.protocols.runtime.compliance.aku_oku.schema import (
     AkuOkuCategory,
 )
-from runtime.compliance.aku_oku.classifier import (
+from src.protocols.runtime.compliance.aku_oku.classifier import (
     AkuOkuClassifierEngine,
 )
 

@@ -29,7 +29,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.state import GovernanceStateProjection, GovernanceStateQuery, ImmutableEventLog
+from src.protocols.runtime.state import GovernanceStateProjection, GovernanceStateQuery, ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------
@@ -54,7 +54,7 @@ def _ts(delta_seconds: int = 0) -> str:
 
 
 def test_importable():
-    """GovernanceStateQuery and GovernanceStateProjection import from runtime.state."""
+    """GovernanceStateQuery and GovernanceStateProjection import from src.protocols.runtime.state."""
     assert GovernanceStateQuery is not None
     assert GovernanceStateProjection is not None
 

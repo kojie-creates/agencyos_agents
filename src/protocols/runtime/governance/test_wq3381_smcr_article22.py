@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.governance.smcr_article22 import (
+from src.protocols.runtime.governance.smcr_article22 import (
     SmcrDesignation, Article22Designation,
     SmcrCoverageGap, SmcrResolutionResult,
     SmcrArticle22Registry,

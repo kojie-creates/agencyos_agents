@@ -21,7 +21,7 @@ The fetcher NEVER mutates operator config. It only emits events; the
 operator promotes a fetched snapshot to the active snapshot out of band.
 """
 
-from runtime.governance.trust_lists.schema import (
+from src.protocols.runtime.governance.trust_lists.schema import (
     LOTLFetchError,
     LOTLSignatureFailureEvent,
     LOTLStaleEvent,
@@ -33,13 +33,13 @@ from runtime.governance.trust_lists.schema import (
     TrustList,
     TrustListSignatureError,
 )
-from runtime.governance.trust_lists.store import (
+from src.protocols.runtime.governance.trust_lists.store import (
     DiskCacheStore,
     InMemoryStore,
     TrustListStore,
 )
-from runtime.governance.trust_lists.lookup import TrustListLookup
-from runtime.governance.trust_lists.fetcher import LOTLFetcher
+from src.protocols.runtime.governance.trust_lists.lookup import TrustListLookup
+from src.protocols.runtime.governance.trust_lists.fetcher import LOTLFetcher
 
 __all__ = [
     "TrustAnchor",

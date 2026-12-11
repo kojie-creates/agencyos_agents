@@ -188,7 +188,7 @@ def submit(envelope, *, sod_enforcer=None) -> Rule:
     under its rule_id. Payload must match the Rule dataclass constructor.
     Existing rules are NOT modified through the legacy path; this is additive.
     """
-    from runtime.isolation.input_gate import admit
+    from src.protocols.runtime.isolation.input_gate import admit
     payload = admit(envelope, sod_enforcer=sod_enforcer)
 
     # RuleCondition may be nested as a dict; normalise.

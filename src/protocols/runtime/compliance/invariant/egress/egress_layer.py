@@ -19,15 +19,15 @@ import uuid
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Callable, Optional
 
-from runtime.compliance.invariant.egress.exceptions import (
+from src.protocols.runtime.compliance.invariant.egress.exceptions import (
     EGRESS_REASON_AUTH_FAILURE,
     EGRESS_REASON_MAX_RETRIES_EXCEEDED,
     EGRESS_REASON_TRANSIENT_ERROR,
     EGRESS_REASON_UNSUPPORTED_FORMAT,
     SIEMEgressUnconfirmedError,
 )
-from runtime.compliance.invariant.egress.format_mapper import FormatMapper
-from runtime.compliance.invariant.egress.sink_interface import (
+from src.protocols.runtime.compliance.invariant.egress.format_mapper import FormatMapper
+from src.protocols.runtime.compliance.invariant.egress.sink_interface import (
     EgressEvent,
     EgressResult,
     OutputFormat,
@@ -35,7 +35,7 @@ from runtime.compliance.invariant.egress.sink_interface import (
 )
 
 if TYPE_CHECKING:
-    from runtime.state.immutable_event_log import ImmutableEventLog, EventRecord
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventRecord
 
 logger = logging.getLogger(__name__)
 
@@ -239,7 +239,7 @@ class EgressLayer:
         -------
         EgressResult
         """
-        from runtime.compliance.invariant.egress.egress_filter import EgressFilter
+        from src.protocols.runtime.compliance.invariant.egress.egress_filter import EgressFilter
 
         supported = sink.supported_formats()
         if not supported:

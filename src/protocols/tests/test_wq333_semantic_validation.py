@@ -11,8 +11,8 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.semantic.validator import SemanticValidator, SemanticRejection
-from runtime.semantic.rejection_log import SemanticRejectionLog
+from src.protocols.runtime.semantic.validator import SemanticValidator, SemanticRejection
+from src.protocols.runtime.semantic.rejection_log import SemanticRejectionLog
 
 
 # ---------------------------------------------------------------------------

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import runtime.continuity as continuity_pkg
 import runtime.continuity.uncertainty as uncertainty
-from runtime.continuity.uncertainty import ux_standard
+from src.protocols.runtime.continuity.uncertainty import ux_standard
 
 import runtime.evidence.shared_envelope as src_shared_envelope
 import runtime.governance.intelligence.uncertainty_engine as src_engine

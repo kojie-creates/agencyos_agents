@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
 
-from runtime.compliance.gdpr.art22.schema import ExceptionResult, ExceptionType
+from src.protocols.runtime.compliance.gdpr.art22.schema import ExceptionResult, ExceptionType
 
 
 # ---------------------------------------------------------------------------

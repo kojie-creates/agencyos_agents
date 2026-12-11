@@ -9,7 +9,7 @@ from __future__ import annotations
 import unittest
 from datetime import datetime, timezone
 
-from runtime.compliance.nist.ai_rmf_legal_risk import (
+from src.protocols.runtime.compliance.nist.ai_rmf_legal_risk import (
     FRAMEWORK_ID,
     NIST_AI_RMF_FUNCTION,
     NIST_AI_RMF_SUBCATEGORY,

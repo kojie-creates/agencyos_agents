@@ -19,8 +19,8 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
 
-from runtime.compliance.eu_ai_act.annex_iii_schema import AnnexIIICategory
-from runtime.compliance.eu_ai_act.art25_event_types import ART25_VALID_DIMENSIONS
+from src.protocols.runtime.compliance.eu_ai_act.annex_iii_schema import AnnexIIICategory
+from src.protocols.runtime.compliance.eu_ai_act.art25_event_types import ART25_VALID_DIMENSIONS
 
 
 # ---------------------------------------------------------------------------

@@ -23,11 +23,11 @@ from typing import IO, Any
 
 import requests
 
-from runtime.witness.event_emitter import (
+from src.protocols.runtime.witness.event_emitter import (
     event_CHAIN_PREFIX,
     WitnessPersistenceProtocol,
 )
-from runtime.witness.supabase_persistence import SupabaseWitnessPersistence
+from src.protocols.runtime.witness.supabase_persistence import SupabaseWitnessPersistence
 
 _log = logging.getLogger("tools.witness.verify_event")
 

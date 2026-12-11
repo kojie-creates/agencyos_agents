@@ -6,7 +6,7 @@ from dataclasses import replace
 
 import pytest
 
-from runtime.reporting.remediation.remediation_row import (
+from src.protocols.runtime.reporting.remediation.remediation_row import (
     AffectedScope,
     ClosureSignoff,
     ContainmentAction,

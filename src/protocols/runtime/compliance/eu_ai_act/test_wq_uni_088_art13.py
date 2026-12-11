@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art13_transparency import (
+from src.protocols.runtime.compliance.eu_ai_act.art13_transparency import (
     ART13SchemaError,
     ART13TransparencyEngine,
     ART13TransparencyPackage,
@@ -397,8 +397,8 @@ class TestART13ControlViolationWriterIntegration:
     def test_incomplete_package_emits_violation(self) -> None:
         """generate_package with incomplete package calls control_writer.write with UCL-017."""
         from unittest.mock import MagicMock
-        from runtime.compliance.eu_ai_act.art13_transparency import ART13TransparencyEngine
-        from runtime.compliance.control_violation_writer import ControlViolationRecord
+        from src.protocols.runtime.compliance.eu_ai_act.art13_transparency import ART13TransparencyEngine
+        from src.protocols.runtime.compliance.control_violation_writer import ControlViolationRecord
 
         mock_writer = MagicMock()
         engine = ART13TransparencyEngine(control_writer=mock_writer)
@@ -430,7 +430,7 @@ class TestART13ControlViolationWriterIntegration:
     def test_complete_package_does_not_emit_violation(self) -> None:
         """generate_package with complete package does NOT call control_writer.write."""
         from unittest.mock import MagicMock
-        from runtime.compliance.eu_ai_act.art13_transparency import (
+        from src.protocols.runtime.compliance.eu_ai_act.art13_transparency import (
             ART13TransparencyEngine,
             TransparencyElement,
             InstructionsForUseRecord,
@@ -458,7 +458,7 @@ class TestART13ControlViolationWriterIntegration:
     def test_violation_contains_correct_trace_context(self) -> None:
         """The emitted violation carries a trace_id and sequence from write()."""
         from unittest.mock import MagicMock
-        from runtime.compliance.eu_ai_act.art13_transparency import (
+        from src.protocols.runtime.compliance.eu_ai_act.art13_transparency import (
             ART13TransparencyEngine,
             TransparencyElement,
             InstructionsForUseRecord,
@@ -489,7 +489,7 @@ class TestART13ControlViolationWriterIntegration:
 
     def test_no_writer_configured_does_not_raise(self) -> None:
         """Engine without control_writer does not raise when package is incomplete."""
-        from runtime.compliance.eu_ai_act.art13_transparency import (
+        from src.protocols.runtime.compliance.eu_ai_act.art13_transparency import (
             ART13TransparencyEngine,
             TransparencyElement,
             InstructionsForUseRecord,

@@ -22,7 +22,7 @@ import copy
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
 
 # ---------------------------------------------------------------------------
 # Constants

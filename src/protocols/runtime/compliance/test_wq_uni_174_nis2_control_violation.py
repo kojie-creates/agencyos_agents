@@ -10,15 +10,15 @@ Tests verify:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.nis2_alignment_engine import (
+from src.protocols.runtime.compliance.nis2_alignment_engine import (
     NIS2AlignmentEngine,
     CriticalInfrastructureClassification,
     CriticalInfrastructureClass,
     ResilienceRequirement,
 )
-from runtime.compliance.compliance_schema import ComplianceLevel
-from runtime.compliance.jurisdiction_compliance import JurisdictionComplianceState
-from runtime.availability.sla import SLATier, SystemStatus
+from src.protocols.runtime.compliance.compliance_schema import ComplianceLevel
+from src.protocols.runtime.compliance.jurisdiction_compliance import JurisdictionComplianceState
+from src.protocols.runtime.availability.sla import SLATier, SystemStatus
 
 
 class TestNIS2AlignmentControlViolationIntegration:
@@ -182,7 +182,7 @@ class TestNIS2AlignmentControlViolationIntegration:
         )
 
         # Act + Assert: Should raise NIS2ResilienceValidationError (not crash)
-        from runtime.compliance.nis2_alignment_engine import NIS2ResilienceValidationError
+        from src.protocols.runtime.compliance.nis2_alignment_engine import NIS2ResilienceValidationError
         with pytest.raises(NIS2ResilienceValidationError):
             engine.evaluate(
                 classification=classification,

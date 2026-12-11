@@ -6,7 +6,7 @@ restrictions (Art 22B), mandatory safeguards (Art 22C), and Secretary of State
 regulation-making powers (Art 22D).
 """
 
-from runtime.compliance.uk.duaa.schema import (
+from src.protocols.runtime.compliance.uk.duaa.schema import (
     DecisionType,
     SignificantDecisionType,
     SafeguardType,
@@ -26,15 +26,15 @@ from runtime.compliance.uk.duaa.schema import (
     DUAAError,
     DUAAIncompleteError,
 )
-from runtime.compliance.uk.duaa.scope import is_duaa_in_scope, is_significant_decision
-from runtime.compliance.uk.duaa.special_data import assess_special_category
-from runtime.compliance.uk.duaa.safeguards import (
+from src.protocols.runtime.compliance.uk.duaa.scope import is_duaa_in_scope, is_significant_decision
+from src.protocols.runtime.compliance.uk.duaa.special_data import assess_special_category
+from src.protocols.runtime.compliance.uk.duaa.safeguards import (
     assess_safeguards,
     check_safeguards_complete,
 )
-from runtime.compliance.uk.duaa.engine import DUAAEngine
-from runtime.compliance.uk.duaa.dpa2018_part3 import DPA2018Part3Engine
-from runtime.compliance.uk.duaa.dpa2018_part4 import DPA2018Part4Engine
+from src.protocols.runtime.compliance.uk.duaa.engine import DUAAEngine
+from src.protocols.runtime.compliance.uk.duaa.dpa2018_part3 import DPA2018Part3Engine
+from src.protocols.runtime.compliance.uk.duaa.dpa2018_part4 import DPA2018Part4Engine
 
 __all__ = [
     # Schema types

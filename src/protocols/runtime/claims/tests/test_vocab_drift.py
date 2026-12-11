@@ -16,11 +16,11 @@ from pathlib import Path
 
 import pytest
 
-from runtime.claims.store import (
+from src.protocols.runtime.claims.store import (
     MissingAcceptanceError as StoreMissingAcceptanceError,
     VocabAcceptance as StoreVocabAcceptance,
 )
-from runtime.claims.vocab_drift import (
+from src.protocols.runtime.claims.vocab_drift import (
     MissingAcceptanceError,
     ScanHit,
     ValidationError,

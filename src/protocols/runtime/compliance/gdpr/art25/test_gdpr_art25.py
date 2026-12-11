@@ -18,7 +18,7 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from runtime.compliance.gdpr.art25.engine import (
+from src.protocols.runtime.compliance.gdpr.art25.engine import (
     Art25EvaluationRecord,
     ComplianceResult,
     GDPRArt25Engine,

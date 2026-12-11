@@ -32,7 +32,7 @@ from typing import Any
 
 logger = logging.getLogger(__name__)
 
-from runtime.admissibility.construction_gates import MemoryEventConstructionGate
+from src.protocols.runtime.admissibility.construction_gates import MemoryEventConstructionGate
 
 _gate = MemoryEventConstructionGate()
 

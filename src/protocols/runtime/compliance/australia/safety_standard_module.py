@@ -38,19 +38,19 @@ from typing import Dict, List, Optional
 
 # ControlViolationWriter integration
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
     )
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _CONTROL_VIOLATION_AVAILABLE = True
 except ImportError:  # pragma: no cover — unreachable: CW always installed
     _CONTROL_VIOLATION_AVAILABLE = False
     ControlViolationWriter = None  # type: ignore
     ControlViolationRecord = None  # type: ignore
 
-from runtime.compliance.australia.schema import AUSTRALIA_FAILURE_TYPES
+from src.protocols.runtime.compliance.australia.schema import AUSTRALIA_FAILURE_TYPES
 
 
 # ---------------------------------------------------------------------------
@@ -114,7 +114,7 @@ _incident_engine = None
 def _get_incident_engine():
     global _incident_engine
     if _incident_engine is None:
-        from runtime.compliance.incident_response.engine import IncidentResponseEngine
+        from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
         _incident_engine = IncidentResponseEngine()
     return _incident_engine
 
@@ -495,7 +495,7 @@ def generate_safety_standard_report(
 def _get_event_log():
     """Get the ImmutableEventLog instance if available."""
     try:
-        from runtime.state.immutable_event_log import ImmutableEventLog
+        from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
         from pathlib import Path
         import os

@@ -17,7 +17,7 @@ Design authority: WQ-UNI-3087 architect design
 Framework authority: Lisa Pizzoni (InDA) -- used with written permission
 """
 
-from runtime.compliance.aku_oku.schema import (
+from src.protocols.runtime.compliance.aku_oku.schema import (
     AkuOkuCategory,
     AkuOkuClassificationResult,
     AuthorityValidationResult,
@@ -32,22 +32,22 @@ from runtime.compliance.aku_oku.schema import (
     AKU_OKU_FRAMEWORK_ORIGIN,
 )
 
-from runtime.compliance.aku_oku.classifier import (
+from src.protocols.runtime.compliance.aku_oku.classifier import (
     AkuOkuClassifierEngine,
 )
 
-from runtime.compliance.aku_oku.authority_gate import (
+from src.protocols.runtime.compliance.aku_oku.authority_gate import (
     AkuOkuAuthorityGate,
     CollectiveAuthorityResolver,
 )
 
-from runtime.compliance.aku_oku.prism_integration import (
+from src.protocols.runtime.compliance.aku_oku.prism_integration import (
     AkuOkuPrismIntegration,
     build_o_category_trace,
     should_trace_classification,
 )
 
-from runtime.compliance.aku_oku.escalation import (
+from src.protocols.runtime.compliance.aku_oku.escalation import (
     AkuOkuClassificationView,
     GovernanceEscalationLevel,
     GovernanceEscalationEngine,
@@ -59,7 +59,7 @@ from runtime.compliance.aku_oku.escalation import (
     BlackProhibitionRecord,
 )
 
-from runtime.compliance.aku_oku.ucl013_bridge import (
+from src.protocols.runtime.compliance.aku_oku.ucl013_bridge import (
     AkuOkuBridge,
     AkuOkuBridgeResult,
     DataElementInput,

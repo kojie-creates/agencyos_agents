@@ -5,9 +5,9 @@ Tests for SOC2Mapper — WQ-UNI-3208 Phase 1.
 
 import pytest
 
-from runtime.compliance.frameworks.soc2.mapper import SOC2Mapper
-from runtime.compliance.frameworks.soc2.controls import SOC_2_CONTROLS
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.soc2.mapper import SOC2Mapper
+from src.protocols.runtime.compliance.frameworks.soc2.controls import SOC_2_CONTROLS
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     ComplianceStatus,
     FrameworkControlMapping,

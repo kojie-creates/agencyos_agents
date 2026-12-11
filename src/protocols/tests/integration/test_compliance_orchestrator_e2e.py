@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.orchestrator import (
+from src.protocols.runtime.compliance.orchestrator import (
     ComplianceOrchestrator,
     EngineDescriptor,
     FrameworkDecision,
@@ -23,19 +23,19 @@ from runtime.compliance.orchestrator import (
     TenantComplianceConfig,
     load_tenant_config,
 )
-from runtime.compliance.orchestrator.dashboard_queries import (
+from src.protocols.runtime.compliance.orchestrator.dashboard_queries import (
     get_decision,
     list_decisions,
     list_frameworks,
 )
-from runtime.compliance.orchestrator.decision_context import (
+from src.protocols.runtime.compliance.orchestrator.decision_context import (
     ComplianceDecisionContext,
 )
-from runtime.compliance.orchestrator.orchestration_event import (
+from src.protocols.runtime.compliance.orchestrator.orchestration_event import (
     ORCHESTRATION_EVENT_TYPE,
     UCL_050_CONTROL_ID,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 def _ctx(jurisdiction, tenant_id="ida-nz", trace_id="trace-1",

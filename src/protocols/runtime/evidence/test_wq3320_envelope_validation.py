@@ -17,14 +17,14 @@ from typing import Any
 
 import pytest
 
-from runtime.evidence.shared_envelope import (
+from src.protocols.runtime.evidence.shared_envelope import (
     EvidenceOrigin,
     EvidenceType,
     ReferenceTimeSource,
     SHARED_FIELD_NAMES,
     SyncStatus,
 )
-from runtime.evidence.envelope_validator import validate_envelope
+from src.protocols.runtime.evidence.envelope_validator import validate_envelope
 
 
 # ---------------------------------------------------------------------------
@@ -413,7 +413,7 @@ class TestUnknownMissingStates:
 
     def test_create_envelope_defaults_unknown(self):
         """create_envelope defaults evidence_origin to 'unknown' when origin is None."""
-        from runtime.evidence.shared_envelope import create_envelope
+        from src.protocols.runtime.evidence.shared_envelope import create_envelope
 
         env = create_envelope(
             evidence_id=_UUID,
@@ -427,7 +427,7 @@ class TestUnknownMissingStates:
 
     def test_create_envelope_preserves_explicit_origin(self):
         """create_envelope preserves explicitly provided origin."""
-        from runtime.evidence.shared_envelope import create_envelope
+        from src.protocols.runtime.evidence.shared_envelope import create_envelope
 
         env = create_envelope(
             evidence_id=_UUID,
@@ -441,7 +441,7 @@ class TestUnknownMissingStates:
 
     def test_direct_construction_defaults_unknown(self):
         """SharedEvidenceEnvelope() without evidence_origin defaults to 'unknown'."""
-        from runtime.evidence.shared_envelope import SharedEvidenceEnvelope
+        from src.protocols.runtime.evidence.shared_envelope import SharedEvidenceEnvelope
 
         env = SharedEvidenceEnvelope(
             evidence_id=_UUID,
@@ -454,7 +454,7 @@ class TestUnknownMissingStates:
 
     def test_create_envelope_accepts_disputed(self):
         """create_envelope accepts disputed origin."""
-        from runtime.evidence.shared_envelope import create_envelope
+        from src.protocols.runtime.evidence.shared_envelope import create_envelope
 
         env = create_envelope(
             evidence_id=_UUID,

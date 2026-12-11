@@ -7,9 +7,9 @@ access logging, snapshot creation/verification, and evidence REST
 interface. The sole audit sink for all governed operations.
 """
 
-from runtime.audit.snapshot_record import SnapshotRecord
-from runtime.audit.snapshot_creator import create_snapshot
-from runtime.audit.snapshot_verifier import (
+from src.protocols.runtime.audit.snapshot_record import SnapshotRecord
+from src.protocols.runtime.audit.snapshot_creator import create_snapshot
+from src.protocols.runtime.audit.snapshot_verifier import (
     VerificationResult,
     PhaseResult,
     PhaseOutcome,

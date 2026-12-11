@@ -4,13 +4,13 @@ from unittest.mock import MagicMock, patch
 import asyncio
 
 # Import services and utilities needed for the test
-from services.StateService import (
+from src.services.state_service.StateService import (
     StateService,
     ComplianceValidationError,
     StateMachineError,
 )
-from services.KnowledgeLinker import KnowledgeLinker
-from services.MessageBusClient import MessageBusClient
+from services.knowledge_linker.KnowledgeLinker import KnowledgeLinker
+from src.services.message_bus_client.MessageBusClient import MessageBusClient
 
 
 class TestConversationFlow(unittest.TestCase):
@@ -23,7 +23,7 @@ class TestConversationFlow(unittest.TestCase):
     def setUp(self):
         # Initialize mock clients for all external dependencies
         self.mock_message_bus = MagicMock(spec=MessageBusClient)
-        self.state_service = StateService()  # The service under test
+        self.state_service = StateService(db_gateway="")  # The service under test
         self.mock_linker = MagicMock(spec=KnowledgeLinker)
 
         # Inject the mock bus client and linker into the services under test for controlled execution

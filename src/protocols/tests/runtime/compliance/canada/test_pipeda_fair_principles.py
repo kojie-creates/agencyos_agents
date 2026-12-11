@@ -19,10 +19,10 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.canada.pipeda.fair_principles_engine import (
+from src.protocols.runtime.compliance.canada.pipeda.fair_principles_engine import (
     PIPEDAFairPrinciplesEngine,
 )
-from runtime.compliance.canada.pipeda.fair_principles_schema import (
+from src.protocols.runtime.compliance.canada.pipeda.fair_principles_schema import (
     PIPEDAPrinciple,
     PIPEDAComplianceStatus,
     PIPEDAFairnessAssessment,

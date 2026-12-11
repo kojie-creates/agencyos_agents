@@ -27,10 +27,10 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from runtime.policy_binding.registry import PolicyBindingRegistry
-from runtime.policy_binding.schema import ControlReference, PolicyControlMapping
-from runtime.policy_binding.trace_enricher import TraceEnricher
-from runtime.audit.compliance_report import _compute_control_coverage
+from src.protocols.runtime.policy_binding.registry import PolicyBindingRegistry
+from src.protocols.runtime.policy_binding.schema import ControlReference, PolicyControlMapping
+from src.protocols.runtime.policy_binding.trace_enricher import TraceEnricher
+from src.protocols.runtime.audit.compliance_report import _compute_control_coverage
 
 # ---------------------------------------------------------------------------
 # Fixtures

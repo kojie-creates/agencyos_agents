@@ -8,7 +8,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.singapore.pdpa_module import (
+from src.protocols.runtime.compliance.singapore.pdpa_module import (
     register_pdpa_compliance,
     assess_pdpa_obligation,
     record_data_breach,
@@ -23,7 +23,7 @@ from runtime.compliance.singapore.pdpa_module import (
     _emit_pdpa_violation,
     PDPA_BREACH_DEADLINE_HOURS,
 )
-from runtime.compliance.singapore.schema import (
+from src.protocols.runtime.compliance.singapore.schema import (
     PDPAComplianceRecord,
     PDPABreachRecord,
 )

@@ -63,7 +63,7 @@ def _old_ts(days_ago: int, hour: int = 12) -> str:
 # ---------------------------------------------------------------------------
 class TestT20101:
     def test_below_threshold_returns_empty(self):
-        from runtime.memory.compression import compress_session
+        from src.protocols.runtime.memory.compression import compress_session
 
         store = [_make_event(when=_old_ts(3, h)) for h in range(10)]
         result = compress_session(store, now=_fixed_now())
@@ -75,7 +75,7 @@ class TestT20101:
 # ---------------------------------------------------------------------------
 class TestT20102:
     def test_200_events_one_day_window(self):
-        from runtime.memory.compression import compress_session
+        from src.protocols.runtime.memory.compression import compress_session
 
         day = _old_ts(5)  # 5 days ago
         store = [
@@ -91,7 +91,7 @@ class TestT20102:
 # ---------------------------------------------------------------------------
 class TestT20103:
     def test_summary_has_required_fields(self):
-        from runtime.memory.compression import compress_session
+        from src.protocols.runtime.memory.compression import compress_session
 
         store = [
             _make_event(what=f"e-{i}", when=_old_ts(5, hour=i % 24)) for i in range(200)
@@ -114,7 +114,7 @@ class TestT20103:
 # ---------------------------------------------------------------------------
 class TestT20104:
     def test_who_union_dedup_sorted(self):
-        from runtime.memory.compression import compress_session
+        from src.protocols.runtime.memory.compression import compress_session
 
         store = []
         for i in range(200):
@@ -132,7 +132,7 @@ class TestT20104:
 # ---------------------------------------------------------------------------
 class TestT20105:
     def test_where_all_sources(self):
-        from runtime.memory.compression import compress_session
+        from src.protocols.runtime.memory.compression import compress_session
 
         store = []
         locations = ["runtime/memory", "runtime/router", "runtime/entry"]
@@ -156,7 +156,7 @@ class TestT20105:
 # ---------------------------------------------------------------------------
 class TestT20106:
     def test_what_prefix(self):
-        from runtime.memory.compression import compress_session
+        from src.protocols.runtime.memory.compression import compress_session
 
         store = [
             _make_event(what=f"e-{i}", when=_old_ts(5, hour=i % 24)) for i in range(200)
@@ -175,7 +175,7 @@ class TestT20106:
 # ---------------------------------------------------------------------------
 class TestT20107:
     def test_why_max_300(self):
-        from runtime.memory.compression import compress_session
+        from src.protocols.runtime.memory.compression import compress_session
 
         long_why = "x" * 500
         store = [
@@ -192,7 +192,7 @@ class TestT20107:
 # ---------------------------------------------------------------------------
 class TestT20108:
     def test_today_events_not_compressed(self):
-        from runtime.memory.compression import compress_session
+        from src.protocols.runtime.memory.compression import compress_session
 
         now = _fixed_now()
         # All events are from today (within 24h)
@@ -209,7 +209,7 @@ class TestT20108:
 # ---------------------------------------------------------------------------
 class TestT20109:
     def test_already_compressed_excluded(self):
-        from runtime.memory.compression import compress_session
+        from src.protocols.runtime.memory.compression import compress_session
 
         day_str = (_fixed_now() - timedelta(days=10)).strftime("%Y-%m-%d")
         summary = _make_event(
@@ -241,7 +241,7 @@ class TestT20109:
 # ---------------------------------------------------------------------------
 class TestT20110:
     def test_read_all_excludes_compressed_sources(self):
-        from runtime.memory.memory_store import _filter_compressed
+        from src.protocols.runtime.memory.memory_store import _filter_compressed
 
         source_when = "2026-04-02T12:00:00+00:00"
         summary = {
@@ -278,7 +278,7 @@ class TestT20111:
         """get_all_events returns the full _store including summaries and sources."""
         # This is a property of memory_store.get_all_events — it returns list(_store)
         # without filtering. We verify via the public contract.
-        from runtime.memory.memory_store import get_all_events, _store
+        from src.protocols.runtime.memory.memory_store import get_all_events, _store
 
         original_len = len(_store)
         # get_all_events returns a copy of _store
@@ -293,7 +293,7 @@ class TestT20111:
 # ---------------------------------------------------------------------------
 class TestT20112:
     def test_what_truncation(self):
-        from runtime.memory.compression import compress_session
+        from src.protocols.runtime.memory.compression import compress_session
 
         # Create events with long what values to exceed 2000 chars
         store = [
@@ -316,7 +316,7 @@ class TestT20112:
 # ---------------------------------------------------------------------------
 class TestT20113:
     def test_byte_size_trigger(self):
-        from runtime.memory.compression import compress_session
+        from src.protocols.runtime.memory.compression import compress_session
 
         # < 200 events but large payloads to exceed 500 KB
         big_what = "X" * 10_000
@@ -338,7 +338,7 @@ class TestT20113:
 # ---------------------------------------------------------------------------
 class TestT20114:
     def test_age_trigger(self):
-        from runtime.memory.compression import compress_session
+        from src.protocols.runtime.memory.compression import compress_session
 
         # < 200 events, small size, but events > 30 days old
         store = [
@@ -359,7 +359,7 @@ class TestT20114:
 # ---------------------------------------------------------------------------
 class TestT20115:
     def test_append_only_invariant(self):
-        from runtime.memory.compression import compress_session
+        from src.protocols.runtime.memory.compression import compress_session
 
         store = [
             _make_event(what=f"e-{i}", when=_old_ts(5, hour=i % 24)) for i in range(200)

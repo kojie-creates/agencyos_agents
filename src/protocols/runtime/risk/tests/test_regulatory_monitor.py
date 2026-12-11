@@ -10,7 +10,7 @@ from typing import Any
 
 import pytest
 
-from runtime.risk.regulatory_monitor import (
+from src.protocols.runtime.risk.regulatory_monitor import (
     LandscapeChangeEvent,
     LandscapeChangeType,
     RegulatoryLandscapeMonitor,

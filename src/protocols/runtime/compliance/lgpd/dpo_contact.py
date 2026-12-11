@@ -45,21 +45,21 @@ from typing import Any, Callable, Dict, Optional, Tuple
 
 import yaml
 
-from runtime.admissibility.role_resolver import validate_role
-from runtime.compliance.invariant.role_to_human_escalation import (
+from src.protocols.runtime.admissibility.role_resolver import validate_role
+from src.protocols.runtime.compliance.invariant.role_to_human_escalation import (
     UnresolvableOperatorRoleError,
     emit_escalation_trigger as _emit_escalation_trigger,
 )
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 # WQ-UNI-412: control violation writer wiring (UCL-022)
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
     )
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _CONTROL_VIOLATION_AVAILABLE = True
 except ImportError:
     _CONTROL_VIOLATION_AVAILABLE = False
@@ -796,7 +796,7 @@ def emit_dpo_escalation_trigger(
         DpoRecordConstructionError: If no DpoRecord is loaded
         DpoUnreachableError: If DPO binding is missing (wraps UnresolvableOperatorRoleError)
     """
-    from runtime.compliance.invariant.role_to_human_escalation import (
+    from src.protocols.runtime.compliance.invariant.role_to_human_escalation import (
         EscalationTriggerEvent,
     )
 

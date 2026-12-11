@@ -16,18 +16,18 @@ Stratum discipline: every entry has stratum="dispatch". Module MUST NOT
 import from runtime/compliance/invariant/.
 """
 
-from runtime.dispatch.ledger.schema import (  # noqa: F401
+from src.protocols.runtime.dispatch.ledger.schema import (  # noqa: F401
     DispatchInvariantLedgerEntry,
     SchemaError,
     validate_entry,
 )
-from runtime.dispatch.ledger.chain import (  # noqa: F401
+from src.protocols.runtime.dispatch.ledger.chain import (  # noqa: F401
     canonical_form_for_hash,
     sign_entry,
     verify_entry,
 )
-from runtime.dispatch.ledger.store import DispatchLedgerStore  # noqa: F401
-from runtime.dispatch.ledger.genesis import (  # noqa: F401
+from src.protocols.runtime.dispatch.ledger.store import DispatchLedgerStore  # noqa: F401
+from src.protocols.runtime.dispatch.ledger.genesis import (  # noqa: F401
     G_META,
     G1,
     G2,

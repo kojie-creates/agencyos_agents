@@ -6,8 +6,8 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.reflect.incident_review import IncidentReview
-from runtime.reflect.models import DriftSignal, IncidentRetrospective, ReviewerDriftSignal
+from src.protocols.runtime.reflect.incident_review import IncidentReview
+from src.protocols.runtime.reflect.models import DriftSignal, IncidentRetrospective, ReviewerDriftSignal
 
 
 # -- helpers ----------------------------------------------------------------

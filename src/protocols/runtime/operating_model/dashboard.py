@@ -36,7 +36,7 @@ def _discovery_operations() -> Dict[str, Any]:
 def _risk_control() -> Dict[str, Any]:
     """Count tier entries in the UCL Criticality Registry."""
     try:
-        from runtime.compliance.invariant.ucl_criticality_registry import (
+        from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
             UCL_CRITICALITY_REGISTRY,
             CriticalityTier,
         )
@@ -59,7 +59,7 @@ def _lifecycle_management() -> Dict[str, Any]:
     singleton is queried read-only to count per-mode controls.
     """
     try:
-        from runtime.compliance.invariant.shadow_control_registry import (
+        from src.protocols.runtime.compliance.invariant.shadow_control_registry import (
             get_shadow_registry,
             EnforcementMode,
         )
@@ -86,7 +86,7 @@ def _lifecycle_management() -> Dict[str, Any]:
 def _cryptographic_agility() -> Dict[str, Any]:
     """Return the number of cryptographic primitives from the CBOM generator."""
     try:
-        from runtime.compliance.cbom_generator import CBOMGenerator
+        from src.protocols.runtime.compliance.cbom_generator import CBOMGenerator
         gen = CBOMGenerator()
         cbom = gen.generate()
         count = len(cbom.get("components", []))
@@ -98,7 +98,7 @@ def _cryptographic_agility() -> Dict[str, Any]:
 def _incident_response() -> Dict[str, Any]:
     """Count registered transports in the alert delivery transport registry."""
     try:
-        from runtime.compliance.invariant.alert_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
             load_alert_transport_registry,
         )
         entries = load_alert_transport_registry()
@@ -115,7 +115,7 @@ def _monitoring_telemetry() -> Dict[str, Any]:
     active controls tracked in the invariant enforcement system.
     """
     try:
-        from runtime.compliance.invariant.ucl_criticality_registry import (
+        from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
             UCL_CRITICALITY_REGISTRY,
         )
         count = len(UCL_CRITICALITY_REGISTRY)

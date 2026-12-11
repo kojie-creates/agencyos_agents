@@ -31,12 +31,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from runtime.compliance.audit_markers import must_emit
-from runtime.diagnostics.causal_trace import RTK_CROSS_FRAMEWORK_VIOLATION
+from src.protocols.runtime.compliance.audit_markers import must_emit
+from src.protocols.runtime.diagnostics.causal_trace import RTK_CROSS_FRAMEWORK_VIOLATION
 
 if TYPE_CHECKING:
     # Imported for type hints only to avoid circular imports at runtime.
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 @dataclass(frozen=True)

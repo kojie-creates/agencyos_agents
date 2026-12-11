@@ -21,21 +21,21 @@ from pathlib import Path
 
 import pytest
 
-from runtime.backup.backup_engine import (
+from src.protocols.runtime.backup.backup_engine import (
     BackupEngine,
     RestoreEngine,
     RestoreError,
     RestoreIntegrityError,
 )
-from runtime.evidence.schema import ExternalEventKind, NormalizedEvent
-from runtime.retention.schema import (
+from src.protocols.runtime.evidence.schema import ExternalEventKind, NormalizedEvent
+from src.protocols.runtime.retention.schema import (
     DataCategory,
     DeletionRecord,
     LegalHold,
     RetentionPolicy,
     RetentionUnit,
 )
-from runtime.snapshot.schema import RuleVersionEntry, SnapshotKind, SystemStateSnapshot
+from src.protocols.runtime.snapshot.schema import RuleVersionEntry, SnapshotKind, SystemStateSnapshot
 
 
 # ---------------------------------------------------------------------------

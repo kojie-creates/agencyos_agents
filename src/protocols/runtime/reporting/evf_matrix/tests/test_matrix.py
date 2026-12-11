@@ -5,9 +5,9 @@ from unittest.mock import ANY, patch
 
 import pytest
 
-from runtime.evf.engine._result import EVFResult
-from runtime.reporting.chrome import ChromeContext, DocType
-from runtime.reporting.evf_matrix._matrix import MatrixRenderer
+from src.protocols.runtime.evf.engine._result import EVFResult
+from src.protocols.runtime.reporting.chrome import ChromeContext, DocType
+from src.protocols.runtime.reporting.evf_matrix._matrix import MatrixRenderer
 
 
 class TestMatrixRenderer:
@@ -110,7 +110,7 @@ class TestMatrixRenderer:
         mock_build_pdf.side_effect = _side_effect
 
         # Create result with out-of-order articles
-        from runtime.evf.engine._result import DomainResult, RiskSignal
+        from src.protocols.runtime.evf.engine._result import DomainResult, RiskSignal
 
         unsorted = EVFResult(
             session_id="unsorted",

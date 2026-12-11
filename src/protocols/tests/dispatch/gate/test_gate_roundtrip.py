@@ -11,10 +11,10 @@ from pathlib import Path
 
 import pytest
 
-from runtime.dispatch.gate.brief import Brief
-from runtime.dispatch.gate.gate import evaluate_brief
-from runtime.dispatch.gate.ledger_reader import LedgerReader
-from runtime.dispatch.gate.rejection import GatePass, GateReject
+from src.protocols.runtime.dispatch.gate.brief import Brief
+from src.protocols.runtime.dispatch.gate.gate import evaluate_brief
+from src.protocols.runtime.dispatch.gate.ledger_reader import LedgerReader
+from src.protocols.runtime.dispatch.gate.rejection import GatePass, GateReject
 
 from tests.dispatch.gate.conftest import COMPLIANT_BRIEF_MARKDOWN
 
@@ -23,7 +23,7 @@ def _first_banned_term() -> str:
     """Return the first banned token from the G5 predicate body. Keeps
     this test file firewall-clean while still exercising the rejection
     path (the genesis module is the sole declared carve-out location)."""
-    from runtime.dispatch.ledger.genesis import G5
+    from src.protocols.runtime.dispatch.ledger.genesis import G5
 
     return G5["predicate"]["args"]["terms_case_insensitive"][0]
 

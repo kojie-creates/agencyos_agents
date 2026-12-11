@@ -13,7 +13,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any, Callable, Optional, TypeVar
 
-from runtime.concurrency.exceptions import ConcurrencyConflictError, ConcurrencyExhaustedError
+from src.protocols.runtime.concurrency.exceptions import ConcurrencyConflictError, ConcurrencyExhaustedError
 
 _T = TypeVar("_T")
 

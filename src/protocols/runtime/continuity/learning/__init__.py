@@ -4,7 +4,7 @@ REQ-3412-004. Re-exports the learning-lifecycle primitives from the
 existing implementation at
 ``runtime/governance/resilience/learning_lifecycle.py`` (WQ-UNI-3295), so
 consumers can import the Memory-node surface via
-``from runtime.continuity import learning``.
+``from src.protocols.runtime.continuity import learning``.
 
 Design/code naming reconciliation
 ---------------------------------
@@ -21,7 +21,7 @@ Source module: runtime/governance/resilience/learning_lifecycle.py
 """
 from __future__ import annotations
 
-from runtime.governance.resilience.learning_lifecycle import (  # noqa: F401
+from src.protocols.runtime.governance.resilience.learning_lifecycle import (  # noqa: F401
     LearningReceiptLedger,
     apply_approved,
     approve_proposal,
@@ -32,7 +32,7 @@ from runtime.governance.resilience.learning_lifecycle import (  # noqa: F401
     submit_observation,
     withdraw,
 )
-from runtime.governance.resilience.learning_receipt import (  # noqa: F401
+from src.protocols.runtime.governance.resilience.learning_receipt import (  # noqa: F401
     LearningProposal,
     LearningReceipt,
     LearningState,

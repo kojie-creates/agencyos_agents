@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.monitor import (
+from src.protocols.runtime.monitor import (
     AssuranceStatus,
     FreshnessWindow,
     MonitorRegistry,

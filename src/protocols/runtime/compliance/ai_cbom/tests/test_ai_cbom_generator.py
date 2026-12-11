@@ -14,17 +14,17 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.control_inventory import (
+from src.protocols.runtime.compliance.control_inventory import (
     ControlEntry,
     ControlInventoryStore,
     ControlStatus,
 )
-from runtime.compliance.cbom_generator import (
+from src.protocols.runtime.compliance.cbom_generator import (
     generate_ai_control_cbom,
     write_ai_control_cbom,
     _compute_framework_coverage,
 )
-from runtime.compliance.ai_cbom.coverage_mapper import CoverageMapper
+from src.protocols.runtime.compliance.ai_cbom.coverage_mapper import CoverageMapper
 
 
 @pytest.fixture
@@ -178,7 +178,7 @@ class TestWriteAIControlCBOM:
 
     def test_writes_ai_cbom_latest_in_state_dir(self, store: ControlInventoryStore):
         """write_ai_control_cbom() writes an ai-cbom-latest.json in the state dir."""
-        from runtime.compliance.cbom_generator import _CBOM_STATE_DIR
+        from src.protocols.runtime.compliance.cbom_generator import _CBOM_STATE_DIR
 
         output = _CBOM_STATE_DIR / "ai-cbom-copy.json"
         write_ai_control_cbom(store, path=str(output))

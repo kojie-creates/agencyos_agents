@@ -3,14 +3,14 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.monitor import (
+from src.protocols.runtime.monitor import (
     AssuranceStatus,
     MonitorRegistry,
     MonitorTarget,
     UnknownMonitorError,
     VerificationResult,
 )
-from runtime.monitor.registry import (
+from src.protocols.runtime.monitor.registry import (
     MonitorRegistryError,
     SelfCertificationError,
 )

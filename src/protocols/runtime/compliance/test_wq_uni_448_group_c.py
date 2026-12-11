@@ -14,7 +14,7 @@ from typing import Optional
 
 import pytest
 
-from runtime.compliance.regulatory_surface_factory import (
+from src.protocols.runtime.compliance.regulatory_surface_factory import (
     build_regulatory_surface,
     RegulatorySurface,
 )
@@ -95,7 +95,7 @@ def test_pl2338_violation_on_unclassified_system(
 def test_pl2338_compliant_on_registered_system(
     surface: RegulatorySurface, event_log: MockImmutableEventLog
 ) -> None:
-    from runtime.compliance.brazil.pl_2338_2023 import BrazilRiskLevel
+    from src.protocols.runtime.compliance.brazil.pl_2338_2023 import BrazilRiskLevel
     surface.pl2338.register_classification(
         system_id="sys-001",
         risk_level=BrazilRiskLevel.STANDARD,
@@ -107,7 +107,7 @@ def test_pl2338_compliant_on_registered_system(
 
 
 def test_pl2338_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.brazil.pl_2338_2023 import PL2338EnforcementEngine
+    from src.protocols.runtime.compliance.brazil.pl_2338_2023 import PL2338EnforcementEngine
     assert isinstance(surface.pl2338, PL2338EnforcementEngine)
 
 
@@ -116,12 +116,12 @@ def test_pl2338_engine_type(surface: RegulatorySurface) -> None:
 # ---------------------------------------------------------------------------
 
 def test_hipaa_npp_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.hipaa_npp import NPPEngine
+    from src.protocols.runtime.compliance.hipaa_npp import NPPEngine
     assert isinstance(surface.hipaa_npp, NPPEngine)
 
 
 def test_hipaa_npp_generate_returns_document(surface: RegulatorySurface) -> None:
-    from runtime.compliance.hipaa_npp import NPPElement, NPPRequiredElement
+    from src.protocols.runtime.compliance.hipaa_npp import NPPElement, NPPRequiredElement
     elements = [
         NPPElement(element=e, content=f"Content for {e.value}", citation=f"45 CFR §164.520({e.value})")
         for e in NPPRequiredElement
@@ -140,7 +140,7 @@ def test_hipaa_npp_generate_returns_document(surface: RegulatorySurface) -> None
 # ---------------------------------------------------------------------------
 
 def test_lgpd_art48_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.lgpd.breach_notification import LGPDArt48BreachEngine
+    from src.protocols.runtime.compliance.lgpd.breach_notification import LGPDArt48BreachEngine
     assert isinstance(surface.lgpd_art48, LGPDArt48BreachEngine)
 
 
@@ -199,7 +199,7 @@ def test_lgpd_art48_no_violation_when_not_required(
 # ---------------------------------------------------------------------------
 
 def test_lgpd_dpo_engine_type(surface: RegulatorySurface) -> None:
-    from runtime.compliance.lgpd.dpo_contact import LGPDDPOEngine
+    from src.protocols.runtime.compliance.lgpd.dpo_contact import LGPDDPOEngine
     assert isinstance(surface.lgpd_dpo, LGPDDPOEngine)
 
 

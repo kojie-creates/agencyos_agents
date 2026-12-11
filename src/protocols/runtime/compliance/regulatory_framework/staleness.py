@@ -17,9 +17,9 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from runtime.compliance.regulatory_framework.ingestion import IngestionEngine
-from runtime.compliance.regulatory_framework.mapping import MappingEngine
-from runtime.compliance.regulatory_framework.schema import (
+from src.protocols.runtime.compliance.regulatory_framework.ingestion import IngestionEngine
+from src.protocols.runtime.compliance.regulatory_framework.mapping import MappingEngine
+from src.protocols.runtime.compliance.regulatory_framework.schema import (
     ControlMapping,
     StalenessReport,
     StalenessStatus,

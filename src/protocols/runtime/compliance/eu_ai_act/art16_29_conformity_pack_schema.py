@@ -35,7 +35,7 @@ import hashlib
 import json
 
 if TYPE_CHECKING:
-    from runtime.compliance.eu_ai_act.provider_jurisdiction import ProviderJurisdiction
+    from src.protocols.runtime.compliance.eu_ai_act.provider_jurisdiction import ProviderJurisdiction
 
 
 # ---------------------------------------------------------------------------

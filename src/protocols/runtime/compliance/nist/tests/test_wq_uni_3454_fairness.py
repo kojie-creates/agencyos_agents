@@ -14,7 +14,7 @@ import math
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.nist.ai_rmf_fairness import (
+from src.protocols.runtime.compliance.nist.ai_rmf_fairness import (
     DISPARATE_IMPACT_THRESHOLD,
     DisparityMetric,
     FairnessEngine,

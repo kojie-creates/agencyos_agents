@@ -36,7 +36,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Dict
 
 if TYPE_CHECKING:
-    from runtime.compliance.invariant.alert_delivery_transport import (
+    from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
         AlertDeliveryTransport,
         EscalationTriggerEvent,
         TransportConfig,
@@ -112,7 +112,7 @@ class WebhookAdapter:
         conformant Protocol isinstance() check succeeds and so future
         wiring tickets have a stable entry point.
         """
-        from runtime.compliance.invariant.alert_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
             TransportSendError,
         )
         raise TransportSendError(
@@ -134,7 +134,7 @@ class WebhookAdapter:
         from the 2xx response of send(). Interface-only in the current
         state.
         """
-        from runtime.compliance.invariant.alert_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
             TransportConfirmError,
         )
         raise TransportConfirmError(
@@ -143,7 +143,7 @@ class WebhookAdapter:
         )
 
     def describe(self) -> "TransportDescriptor":
-        from runtime.compliance.invariant.alert_delivery_transport import (
+        from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
             TransportDescriptor,
         )
         return TransportDescriptor(

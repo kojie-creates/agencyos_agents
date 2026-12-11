@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
-from runtime.evidence.shared_envelope import (
+from src.protocols.runtime.evidence.shared_envelope import (
     SHARED_FIELD_NAMES,
     EvidenceOrigin,
     EvidenceType,

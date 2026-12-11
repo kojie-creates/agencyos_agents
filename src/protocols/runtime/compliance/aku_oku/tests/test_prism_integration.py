@@ -15,13 +15,13 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.aku_oku.schema import (
+from src.protocols.runtime.compliance.aku_oku.schema import (
     AkuOkuCategory,
     AkuOkuClassificationResult,
     AuthorityValidationResult,
     AKU_OKU_FRAMEWORK_ORIGIN,
 )
-from runtime.compliance.aku_oku.prism_integration import (
+from src.protocols.runtime.compliance.aku_oku.prism_integration import (
     AkuOkuPrismIntegration,
     should_trace_classification,
     build_o_category_trace,

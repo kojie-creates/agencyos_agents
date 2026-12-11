@@ -25,7 +25,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import List, Tuple
 
-from runtime.compliance.gdpr.art20.schema import ExclusionRecord, ExclusionType
+from src.protocols.runtime.compliance.gdpr.art20.schema import ExclusionRecord, ExclusionType
 
 
 class OtherSubjectDataExclusionError(ValueError):

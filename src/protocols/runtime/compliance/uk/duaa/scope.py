@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from runtime.compliance.uk.duaa.schema import (
+from src.protocols.runtime.compliance.uk.duaa.schema import (
     DecisionType,
     ScopeDetermination,
     SignificantDecisionType,
@@ -169,7 +169,7 @@ def _get_significant_categories(as_of_date: str | None = None) -> frozenset[str]
 
     This is the single source of truth for _is_significant_decision.
     """
-    from runtime.compliance.uk.duaa.secretary_powers import load_active_regulations
+    from src.protocols.runtime.compliance.uk.duaa.secretary_powers import load_active_regulations
 
     categories: set[str] = set(_STATUTORY_BASELINE_CATEGORIES)
 

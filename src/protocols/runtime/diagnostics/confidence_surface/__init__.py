@@ -7,13 +7,13 @@ Exposes uncertainty and confidence calibration in all AI outputs.
 Prevents false trust in AI outputs by making confidence levels explicit and auditable.
 """
 
-from runtime.diagnostics.confidence_surface.schema import (
+from src.protocols.runtime.diagnostics.confidence_surface.schema import (
     ConfidenceLevel,
     ConfidenceRecord,
     ConfidenceCalibrationReport,
     ConfidenceInvalidError,
 )
-from runtime.diagnostics.confidence_surface.calibrator import (
+from src.protocols.runtime.diagnostics.confidence_surface.calibrator import (
     compute_confidence_surface,
     aggregate_calibration_report,
 )

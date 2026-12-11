@@ -10,8 +10,8 @@ import hashlib
 
 import pytest
 
-from runtime.ceremony.shamir import generate_shares, reconstruct_secret
-from runtime.ceremony.types import CeremonyShare, SHAMIR_PRIME
+from src.protocols.runtime.ceremony.shamir import generate_shares, reconstruct_secret
+from src.protocols.runtime.ceremony.types import CeremonyShare, SHAMIR_PRIME
 
 
 # Fixed 32-byte test secret (deterministic — not a real key).

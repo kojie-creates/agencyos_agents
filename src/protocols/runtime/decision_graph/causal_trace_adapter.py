@@ -20,5 +20,5 @@ class CausalTraceLogAdapter:
     """
 
     def get_trace_events(self, trace_id: str) -> list[Any]:
-        from runtime.state.causal_trace_log import get_trace_events
+        from src.protocols.runtime.state.causal_trace_log import get_trace_events
         return get_trace_events(trace_id=trace_id)

@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.decision_artifact.trust_receipt import (
+from src.protocols.runtime.decision_artifact.trust_receipt import (
     BoundaryState,
     DecisionOutcomeReason,
     TrustReceipt,
     generate_trust_receipt,
 )
-from runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
+from src.protocols.runtime.reporting.evidence_packager.bundle_schema import build_integrity_posture
 
 
 # ===========================================================================

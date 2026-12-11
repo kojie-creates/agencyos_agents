@@ -2,17 +2,17 @@
 
 import pytest
 
-from runtime.agencyos_local.endpoint_agent.agent import AgentContext, EndpointAgent
-from runtime.agencyos_local.endpoint_agent.denial import Denial
-from runtime.agencyos_local.endpoint_agent.proxy_client import (
+from src.protocols.runtime.agencyos_local.endpoint_agent.agent import AgentContext, EndpointAgent
+from src.protocols.runtime.agencyos_local.endpoint_agent.denial import Denial
+from src.protocols.runtime.agencyos_local.endpoint_agent.proxy_client import (
     InvalidProxyResponse,
     ProxyClient,
     ProxyResponse,
 )
-from runtime.agencyos_local.onboarding.modes import Mode
+from src.protocols.runtime.agencyos_local.onboarding.modes import Mode
 
-from runtime.pilot.inline_gate import ActionDenied, GateResult
-from runtime.pilot.proxy_transport import (
+from src.protocols.runtime.pilot.inline_gate import ActionDenied, GateResult
+from src.protocols.runtime.pilot.proxy_transport import (
     ONLINE_REACHABLE,
     PilotVerdictTransport,
     build_endpoint_agent,
@@ -219,7 +219,7 @@ def test_proxy_deny_surfaces_receipt_and_enforcement_state():
     assert exc.value.receipt is not None
     assert exc.value.enforcement_state is not None
     # type parity with inline: ActionDenied.receipt is a PilotTrustReceipt
-    from runtime.pilot.receipt import PilotTrustReceipt
+    from src.protocols.runtime.pilot.receipt import PilotTrustReceipt
 
     assert isinstance(exc.value.receipt, PilotTrustReceipt)
     assert exc.value.enforcement_state == "Block"

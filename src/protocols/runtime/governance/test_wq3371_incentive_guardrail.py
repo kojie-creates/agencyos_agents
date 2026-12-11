@@ -4,7 +4,7 @@ WQ-UNI-3371 tests: Incentive Alignment and Metrics Guardrail.
 
 import pytest
 from datetime import datetime, timezone
-from runtime.governance.incentive_guardrail import (
+from src.protocols.runtime.governance.incentive_guardrail import (
     AntiMetricFamily,
     GuardrailSeverity,
     IncentiveGuardrailEvaluator,

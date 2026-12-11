@@ -4,12 +4,12 @@ Provides the CustodyAdapter abstract interface and the
 SoftwareKeystoreAdapter concrete implementation.
 """
 
-from runtime.compliance.admissibility.custody.base import (
+from src.protocols.runtime.compliance.admissibility.custody.base import (
     AdapterHealth,
     CustodyAdapter,
     CustodyError,
 )
-from runtime.compliance.admissibility.custody.software_keystore import (
+from src.protocols.runtime.compliance.admissibility.custody.software_keystore import (
     KeyNotFoundError,
     SoftwareKeystoreAdapter,
 )

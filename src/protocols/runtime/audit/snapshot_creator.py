@@ -23,14 +23,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from runtime.audit.snapshot_record import (
+from src.protocols.runtime.audit.snapshot_record import (
     SnapshotRecord,
     build_canonical_snapshot_bytes,
     compute_content_hash,
     generate_signed_at,
     generate_snapshot_id,
 )
-from runtime.state import EventRecord
+from src.protocols.runtime.state import EventRecord
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -260,7 +260,7 @@ def create_snapshot(
         ValueError: If ORIN_AUDIT_SIGNING_KEY is not set and no key can be bootstrapped.
     """
     # Deferred imports
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     if event_log is None:
         event_log = ImmutableEventLog("runtime_state/wq236_event_log.jsonl")

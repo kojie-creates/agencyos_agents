@@ -27,7 +27,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Set, Tuple
 
-from runtime.compliance.australia.schema import (
+from src.protocols.runtime.compliance.australia.schema import (
     AustraliaRegulatoryFramework,
     APPComplianceRecord,
     NDBNotificationRecord,
@@ -88,7 +88,7 @@ def query_australia_regulatory_surface(
         Dictionary with APP compliance record, NDB breach records,
         AI Ethics assessments, s13G violations, and applicable frameworks.
     """
-    from runtime.compliance.australia import app_module, ndb_module, ai_ethics_module, s13g_module, safety_standard_module
+    from src.protocols.runtime.compliance.australia import app_module, ndb_module, ai_ethics_module, s13g_module, safety_standard_module
 
     # Query each module
     app_compliance = app_module.get_app_compliance_record(entity_id)
@@ -217,7 +217,7 @@ def _emit_surface_access_event(
     jurisdiction: str,
 ) -> str:
     """Emit au_regulatory_surface_accessed to ImmutableEventLog."""
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     event_log = _get_event_log()
     if event_log is None:
@@ -245,7 +245,7 @@ def _emit_surface_access_event(
 def _get_event_log():
     """Get the ImmutableEventLog instance if available."""
     try:
-        from runtime.state.immutable_event_log import ImmutableEventLog
+        from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
         from pathlib import Path
         import os

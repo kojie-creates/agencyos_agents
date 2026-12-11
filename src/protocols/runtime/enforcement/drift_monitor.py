@@ -29,7 +29,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Callable, Dict, List, Optional
 
-from runtime.compliance.compliance_schema import (
+from src.protocols.runtime.compliance.compliance_schema import (
     ComplianceStore,
     ComplianceViolationEvent,
     ViolationKind,
@@ -112,7 +112,7 @@ class ContinuousDriftMonitor:
 
     Usage::
 
-        from runtime.enforcement.drift_monitor import ContinuousDriftMonitor
+        from src.protocols.runtime.enforcement.drift_monitor import ContinuousDriftMonitor
 
         monitor = ContinuousDriftMonitor(
             entity_store=my_entity_store,

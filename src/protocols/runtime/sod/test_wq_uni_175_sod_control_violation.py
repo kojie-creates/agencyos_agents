@@ -10,8 +10,8 @@ Tests verify:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.sod.enforcer import SoDEnforcer, SoDViolationError
-from runtime.sod.schema import SoDConstraint, SoDRole
+from src.protocols.runtime.sod.enforcer import SoDEnforcer, SoDViolationError
+from src.protocols.runtime.sod.schema import SoDConstraint, SoDRole
 
 
 class TestSoDEnforcerControlViolationIntegration:

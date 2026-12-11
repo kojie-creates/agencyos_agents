@@ -4,9 +4,9 @@ from __future__ import annotations
 import dataclasses
 import pytest
 
-from runtime.governance.data_classification import DataClassification
-from runtime.governance.intelligence.envelope import GovernedAction
-from runtime.governance.intelligence.situation_awareness import (
+from src.protocols.runtime.governance.data_classification import DataClassification
+from src.protocols.runtime.governance.intelligence.envelope import GovernedAction
+from src.protocols.runtime.governance.intelligence.situation_awareness import (
     Intent,
     ActionType,
     RegulatoryDomain,

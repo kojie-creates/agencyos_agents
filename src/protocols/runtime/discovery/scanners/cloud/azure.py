@@ -17,16 +17,16 @@ import logging
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.discovery.scanner import ScannerProvider
-from runtime.discovery.schema import DiscoveredAgent
-from runtime.discovery.schema_extensions import CloudWorkloadObservation
-from runtime.discovery.scanners.cloud.auth import CloudCredentialResolver
-from runtime.discovery.scanners.cloud.aws import (
+from src.protocols.runtime.discovery.scanner import ScannerProvider
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.schema_extensions import CloudWorkloadObservation
+from src.protocols.runtime.discovery.scanners.cloud.auth import CloudCredentialResolver
+from src.protocols.runtime.discovery.scanners.cloud.aws import (
     _AI_ENV_NAMES,
     _detect_sdk_tokens,
     _retry_with_jitter,
 )
-from runtime.discovery.scanners.cloud.rate_limit import TokenBucket, default_bucket
+from src.protocols.runtime.discovery.scanners.cloud.rate_limit import TokenBucket, default_bucket
 
 
 _LOG = logging.getLogger(__name__)

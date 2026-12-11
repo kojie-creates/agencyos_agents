@@ -6,12 +6,12 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.ccpa.schema import (
+from src.protocols.runtime.compliance.ccpa.schema import (
     CCPARight,
     CCPAComplianceStatus,
     CCPAComplianceRecord,
 )
-from runtime.compliance.ccpa.right_to_non_discrimination import (
+from src.protocols.runtime.compliance.ccpa.right_to_non_discrimination import (
     check_non_discrimination,
     _PERMISSIBLE_EXCEPTIONS,
 )

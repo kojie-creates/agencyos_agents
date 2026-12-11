@@ -8,8 +8,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
-from runtime.evasion.detector import EvasionEvent
-from runtime.evasion.witness_bridge import EvasionWitnessBridge
+from src.protocols.runtime.evasion.detector import EvasionEvent
+from src.protocols.runtime.evasion.witness_bridge import EvasionWitnessBridge
 
 
 def _make_event(anomaly_score: float = 0.30) -> EvasionEvent:
@@ -24,14 +24,14 @@ def _make_event(anomaly_score: float = 0.30) -> EvasionEvent:
 
 def _emit_evasion_event(**kwargs):
     """Lazy import wrapper to avoid triggering runtime.witness.__init__ chain."""
-    from runtime.witness.emitter import emit_evasion_event as _fn
+    from src.protocols.runtime.witness.emitter import emit_evasion_event as _fn
 
     return _fn(**kwargs)
 
 
 def _emit_evasion_event_ack(**kwargs):
     """Lazy import wrapper to avoid triggering runtime.witness.__init__ chain."""
-    from runtime.witness.emitter import emit_evasion_event_ack as _fn
+    from src.protocols.runtime.witness.emitter import emit_evasion_event_ack as _fn
 
     return _fn(**kwargs)
 

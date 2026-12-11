@@ -25,7 +25,7 @@ import os
 import uuid
 from typing import Optional
 
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionType,
     UnblockingCondition,
 )

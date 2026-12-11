@@ -8,13 +8,13 @@ from __future__ import annotations
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from runtime.witness.evf_emitter import WITNESS_GENESIS_HASH
-from runtime.witness.governed_action_emitter import (
+from src.protocols.runtime.witness.evf_emitter import WITNESS_GENESIS_HASH
+from src.protocols.runtime.witness.governed_action_emitter import (
     GovernedActionTestimony,
     InMemoryWitnessGovernedActionPersistence,
     chain_hash,
 )
-from runtime.witness.rest_api import (
+from src.protocols.runtime.witness.rest_api import (
     ERR_WITNESS_CHAIN_NOT_FOUND,
     ERR_WITNESS_NOT_AUTHORIZED,
     ERR_WITNESS_PERSISTENCE_UNAVAILABLE,

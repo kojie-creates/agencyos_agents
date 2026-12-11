@@ -57,7 +57,7 @@ def test_registered_principal_engine() -> None:
     """Test RegisteredPrincipalEngine emits finra_principal_violation."""
     print("\n[Test: RegisteredPrincipalEngine]")
 
-    from runtime.compliance.financial.registered_principal import (
+    from src.protocols.runtime.compliance.financial.registered_principal import (
         PrincipalStore,
         RegisteredPrincipalEngine,
         PrincipalRole,
@@ -165,7 +165,7 @@ def test_wsp_documentation_engine() -> None:
     """Test WSPDocumentationEngine emits finra_wsp_violation."""
     print("\n[Test: WSPDocumentationEngine]")
 
-    from runtime.compliance.financial.wsp_documentation import (
+    from src.protocols.runtime.compliance.financial.wsp_documentation import (
         WSPStore,
         WSPDocumentationEngine,
         ProcedureCategory,
@@ -222,13 +222,13 @@ def test_notification_workflow_engine() -> None:
     """Test NotificationWorkflowEngine emits sec_reg_sci_notification_violation."""
     print("\n[Test: NotificationWorkflowEngine]")
 
-    from runtime.compliance.sec_reg_sci.notification_workflow import (
+    from src.protocols.runtime.compliance.sec_reg_sci.notification_workflow import (
         SCINotificationStore,
         NotificationWorkflowEngine,
         SCIEventType,
         NotificationStatus,
     )
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     # Create a mock event log
     class MockEventLog:
@@ -283,7 +283,7 @@ def test_risk_assessment_engine() -> None:
     """Test RiskAssessmentEngine emits iso42001_risk_violation."""
     print("\n[Test: RiskAssessmentEngine]")
 
-    from runtime.compliance.iso_42001.risk_assessment import (
+    from src.protocols.runtime.compliance.iso_42001.risk_assessment import (
         RiskAssessmentStore,
         RiskAssessmentEngine,
         RiskCategory,
@@ -367,7 +367,7 @@ def test_lifecycle_documentation_engine() -> None:
     """Test LifecycleDocumentationEngine emits iso42001_lifecycle_violation."""
     print("\n[Test: LifecycleDocumentationEngine]")
 
-    from runtime.compliance.iso_42001.lifecycle_documentation import (
+    from src.protocols.runtime.compliance.iso_42001.lifecycle_documentation import (
         LifecycleDocumentationEngine,
     )
 
@@ -412,7 +412,7 @@ def test_compliance_violation_mapper_entries() -> None:
     """Test that all 5 new violation types are in compliance_violation_mapper.py."""
     print("\n[Test: compliance_violation_mapper entries]")
 
-    from runtime.compliance.invariant.compliance_violation_mapper import (
+    from src.protocols.runtime.compliance.invariant.compliance_violation_mapper import (
         get_compliance_mapping,
         COMPLIANCE_VIOLATION_MAP,
     )

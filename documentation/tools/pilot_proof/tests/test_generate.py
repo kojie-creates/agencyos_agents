@@ -56,7 +56,7 @@ def test_ambiguous_escalate_clamp():
 
 
 def test_rows_parse_against_the_contract():
-    from runtime.pilot.contract import parse_input_row
+    from src.protocols.runtime.pilot.contract import parse_input_row
     for r in generate.generate_rows():
         parse_input_row(r["row"])
 

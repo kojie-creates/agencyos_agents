@@ -18,7 +18,7 @@ from __future__ import annotations
 import pytest
 from datetime import datetime, timezone
 
-from runtime.compliance.privacy_governance.schema import (
+from src.protocols.runtime.compliance.privacy_governance.schema import (
     ControlStatus,
     PrivacyAssessment,
     PrivacyControlMapping,
@@ -27,7 +27,7 @@ from runtime.compliance.privacy_governance.schema import (
     PrivacyScope,
     PrivacyScopeAssessment,
 )
-from runtime.compliance.privacy_governance.engine import (
+from src.protocols.runtime.compliance.privacy_governance.engine import (
     PrivacyGovernanceEngine,
     _derive_overall_privacy_posture,
 )

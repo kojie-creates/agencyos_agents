@@ -8,12 +8,12 @@ from __future__ import annotations
 
 import json
 
-from runtime.discovery.persistence import (
+from src.protocols.runtime.discovery.persistence import (
     _derive_source,
     read_inventory,
     write_inventory,
 )
-from runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
 
 
 def _agent(source_provider: str = "host_process") -> DiscoveredAgent:
@@ -41,7 +41,7 @@ def test_write_inventory_unknown_source_defaults(tmp_path):
 
 def test_read_inventory_defaults_legacy_records(tmp_path):
     # Simulate a 3209-era inventory.jsonl with no "source" field
-    from runtime.discovery.persistence import tenant_dir
+    from src.protocols.runtime.discovery.persistence import tenant_dir
     target = tenant_dir("t1", root=tmp_path)
     legacy = {"agent_id": "legacy", "agent_name": "x", "agent_type": "t",
               "discovered_at": "2026-05-08T00:00:00+00:00", "source_provider": "host_process"}
@@ -51,7 +51,7 @@ def test_read_inventory_defaults_legacy_records(tmp_path):
 
 
 def test_read_inventory_skips_blank_lines(tmp_path):
-    from runtime.discovery.persistence import tenant_dir
+    from src.protocols.runtime.discovery.persistence import tenant_dir
     target = tenant_dir("t1", root=tmp_path)
     (target / "inventory.jsonl").write_text(
         json.dumps({"agent_id": "a", "source": "sbom"}) + "\n\n",

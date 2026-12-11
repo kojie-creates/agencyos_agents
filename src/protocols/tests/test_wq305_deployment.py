@@ -31,9 +31,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from runtime.deployment.contract import DeploymentContract, DeploymentMode
-from runtime.deployment.metadata import EnvironmentMetadata, collect_environment_metadata
-from runtime.deployment.validator import validate_deployment
+from src.protocols.runtime.deployment.contract import DeploymentContract, DeploymentMode
+from src.protocols.runtime.deployment.metadata import EnvironmentMetadata, collect_environment_metadata
+from src.protocols.runtime.deployment.validator import validate_deployment
 
 
 # Helpers

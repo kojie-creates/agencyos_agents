@@ -9,7 +9,7 @@ import logging
 from typing import TYPE_CHECKING, Callable
 
 if TYPE_CHECKING:
-    from runtime.witness.checks import Check
+    from src.protocols.runtime.witness.checks import Check
 
 logger = logging.getLogger(__name__)
 

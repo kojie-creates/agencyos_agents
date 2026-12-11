@@ -12,8 +12,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Optional
 
-from runtime.boundary.schema import BoundaryCheckRecord, BoundaryVerdict
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.boundary.schema import BoundaryCheckRecord, BoundaryVerdict
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 _log = logging.getLogger(__name__)
 

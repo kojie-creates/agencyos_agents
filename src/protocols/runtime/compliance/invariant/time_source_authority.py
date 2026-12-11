@@ -283,7 +283,7 @@ def _get_event_log() -> "ImmutableEventLog":
     """Lazily get the ImmutableEventLog singleton."""
     global _event_log
     if _event_log is None:
-        from runtime.state.immutable_event_log import ImmutableEventLog
+        from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
         _event_log = ImmutableEventLog(log_path="/tmp/orin_event_log.jsonl")
     return _event_log
 

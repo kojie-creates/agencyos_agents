@@ -34,7 +34,7 @@ import pytest
 import uuid
 from datetime import datetime, timezone
 
-from runtime.compliance.sr_11_7.model_risk_tiering import (
+from src.protocols.runtime.compliance.sr_11_7.model_risk_tiering import (
     RiskLevel,
     ValidationIntensity,
     MonitoringIntensity,

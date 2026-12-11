@@ -18,7 +18,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.oncalls.schema import (
+from src.protocols.runtime.oncalls.schema import (
     IncidentSLA,
     ResponseTimeRecord,
     SLATarget,

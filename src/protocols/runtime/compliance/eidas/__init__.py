@@ -6,7 +6,7 @@ WQ-UNI-443  — Qualified Signatures
 WQ-UNI-3238 — Testimony Signing Adapter (attestation signing only)
 """
 
-from runtime.compliance.eidas.testimony_signer import (
+from src.protocols.runtime.compliance.eidas.testimony_signer import (
     sign_testimony,
     verify_signed_testimony,
 )

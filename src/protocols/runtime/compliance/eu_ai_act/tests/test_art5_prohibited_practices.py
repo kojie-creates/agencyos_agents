@@ -23,7 +23,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art5_prohibited_practices import (
+from src.protocols.runtime.compliance.eu_ai_act.art5_prohibited_practices import (
     Art5ProhibitedPracticesEngine,
     Art5Prohibition,
     Art5ViolationRecord,
@@ -780,7 +780,7 @@ class TestArt5BackwardCompatibility:
     def test_annex_iii_prohibited_descriptor_triggers_art5(self):
         """Same descriptors that trigger UNCLASSIFIABLE in annex_iii.py should
         trigger prohibition in art5_prohibited_practices.py."""
-        from runtime.compliance.eu_ai_act.annex_iii import AnnexIIIClassificationEngine
+        from src.protocols.runtime.compliance.eu_ai_act.annex_iii import AnnexIIIClassificationEngine
 
         engine = AnnexIIIClassificationEngine()
 

@@ -55,9 +55,9 @@ from typing import Any, Callable, Dict, Mapping, Optional, Tuple
 
 import yaml
 
-from runtime.admissibility.role_resolver import validate_role
-from runtime.admissibility.speculative_language import SPECULATIVE_PATTERNS as _SPECULATIVE_PATTERNS
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.admissibility.role_resolver import validate_role
+from src.protocols.runtime.admissibility.speculative_language import SPECULATIVE_PATTERNS as _SPECULATIVE_PATTERNS
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

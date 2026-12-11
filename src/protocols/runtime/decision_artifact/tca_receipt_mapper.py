@@ -143,8 +143,8 @@ def build_tca_receipt(
     # (b) a high-risk receipt may not seal without the artifact's granular
     # evaluation chain. artifact=None preserves legacy behavior exactly.
     if artifact is not None:
-        from runtime.decision_artifact.schema import compute_artifact_content_hash
-        from runtime.decision_artifact.seal_gate import enforce_reasoning_seal
+        from src.protocols.runtime.decision_artifact.schema import compute_artifact_content_hash
+        from src.protocols.runtime.decision_artifact.seal_gate import enforce_reasoning_seal
 
         _require_matching_decision_id(
             "artifact", artifact.decision_id, decision_id
@@ -162,7 +162,7 @@ def build_tca_receipt(
     # identical to today (backward compat). When provided, persist the
     # TrustReceipt via the adapter; failures raise LocalPersistenceError.
     if local_store is not None:
-        from runtime.decision_artifact.local_receipt_adapter import (
+        from src.protocols.runtime.decision_artifact.local_receipt_adapter import (
             persist_trust_receipt_local,
         )
 

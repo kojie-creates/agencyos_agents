@@ -11,7 +11,7 @@ Validates:
 import json
 import pytest
 
-from runtime.audit.audit_report import (
+from src.protocols.runtime.audit.audit_report import (
     AuditReport,
     EvidenceItem,
     EvidenceMissingError,

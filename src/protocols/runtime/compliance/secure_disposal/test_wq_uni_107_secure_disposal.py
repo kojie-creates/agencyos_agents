@@ -25,7 +25,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.secure_disposal.schema import (
+from src.protocols.runtime.compliance.secure_disposal.schema import (
     DisposalMethod,
     DisposalRecord,
     DisposalStatus,
@@ -33,8 +33,8 @@ from runtime.compliance.secure_disposal.schema import (
     KeyDestructionRecord,
     SecureDisposalReport,
 )
-from runtime.compliance.secure_disposal.engine import DisposalEngine
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.compliance.secure_disposal.engine import DisposalEngine
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

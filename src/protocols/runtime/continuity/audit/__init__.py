@@ -9,13 +9,13 @@ implementations:
   SystemIntegrityAssurance, testimony output, bypass/pattern detection.
 
 Consumers import the Memory-node audit surface via
-``from runtime.continuity import audit``.
+``from src.protocols.runtime.continuity import audit``.
 
 No behavior duplication. No edits to source modules. Re-export-first.
 """
 from __future__ import annotations
 
-from runtime.governance.system_integrity_assurance import (  # noqa: F401
+from src.protocols.runtime.governance.system_integrity_assurance import (  # noqa: F401
     AssuranceFinding,
     AssuranceTestimony,
     ControlAssuranceState,
@@ -23,7 +23,7 @@ from runtime.governance.system_integrity_assurance import (  # noqa: F401
     SystemIntegrityAssurance,
     VerdictBlock,
 )
-from runtime.monitor import (  # noqa: F401
+from src.protocols.runtime.monitor import (  # noqa: F401
     AssuranceClaimRejected,
     AssuranceStatus,
     BackpressureConfig,

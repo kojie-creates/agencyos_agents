@@ -20,7 +20,7 @@ from typing import Any, Callable
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.responses import JSONResponse
 
-from runtime.decision_artifact.rationale import derive_rationale
+from src.protocols.runtime.decision_artifact.rationale import derive_rationale
 
 
 _log = logging.getLogger("runtime.witness.rest_api")
@@ -161,8 +161,8 @@ def register_witness_routes(app: FastAPI) -> None:
 
         # reflect() — governance observation (WQ-UNI-3428 REQ-3428-009 through 013)
         from datetime import datetime as _dt, timezone as _tz
-        from runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
-        from runtime.governance.reflection_gate import (
+        from src.protocols.runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
+        from src.protocols.runtime.governance.reflection_gate import (
             ReflectionVerdict, RuleDef, observe_drift, reflect,
         )
         monitor_registry = getattr(request.app.state, "monitor_registry", None)
@@ -295,7 +295,7 @@ def register_witness_routes(app: FastAPI) -> None:
                 content={"error": ERR_RECEIPT_NOT_FOUND},
             )
 
-        from runtime.decision_artifact.trust_receipt import compute_receipt_hash
+        from src.protocols.runtime.decision_artifact.trust_receipt import compute_receipt_hash
 
         now_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
         stored_hash = getattr(receipt, "receipt_hash", None) or ""
@@ -321,8 +321,8 @@ def register_witness_routes(app: FastAPI) -> None:
 
         # reflect() — governance observation (WQ-UNI-3428 REQ-3428-014 through 017)
         from datetime import datetime as _dt, timezone as _tz
-        from runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
-        from runtime.governance.reflection_gate import (
+        from src.protocols.runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
+        from src.protocols.runtime.governance.reflection_gate import (
             ReflectionVerdict, RuleDef, observe_drift, reflect,
         )
         monitor_registry = getattr(request.app.state, "monitor_registry", None)

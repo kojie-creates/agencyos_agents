@@ -7,8 +7,8 @@ Unit tests for RevocationPublisher.
 import pytest
 from datetime import datetime, timezone
 
-from runtime.secrets_management.revocation_publisher import RevocationPublisher
-from runtime.secrets_management.key_schema import RevocationEvent, KeyState
+from src.protocols.runtime.secrets_management.revocation_publisher import RevocationPublisher
+from src.protocols.runtime.secrets_management.key_schema import RevocationEvent, KeyState
 
 
 class TestRevocationPublisher:

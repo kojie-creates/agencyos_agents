@@ -17,12 +17,12 @@ from __future__ import annotations
 
 from typing import Any, Dict, Tuple
 
-from runtime.compliance.frameworks.gdpr.mapper import GDPRMapper
-from runtime.compliance.frameworks.iso_27001.mapper import ISO27001Mapper
-from runtime.compliance.frameworks.pci_dss.mapper import PCIDSSMapper
-from runtime.compliance.frameworks.ccpa import CCPAMapper
-from runtime.compliance.frameworks.soc2.mapper import SOC2Mapper
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.gdpr.mapper import GDPRMapper
+from src.protocols.runtime.compliance.frameworks.iso_27001.mapper import ISO27001Mapper
+from src.protocols.runtime.compliance.frameworks.pci_dss.mapper import PCIDSSMapper
+from src.protocols.runtime.compliance.frameworks.ccpa import CCPAMapper
+from src.protocols.runtime.compliance.frameworks.soc2.mapper import SOC2Mapper
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     FrameworkControlMapping,
     FrameworkControlReport,

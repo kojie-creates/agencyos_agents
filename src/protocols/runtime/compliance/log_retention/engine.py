@@ -34,7 +34,7 @@ import logging
 from datetime import datetime, timezone
 from typing import Iterable, Optional
 
-from runtime.compliance.log_retention.schema import (
+from src.protocols.runtime.compliance.log_retention.schema import (
     ComplianceFramework,
     LogRetentionPolicy,
     LogType,
@@ -45,12 +45,12 @@ from runtime.compliance.log_retention.schema import (
 
 # Import control violation writer from WQ-UNI-007
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
     )
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _CONTROL_VIOLATION_AVAILABLE = True
 except ImportError:
     _CONTROL_VIOLATION_AVAILABLE = False

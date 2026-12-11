@@ -10,7 +10,7 @@ Tests verify:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.nist.ai_rmf_map import (
+from src.protocols.runtime.compliance.nist.ai_rmf_map import (
     AIRMFSMapEngine,
     MapRecord,
     MapElement,
@@ -85,7 +85,7 @@ class TestAIRMFSMapControlViolationIntegration:
 # ---------------------------------------------------------------------------
 
 import warnings as _warnings
-from runtime.compliance.nist.ai_rmf_map import (  # noqa: E402
+from src.protocols.runtime.compliance.nist.ai_rmf_map import (  # noqa: E402
     MapCompliancePackage, MapSchemaError,
 )
 

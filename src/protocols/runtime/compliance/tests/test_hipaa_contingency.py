@@ -21,7 +21,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.hipaa_contingency import (
+from src.protocols.runtime.compliance.hipaa_contingency import (
     ApplicationDataCriticalityAnalysis,
     CBOM_CONTROL_REFS,
     ContingencyPlan,

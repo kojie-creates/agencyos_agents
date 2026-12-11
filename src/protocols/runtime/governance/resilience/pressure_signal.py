@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any
 
-from runtime.governance.intelligence.consequence_classifier import Severity
+from src.protocols.runtime.governance.intelligence.consequence_classifier import Severity
 
 
 class PressureSignalKind(str, Enum):

@@ -20,7 +20,7 @@ import uuid
 
 import pytest
 
-from runtime.compliance.compliance_output_contract import (
+from src.protocols.runtime.compliance.compliance_output_contract import (
     COMPLIANCE_OUTPUT_CONTRACT_VERSION,
     STANDARD_FIELDS,
     ComplianceOutputEnvelope,
@@ -30,7 +30,7 @@ from runtime.compliance.compliance_output_contract import (
     build_output_envelope,
     validate_output_envelope,
 )
-from runtime.compliance.prism_trace_schema import (
+from src.protocols.runtime.compliance.prism_trace_schema import (
     PRISM_TRACE_SCHEMA_VERSION,
     build_prism_trace,
 )

@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Iterator, Optional
 
-from runtime.oncalls.schema import OnCallRole, OnCallShift
+from src.protocols.runtime.oncalls.schema import OnCallRole, OnCallShift
 
 
 # ---------------------------------------------------------------------------

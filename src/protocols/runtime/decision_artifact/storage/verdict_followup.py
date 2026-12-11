@@ -43,15 +43,15 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Optional
 
-from runtime.decision_artifact.storage.local_receipt import (
+from src.protocols.runtime.decision_artifact.storage.local_receipt import (
     LocalReceipt,
     ReceiptDecision,
 )
-from runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
+from src.protocols.runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
 
 # Re-use the decision loop's witness-invariant error type so author-separation
 # violations surface identically across the learning surfaces (REQ-005).
-from runtime.governance.resilience.learning_receipt import AuthorityConflictError
+from src.protocols.runtime.governance.resilience.learning_receipt import AuthorityConflictError
 
 ACTION_TYPE = "verdict_followup"
 SCHEMA_VERSION = "1"

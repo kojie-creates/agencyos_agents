@@ -18,7 +18,7 @@ Authority:
   context/governance/external_origin_grounding_invariant.md (WQ-129)
 
 Usage:
-  from runtime.admissibility.external_origin_validator import (
+  from src.protocols.runtime.admissibility.external_origin_validator import (
       ExternalOriginValidator,
       OriginValidationResult,
   )

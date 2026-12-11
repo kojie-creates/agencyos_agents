@@ -22,12 +22,12 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from runtime.compliance.control_alert import (
+from src.protocols.runtime.compliance.control_alert import (
     AlertRecord,
     ControlAlertService,
     ControlAlertWriter,
 )
-from runtime.controls.schema import ControlResult
+from src.protocols.runtime.controls.schema import ControlResult
 
 
 # ---------------------------------------------------------------------------
@@ -102,7 +102,7 @@ class TestControlAlertWriter:
         assert call_kwargs.kwargs["trace_id"] == "trace-1"
 
     def test_write_failure_propagates(self):
-        from runtime.state.immutable_event_log import ImmutableLogError
+        from src.protocols.runtime.state.immutable_event_log import ImmutableLogError
         mock_log = MagicMock()
         mock_log.append_event.side_effect = ImmutableLogError("write failed")
         writer = ControlAlertWriter(event_log=mock_log)

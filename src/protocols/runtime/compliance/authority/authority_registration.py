@@ -8,7 +8,7 @@ Each authority declaration links a compliance module to its originating
 regulation, jurisdiction, and authority document.
 
 Usage:
-    from runtime.compliance.authority.authority_registration import (
+    from src.protocols.runtime.compliance.authority.authority_registration import (
         register_all_authorities,
     )
     register_all_authorities(registry)
@@ -18,10 +18,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from runtime.compliance.authority.schema import RuleAuthority
+from src.protocols.runtime.compliance.authority.schema import RuleAuthority
 
 if TYPE_CHECKING:
-    from runtime.compliance.authority.registry import AuthorityRegistry
+    from src.protocols.runtime.compliance.authority.registry import AuthorityRegistry
 
 
 # ---------------------------------------------------------------------------

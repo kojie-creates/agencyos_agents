@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.reporting.acr_report_generator import (
+from src.protocols.runtime.reporting.acr_report_generator import (
     AcrReportBuilder,
     AcrReportConfig,
 )
@@ -45,7 +45,7 @@ def config_path() -> str:
 @pytest.fixture
 def engine(config_path: str):
     """VpatEngine with sample conformance data."""
-    from runtime.compliance.accessibility.vpat_engine import VpatEngine
+    from src.protocols.runtime.compliance.accessibility.vpat_engine import VpatEngine
     eng = VpatEngine(config_path=config_path)
     # Set representative criteria across levels
     eng = eng.set_conformance("1.1.1", "Supports", notes="All images have alt text")
@@ -235,7 +235,7 @@ class TestEdgeCases:
 
     def test_build_report_with_empty_sections(self, config_path: str):
         """Engine with no conformance set renders."""
-        from runtime.compliance.accessibility.vpat_engine import VpatEngine
+        from src.protocols.runtime.compliance.accessibility.vpat_engine import VpatEngine
         eng = VpatEngine(config_path=config_path)
         fmt = eng.to_fixed_format()
         b = AcrReportBuilder()

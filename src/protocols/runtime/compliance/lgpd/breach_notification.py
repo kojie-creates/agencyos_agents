@@ -37,12 +37,12 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 # Import control violation writer from WQ-UNI-073
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
     )
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _CONTROL_VIOLATION_AVAILABLE = True
 except ImportError:
     _CONTROL_VIOLATION_AVAILABLE = False
@@ -904,7 +904,7 @@ def record_breach_incident(
         likely_harm_to_subjects, anpd_notification_required,
         data_subject_notification_required, reported_at, reported_by
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     _now = now_fn or (lambda: datetime.now(timezone.utc).isoformat())
     _eid = event_id_fn or (lambda: str(uuid.uuid4()))
@@ -990,7 +990,7 @@ def emit_breach_obligations(
         data_subject_notification_required, anpd_deadline,
         data_subject_deadline, declared_at, consequence_owner
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     _now = now_fn or (lambda: datetime.now(timezone.utc).isoformat())
     _eid = event_id_fn or (lambda: str(uuid.uuid4()))
@@ -1107,7 +1107,7 @@ def emit_anpd_package_assembled(
     Returns:
         event_id of the emitted event
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     _eid = event_id_fn or (lambda: str(uuid.uuid4()))
 
@@ -1315,7 +1315,7 @@ def emit_data_subject_notification_delivered(
     Returns:
         event_id of the emitted event
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     _eid = event_id_fn or (lambda: str(uuid.uuid4()))
 
@@ -1387,7 +1387,7 @@ def emit_breach_evidence_redacted(
     Returns:
         event_id of the emitted event
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     _now = now_fn or (lambda: datetime.now(timezone.utc).isoformat())
     _eid = event_id_fn or (lambda: str(uuid.uuid4()))
@@ -1463,7 +1463,7 @@ def schedule_followup(
     Returns:
         event_id of the emitted event
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     _now = now_fn or (lambda: datetime.now(timezone.utc).isoformat())
     _eid = event_id_fn or (lambda: str(uuid.uuid4()))
@@ -1529,7 +1529,7 @@ def complete_followup(
     Returns:
         event_id of the emitted event
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     _now = now_fn or (lambda: datetime.now(timezone.utc).isoformat())
     _eid = event_id_fn or (lambda: str(uuid.uuid4()))
@@ -1584,7 +1584,7 @@ def check_overdue_followups(
     Returns:
         List of BreachFollowupOverdueError for each overdue follow-up
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     _now = now_fn or (lambda: datetime.now(timezone.utc).isoformat())
     _trace_fn = trace_id_fn or (lambda: str(uuid.uuid4()))
@@ -1705,7 +1705,7 @@ def route_to_dpo(
     """
     severity_str = severity.value if isinstance(severity, BreachSeverity) else str(severity)
 
-    from runtime.compliance.lgpd.dpo_contact import emit_dpo_escalation_trigger
+    from src.protocols.runtime.compliance.lgpd.dpo_contact import emit_dpo_escalation_trigger
 
     # Use event_class format: LGPD-BREACH:{severity}:dpo
     # Note: emit_dpo_escalation_trigger internally uses _derive_dpo_event_class
@@ -1768,7 +1768,7 @@ def record_anpd_filed(
     Returns:
         event_id of the emitted event
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     _eid = event_id_fn or (lambda: str(uuid.uuid4()))
 
@@ -1832,7 +1832,7 @@ def record_classification_review_requested(
     Returns:
         event_id of the emitted event
     """
-    from runtime.state.immutable_event_log import EventType
+    from src.protocols.runtime.state.immutable_event_log import EventType
 
     _now = now_fn or (lambda: datetime.now(timezone.utc).isoformat())
     _eid = event_id_fn or (lambda: str(uuid.uuid4()))

@@ -14,7 +14,7 @@ from pathlib import Path
 
 import runtime.continuity as continuity_pkg
 import runtime.continuity.risk as risk
-from runtime.continuity.risk import discourse_feedback
+from src.protocols.runtime.continuity.risk import discourse_feedback
 
 import runtime.governance.discourse_risk_register as src_register
 

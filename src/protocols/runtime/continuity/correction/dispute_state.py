@@ -6,7 +6,7 @@ Source: ``runtime/evf/disputed_evidence/``.
 """
 from __future__ import annotations
 
-from runtime.evf.disputed_evidence import (  # noqa: F401
+from src.protocols.runtime.evf.disputed_evidence import (  # noqa: F401
     DisputeRecord,
     DisputeReasonCategory,
     DisputeState,

@@ -30,7 +30,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from runtime.scope.schema import ScopeDeclaration, ScopeEntry, ScopeEntryType
+from src.protocols.runtime.scope.schema import ScopeDeclaration, ScopeEntry, ScopeEntryType
 
 # Resolved at import time so the registry works regardless of cwd.
 _REGISTRY_PATH = (

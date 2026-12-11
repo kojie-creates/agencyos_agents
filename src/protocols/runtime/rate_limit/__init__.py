@@ -12,18 +12,18 @@ Public surface:
     RateLimitViolation -- raised by RateLimiter.check() when a caller is blocked
 """
 
-from runtime.rate_limit.schema import (
+from src.protocols.runtime.rate_limit.schema import (
     RateLimitDecision,
     RateLimitEvent,
     RateLimitOutcome,
     RateLimitViolation,
     WindowConfig,
 )
-from runtime.rate_limit.limiter import RateLimiter
-from runtime.rate_limit.rate_limit_log import RateLimitLog
+from src.protocols.runtime.rate_limit.limiter import RateLimiter
+from src.protocols.runtime.rate_limit.rate_limit_log import RateLimitLog
 
 try:
-    from runtime.rate_limit.redis_backend import RedisSlidingWindow
+    from src.protocols.runtime.rate_limit.redis_backend import RedisSlidingWindow
 except ImportError:
     RedisSlidingWindow = None  # type: ignore[assignment,misc]
 

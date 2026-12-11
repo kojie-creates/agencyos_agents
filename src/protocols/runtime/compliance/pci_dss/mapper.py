@@ -61,7 +61,7 @@ from typing import Optional
 
 # Import control violation writer
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -72,7 +72,7 @@ except ImportError:
     ControlViolationWriter = None  # type: ignore
     ControlViolationRecord = None  # type: ignore
 
-from runtime.compliance.pci_dss.schema import (
+from src.protocols.runtime.compliance.pci_dss.schema import (
     CDEScope,
     CDEScopeStatus,
     ControlObjective,

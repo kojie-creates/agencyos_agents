@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from runtime.report_registry.schema import ReportRecord
+from src.protocols.runtime.report_registry.schema import ReportRecord
 
 logger = logging.getLogger(__name__)
 

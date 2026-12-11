@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from typing import Protocol
 from uuid import UUID, uuid4
 
-from runtime.governance.action_classes import ActionClass, SurfaceKind
+from src.protocols.runtime.governance.action_classes import ActionClass, SurfaceKind
 
 
 # ---------------------------------------------------------------------------

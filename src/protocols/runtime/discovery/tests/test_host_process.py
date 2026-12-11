@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pytest
 import psutil
 
-from runtime.discovery.scanners.host_process import HostProcessScanner
+from src.protocols.runtime.discovery.scanners.host_process import HostProcessScanner
 
 
 class _FakeProc:

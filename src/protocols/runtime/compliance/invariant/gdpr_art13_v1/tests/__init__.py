@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.invariant.gdpr_art13_v1.schema import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.schema import (
     NoticeDeliveryRecord,
     LayeredNotice,
     Layer1Notice,
@@ -40,7 +40,7 @@ from runtime.compliance.invariant.gdpr_art13_v1.schema import (
     now_iso,
     _is_non_placeholder,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.scope_classifier import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.scope_classifier import (
     ArtScopeClassifier,
     DATA_SOURCE_DIRECT_FROM_SUBJECT,
     DATA_SOURCE_THIRD_PARTY,
@@ -48,24 +48,24 @@ from runtime.compliance.invariant.gdpr_art13_v1.scope_classifier import (
     DATA_SOURCE_DERIVED,
     DATA_SOURCE_INFERRED,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.notice_tracker import NoticeTracker
-from runtime.compliance.invariant.gdpr_art13_v1.layered_notice import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.notice_tracker import NoticeTracker
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.layered_notice import (
     LayeredNoticeResolver,
     LayeredNoticeError,
     build_layer1,
     build_layer2,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.transparency_label import TransparencyLabelGenerator
-from runtime.compliance.invariant.gdpr_art13_v1.consent_record import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.transparency_label import TransparencyLabelGenerator
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.consent_record import (
     ConsentRecordManager,
     ConsentRecordError,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.enforcement_gate import (
     GdprArt13EnforcementGate,
     TransparencyViolation,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.engine import GdprArt13Engine
-from runtime.compliance.invariant.gdpr_art13_v1.conditions import GdprArt13Conditions
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.engine import GdprArt13Engine
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.conditions import GdprArt13Conditions
 
 
 # ---------------------------------------------------------------------------

@@ -5,25 +5,25 @@ and returns a float metric value. Collectors NEVER mutate inputs or call
 external systems.
 """
 
-from runtime.governance.incentive_guardrail.collectors.block_rate import (
+from src.protocols.runtime.governance.incentive_guardrail.collectors.block_rate import (
     compute_block_rate,
 )
-from runtime.governance.incentive_guardrail.collectors.approval_latency import (
+from src.protocols.runtime.governance.incentive_guardrail.collectors.approval_latency import (
     compute_approval_latency_p50,
 )
-from runtime.governance.incentive_guardrail.collectors.green_check_ratio import (
+from src.protocols.runtime.governance.incentive_guardrail.collectors.green_check_ratio import (
     compute_green_check_ratio,
 )
-from runtime.governance.incentive_guardrail.collectors.escalation_rate import (
+from src.protocols.runtime.governance.incentive_guardrail.collectors.escalation_rate import (
     compute_escalation_rate,
 )
-from runtime.governance.incentive_guardrail.collectors.visible_risk_score_trend import (
+from src.protocols.runtime.governance.incentive_guardrail.collectors.visible_risk_score_trend import (
     compute_visible_risk_score_trend,
 )
-from runtime.governance.incentive_guardrail.collectors.reviewer_calibration_trend import (
+from src.protocols.runtime.governance.incentive_guardrail.collectors.reviewer_calibration_trend import (
     compute_reviewer_calibration_trend,
 )
-from runtime.governance.incentive_guardrail.collectors.context_fidelity_trend import (
+from src.protocols.runtime.governance.incentive_guardrail.collectors.context_fidelity_trend import (
     compute_context_fidelity_trend,
 )
 

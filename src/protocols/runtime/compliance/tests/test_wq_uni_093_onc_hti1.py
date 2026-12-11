@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.onc_hti1_dsi_transparency import (
+from src.protocols.runtime.compliance.onc_hti1_dsi_transparency import (
     DSINotFoundError,
     DSITransparencyLabel,
     DSIType,
@@ -491,7 +491,7 @@ class TestONCHTI1TransparencyEngine:
 # _write_control_violation under a control_writer.
 # ---------------------------------------------------------------------------
 
-from runtime.compliance.onc_hti1_dsi_transparency import (  # noqa: E402
+from src.protocols.runtime.compliance.onc_hti1_dsi_transparency import (  # noqa: E402
     FAVESEvaluation, ExternalValidationRecord, DSIUpdateEntry,
 )
 

@@ -18,19 +18,19 @@ PIPEDA status: PIPEDA is in force (in force since 2000, amended 2015).
 
 from __future__ import annotations
 
-from runtime.compliance.canada.aida import (
+from src.protocols.runtime.compliance.canada.aida import (
     AIDAProhibitedPracticesEngine,
     AIDAHighImpactClassifier,
     AIDATransparencyObligationsEngine,
     AIDAAccuracyObligationEngine,
 )
-from runtime.compliance.canada.pipeda import (
+from src.protocols.runtime.compliance.canada.pipeda import (
     PIPEDAFairPrinciplesEngine,
     PIPEDAConsentFramework,
     PIPEDADataSubjectRightsEngine,
     PIPEDARetentionLimitsEngine,
 )
-from runtime.compliance.canada.jurisdiction_binding import (
+from src.protocols.runtime.compliance.canada.jurisdiction_binding import (
     CANADA_JURISDICTION_RULES,
     PIPEDAStatus,
     AIDAStatus,

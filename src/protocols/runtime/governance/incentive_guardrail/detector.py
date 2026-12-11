@@ -14,7 +14,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-from runtime.governance.incentive_guardrail.schema import (
+from src.protocols.runtime.governance.incentive_guardrail.schema import (
     GuardrailMetric,
     IncentiveDriftAlert,
     MetricId,

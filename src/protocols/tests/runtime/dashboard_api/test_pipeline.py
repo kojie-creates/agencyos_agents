@@ -13,22 +13,22 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.ai_cbom.coverage_mapper import CoverageMapper
-from runtime.compliance.control_inventory import (
+from src.protocols.runtime.compliance.ai_cbom.coverage_mapper import CoverageMapper
+from src.protocols.runtime.compliance.control_inventory import (
     ControlEntry,
     ControlInventoryStore,
     ControlStatus,
 )
-from runtime.compliance.evidence_manifest.frameworks import (
+from src.protocols.runtime.compliance.evidence_manifest.frameworks import (
     FRAMEWORK_REGISTRY,
     FrameworkRequirement,
 )
-from runtime.compliance.evidence_manifest.manifest import (
+from src.protocols.runtime.compliance.evidence_manifest.manifest import (
     EvidenceManifest,
     ManifestEngine,
     RequirementEvidence,
 )
-from runtime.dashboard_api.pipeline import DashboardPipeline
+from src.protocols.runtime.dashboard_api.pipeline import DashboardPipeline
 
 
 # ---------------------------------------------------------------------------
@@ -473,7 +473,7 @@ class TestCaching:
 class TestPipelineSingleton:
     def test_get_pipeline_returns_instance(self):
         """get_pipeline() returns a DashboardPipeline instance."""
-        from runtime.dashboard_api.pipeline import get_pipeline, _pipeline
+        from src.protocols.runtime.dashboard_api.pipeline import get_pipeline, _pipeline
         # Reset singleton for test isolation
         import runtime.dashboard_api.pipeline as pkg
         pkg._pipeline = None
@@ -482,7 +482,7 @@ class TestPipelineSingleton:
 
     def test_configure_pipeline_sets_instance(self):
         """configure_pipeline() sets the module-level pipeline."""
-        from runtime.dashboard_api.pipeline import (
+        from src.protocols.runtime.dashboard_api.pipeline import (
             DashboardPipeline,
             configure_pipeline,
             get_pipeline,

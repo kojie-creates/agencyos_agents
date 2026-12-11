@@ -13,14 +13,14 @@ from pathlib import Path
 from typing import Any, Dict, List
 from unittest.mock import Mock
 
-from runtime.governance.sector_coverage_schema import (
+from src.protocols.runtime.governance.sector_coverage_schema import (
     SectorType,
     SectorMapping,
     SectorCoverageViolation,
     SectorCoverageResult,
     SECTOR_TYPES,
 )
-from runtime.governance.sector_coverage_store import (
+from src.protocols.runtime.governance.sector_coverage_store import (
     SectorMappingStore,
     SectorViolationStore,
     SectorResultStore,
@@ -28,7 +28,7 @@ from runtime.governance.sector_coverage_store import (
     get_sector_violation_store,
     get_sector_result_store,
 )
-from runtime.governance.sector_coverage_engine import (
+from src.protocols.runtime.governance.sector_coverage_engine import (
     SectorCoverageEngine,
     SectorCoverageEnforcementError,
     create_sector_coverage_engine,

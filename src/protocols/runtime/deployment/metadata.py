@@ -19,7 +19,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 
-from runtime.deployment.contract import DeploymentMode
+from src.protocols.runtime.deployment.contract import DeploymentMode
 
 
 @dataclass(frozen=True)

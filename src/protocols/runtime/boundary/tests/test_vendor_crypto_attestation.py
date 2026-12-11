@@ -15,15 +15,15 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.boundary.vendor_crypto_attestation import (
+from src.protocols.runtime.boundary.vendor_crypto_attestation import (
     AttestationSource,
     VendorAttestationRegistry,
     VendorCryptoDriftEvent,
     VendorCryptoRecord,
     _default_pqc_required_by,
 )
-from runtime.boundary.writer import BoundaryEnforcementWriter
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.boundary.writer import BoundaryEnforcementWriter
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     VendorDriftBlockedError,
     VendorDriftPolicy,
 )
@@ -455,7 +455,7 @@ class TestBoundaryEnforcementWriterVendor:
 
     def test_writer_still_works_without_vendor_registry(self):
         """Existing write() behavior is unaffected when no vendor registry supplied."""
-        from runtime.boundary.schema import BoundaryCheckRecord, BoundaryVerdict
+        from src.protocols.runtime.boundary.schema import BoundaryCheckRecord, BoundaryVerdict
 
         event_log = MagicMock()
         writer = BoundaryEnforcementWriter(event_log=event_log)

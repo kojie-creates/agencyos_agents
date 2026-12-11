@@ -231,7 +231,7 @@ class GovernanceControlPlane:
                     violation_id=vid,
                     org_id=org_id,
                     workflow_id=None,
-                    rule_id="SOD",  # SoD violations are from runtime.sod
+                    rule_id="SOD",  # SoD violations are from src.protocols.runtime.sod
                     severity=ViolationSeverity.HIGH,
                     message=f"SoD violation: actor {violation.actor_id} attempted {violation.action} with conflicting role {violation.conflicting_role}",
                     detected_at=violation.attempted_at,

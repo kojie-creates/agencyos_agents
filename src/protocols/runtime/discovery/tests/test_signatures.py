@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from runtime.discovery.scanners import signatures as sig_mod
-from runtime.discovery.scanners.signatures import (
+from src.protocols.runtime.discovery.scanners import signatures as sig_mod
+from src.protocols.runtime.discovery.scanners.signatures import (
     REGISTRY_VERSION,
     SIGNATURES,
     Signature,

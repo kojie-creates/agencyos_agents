@@ -20,17 +20,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional, Tuple
 
-from runtime.dispatch.gate import (
+from src.protocols.runtime.dispatch.gate import (
     Brief,
     GatePass,
     GateReject,
     GateVerdict,
     evaluate_brief,
 )
-from runtime.dispatch.gate.brief import Role
-from runtime.dispatch.gate.ledger_reader import LedgerReader
-from runtime.dispatch.gate.rejection import Violation
-from runtime.state.role_keys import get_role_signer
+from src.protocols.runtime.dispatch.gate.brief import Role
+from src.protocols.runtime.dispatch.gate.ledger_reader import LedgerReader
+from src.protocols.runtime.dispatch.gate.rejection import Violation
+from src.protocols.runtime.state.role_keys import get_role_signer
 
 
 # ---------------------------------------------------------------------------

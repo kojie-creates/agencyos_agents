@@ -15,8 +15,8 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Any
 
-from runtime.evidence.shared_envelope import SHARED_FIELD_NAMES, SyncStatus
-from runtime.evidence.envelope_validator import (
+from src.protocols.runtime.evidence.shared_envelope import SHARED_FIELD_NAMES, SyncStatus
+from src.protocols.runtime.evidence.envelope_validator import (
     EnvelopeValidationResult,
     validate_envelope,
 )

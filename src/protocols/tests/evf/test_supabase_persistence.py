@@ -17,8 +17,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.evf.intake import supabase_persistence as sp
-from runtime.evf.intake.session import (
+from src.protocols.runtime.evf.intake import supabase_persistence as sp
+from src.protocols.runtime.evf.intake.session import (
     IntakeSession,
     IntakeSessionStore,
     IntakeStatus,

@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 # WQ-UNI-3126 Step 0a — wire Niti contract registrations once per process,
 # before any compliance / EVF / PRISM-touching import. Idempotent and safe
 # to call from tests; degrades to no-op when the Niti package is absent.
-from runtime.contracts.bootstrap import ensure_bootstrapped as _ensure_bootstrapped
+from src.protocols.runtime.contracts.bootstrap import ensure_bootstrapped as _ensure_bootstrapped
 _ensure_bootstrapped()
 
 from ..diagnostics.friction_mapper import map_friction
@@ -1378,10 +1378,10 @@ def _run_red_team(args_text: str) -> str:
     emit findings to the Witness audit log; no persisted Orin state is
     mutated.  See :mod:`runtime.red_team.integration`.
     """
-    from runtime.red_team.scenario_registry import build_default_registry
-    from runtime.red_team.exercise_runner import RedTeamExerciseRunner
-    from runtime.red_team.vulnerability_log import VulnerabilityLog
-    from runtime.red_team.integration import RedTeamScheduler
+    from src.protocols.runtime.red_team.scenario_registry import build_default_registry
+    from src.protocols.runtime.red_team.exercise_runner import RedTeamExerciseRunner
+    from src.protocols.runtime.red_team.vulnerability_log import VulnerabilityLog
+    from src.protocols.runtime.red_team.integration import RedTeamScheduler
 
     tokens = (args_text or "").strip().split()
     if not tokens or tokens[0] == "help":
@@ -1446,8 +1446,8 @@ def _run_discovery(args_text: str) -> str:
     The scanner is read-only; no Orin state is mutated by this command beyond
     the append-only Witness JSONL log. See :mod:`runtime.discovery`.
     """
-    from runtime.discovery import run_scan
-    from runtime.discovery.witness_bridge import WitnessBridge
+    from src.protocols.runtime.discovery import run_scan
+    from src.protocols.runtime.discovery.witness_bridge import WitnessBridge
 
     tokens = (args_text or "").strip().split()
     if not tokens or tokens[0] == "help":
@@ -1580,14 +1580,14 @@ _trace_emitter = TraceEmitter()
 # WQ-145 — Execution boundary gate (bind point 1.3).
 # Wraps registered handlers with execution proof enforcement.
 # Does not modify host_router.py or admissibility_gate.py.
-from runtime.admissibility.execution_boundary_gate import install_execution_boundary
+from src.protocols.runtime.admissibility.execution_boundary_gate import install_execution_boundary
 
 install_execution_boundary(router)
 
 # WQ-184 — Delivery artifact gate.
 # Wraps profile_resolver with derived-artifact admissibility validation.
 # Does not modify host_router.py or admissibility_gate.py.
-from runtime.admissibility.delivery_artifact_gate import install_delivery_gate
+from src.protocols.runtime.admissibility.delivery_artifact_gate import install_delivery_gate
 
 install_delivery_gate(router)
 
@@ -1599,13 +1599,13 @@ router._trace_emitter = _trace_emitter
 # With empty agent_ids the loop cycles harmlessly; agents are registered
 # at runtime via the Reflect API as Witness stream sessions appear.
 try:
-    from runtime.reflect import (
+    from src.protocols.runtime.reflect import (
         JesterLoop,
         Detector,
         WitnessStreamReader,
         AgentRegistry,
     )
-    from runtime.reflect import api as _reflect_api
+    from src.protocols.runtime.reflect import api as _reflect_api
 
     _agent_registry = AgentRegistry()
     # WQ-UNI-3124 — Boot-seed registry from Witness stream (best-effort).

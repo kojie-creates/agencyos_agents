@@ -22,21 +22,21 @@ import pytest
 from unittest.mock import MagicMock, patch
 from datetime import datetime, timezone
 
-from runtime.compliance.invariant.enforcement_gate import (
+from src.protocols.runtime.compliance.invariant.enforcement_gate import (
     EnforcementGate,
     EnforcementState,
     EnforcementDecision,
     ResolutionType,
     ViolationTier,
 )
-from runtime.compliance.invariant.exception_registry import ExceptionRegistry
-from runtime.compliance.invariant.compliance_violation_mapper import (
+from src.protocols.runtime.compliance.invariant.exception_registry import ExceptionRegistry
+from src.protocols.runtime.compliance.invariant.compliance_violation_mapper import (
     ComplianceViolationEntry,
     COMPLIANCE_VIOLATION_MAP,
     UnmappedViolationTypeError,
     get_compliance_mapping,
 )
-from runtime.compliance.control_violation_writer import (
+from src.protocols.runtime.compliance.control_violation_writer import (
     ControlViolationRecord,
     ControlViolationWriter,
 )
@@ -150,7 +150,7 @@ class TestComplianceViolationMapper:
 
     def test_all_map_entries_have_registered_control_ids(self):
         """All control_ids in the mapper must be registered in the UCL criticality registry."""
-        from runtime.compliance.invariant.ucl_criticality_registry import (
+        from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
             _REGISTRY_INDEX,
         )
         for violation_type, entry in COMPLIANCE_VIOLATION_MAP.items():
@@ -182,7 +182,7 @@ class TestApplyComplianceEnforcement:
         Build a minimal stub that has the same attributes and helpers that
         _apply_compliance_enforcement() depends on.
         """
-        from runtime.router.host_router import HostRouter
+        from src.protocols.runtime.router.host_router import HostRouter
 
         gate = MagicMock(spec=EnforcementGate)
         gate.evaluate.return_value = enforcement_decision

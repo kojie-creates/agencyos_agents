@@ -25,11 +25,11 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from runtime.evf._evf_domain_meta import DOMAIN_META, DOMAINS
-from runtime.evf.intake_instrument import EVFIntakeInstrument
-from runtime.evf.rest_api import create_app
-from runtime.evf.test_wq_uni_251_evf_api import _ALL_REQUIRED_10_DOMAIN_FIELDS
-from runtime.witness.evf_emitter import (
+from src.protocols.runtime.evf._evf_domain_meta import DOMAIN_META, DOMAINS
+from src.protocols.runtime.evf.intake_instrument import EVFIntakeInstrument
+from src.protocols.runtime.evf.rest_api import create_app
+from src.protocols.runtime.evf.test_wq_uni_251_evf_api import _ALL_REQUIRED_10_DOMAIN_FIELDS
+from src.protocols.runtime.witness.evf_emitter import (
     ChainVerificationResult,
     EVFSubmitTestimony,
     EVF_CHAIN_PREFIX,

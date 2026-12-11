@@ -3,9 +3,9 @@
 
 from __future__ import annotations
 
-from runtime.compliance.regulatory_framework.ingestion import IngestionEngine
-from runtime.compliance.regulatory_framework.mapping import MappingEngine
-from runtime.compliance.regulatory_framework.schema import (
+from src.protocols.runtime.compliance.regulatory_framework.ingestion import IngestionEngine
+from src.protocols.runtime.compliance.regulatory_framework.mapping import MappingEngine
+from src.protocols.runtime.compliance.regulatory_framework.schema import (
     Control,
     ControlCategory,
     ControlMapping,
@@ -14,7 +14,7 @@ from runtime.compliance.regulatory_framework.schema import (
     MappingType,
     StalenessStatus,
 )
-from runtime.compliance.regulatory_framework.staleness import StalenessDetector
+from src.protocols.runtime.compliance.regulatory_framework.staleness import StalenessDetector
 
 
 # ---------------------------------------------------------------------------

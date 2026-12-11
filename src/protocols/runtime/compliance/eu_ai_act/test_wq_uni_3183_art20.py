@@ -16,7 +16,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.eu_ai_act.art20_corrective_actions import (
+from src.protocols.runtime.compliance.eu_ai_act.art20_corrective_actions import (
     ART20CorrectiveActionsEngine,
     ART20CorrectiveActionsInput,
     CorrectiveActionRecord,

@@ -15,8 +15,8 @@ import re
 from datetime import datetime, timezone
 from typing import Iterable
 
-from runtime.compliance.eu_ai_act.annex_iii import _detect_category
-from runtime.compliance.eu_ai_act.art6_3_filter_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.annex_iii import _detect_category
+from src.protocols.runtime.compliance.eu_ai_act.art6_3_filter_schema import (
     PROFILING_VOIDS_DEROGATION_REASON,
     Art63FilterCondition,
     FilterAssessment,

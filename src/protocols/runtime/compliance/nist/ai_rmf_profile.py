@@ -21,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
     )

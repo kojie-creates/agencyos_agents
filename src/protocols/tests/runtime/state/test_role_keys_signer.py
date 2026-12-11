@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.state import role_keys
-from runtime.state.crypto_signer import CryptoSigner
-from runtime.state.role_keys import (
+from src.protocols.runtime.state import role_keys
+from src.protocols.runtime.state.crypto_signer import CryptoSigner
+from src.protocols.runtime.state.role_keys import (
     RoleKeyNotProvisioned,
     RoleSigner,
     generate_role_keypair,

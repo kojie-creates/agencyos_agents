@@ -9,16 +9,16 @@ import os
 import tempfile
 from pathlib import Path
 
-from runtime.decommission.ceremony_record import (
+from src.protocols.runtime.decommission.ceremony_record import (
     PHASE_ORDER,
     CeremonyRecord,
     CeremonyStatus,
     PhaseName,
     PhaseResult,
 )
-from runtime.decommission.ceremony_store import CeremonyStore
-from runtime.decommission.orchestrator import execute_ceremony
-from runtime.decommission import decommission_agent, get_ceremony, list_ceremonies
+from src.protocols.runtime.decommission.ceremony_store import CeremonyStore
+from src.protocols.runtime.decommission.orchestrator import execute_ceremony
+from src.protocols.runtime.decommission import decommission_agent, get_ceremony, list_ceremonies
 
 
 # ---------------------------------------------------------------------------

@@ -19,7 +19,7 @@ import os
 # Allow running from project root or tests/
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from runtime.agents.verifier_agent import (
+from src.protocols.runtime.agents.verifier_agent import (
     CandidateOutput,
     OutputContract,
     StatePacket,

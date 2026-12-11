@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.accessibility.vpat_engine import (
+from src.protocols.runtime.compliance.accessibility.vpat_engine import (
     VpatEngine,
     VpatCriterion,
     VpatSection,

@@ -14,14 +14,14 @@ from unittest import mock
 
 import pytest
 
-from runtime.certification.hash_chain import _sha256, _canonical_json
-from runtime.certification.schema import (
+from src.protocols.runtime.certification.hash_chain import _sha256, _canonical_json
+from src.protocols.runtime.certification.schema import (
     GENESIS_HASH,
     CertificationError,
     CertifiedRecord,
     ExportManifest,
 )
-from runtime.certification.signer import ExportSigner
+from src.protocols.runtime.certification.signer import ExportSigner
 
 
 def _make_certified_record(

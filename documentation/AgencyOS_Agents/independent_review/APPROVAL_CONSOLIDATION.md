@@ -9,7 +9,7 @@
 
 ## Identity Confirmation
 
-✅ **Persona Loaded:** `C:/Users/felix/Desktop/workspace/agencyos_agents/src/protocols/personality/agencyos_agents/devops.md`  
+✅ **Persona Loaded:** `C:/Users/felix/Desktop/workspaceagencyos_agents/src/protocols/personalityagencyos_agents/devops.md`  
 ✅ **Identity Handle:** @mira-stone (DevOps Agent)  
 ✅ **Role:** Infrastructure and deployment authority for Operate layer
 
@@ -27,7 +27,7 @@ I am providing sign-off for:
 - bio.qwen-bit
 - bio.qwen-byte
 
-**Deployment Target:** RabbitMQ vhost `/agencyos`  
+**Deployment Target:** RabbitMQ vhost `agencyos`  
 **Status:** ✅ Deployed and operational
 
 ---
@@ -48,7 +48,7 @@ I am providing sign-off for:
 ✅ **RabbitMQ Status:** Healthy (container running, port 5672/15672 exposed)
 - Container: `agent_runner_rabbitmq` (healthy state)
 - Port mappings: 5672→5672, 15672→15672
-- All scoped users exist with RWC permissions on `/agencyos`
+- All scoped users exist with RWC permissions on `agencyos`
 
 ✅ **Exchange Bindings:** Applied via `src/setup_rabbitmq.py`
 - Exchange: `agencyos_exchange` (type: direct, durable: true)
@@ -76,7 +76,7 @@ I am providing sign-off for:
 DEPLOYMENT REPORT
 From: @mira-stone (DevOps)
 Artifact deployed: Scoped Users Migration (pi.gemma, hobo.omni, bio.qwen-bit, bio.qwen-byte)
-Environment: RabbitMQ vhost `/agencyos` on host localhost:5672
+Environment: RabbitMQ vhost `agencyos` on host localhost:5672
 Deployment status: success
 Rollback plan: Delete users selectively via deploy scripts or manual rabbitmqctl commands
 Health check result: pass

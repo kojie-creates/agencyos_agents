@@ -63,7 +63,7 @@ def test_lint_detects_planted_offender(tmp_path, monkeypatch):
     # Plant a temporary offender in a non-enclave Kojie path
     planted = REPO_ROOT / "runtime" / "compliance" / "_3111_planted_offender.py"
     planted.write_text(
-        "from runtime.evf.schema import EVFDomain  # planted by test\n",
+        "from src.protocols.runtime.evf.schema import EVFDomain  # planted by test\n",
         encoding="utf-8",
     )
     try:

@@ -18,8 +18,8 @@ import logging
 from pathlib import Path
 from typing import Optional
 
-from runtime.certification.hash_chain import HashChain
-from runtime.certification.schema import CertificationError, CertifiedRecord, ChainHead
+from src.protocols.runtime.certification.hash_chain import HashChain
+from src.protocols.runtime.certification.schema import CertificationError, CertifiedRecord, ChainHead
 
 _log = logging.getLogger(__name__)
 

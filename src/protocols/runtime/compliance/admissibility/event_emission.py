@@ -16,7 +16,7 @@ import os
 import threading
 from typing import Optional
 
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 
 _AI_SYSTEM_ID = "obexgate"

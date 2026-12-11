@@ -9,9 +9,9 @@ Provides:
 All locks in the runtime must be threading.RLock (reentrant) to avoid deadlocks
 from nested acquisition.
 """
-from runtime.concurrency.lock_registry import LockRegistry
-from runtime.concurrency.versioned import VersionedRecord
-from runtime.concurrency.exceptions import (
+from src.protocols.runtime.concurrency.lock_registry import LockRegistry
+from src.protocols.runtime.concurrency.versioned import VersionedRecord
+from src.protocols.runtime.concurrency.exceptions import (
     ConcurrencyConflictError,
     ConcurrencyExhaustedError,
 )

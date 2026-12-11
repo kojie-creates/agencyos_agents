@@ -8,14 +8,14 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.compliance.ccpa.schema import (
+from src.protocols.runtime.compliance.ccpa.schema import (
     CCPARight,
     CCPAComplianceStatus,
     CCPAVerificationMethod,
     CCPAOptOutSignal,
     CCPARequest,
 )
-from runtime.compliance.ccpa.right_to_opt_out import (
+from src.protocols.runtime.compliance.ccpa.right_to_opt_out import (
     check_right_to_opt_out,
     assess_opt_out_signal,
     assess_opt_out_request,

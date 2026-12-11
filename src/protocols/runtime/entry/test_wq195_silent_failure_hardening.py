@@ -22,7 +22,7 @@ import pytest
 class TestHookDispatcherWarning:
     def test_fire_pre_model_hook_logs_warning_on_failure(self, tmp_path):
         """When _write_hook_record raises, fire_pre_model_hook logs a warning and returns ''."""
-        from runtime.entry.hook_dispatcher import fire_pre_model_hook
+        from src.protocols.runtime.entry.hook_dispatcher import fire_pre_model_hook
 
         mock_router = MagicMock()
         mock_router.last_event_state = {}
@@ -44,7 +44,7 @@ class TestHookDispatcherWarning:
 
     def test_fire_post_turn_hook_logs_warning_on_failure(self, tmp_path):
         """When the outer try block raises, fire_post_turn_hook logs a warning and returns ''."""
-        from runtime.entry.hook_dispatcher import fire_post_turn_hook
+        from src.protocols.runtime.entry.hook_dispatcher import fire_post_turn_hook
 
         mock_router = MagicMock()
         mock_router.last_event_state = {}
@@ -130,7 +130,7 @@ class TestExecutionProofWarning:
 class TestRuntimeEntrypointWiredWarning:
     def test_artifact_handoff_handler_failure_logs_warning(self, tmp_path):
         """When artifact_handoff_handler raises, a warning is logged and handed_off stays False."""
-        from runtime.entry.runtime_entrypoint_wired import _finalize_artifact_handoff
+        from src.protocols.runtime.entry.runtime_entrypoint_wired import _finalize_artifact_handoff
 
         # Create a fake bundle file so the handler is actually called.
         bundle = tmp_path / "test_bundle.zip"
@@ -159,7 +159,7 @@ class TestRuntimeEntrypointWiredWarning:
 
     def test_health_state_update_failure_logs_warning(self, tmp_path):
         """When health state update raises, a warning is logged."""
-        from runtime.entry.runtime_entrypoint_wired import _finalize_artifact_handoff
+        from src.protocols.runtime.entry.runtime_entrypoint_wired import _finalize_artifact_handoff
         import runtime.entry.runtime_entrypoint_wired as rew
 
         bundle = tmp_path / "test_bundle.zip"

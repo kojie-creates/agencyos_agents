@@ -3,18 +3,18 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.aku_oku.escalation import (
+from src.protocols.runtime.compliance.aku_oku.escalation import (
     AkuOkuClassificationView,
     GovernanceEscalationEngine,
     GovernanceEscalationLevel,
     OperationContext,
 )
-from runtime.compliance.aku_oku.schema import (
+from src.protocols.runtime.compliance.aku_oku.schema import (
     AkuOkuCategory,
     AkuOkuClassificationResult,
     AuthorityValidationResult,
 )
-from runtime.compliance.escalation_protocol import (
+from src.protocols.runtime.compliance.escalation_protocol import (
     AuthorityResult,
     ClassificationProtocol,
     EscalationResult,

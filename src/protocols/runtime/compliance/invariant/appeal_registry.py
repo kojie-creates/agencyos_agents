@@ -41,7 +41,7 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Callable, Optional
 
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------
@@ -500,4 +500,4 @@ class AppealRegistry:
 # Import ViolationTier for type check (avoid circular import)
 # ---------------------------------------------------------------------------
 
-from runtime.compliance.invariant.enforcement_gate import ViolationTier
+from src.protocols.runtime.compliance.invariant.enforcement_gate import ViolationTier

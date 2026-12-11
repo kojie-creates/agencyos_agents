@@ -16,7 +16,7 @@ import pytest
 from unittest.mock import Mock
 from datetime import datetime, timezone
 
-from runtime.governance.when_wrong_schema import (
+from src.protocols.runtime.governance.when_wrong_schema import (
     FailureType,
     RecoveryAction,
     SeverityLevel,
@@ -29,11 +29,11 @@ from runtime.governance.when_wrong_schema import (
     SEVERITY_LEVELS,
     RECOVERY_STATUSES,
 )
-from runtime.governance.failure_log_store import (
+from src.protocols.runtime.governance.failure_log_store import (
     FailureLogStore,
     get_failure_log_store,
 )
-from runtime.governance.failure_handler import (
+from src.protocols.runtime.governance.failure_handler import (
     FailureHandler,
     get_failure_handler,
 )

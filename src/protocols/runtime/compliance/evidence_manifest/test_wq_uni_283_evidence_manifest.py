@@ -19,11 +19,11 @@ from fastapi.testclient import TestClient
 # ---------------------------------------------------------------------------
 # Imports under test
 # ---------------------------------------------------------------------------
-from runtime.compliance.evidence_manifest.frameworks import (
+from src.protocols.runtime.compliance.evidence_manifest.frameworks import (
     FRAMEWORK_REGISTRY,
     FrameworkRequirement,
 )
-from runtime.compliance.evidence_manifest.manifest import (
+from src.protocols.runtime.compliance.evidence_manifest.manifest import (
     ArtifactRecord,
     EvidenceManifest,
     ManifestEngine,
@@ -32,9 +32,9 @@ from runtime.compliance.evidence_manifest.manifest import (
     _match_artifacts,
     _parse_timestamp,
 )
-from runtime.compliance.evidence_manifest import collector as _collector
-from runtime.compliance.evidence_manifest import api as _api_module
-from runtime.compliance.evidence_manifest.api import app
+from src.protocols.runtime.compliance.evidence_manifest import collector as _collector
+from src.protocols.runtime.compliance.evidence_manifest import api as _api_module
+from src.protocols.runtime.compliance.evidence_manifest.api import app
 
 
 # ---------------------------------------------------------------------------
@@ -492,13 +492,13 @@ class TestCollector:
 
     def test_file_sha256_unreadable(self, tmp_path):
         """_file_sha256 returns 'unavailable' if file cannot be read."""
-        from runtime.compliance.evidence_manifest.collector import _file_sha256
+        from src.protocols.runtime.compliance.evidence_manifest.collector import _file_sha256
         result = _file_sha256(tmp_path / "nonexistent.bin")
         assert result == "unavailable"
 
     def test_file_mtime_iso_nonexistent(self, tmp_path):
         """_file_mtime_iso returns epoch ISO string for nonexistent file."""
-        from runtime.compliance.evidence_manifest.collector import _file_mtime_iso
+        from src.protocols.runtime.compliance.evidence_manifest.collector import _file_mtime_iso
         result = _file_mtime_iso(tmp_path / "ghost.txt")
         assert "1970" in result
 
@@ -522,7 +522,7 @@ class TestGetEngineFunction:
 
     def test_get_engine_returns_manifest_engine_instance(self):
         """_get_engine() returns the module-level ManifestEngine."""
-        from runtime.compliance.evidence_manifest.api import _get_engine
+        from src.protocols.runtime.compliance.evidence_manifest.api import _get_engine
         # We need to call the real function; patch collect_all so it doesn't
         # make network calls when the engine is later used.
         engine = _get_engine()

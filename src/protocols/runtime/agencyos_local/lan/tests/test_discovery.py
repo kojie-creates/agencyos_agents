@@ -1,5 +1,5 @@
 import pytest
-from runtime.agencyos_local.lan.discovery import LANPeer, PeerDiscovery
+from src.protocols.runtime.agencyos_local.lan.discovery import LANPeer, PeerDiscovery
 
 
 class TestPeerDiscovery:

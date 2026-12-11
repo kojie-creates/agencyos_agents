@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional
 
-from runtime.compliance.iso_42001.requirement_matrix import (
+from src.protocols.runtime.compliance.iso_42001.requirement_matrix import (
     ApplicabilityRegister,
     ClauseStatus,
     register,
@@ -191,7 +191,7 @@ class PromotionGate:
     def _check_engine_wiring(self, result: GateResult) -> None:
         """Verify ISO42001Engine exposes all required sub-engines."""
         try:
-            from runtime.compliance.iso_42001 import ISO42001Engine
+            from src.protocols.runtime.compliance.iso_42001 import ISO42001Engine
             engine = ISO42001Engine()
             missing = []
             for attr in REQUIRED_ENGINE_ATTRS:
@@ -214,10 +214,10 @@ class PromotionGate:
         monitoring, internal_audit, management_review) exist and are
         functional."""
         try:
-            from runtime.compliance.iso_42001.operational_controls import OperationalControlsEngine
-            from runtime.compliance.iso_42001.monitoring import MonitoringEngine
-            from runtime.compliance.iso_42001.internal_audit import InternalAuditEngine
-            from runtime.compliance.iso_42001.management_review import ManagementReviewEngine
+            from src.protocols.runtime.compliance.iso_42001.operational_controls import OperationalControlsEngine
+            from src.protocols.runtime.compliance.iso_42001.monitoring import MonitoringEngine
+            from src.protocols.runtime.compliance.iso_42001.internal_audit import InternalAuditEngine
+            from src.protocols.runtime.compliance.iso_42001.management_review import ManagementReviewEngine
 
             oc = OperationalControlsEngine()
             mon = MonitoringEngine()

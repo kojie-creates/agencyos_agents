@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from runtime.decommission.ceremony_record import (
+from src.protocols.runtime.decommission.ceremony_record import (
     CEREMONY_PHASE_MAP,
     PHASE_ORDER,
     CeremonyRecord,

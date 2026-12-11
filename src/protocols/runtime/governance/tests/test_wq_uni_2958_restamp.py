@@ -21,9 +21,9 @@ from typing import Optional
 
 import pytest
 
-from runtime.governance.restamp_policy import ReStampPolicy
-from runtime.governance.signature_engine import QualifiedSignatureEngine
-from runtime.governance.signature_schema import (
+from src.protocols.runtime.governance.restamp_policy import ReStampPolicy
+from src.protocols.runtime.governance.signature_engine import QualifiedSignatureEngine
+from src.protocols.runtime.governance.signature_schema import (
     DuplicateOperatorAttestation,
     HashAlgorithm,
     KeyType,
@@ -36,7 +36,7 @@ from runtime.governance.signature_schema import (
     TimestampToken,
     TSAAuthorityHistory,
 )
-from runtime.governance.signature_store import SignatureStore
+from src.protocols.runtime.governance.signature_store import SignatureStore
 
 
 # ---------------------------------------------------------------------------
@@ -511,7 +511,7 @@ def test_restamp_rejects_empty_attestation(tmp_path):
 
 
 def test_restamp_rejects_non_binding_provider(tmp_path):
-    from runtime.governance.signature_schema import WallClockProvider
+    from src.protocols.runtime.governance.signature_schema import WallClockProvider
     engine = _make_engine(tmp_path, _StubBindingTSA())
     record = _sign_qes(engine)
     with pytest.raises(SignatureError, match="legally_binding"):

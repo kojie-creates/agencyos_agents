@@ -13,13 +13,13 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.ingestion.schema import (
+from src.protocols.runtime.ingestion.schema import (
     ExternalComplianceRecord,
     IngestionResult,
     IngestionStatus,
 )
-from runtime.ingestion.normalizer import ExternalRecordNormalizer
-from runtime.ingestion.store import ExternalComplianceStore
+from src.protocols.runtime.ingestion.normalizer import ExternalRecordNormalizer
+from src.protocols.runtime.ingestion.store import ExternalComplianceStore
 
 
 # ---------------------------------------------------------------------------

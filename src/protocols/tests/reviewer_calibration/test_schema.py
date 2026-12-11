@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.evf.reviewer_calibration.schema import (
+from src.protocols.runtime.evf.reviewer_calibration.schema import (
     CalibrationState,
     EvidenceKind,
     ReviewerCalibrationEntry,

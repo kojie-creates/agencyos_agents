@@ -20,15 +20,15 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from runtime.incident.classifier import ClassificationRule, IncidentClassifier
-from runtime.incident.escalator import (
+from src.protocols.runtime.incident.classifier import ClassificationRule, IncidentClassifier
+from src.protocols.runtime.incident.escalator import (
     IncidentApprovalRequiredError,
     IncidentBlockedError,
     IncidentEscalator,
     Notifier,
 )
-from runtime.incident.log_writer import IncidentLogWriter
-from runtime.incident.schema import (
+from src.protocols.runtime.incident.log_writer import IncidentLogWriter
+from src.protocols.runtime.incident.schema import (
     EscalationAction,
     IncidentRecord,
     IncidentSeverity,

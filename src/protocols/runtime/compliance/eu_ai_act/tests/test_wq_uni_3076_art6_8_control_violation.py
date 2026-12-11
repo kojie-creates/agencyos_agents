@@ -19,11 +19,11 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art6_8_classification_rules import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_8_classification_rules import (
     HighRiskClassifierEngine,
     EU_AI_ACT_ART6_CLASSIFICATION,
 )
-from runtime.compliance.eu_ai_act.art6_8_classification_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_8_classification_schema import (
     ClassificationRuleType,
 )
 
@@ -153,7 +153,7 @@ class TestArt68ControlViolationIntegration:
 # ---------------------------------------------------------------------------
 
 from datetime import datetime, timezone  # noqa: E402
-from runtime.compliance.eu_ai_act.art6_8_classification_schema import (  # noqa: E402
+from src.protocols.runtime.compliance.eu_ai_act.art6_8_classification_schema import (  # noqa: E402
     ClassificationAssessment, ClassificationRuleType,
 )
 

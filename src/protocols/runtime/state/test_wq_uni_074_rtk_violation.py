@@ -16,9 +16,9 @@ from pathlib import Path
 
 import pytest
 
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
-from runtime.diagnostics.causal_trace import RTK_CROSS_FRAMEWORK_VIOLATION, EVENT_TYPES
-from runtime.state.rtk_cross_framework_violation_writer import (
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.diagnostics.causal_trace import RTK_CROSS_FRAMEWORK_VIOLATION, EVENT_TYPES
+from src.protocols.runtime.state.rtk_cross_framework_violation_writer import (
     RtkCrossFrameworkViolationRecord,
     RtkCrossFrameworkViolationWriter,
 )

@@ -17,9 +17,9 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.evidence.schema import NormalizedEvent, NORMALIZATION_VERSION
-from runtime.oncalls.rotation import OnCallShift
-from runtime.oncalls.schema import ResponseTimeRecord, SLATarget
+from src.protocols.runtime.evidence.schema import NormalizedEvent, NORMALIZATION_VERSION
+from src.protocols.runtime.oncalls.rotation import OnCallShift
+from src.protocols.runtime.oncalls.schema import ResponseTimeRecord, SLATarget
 
 
 # ---------------------------------------------------------------------------

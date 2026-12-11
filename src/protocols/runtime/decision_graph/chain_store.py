@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from runtime.decision_graph.schema import DecisionChain, NodeKind
+from src.protocols.runtime.decision_graph.schema import DecisionChain, NodeKind
 
 
 class InMemoryChainStore:

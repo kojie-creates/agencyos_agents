@@ -2,8 +2,8 @@ import sys, os, tempfile, time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import pytest
-from runtime.evasion.detector import EvasionDetector, EvasionEvent, _check_malformed, _nesting_depth
-from runtime.evasion.evasion_log import EvasionLog
+from src.protocols.runtime.evasion.detector import EvasionDetector, EvasionEvent, _check_malformed, _nesting_depth
+from src.protocols.runtime.evasion.evasion_log import EvasionLog
 
 
 def test_clean_input_no_malformed():

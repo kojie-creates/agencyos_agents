@@ -8,7 +8,7 @@ Re-exports schema types for backward compatibility and cleaner imports.
 This module provides the core type definitions used by the classification engine.
 """
 
-from runtime.compliance.brazil.schema import (
+from src.protocols.runtime.compliance.brazil.schema import (
     BrazilRiskLevel,
     BrazilClassificationResult,
     BrazilPublicAssessment,

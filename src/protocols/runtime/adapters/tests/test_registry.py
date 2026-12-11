@@ -1,8 +1,8 @@
 """Tests for adapter registry - WQ-UNI-3258."""
 
-from runtime.adapters.errors import AdapterAlreadyRegistered, AdapterNotRegistered
-from runtime.adapters.registry import AdapterRegistry, default_registry
-from runtime.adapters.schema import (
+from src.protocols.runtime.adapters.errors import AdapterAlreadyRegistered, AdapterNotRegistered
+from src.protocols.runtime.adapters.registry import AdapterRegistry, default_registry
+from src.protocols.runtime.adapters.schema import (
     AdapterContract,
     AdapterIndustry,
     AuthorityLevel,

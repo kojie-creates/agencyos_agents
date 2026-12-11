@@ -21,14 +21,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Callable, Optional, Union
 
-from runtime.pilot.contract import PilotInputRow, parse_input_row
-from runtime.pilot.receipt import (
+from src.protocols.runtime.pilot.contract import PilotInputRow, parse_input_row
+from src.protocols.runtime.pilot.receipt import (
     PilotEnforcementState,
     PilotTrustReceipt,
     build_pilot_receipt,
 )
-from runtime.pilot.runner import CoreDecision
-from runtime.pilot.scenarios import scenario_decision
+from src.protocols.runtime.pilot.runner import CoreDecision
+from src.protocols.runtime.pilot.scenarios import scenario_decision
 
 # Decisions on which the action proceeds. Everything else is prevented.
 _PROCEED = frozenset({PilotEnforcementState.ALLOW, PilotEnforcementState.WARN})

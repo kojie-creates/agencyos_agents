@@ -14,37 +14,37 @@ Exports:
 
 from __future__ import annotations
 
-from runtime.compliance.canada.pipeda.fair_principles_engine import (
+from src.protocols.runtime.compliance.canada.pipeda.fair_principles_engine import (
     PIPEDAFairPrinciplesEngine,
 )
-from runtime.compliance.canada.pipeda.fair_principles_schema import (
+from src.protocols.runtime.compliance.canada.pipeda.fair_principles_schema import (
     PIPEDAPrinciple,
     PIPEDAComplianceStatus,
     PIPEDAFairnessAssessment,
     PIPEDAIndividualAccessRecord,
 )
-from runtime.compliance.canada.pipeda.consent_framework import (
+from src.protocols.runtime.compliance.canada.pipeda.consent_framework import (
     PIPEDAConsentFramework,
 )
-from runtime.compliance.canada.pipeda.consent_framework_schema import (
+from src.protocols.runtime.compliance.canada.pipeda.consent_framework_schema import (
     PIPEDAConsentForm,
     PIPEDAConsentRecord,
     PIPEDAConsentConfirmation,
     PIPEDAConsentWithdrawal,
 )
-from runtime.compliance.canada.pipeda.data_subject_rights import (
+from src.protocols.runtime.compliance.canada.pipeda.data_subject_rights import (
     PIPEDADataSubjectRightsEngine,
 )
-from runtime.compliance.canada.pipeda.data_subject_rights_schema import (
+from src.protocols.runtime.compliance.canada.pipeda.data_subject_rights_schema import (
     PIPEDADSARStatus,
     PIPEDADataSubjectAccessRequest,
     PIPEDAFulfillmentResult,
     PIPEDADenialRecord,
 )
-from runtime.compliance.canada.pipeda.retention_limits import (
+from src.protocols.runtime.compliance.canada.pipeda.retention_limits import (
     PIPEDARetentionLimitsEngine,
 )
-from runtime.compliance.canada.pipeda.retention_limits_schema import (
+from src.protocols.runtime.compliance.canada.pipeda.retention_limits_schema import (
     PIPEDARetentionStatus,
     PIPEDARetentionComplianceResult,
     PIPEDARetentionPolicyRecord,

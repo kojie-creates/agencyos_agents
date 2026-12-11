@@ -8,7 +8,7 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.australia.s13g_module import (
+from src.protocols.runtime.compliance.australia.s13g_module import (
     S13GViolationRecord,
     S13GAssessmentRecord,
     S13GAssessmentEngine,

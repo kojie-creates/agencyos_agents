@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.compliance.nist.ai_rmf_safety import (
+from src.protocols.runtime.compliance.nist.ai_rmf_safety import (
     AIRMFSafetyEngine,
     SafetyDomain,
     SafetyEvaluation,

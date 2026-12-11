@@ -29,12 +29,12 @@ from typing import Any, Dict, List, Optional, Tuple
 
 # Import control violation writer from WQ-UNI-073
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
     )
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
     _CONTROL_VIOLATION_AVAILABLE = True
 except ImportError:  # pragma: no cover
     _CONTROL_VIOLATION_AVAILABLE = False
@@ -42,7 +42,7 @@ except ImportError:  # pragma: no cover
     ControlViolationRecord = None  # type: ignore
     IncidentResponseEngine = None  # type: ignore
 
-from runtime.compliance.brazil.schema import (
+from src.protocols.runtime.compliance.brazil.schema import (
     BrazilRiskLevel,
     BrazilClassificationResult,
     BrazilPublicAssessment,
@@ -270,7 +270,7 @@ class BrazilRiskClassificationEngine:
 
     Usage::
 
-        from runtime.compliance.brazil import BrazilRiskClassificationEngine, BrazilClassificationInput
+        from src.protocols.runtime.compliance.brazil import BrazilRiskClassificationEngine, BrazilClassificationInput
 
         engine = BrazilRiskClassificationEngine()
 

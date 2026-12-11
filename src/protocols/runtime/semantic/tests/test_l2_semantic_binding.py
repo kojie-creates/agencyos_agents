@@ -4,17 +4,17 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.semantic.binding import SemanticBindingGate, SemanticBindingResult, SemanticGateConfig
-from runtime.semantic.consistency import CrossFieldConsistencyChecker
-from runtime.semantic.semantic_register import (
+from src.protocols.runtime.semantic.binding import SemanticBindingGate, SemanticBindingResult, SemanticGateConfig
+from src.protocols.runtime.semantic.consistency import CrossFieldConsistencyChecker
+from src.protocols.runtime.semantic.semantic_register import (
     SemanticConflict,
     SemanticRegister,
     SemanticRegisterEntry,
     SemanticRegisterStore,
 )
-from runtime.semantic.types import SEMANTIC_TYPES, SemanticType, SemanticTypeRegistry
-from runtime.semantic.validator import validate_semantic_types
-from runtime.substrate.schema import GateVerdict, StageResult
+from src.protocols.runtime.semantic.types import SEMANTIC_TYPES, SemanticType, SemanticTypeRegistry
+from src.protocols.runtime.semantic.validator import validate_semantic_types
+from src.protocols.runtime.substrate.schema import GateVerdict, StageResult
 
 
 # ═══════════════════════════════════════════════════════════════════

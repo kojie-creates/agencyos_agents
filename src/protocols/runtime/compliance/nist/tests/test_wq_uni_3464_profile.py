@@ -10,7 +10,7 @@ import dataclasses
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from runtime.compliance.nist.ai_rmf_profile import (
+from src.protocols.runtime.compliance.nist.ai_rmf_profile import (
     Gap,
     GapReport,
     InMemoryProfileStore,

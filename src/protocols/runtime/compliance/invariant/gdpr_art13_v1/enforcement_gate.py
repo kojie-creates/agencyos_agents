@@ -23,7 +23,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
 
-from runtime.compliance.invariant.gdpr_art13_v1.schema import (
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.schema import (
     EnforcementResult,
     IntakeEvent,
     NoticeDeliveryRecord,
@@ -33,12 +33,12 @@ from runtime.compliance.invariant.gdpr_art13_v1.schema import (
     new_uuid,
     now_iso,
 )
-from runtime.compliance.invariant.gdpr_art13_v1.scope_classifier import ArtScopeClassifier
-from runtime.compliance.invariant.gdpr_art13_v1.notice_tracker import NoticeTracker
-from runtime.compliance.invariant.gdpr_art13_v1.layered_notice import LayeredNoticeResolver
-from runtime.compliance.invariant.gdpr_art13_v1.transparency_label import TransparencyLabelGenerator
-from runtime.compliance.invariant.gdpr_art13_v1.consent_record import ConsentRecordManager
-from runtime.compliance.invariant.gdpr_art13_v1.conditions import GdprArt13Conditions
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.scope_classifier import ArtScopeClassifier
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.notice_tracker import NoticeTracker
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.layered_notice import LayeredNoticeResolver
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.transparency_label import TransparencyLabelGenerator
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.consent_record import ConsentRecordManager
+from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.conditions import GdprArt13Conditions
 
 
 # ---------------------------------------------------------------------------

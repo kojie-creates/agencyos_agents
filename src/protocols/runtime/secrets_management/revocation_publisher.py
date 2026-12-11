@@ -12,7 +12,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Callable, Optional
 
-from runtime.secrets_management.key_schema import RevocationEvent, KeyState
+from src.protocols.runtime.secrets_management.key_schema import RevocationEvent, KeyState
 
 
 class RevocationPublisher:

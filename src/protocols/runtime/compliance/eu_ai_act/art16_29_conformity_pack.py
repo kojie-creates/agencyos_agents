@@ -9,7 +9,7 @@ assembly engine.
 
 Usage::
 
-    from runtime.compliance.eu_ai_act import (
+    from src.protocols.runtime.compliance.eu_ai_act import (
         get_conformity_pack_generator,
         Art1629ConformityPackGenerator,
         Art1629ConformityPack,
@@ -56,11 +56,11 @@ from __future__ import annotations
 import threading
 from typing import Optional
 
-from runtime.compliance.eu_ai_act.art16_29_conformity_pack_generator import (
+from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack_generator import (
     Art1629ConformityPackGenerator,
     CONFORMITY_PACK_GENERATOR_VERSION,
 )
-from runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
     Art1629ConformityPack,
     ConformityPackSection,
     ConformitySection,
@@ -84,7 +84,7 @@ from runtime.compliance.eu_ai_act.art16_29_conformity_pack_schema import (
     EUDatabasePayloadError,
     _ALL_REQUIRED_SECTIONS,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

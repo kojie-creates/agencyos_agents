@@ -14,8 +14,8 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.nist import ai_rmf_privacy
-from runtime.compliance.nist.ai_rmf_privacy import (
+from src.protocols.runtime.compliance.nist import ai_rmf_privacy
+from src.protocols.runtime.compliance.nist.ai_rmf_privacy import (
     GDPRLegalBasis,
     PIICategory,
     PrivacyRiskRecord,
@@ -111,7 +111,7 @@ def test_gdpr_art35_bridge_populates_dpia_ref(monkeypatch):
     if not ai_rmf_privacy._GDPR_ART35_AVAILABLE:
         pytest.skip("GDPR Art 35 module not available in this environment")
 
-    from runtime.compliance.gdpr.art35.triggers import (
+    from src.protocols.runtime.compliance.gdpr.art35.triggers import (
         DPIARequirementResult,
         DPIARequirementStatus,
     )

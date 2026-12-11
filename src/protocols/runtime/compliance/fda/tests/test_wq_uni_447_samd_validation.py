@@ -16,7 +16,7 @@ from unittest.mock import MagicMock, patch, call
 
 import pytest
 
-from runtime.compliance.fda.samd_validation import (
+from src.protocols.runtime.compliance.fda.samd_validation import (
     LIFECYCLE_STAGES,
     SaMDValidationEngine,
     ValidationResult,

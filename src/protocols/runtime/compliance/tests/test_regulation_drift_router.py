@@ -17,25 +17,25 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.regulation_amendment import (
+from src.protocols.runtime.compliance.regulation_amendment import (
     AmendmentScope,
     RegulationAmendment,
     RegulationAmendmentStore,
 )
-from runtime.compliance.regulation_drift_router import (
+from src.protocols.runtime.compliance.regulation_drift_router import (
     ReEvaluationScope,
     ReEvaluationTask,
     RegulationDriftRouter,
 )
-from runtime.compliance.regulation_version_binding import (
+from src.protocols.runtime.compliance.regulation_version_binding import (
     RegulationVersionBinding,
     RegulationVersionBindingStore,
 )
-from runtime.compliance.regulatory_framework import (
+from src.protocols.runtime.compliance.regulatory_framework import (
     RegulatoryFramework,
     RegulatoryFrameworkStore,
 )
-from runtime.compliance.regulatory_intelligence import (
+from src.protocols.runtime.compliance.regulatory_intelligence import (
     RegulatoryChangeRecord,
     RegulatoryChangeType,
     RegulatoryIntelligenceAgent,

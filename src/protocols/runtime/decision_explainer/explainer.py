@@ -11,15 +11,15 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.decision_artifact.schema import CanonicalDecisionArtifact
-from runtime.decision_explainer.failure_on_unverified import (
+from src.protocols.runtime.decision_artifact.schema import CanonicalDecisionArtifact
+from src.protocols.runtime.decision_explainer.failure_on_unverified import (
     require_traceability,
     require_field,
 )
-from runtime.reasoning.schema import ModelReasoning
+from src.protocols.runtime.reasoning.schema import ModelReasoning
 
 
-from runtime.decision_explainer.exceptions import DecisionExplainerError
+from src.protocols.runtime.decision_explainer.exceptions import DecisionExplainerError
 
 
 # ---------------------------------------------------------------------------

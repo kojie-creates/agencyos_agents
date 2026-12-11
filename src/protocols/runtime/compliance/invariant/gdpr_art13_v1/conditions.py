@@ -20,13 +20,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from runtime.compliance.invariant.gdpr_art13_v1.schema import (
+    from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.schema import (
         NoticeDeliveryRecord,
         ArtScopeResult,
         ConsentRecord,
         TransparencyLabel,
     )
-    from runtime.compliance.invariant.gdpr_art13_v1.scope_classifier import ArtScopeClassifier
+    from src.protocols.runtime.compliance.invariant.gdpr_art13_v1.scope_classifier import ArtScopeClassifier
 
 
 # ---------------------------------------------------------------------------

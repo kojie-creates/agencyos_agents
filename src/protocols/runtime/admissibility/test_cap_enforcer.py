@@ -17,9 +17,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.admissibility.cap_enforcer import CapEnforcer
-from runtime.admissibility.admission_pipeline import AdmissionPipelineResult
-from runtime.metering.store import MeteringStoreError
+from src.protocols.runtime.admissibility.cap_enforcer import CapEnforcer
+from src.protocols.runtime.admissibility.admission_pipeline import AdmissionPipelineResult
+from src.protocols.runtime.metering.store import MeteringStoreError
 
 
 @pytest.fixture

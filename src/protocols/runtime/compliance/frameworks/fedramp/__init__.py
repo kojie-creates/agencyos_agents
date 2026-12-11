@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     ComplianceStatus,
     FrameworkControlMapping,
@@ -22,7 +22,7 @@ class FedRAMPMapper:
     """Delegates to runtime/compliance/fedramp/ engine (WQ-UNI-3083)."""
 
     def __init__(self) -> None:
-        from runtime.compliance.fedramp.engine import FedRAMPAssessmentEngine
+        from src.protocols.runtime.compliance.fedramp.engine import FedRAMPAssessmentEngine
 
         self._engine = FedRAMPAssessmentEngine()
 

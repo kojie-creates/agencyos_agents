@@ -10,16 +10,16 @@ from __future__ import annotations
 
 from typing import Any
 
-from runtime.compliance.control_inventory import (
+from src.protocols.runtime.compliance.control_inventory import (
     ControlEntry,
     ControlStatus,
 )
-from runtime.compliance.evidence_manifest.manifest import (
+from src.protocols.runtime.compliance.evidence_manifest.manifest import (
     EvidenceManifest,
     RequirementEvidence,
 )
-from runtime.dashboard_api.pipeline import DashboardPipeline
-from runtime.risk import (
+from src.protocols.runtime.dashboard_api.pipeline import DashboardPipeline
+from src.protocols.runtime.risk import (
     DriftDetector,
     ResidualRiskCalculator,
     RiskLevel,

@@ -13,7 +13,7 @@ from __future__ import annotations
 import threading
 from typing import Optional
 
-from runtime.compliance.invariant.topology import (
+from src.protocols.runtime.compliance.invariant.topology import (
     JurisdictionTopology,
     RegionClassification,
     CryptographicPhase,

@@ -11,14 +11,14 @@ import dataclasses
 
 import pytest
 
-from runtime.discovery.agent_contracts import (
+from src.protocols.runtime.discovery.agent_contracts import (
     AGENT_CONTRACTS,
     AgentContract,
     ContractViolation,
     HarnessAgentKind,
     validate_agent_output,
 )
-from runtime.discovery.verification import EvidenceRef, Finding
+from src.protocols.runtime.discovery.verification import EvidenceRef, Finding
 
 
 def _finding(kind=HarnessAgentKind.privacy_data_exposure, **overrides) -> Finding:

@@ -1,7 +1,7 @@
 """WQ-PILOT-02 — input-contract reader tests (Tech §6.1)."""
 import pytest
 
-from runtime.pilot.contract import AuthorityState, PilotInputRow, parse_input_row
+from src.protocols.runtime.pilot.contract import AuthorityState, PilotInputRow, parse_input_row
 
 
 def _row(**over):

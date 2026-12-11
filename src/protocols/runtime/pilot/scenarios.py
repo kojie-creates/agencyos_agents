@@ -12,9 +12,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable
 
-from runtime.pilot.contract import PilotInputRow
-from runtime.pilot.receipt import PilotEnforcementState
-from runtime.pilot.runner import CoreDecision, core_decision
+from src.protocols.runtime.pilot.contract import PilotInputRow
+from src.protocols.runtime.pilot.receipt import PilotEnforcementState
+from src.protocols.runtime.pilot.runner import CoreDecision, core_decision
 
 _INDA_AUTHORITY_REVIEWER = "InDA Authority Reviewer"
 

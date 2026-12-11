@@ -1,5 +1,5 @@
 """
-WQ-AGENT-PING-001-IMPL - Health Check F3 Module (Async Non-Blocking)
+WQ-AGENT-PING-001-IMPL - Health Check F3 Module (Blocking Pattern)
 =================================================
 Purpose: Monitor agents.atlas queue health and message expiration behavior.
 Author: AI Assistant (generated for @mira-stone DevOps team)
@@ -18,11 +18,6 @@ Usage:
 
 import os
 from datetime import datetime, timezone
-import asyncio
-try:
-    from pika.adapters.asyncio_connection import AsyncIOConnection
-except ImportError:
-    from pika.adapters.asyncio.connection import AsyncIOConnection
 import pika
 
 
@@ -32,22 +27,22 @@ class HealthCheck:
     def __init__(self, host="localhost", port=5672, vhost="/", user="isig_admin"):
         """Initialize health checker with RabbitMQ connection parameters."""
 
-        self.host = host or os.environ.get("RABBITMQ_HOST", "localhost")
-        self.port = int(os.environ.get("RABBITMQ_PORT", port))
-        self.vhost = vhost or os.environ.get("RABBITMQ_VHOST", "/")
+        self.host = host or os.getenv("RABBITMQ_HOST", "localhost")
+        self.port = int(os.getenv("RABBITMQ_PORT", port))
+        self.vhost = vhost or os.getenv("RABBITMQ_VHOST", "/")
         # Scoped user credentials with fallback (ADR-017 migration pattern)
-        self.user = user or os.environ.get("RABBITMQ_USER", "isig_admin")
+        self.user = user or os.getenv("RABBITMQ_USER", "isig_admin")
 
         # Load password from environment (secure)
-        self.password = os.environ.get("RABBITMQ_PASSWORD", "")
+        self.password = os.getenv("RABBITMQ_PASSWORD", "")
 
         if not self.password:
             raise ValueError(
                 "RABBITMQ_PASSWORD environment variable must be set for health checks"
             )
 
-    async def connect(self):
-        """Establish connection to RabbitMQ broker (async)."""
+    def connect(self):
+        """Establish connection to RabbitMQ broker (blocking)."""
         params = pika.ConnectionParameters(
             host=self.host,
             port=self.port,
@@ -57,23 +52,25 @@ class HealthCheck:
             blocked_connection_timeout=30,
         )
 
-        connection = AsyncIOConnection(params)
-        await connection.connect()
-        channel = await connection.channel()
+        connection = pika.BlockingConnection(params)
+        channel = connection.channel()
 
         return connection, channel
 
-    async def check_queue_depth(self, queue_name):
-        """Get message count for a specific queue (non-destructive, async)."""
+    def check_queue_depth(self, queue_name):
+        """Get message existence for a specific queue (non-destructive, blocking)."""
         try:
-            _, channel = await self.connect()
+            connection, channel = self.connect()
 
-            # Use purge to get current depth without affecting messages
-            result = channel.queue_purge(queue=queue_name)
+            # Check if queue exists without purging messages
+            result = channel.queue_declare(
+                queue=queue_name,
+                passive=True,  # passive=True checks if exists without creating or affecting messages
+            )
 
             return {
                 "status": "ok",
-                "messages_before_purge": None,  # Would need separate call for accurate count
+                "messages_available": True,  # Non-destructive check
                 "timestamp": datetime.now(timezone.utc).isoformat() + "Z",
             }
         except Exception as e:
@@ -83,10 +80,10 @@ class HealthCheck:
                 "timestamp": datetime.now(timezone.utc).isoformat() + "Z",
             }
 
-    async def verify_ttl_configuration(self, queue_name):
-        """Verify TTL is configured correctly for agents.atlas queue (async)."""
+    def verify_ttl_configuration(self, queue_name):
+        """Verify TTL is configured correctly for agents.atlas queue (blocking)."""
         try:
-            connection, channel = await self.connect()
+            connection, channel = self.connect()
 
             # Get queue arguments via management API or inspect configuration
             import requests
@@ -131,8 +128,8 @@ class HealthCheck:
                 "timestamp": datetime.now(timezone.utc).isoformat() + "Z",
             }
 
-    async def check_dead_letter_routing(self, queue_name):
-        """Verify dead-letter routing key is configured for agents.atlas (async)."""
+    def check_dead_letter_routing(self, queue_name):
+        """Verify dead-letter routing key is configured for agents.atlas (blocking)."""
         try:
             import requests
 
@@ -182,22 +179,22 @@ class HealthCheck:
                 "timestamp": datetime.now(timezone.utc).isoformat() + "Z",
             }
 
-    async def comprehensive_health_check(self):
-        """Run all health checks for F3 endpoint (async)."""
+    def comprehensive_health_check(self):
+        """Run all health checks for F3 endpoint (blocking)."""
 
         results = {}
 
         # Check 1: TTL Configuration (agents.atlas)
-        results["ttl_verification"] = await self.verify_ttl_configuration("agents.atlas")
+        results["ttl_verification"] = self.verify_ttl_configuration("agents.atlas")
 
         # Check 2: Dead-Letter Routing Key (agents.atlas)
-        results["dlq_routing_verification"] = await self.check_dead_letter_routing(
+        results["dlq_routing_verification"] = self.check_dead_letter_routing(
             "agents.atlas"
         )
 
-        # Check 3: Queue Depth Monitoring (non-destructive, async)
+        # Check 3: Queue Depth Monitoring (non-destructive, blocking)
         try:
-            connection, channel = await self.connect()
+            connection, channel = self.connect()
             results["queue_depth_check"] = {
                 "status": "ok",
                 "queue_name": "agents.atlas",
@@ -227,8 +224,8 @@ class HealthCheck:
         }
 
 
-async def main():
-    """Command-line interface for health check execution (async)."""
+def main():
+    """Command-line interface for health check execution (blocking)."""
 
     print("=" * 60)
     print("WQ-AGENT-PING-001-IMPL - Health Check F3")
@@ -239,7 +236,7 @@ async def main():
         hc = HealthCheck()
 
         # Run comprehensive health check
-        results = await hc.comprehensive_health_check()
+        results = hc.comprehensive_health_check()
 
         # Print results in readable format
         print(f"Overall Status: {results['overall_status'].upper()}")
@@ -269,4 +266,4 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()

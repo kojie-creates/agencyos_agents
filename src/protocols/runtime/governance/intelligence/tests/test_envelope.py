@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.governance.intelligence.envelope import (
+from src.protocols.runtime.governance.intelligence.envelope import (
     GovernedAction,
     GovernedActionAssessment,
     max_severity,

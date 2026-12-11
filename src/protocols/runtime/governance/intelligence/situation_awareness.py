@@ -12,7 +12,7 @@ from dataclasses import dataclass, asdict, field
 from enum import Enum
 from typing import Iterable, Mapping, Any
 
-from runtime.governance.data_classification import DataClassification
+from src.protocols.runtime.governance.data_classification import DataClassification
 from .envelope import GovernedAction
 
 

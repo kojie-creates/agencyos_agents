@@ -376,7 +376,7 @@ def _trust_receipt_to_boundary_result(
     receipt: TrustReceipt,
 ) -> "BoundaryResult":
     """Construct a BoundaryResult from a TrustReceipt (WQ-UNI-3427)."""
-    from runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
+    from src.protocols.runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
 
     boundary_state = ExecutionBoundaryState(receipt.boundary_state.value)
     created_at = datetime.fromisoformat(receipt.generated_at)
@@ -420,7 +420,7 @@ def reflect_trust_receipt(
     Returns the ``ReflectionResult`` if the gate was invoked, ``None``
     if bypassed (simulated receipt).
     """
-    from runtime.governance.reflection_gate import (
+    from src.protocols.runtime.governance.reflection_gate import (
         ReflectionVerdict,
         observe_drift,
         reflect,

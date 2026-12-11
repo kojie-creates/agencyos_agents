@@ -21,8 +21,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from runtime.deployment.contract import DeploymentContract, DeploymentMode
-from runtime.deployment.metadata import EnvironmentMetadata
+from src.protocols.runtime.deployment.contract import DeploymentContract, DeploymentMode
+from src.protocols.runtime.deployment.metadata import EnvironmentMetadata
 
 
 @dataclass
@@ -168,7 +168,7 @@ def validate_deployment(
     #           module exports bounded_query(), which enforces org scoping via
     #           the `who` parameter. We do not make network or store calls.
     try:
-        from runtime.memory import memory_access as _ma  # noqa: F401
+        from src.protocols.runtime.memory import memory_access as _ma  # noqa: F401
         has_bounded_query = callable(getattr(_ma, "bounded_query", None))
     except ImportError:
         has_bounded_query = False

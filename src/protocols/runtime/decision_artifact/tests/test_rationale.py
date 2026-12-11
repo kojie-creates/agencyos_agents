@@ -11,9 +11,9 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.decision_artifact.rationale import derive_rationale
-from runtime.decision_artifact.trust_receipt import BoundaryState
-from runtime.pilot.receipt import PilotEnforcementState
+from src.protocols.runtime.decision_artifact.rationale import derive_rationale
+from src.protocols.runtime.decision_artifact.trust_receipt import BoundaryState
+from src.protocols.runtime.pilot.receipt import PilotEnforcementState
 
 ADVERSE_STATES = {"hold", "block", "escalate", "deny"}
 CONTEST_SENTENCE = "You may contest this decision."

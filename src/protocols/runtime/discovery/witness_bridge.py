@@ -13,7 +13,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.discovery.schema import (
+from src.protocols.runtime.discovery.schema import (
     AgentRiskLevel,
     DiscoveredAgent,
     RegistrationStatus,
@@ -21,7 +21,7 @@ from runtime.discovery.schema import (
     ScanResult,
     WitnessRegistrationRecommendation,
 )
-from runtime.witness.emitter import emit_discovery_finding
+from src.protocols.runtime.witness.emitter import emit_discovery_finding
 
 
 # ---------------------------------------------------------------------------

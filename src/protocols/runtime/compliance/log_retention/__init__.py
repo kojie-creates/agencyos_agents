@@ -21,7 +21,7 @@ Compliance Alignment:
   - FINRA 17a-4: 6 years total for financial audit logs
 """
 
-from runtime.compliance.log_retention.schema import (
+from src.protocols.runtime.compliance.log_retention.schema import (
     ComplianceFramework,
     LogRetentionPolicy,
     LogType,
@@ -29,7 +29,7 @@ from runtime.compliance.log_retention.schema import (
     RetentionPeriod,
     RetentionTier,
 )
-from runtime.compliance.log_retention.engine import (
+from src.protocols.runtime.compliance.log_retention.engine import (
     LogRetentionEngine,
     create_hitrust_compliant_engine,
     get_minimum_retention_requirements,

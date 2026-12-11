@@ -178,7 +178,7 @@ class KillSwitchStore:
 
         Payload must carry: scope, actor_id, reason.
         """
-        from runtime.isolation.input_gate import admit
+        from src.protocols.runtime.isolation.input_gate import admit
         payload = admit(envelope, sod_enforcer=sod_enforcer)
         return self.activate(
             scope=payload["scope"],

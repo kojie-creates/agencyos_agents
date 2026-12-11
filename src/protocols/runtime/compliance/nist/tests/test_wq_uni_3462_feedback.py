@@ -9,7 +9,7 @@ from __future__ import annotations
 import unittest
 from datetime import datetime, timedelta, timezone
 
-from runtime.compliance.nist.ai_rmf_external_feedback import (
+from src.protocols.runtime.compliance.nist.ai_rmf_external_feedback import (
     ChannelInactiveError,
     ChannelType,
     Complaint,
@@ -327,7 +327,7 @@ class TestValidationGuards(unittest.TestCase):
             )
 
     def test_record_complaint_unknown_and_inactive_channel(self) -> None:
-        from runtime.compliance.nist.ai_rmf_external_feedback import (
+        from src.protocols.runtime.compliance.nist.ai_rmf_external_feedback import (
             UnknownChannelError,
         )
 
@@ -381,7 +381,7 @@ class TestValidationGuards(unittest.TestCase):
             )
 
     def test_scan_skips_complaint_whose_channel_disappeared(self) -> None:
-        from runtime.compliance.nist import ai_rmf_external_feedback as mod
+        from src.protocols.runtime.compliance.nist import ai_rmf_external_feedback as mod
 
         ch = register_channel(
             system_id="sys-A",

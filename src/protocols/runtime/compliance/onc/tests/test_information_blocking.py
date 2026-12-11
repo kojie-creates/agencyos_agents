@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.onc.information_blocking import (
+from src.protocols.runtime.compliance.onc.information_blocking import (
     ComplianceResult,
     ONCInformationBlockingEngine,
 )

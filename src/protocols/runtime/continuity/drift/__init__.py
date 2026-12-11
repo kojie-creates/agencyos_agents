@@ -20,7 +20,7 @@ behavior; it only re-exports symbols.
 """
 from __future__ import annotations
 
-from runtime.continuity.drift import (  # noqa: F401
+from src.protocols.runtime.continuity.drift import (  # noqa: F401
     context_compression,
     metrics_guardrail,
     public_claim,

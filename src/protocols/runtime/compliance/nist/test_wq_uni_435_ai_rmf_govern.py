@@ -10,7 +10,7 @@ Tests verify:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.nist.ai_rmf_govern import (
+from src.protocols.runtime.compliance.nist.ai_rmf_govern import (
     AIRMFSGovernEngine,
     GovernRecord,
     GovernElement,
@@ -85,7 +85,7 @@ class TestAIRMFSGovernControlViolationIntegration:
 # ---------------------------------------------------------------------------
 
 import warnings as _warnings
-from runtime.compliance.nist.ai_rmf_govern import (  # noqa: E402
+from src.protocols.runtime.compliance.nist.ai_rmf_govern import (  # noqa: E402
     GovernCompliancePackage, GovernSchemaError,
 )
 

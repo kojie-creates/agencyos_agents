@@ -17,12 +17,12 @@ from dataclasses import dataclass
 from functools import wraps
 from typing import Any, Callable, TypeVar, overload
 
-from runtime.compliance.rbac.models import ActorContext, RuntimeAction
-from runtime.compliance.rbac.resolver import (
+from src.protocols.runtime.compliance.rbac.models import ActorContext, RuntimeAction
+from src.protocols.runtime.compliance.rbac.resolver import (
     InvalidRoleError,
     SharedCanonicalRoleResolver,
 )
-from runtime.compliance.rbac.permissions import RuntimeActionPermissions
+from src.protocols.runtime.compliance.rbac.permissions import RuntimeActionPermissions
 
 F = TypeVar("F", bound=Callable[..., Any])
 

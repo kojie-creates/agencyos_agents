@@ -10,7 +10,7 @@ Tests verify:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.gdpr.art13.engine import (
+from src.protocols.runtime.compliance.gdpr.art13.engine import (
     GDPRArt13Engine,
     Art13Record,
     Art13Element,
@@ -83,7 +83,7 @@ class TestGDPRArt13ControlViolationIntegration:
 # add_record replace, get_record, to_dicts, completeness, missing, schema error.
 # ---------------------------------------------------------------------------
 
-from runtime.compliance.gdpr.art13.engine import (  # noqa: E402
+from src.protocols.runtime.compliance.gdpr.art13.engine import (  # noqa: E402
     Art13TransparencyPackage, Art13SchemaError,
 )
 

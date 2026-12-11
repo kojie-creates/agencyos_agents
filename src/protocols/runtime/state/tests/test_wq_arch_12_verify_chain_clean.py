@@ -22,9 +22,9 @@ from pathlib import Path
 
 import pytest
 
-from runtime.state.chain_verifier import verify_chain
-from runtime.state.immutable_event_log import ImmutableEventLog
-from runtime.state.integrity_breach_handler import (
+from src.protocols.runtime.state.chain_verifier import verify_chain
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.integrity_breach_handler import (
     EventLogIntegrityError,
     get_breach_handler,
 )

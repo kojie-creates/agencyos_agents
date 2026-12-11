@@ -19,7 +19,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
 
-from runtime.compliance.gdpr.art17.schema import RefusalGround, GroundEvaluationResult
+from src.protocols.runtime.compliance.gdpr.art17.schema import RefusalGround, GroundEvaluationResult
 
 
 # ---------------------------------------------------------------------------

@@ -6,7 +6,7 @@ category. This module is a REFERENCE cross-map only. The honesty invariant
 """
 
 import runtime.compliance.framework_library.dma_crossmap as dma_mod
-from runtime.compliance.framework_library.dma_crossmap import (
+from src.protocols.runtime.compliance.framework_library.dma_crossmap import (
     DMA_CROSSMAP_TABLE,
     DMAObligationEntry,
     get_dma_obligation,

@@ -2,7 +2,7 @@
 
 import pytest
 
-from runtime.governance.negotiation.terms import (
+from src.protocols.runtime.governance.negotiation.terms import (
     RuleStrength,
     ConsentLevel,
     EvidenceRequirement,

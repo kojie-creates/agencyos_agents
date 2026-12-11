@@ -7,9 +7,9 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from unittest.mock import MagicMock
 
-from runtime.reflect.agent_registry import AgentRegistry
-from runtime.reflect.jester_loop import JesterLoop
-from runtime.reflect.models import DriftSignal
+from src.protocols.runtime.reflect.agent_registry import AgentRegistry
+from src.protocols.runtime.reflect.jester_loop import JesterLoop
+from src.protocols.runtime.reflect.models import DriftSignal
 
 
 def _sig(dim="action", severity=0.5):

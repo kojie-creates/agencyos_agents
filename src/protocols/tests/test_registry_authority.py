@@ -42,7 +42,7 @@ from innerlight_mcp import (
     PUBLIC_MCP_COMMANDS,
     DEV_MCP_COMMANDS,
 )
-from runtime.router.host_router import HostRouter
+from src.protocols.runtime.router.host_router import HostRouter
 
 
 # ---------------------------------------------------------------------------

@@ -29,7 +29,7 @@ from __future__ import annotations
 
 import uuid
 
-from runtime.compliance.invariant.condition_evaluator import (
+from src.protocols.runtime.compliance.invariant.condition_evaluator import (
     ConditionType,
     UnblockingCondition,
 )

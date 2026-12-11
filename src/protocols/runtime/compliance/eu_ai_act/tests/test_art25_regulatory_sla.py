@@ -15,7 +15,7 @@ import tempfile
 
 import pytest
 
-from runtime.compliance.eu_ai_act.art25_regulatory_sla import (
+from src.protocols.runtime.compliance.eu_ai_act.art25_regulatory_sla import (
     RegulatorySLA,
     TenantSLARegistry,
 )

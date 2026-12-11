@@ -4,7 +4,7 @@ Synthetic data representing a 3-domain assessment result.
 """
 from datetime import datetime, timezone
 
-from runtime.evf.engine._result import (
+from src.protocols.runtime.evf.engine._result import (
     AISystem,
     ArchetypeHit,
     CompositeIndicators,

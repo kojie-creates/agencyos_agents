@@ -15,14 +15,14 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.regulatory_intelligence import (
+from src.protocols.runtime.compliance.regulatory_intelligence import (
     RegulatoryChangeRecord,
     RegulatoryChangeType,
     RegulatoryIntelligenceAgent,
     RegulatoryIntelligenceReport,
     Severity,
 )
-from runtime.compliance.regulatory_framework import RegulatoryFramework, RegulatoryFrameworkStore
+from src.protocols.runtime.compliance.regulatory_framework import RegulatoryFramework, RegulatoryFrameworkStore
 
 
 # ---------------------------------------------------------------------------

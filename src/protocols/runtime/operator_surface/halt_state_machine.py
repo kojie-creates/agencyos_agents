@@ -14,19 +14,19 @@ from __future__ import annotations
 import uuid
 from dataclasses import asdict
 
-from runtime.operator_surface.exceptions import (
+from src.protocols.runtime.operator_surface.exceptions import (
     AlreadyHaltedError,
     InvalidResumeTokenError,
     NotHaltedError,
     SystemHaltedError,
 )
-from runtime.operator_surface.schemas import (
+from src.protocols.runtime.operator_surface.schemas import (
     HaltAction,
     HaltResult,
     ResumeAction,
     ResumeResult,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 class HaltStateMachine:

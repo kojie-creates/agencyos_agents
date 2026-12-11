@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Callable, Optional
 
-from runtime.decision_artifact.claim_provenance import (
+from src.protocols.runtime.decision_artifact.claim_provenance import (
     ClaimOrigin,
     ClaimProvenanceRecord,
     ClaimSupportStatus,

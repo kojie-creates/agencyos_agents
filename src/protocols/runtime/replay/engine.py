@@ -129,7 +129,7 @@ class ReplayEngine:
     ----------
     event_log:
         Object with a `get_trace_events(trace_id)` method.  Accepts the
-        module-level functions from runtime.state.causal_trace_log wrapped in
+        module-level functions from src.protocols.runtime.state.causal_trace_log wrapped in
         a thin adapter, or any compatible object for testing.
     version_store:
         Object with a `get_history(rule_id)` method, e.g. RuleVersionStore.
@@ -208,7 +208,7 @@ class ReplayEngine:
         This ensures the engine never silently diverges when condition data is
         not available in the trace.
         """
-        from runtime.rule_engine.evaluation import evaluate_rule, Rule, RuleCondition
+        from src.protocols.runtime.rule_engine.evaluation import evaluate_rule, Rule, RuleCondition
 
         # Attempt to reconstruct Rule from output_state if persisted
         rule_def = (record.output_state or {}).get("rule_definition")

@@ -5,8 +5,8 @@ import pytest
 
 
 def test_registry_register_and_get_roundtrip():
-    from runtime.contracts.registry import ContractRegistry
-    from runtime.contracts.evf import EVFDomainLike
+    from src.protocols.runtime.contracts.registry import ContractRegistry
+    from src.protocols.runtime.contracts.evf import EVFDomainLike
 
     class FakeDomain:
         name = "X"
@@ -19,8 +19,8 @@ def test_registry_register_and_get_roundtrip():
 
 
 def test_registry_has_returns_bool():
-    from runtime.contracts.registry import ContractRegistry
-    from runtime.contracts.evf import EVFDomainLike
+    from src.protocols.runtime.contracts.registry import ContractRegistry
+    from src.protocols.runtime.contracts.evf import EVFDomainLike
 
     reg = ContractRegistry()
     assert reg.has(EVFDomainLike) is False
@@ -34,9 +34,9 @@ def test_registry_has_returns_bool():
 
 
 def test_registry_get_unregistered_raises_not_registered():
-    from runtime.contracts.registry import ContractRegistry
-    from runtime.contracts.errors import NotRegistered
-    from runtime.contracts.evf import EVFDomainLike
+    from src.protocols.runtime.contracts.registry import ContractRegistry
+    from src.protocols.runtime.contracts.errors import NotRegistered
+    from src.protocols.runtime.contracts.evf import EVFDomainLike
 
     reg = ContractRegistry()
     with pytest.raises(NotRegistered):
@@ -44,9 +44,9 @@ def test_registry_get_unregistered_raises_not_registered():
 
 
 def test_registry_register_rejects_non_conforming_impl():
-    from runtime.contracts.registry import ContractRegistry
-    from runtime.contracts.errors import ContractViolation
-    from runtime.contracts.evf import EVFDomainLike
+    from src.protocols.runtime.contracts.registry import ContractRegistry
+    from src.protocols.runtime.contracts.errors import ContractViolation
+    from src.protocols.runtime.contracts.evf import EVFDomainLike
 
     class BadImpl:
         # missing 'value'
@@ -58,7 +58,7 @@ def test_registry_register_rejects_non_conforming_impl():
 
 
 def test_default_registry_returns_singleton():
-    from runtime.contracts.registry import default_registry
+    from src.protocols.runtime.contracts.registry import default_registry
 
     a = default_registry()
     b = default_registry()
@@ -66,7 +66,7 @@ def test_default_registry_returns_singleton():
 
 
 def test_not_registered_message_includes_protocol_name():
-    from runtime.contracts.errors import NotRegistered
+    from src.protocols.runtime.contracts.errors import NotRegistered
 
     err = NotRegistered("EVFDomainLike")
     assert "EVFDomainLike" in str(err)

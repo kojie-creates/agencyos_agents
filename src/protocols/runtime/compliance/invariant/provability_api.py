@@ -20,7 +20,7 @@ from typing import Any, Dict, Optional
 from fastapi import FastAPI, HTTPException, status
 from pydantic import BaseModel
 
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     ProvabilityInput,
     ProvabilityReport,
     ProvabilityScorer,

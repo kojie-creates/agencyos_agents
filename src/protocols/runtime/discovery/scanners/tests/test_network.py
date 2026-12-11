@@ -1,12 +1,12 @@
 """Tests for NetworkScanner (WQ-DISCO-P3). Fully-mocked I/O — no real network."""
 import pytest
 
-from runtime.discovery.activation.schema import (
+from src.protocols.runtime.discovery.activation.schema import (
     AIRuntimeInventory,
     EnvironmentScope,
     ScanAuthorization,
 )
-from runtime.discovery.scanners.network import (
+from src.protocols.runtime.discovery.scanners.network import (
     NetworkScanner,
     _authorized,
     scope_hosts,

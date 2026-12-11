@@ -13,14 +13,14 @@ import logging
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Optional
 
-from runtime.compliance.orchestrator.decision_context import (
+from src.protocols.runtime.compliance.orchestrator.decision_context import (
     TenantComplianceConfig,
     load_tenant_config,
 )
-from runtime.compliance.orchestrator.jurisdiction_registry import (
+from src.protocols.runtime.compliance.orchestrator.jurisdiction_registry import (
     jurisdictions_for,
 )
-from runtime.compliance.orchestrator.orchestration_event import (
+from src.protocols.runtime.compliance.orchestrator.orchestration_event import (
     ORCHESTRATION_EVENT_TYPE,
 )
 
@@ -39,7 +39,7 @@ def list_tenant_ids(
     Returns ``[]`` for a missing or empty directory.
     """
     if config_dir is None:
-        from runtime.compliance.orchestrator.compliance_orchestrator import (
+        from src.protocols.runtime.compliance.orchestrator.compliance_orchestrator import (
             DEFAULT_TENANT_CONFIG_DIR,
         )
         config_dir = DEFAULT_TENANT_CONFIG_DIR

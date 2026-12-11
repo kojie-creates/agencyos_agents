@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.decision_artifact.storage.exhaustion import (
+from src.protocols.runtime.decision_artifact.storage.exhaustion import (
     BLOCK_ALL_THRESHOLD,
     BLOCK_LOW_RISK_THRESHOLD,
     EVICT_THRESHOLD,
@@ -23,7 +23,7 @@ from runtime.decision_artifact.storage.exhaustion import (
     StorageExhaustionMonitor,
     classify_risk,
 )
-from runtime.decision_artifact.storage.local_receipt import (
+from src.protocols.runtime.decision_artifact.storage.local_receipt import (
     LocalReceipt,
     ReceiptDecision,
     ReceiptStatus,

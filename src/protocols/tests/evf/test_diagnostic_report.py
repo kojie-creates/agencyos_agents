@@ -18,14 +18,14 @@ from pathlib import Path
 
 import pytest
 
-from runtime.evf.diagnostic_report import (
+from src.protocols.runtime.evf.diagnostic_report import (
     AssessmentInput,
     DomainDiagnostic,
     EVFDiagnosticEngine,
     EVFDiagnosticSummary,
 )
-from runtime.evf.composite_indicators import DomainResponse
-from runtime.evf.persistence import EVFSubmissionStore
+from src.protocols.runtime.evf.composite_indicators import DomainResponse
+from src.protocols.runtime.evf.persistence import EVFSubmissionStore
 
 
 # ---------------------------------------------------------------------------
@@ -194,7 +194,7 @@ def test_generate_tier_tier1_initial_adversarial_robust_drift_active() -> None:
     # mandate_applies needs adoption_pathway notes to contain enforcement keywords
     # ("passed"/"deadline passed"/"in breach"/"breach"/"enforcement deadline").
     # Set notes directly instead of using _make_domain_response to avoid the override loop issue.
-    from runtime.evf.schema import EVFDomain
+    from src.protocols.runtime.evf.schema import EVFDomain
 
     engine = EVFDiagnosticEngine()
     responses = _all_domains("indicator_present", "x" * 200)

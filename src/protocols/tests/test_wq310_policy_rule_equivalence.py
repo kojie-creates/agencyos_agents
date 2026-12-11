@@ -28,7 +28,7 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from runtime.policy_rule_validation.schema import (
+from src.protocols.runtime.policy_rule_validation.schema import (
     EquivalenceIssue,
     EquivalenceIssueType,
     EquivalenceValidationRecord,
@@ -36,7 +36,7 @@ from runtime.policy_rule_validation.schema import (
     new_id,
     now_iso,
 )
-from runtime.policy_rule_validation.checker import PolicyRuleEquivalenceChecker
+from src.protocols.runtime.policy_rule_validation.checker import PolicyRuleEquivalenceChecker
 
 
 # ---------------------------------------------------------------------------

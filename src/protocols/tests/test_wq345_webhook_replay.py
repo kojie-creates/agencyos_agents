@@ -28,13 +28,13 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from runtime.evidence.webhook_replay_guard import (
+from src.protocols.runtime.evidence.webhook_replay_guard import (
     WebhookReplayDecision,
     WebhookReplayGuard,
     WEBHOOK_REPLAY_WINDOW_SECONDS,
     WEBHOOK_REPLAY_TOLERANCE_SECONDS,
 )
-from runtime.evidence.store import NormalizedEventStore
+from src.protocols.runtime.evidence.store import NormalizedEventStore
 
 
 def _now_ts() -> str:
@@ -262,8 +262,8 @@ def test_durable_jsonl_written(tmp_path):
 # ---------------------------------------------------------------------------
 
 def test_exports_from_runtime_evidence():
-    from runtime.evidence import WebhookReplayGuard as ImportedGuard
-    from runtime.evidence import WebhookReplayDecision as ImportedDecision
+    from src.protocols.runtime.evidence import WebhookReplayGuard as ImportedGuard
+    from src.protocols.runtime.evidence import WebhookReplayDecision as ImportedDecision
     assert ImportedGuard is WebhookReplayGuard
     assert ImportedDecision is WebhookReplayDecision
 

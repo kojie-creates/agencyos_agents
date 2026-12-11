@@ -16,7 +16,7 @@ from __future__ import annotations
 import os
 import pytest
 
-from runtime.config import ConfigSchema, ConfigurationError, load_config, validate_config
+from src.protocols.runtime.config import ConfigSchema, ConfigurationError, load_config, validate_config
 
 
 # ---------------------------------------------------------------------------

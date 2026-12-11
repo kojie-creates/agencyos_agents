@@ -21,15 +21,15 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from runtime.compliance.invariant.rollback_drill_registry import (
+from src.protocols.runtime.compliance.invariant.rollback_drill_registry import (
     RollbackDrillArtifact,
     RollbackDrillRegistry,
 )
-from runtime.compliance.invariant.shadow_graduation import (
+from src.protocols.runtime.compliance.invariant.shadow_graduation import (
     GraduatedControls,
     GraduationBlockedError,
 )
-from runtime.compliance.invariant.shadow_control_registry import (
+from src.protocols.runtime.compliance.invariant.shadow_control_registry import (
     EnforcementMode,
     ShadowControlRegistry,
     ShadowControlEntry,

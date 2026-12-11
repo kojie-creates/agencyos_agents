@@ -19,7 +19,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
 
-from runtime.compliance.dora._371_ict_risk import (
+from src.protocols.runtime.compliance.dora._371_ict_risk import (
     ICTRiskEngine,
     ICTRisk,
     Control,
@@ -28,20 +28,20 @@ from runtime.compliance.dora._371_ict_risk import (
     TreatmentType,
     EventType,
 )
-from runtime.compliance.dora._372_incident import (
+from src.protocols.runtime.compliance.dora._372_incident import (
     DORAIncidentEngine,
     IncidentRecord,
     IncidentClassification,
     TLPTIncidentReviewFlag,
     NotificationStage,
 )
-from runtime.compliance.dora._373_resilience import (
+from src.protocols.runtime.compliance.dora._373_resilience import (
     ResilienceTestingEngine,
     TestingLevel,
     TestFinding,
     FindingSeverity,
 )
-from runtime.compliance.dora._374_third_party import (
+from src.protocols.runtime.compliance.dora._374_third_party import (
     ThirdPartyRiskEngine,
     TierClassification,
 )

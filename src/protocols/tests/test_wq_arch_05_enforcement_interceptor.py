@@ -23,14 +23,14 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from runtime.api import APIApp
-from runtime.api.auth import (
+from src.protocols.runtime.api import APIApp
+from src.protocols.runtime.api.auth import (
     clear_tenant_keys,
     get_caller_context,
     register_tenant_key,
 )
-from runtime.api.errors import EnforcementDeniedError
-from runtime.pilot.inline_gate import ActionDenied, enforce
+from src.protocols.runtime.api.errors import EnforcementDeniedError
+from src.protocols.runtime.pilot.inline_gate import ActionDenied, enforce
 
 
 # ---------------------------------------------------------------------------

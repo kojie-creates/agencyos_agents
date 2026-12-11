@@ -35,7 +35,7 @@ from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from runtime.compliance.invariant.alert_delivery_transport import (
+from src.protocols.runtime.compliance.invariant.alert_delivery_transport import (
     AlertDeliveryTransport,
     TransportSendHandle,
     TransportConfirmation,
@@ -43,14 +43,14 @@ from runtime.compliance.invariant.alert_delivery_transport import (
     TransportConfirmError,
     TransportConfirmTimeout,
 )
-from runtime.compliance.invariant.immediate_report_generator import (
+from src.protocols.runtime.compliance.invariant.immediate_report_generator import (
     ImmediateReport,
     DeliveryMetadata,
 )
-from runtime.compliance.invariant.triggered_report_events import (
+from src.protocols.runtime.compliance.invariant.triggered_report_events import (
     TriggeredReportEventType,
 )
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------
@@ -499,7 +499,7 @@ async def _send_report(
         # Build a send-compatible event representation
         # We use the escalation trigger event structure for compatibility
         # but with report-specific fields
-        from runtime.compliance.invariant.role_to_human_escalation import (
+        from src.protocols.runtime.compliance.invariant.role_to_human_escalation import (
             EscalationTriggerEvent,
         )
 

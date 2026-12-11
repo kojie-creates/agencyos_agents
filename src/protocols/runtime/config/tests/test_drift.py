@@ -11,7 +11,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import Annotated
 from pydantic import Field
 
-from runtime.config.drift import DriftReport, compute_drift, emit_drift_event
+from src.protocols.runtime.config.drift import DriftReport, compute_drift, emit_drift_event
 
 
 class _TestSettings(BaseSettings):

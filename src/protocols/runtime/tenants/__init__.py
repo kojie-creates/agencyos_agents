@@ -16,9 +16,9 @@ Exports:
 
 from __future__ import annotations
 
-from runtime.tenants.resolver import TenantResolver
-from runtime.tenants.context import TenantContext
-from runtime.tenants.violations import (
+from src.protocols.runtime.tenants.resolver import TenantResolver
+from src.protocols.runtime.tenants.context import TenantContext
+from src.protocols.runtime.tenants.violations import (
     CrossTenantIsolationViolation,
     TenantResolutionError,
     CROSS_TENANT_ISOLATION_VIOLATION,

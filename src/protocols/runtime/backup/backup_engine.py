@@ -26,15 +26,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
-from runtime.evidence.schema import NormalizedEvent
-from runtime.retention.schema import (
+from src.protocols.runtime.evidence.schema import NormalizedEvent
+from src.protocols.runtime.retention.schema import (
     DataCategory,
     DeletionRecord,
     LegalHold,
     RetentionPolicy,
     RetentionUnit,
 )
-from runtime.snapshot.schema import SnapshotKind, SystemStateSnapshot
+from src.protocols.runtime.snapshot.schema import SnapshotKind, SystemStateSnapshot
 
 # ---------------------------------------------------------------------------
 # Exceptions

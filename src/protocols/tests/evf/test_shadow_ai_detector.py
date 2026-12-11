@@ -11,10 +11,10 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from runtime.evf.shadow_ai_detector import ShadowAIDetector, ShadowAIFinding
+from src.protocols.runtime.evf.shadow_ai_detector import ShadowAIDetector, ShadowAIFinding
 
 try:
-    from runtime.evf.normalized.schema import (
+    from src.protocols.runtime.evf.normalized.schema import (
         ArticleAssessment,
         AISystemAssessment,
         EUAIActAssessment,

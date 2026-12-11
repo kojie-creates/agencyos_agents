@@ -28,12 +28,12 @@ from typing import Optional
 
 import pytest
 
-from runtime.admissibility.cap_enforcer import CapEnforcer
-from runtime.quota.enforcer import QuotaEnforcer
-from runtime.quota.schema import QuotaConfig, QuotaExceededError
-from runtime.quota.store import QuotaStore
-from runtime.rate_limit.limiter import RateLimiter
-from runtime.rate_limit.schema import RateLimitOutcome, WindowConfig
+from src.protocols.runtime.admissibility.cap_enforcer import CapEnforcer
+from src.protocols.runtime.quota.enforcer import QuotaEnforcer
+from src.protocols.runtime.quota.schema import QuotaConfig, QuotaExceededError
+from src.protocols.runtime.quota.store import QuotaStore
+from src.protocols.runtime.rate_limit.limiter import RateLimiter
+from src.protocols.runtime.rate_limit.schema import RateLimitOutcome, WindowConfig
 
 
 # ---------------------------------------------------------------------------

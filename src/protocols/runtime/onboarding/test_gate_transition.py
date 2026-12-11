@@ -11,7 +11,7 @@ Tests cover:
 from __future__ import annotations
 
 import pytest
-from runtime.onboarding.gate_transition import (
+from src.protocols.runtime.onboarding.gate_transition import (
     GateTransition,
     GateTransitionError,
     GateTransitionOrchestrator,

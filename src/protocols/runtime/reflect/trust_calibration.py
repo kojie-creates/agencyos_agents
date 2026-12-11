@@ -11,10 +11,10 @@ import logging
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.reflect.config import (
+from src.protocols.runtime.reflect.config import (
     TRUST_WINDOW_DAYS,
 )
-from runtime.reflect.models import DriftSignal, ReviewerDriftSignal, TrustScore
+from src.protocols.runtime.reflect.models import DriftSignal, ReviewerDriftSignal, TrustScore
 
 logger = logging.getLogger(__name__)
 

@@ -60,7 +60,7 @@ class Bucket1Matrix:
 
     def to_sections(self) -> list:
         """Convert to ReportSection list for chrome renderer."""
-        from runtime.reporting.shared_chrome import ReportSection
+        from src.protocols.runtime.reporting.shared_chrome import ReportSection
 
         headers = self.columns
         rows_data = tuple(
@@ -162,7 +162,7 @@ class Bucket2Assessment:
 
     def to_sections(self) -> list:
         """Convert to ReportSection list for chrome renderer."""
-        from runtime.reporting.shared_chrome import ReportSection
+        from src.protocols.runtime.reporting.shared_chrome import ReportSection
 
         result: list[ReportSection] = [
             ReportSection(
@@ -256,7 +256,7 @@ class Bucket3FixedFormat:
 
     def to_sections(self) -> list:
         """Convert to ReportSection list for chrome renderer."""
-        from runtime.reporting.shared_chrome import ReportSection
+        from src.protocols.runtime.reporting.shared_chrome import ReportSection
 
         result: list[ReportSection] = []
         for sec in self.sections:

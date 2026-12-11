@@ -12,7 +12,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from typing import Any
 
-from runtime.reflect.models import DriftSignal
+from src.protocols.runtime.reflect.models import DriftSignal
 
 logger = logging.getLogger(__name__)
 

@@ -9,13 +9,13 @@ Public API:
     UnmigratableArtifactError  — raised when no migration path exists.
 """
 
-from runtime.versioning.loader import load
-from runtime.versioning.migrator import (
+from src.protocols.runtime.versioning.loader import load
+from src.protocols.runtime.versioning.migrator import (
     MIGRATOR,
     UnmigratableArtifactError,
     register_migration,
 )
-from runtime.versioning.registry import CURRENT_VERSIONS
+from src.protocols.runtime.versioning.registry import CURRENT_VERSIONS
 
 __all__ = [
     "load",

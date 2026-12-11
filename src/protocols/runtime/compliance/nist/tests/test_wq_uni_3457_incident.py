@@ -7,7 +7,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from runtime.compliance.nist.ai_rmf_incident_response import (
+from src.protocols.runtime.compliance.nist.ai_rmf_incident_response import (
     ContactMethod,
     IncidentResponseEngine,
     IncidentResponseRecord,

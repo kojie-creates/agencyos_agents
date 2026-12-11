@@ -31,7 +31,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Collection, Optional, Sequence
 
-from runtime.authorization.schema import (
+from src.protocols.runtime.authorization.schema import (
     AuthorizationAction,
     AuthorizationDecision,
     AuthorizationError,

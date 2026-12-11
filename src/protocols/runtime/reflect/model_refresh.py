@@ -16,14 +16,14 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import Callable, Iterable, Optional
 
-from runtime.model_inventory.store import ModelInventoryStore
-from runtime.model_inventory.version_tracker import ModelVersionTracker
-from runtime.reflect.models import (
+from src.protocols.runtime.model_inventory.store import ModelInventoryStore
+from src.protocols.runtime.model_inventory.version_tracker import ModelVersionTracker
+from src.protocols.runtime.reflect.models import (
     DriftSignal,
     IncidentRetrospective,
     ModelRefreshGovernanceEvent,
 )
-from runtime.reflect.witness_bridge import emit_reflect_event
+from src.protocols.runtime.reflect.witness_bridge import emit_reflect_event
 
 logger = logging.getLogger(__name__)
 

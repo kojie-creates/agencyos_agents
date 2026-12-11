@@ -13,7 +13,7 @@ import io
 import json
 from typing import Protocol
 
-from runtime.reporting.evidence_packager.bundle_schema import EvidenceBundle
+from src.protocols.runtime.reporting.evidence_packager.bundle_schema import EvidenceBundle
 
 
 class EvidenceExporter(Protocol):

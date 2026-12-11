@@ -31,8 +31,8 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Optional
 
-from runtime.secrets_management.hndl_risk import HNDLEnforcementReport
-from runtime.secrets_management.crypto_timeline import (
+from src.protocols.runtime.secrets_management.hndl_risk import HNDLEnforcementReport
+from src.protocols.runtime.secrets_management.crypto_timeline import (
     DeprecationEngine,
     AlgorithmPhase,
 )
@@ -213,9 +213,9 @@ class CryptoComplianceBinder:
 
     Usage::
 
-        from runtime.secrets_management.hndl_risk import HNDLRiskScanner, HNDLEnforcementReport
-        from runtime.secrets_management.crypto_timeline import DeprecationEngine
-        from runtime.compliance.crypto_compliance_binding import (
+        from src.protocols.runtime.secrets_management.hndl_risk import HNDLRiskScanner, HNDLEnforcementReport
+        from src.protocols.runtime.secrets_management.crypto_timeline import DeprecationEngine
+        from src.protocols.runtime.compliance.crypto_compliance_binding import (
             CryptoComplianceBinder,
             RegulationMapping,
         )

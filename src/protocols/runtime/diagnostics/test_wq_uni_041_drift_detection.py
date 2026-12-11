@@ -10,15 +10,15 @@ import pytest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
-from runtime.diagnostics.drift_events import DriftCondition, DriftEvent, DriftReport
-from runtime.diagnostics.drift_baseline import (
+from src.protocols.runtime.diagnostics.drift_events import DriftCondition, DriftEvent, DriftReport
+from src.protocols.runtime.diagnostics.drift_baseline import (
     BaselineRecord,
     create_baseline,
     get_active_baseline,
     get_baseline_history,
     detect_stale_baselines,
 )
-from runtime.diagnostics.drift_detection import (
+from src.protocols.runtime.diagnostics.drift_detection import (
     sha256_value,
     numeric_drift_magnitude,
     compare_against_baseline,

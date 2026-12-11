@@ -17,34 +17,34 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.canada.ontario.bill_194.schema import OntarioApplicabilityContext
-from runtime.compliance.canada.ontario.bill_194.pia_fippa import (
+from src.protocols.runtime.compliance.canada.ontario.bill_194.schema import OntarioApplicabilityContext
+from src.protocols.runtime.compliance.canada.ontario.bill_194.pia_fippa import (
     FIPPAPrivacyImpactAssessment,
     ComplianceResult as PIAComplianceResult,
 )
-from runtime.compliance.canada.ontario.bill_194.cybersecurity_program import (
+from src.protocols.runtime.compliance.canada.ontario.bill_194.cybersecurity_program import (
     OntarioCybersecurityProgram,
     ComplianceResult as CyberComplianceResult,
 )
-from runtime.compliance.canada.ontario.bill_194.breach_notification_ipc import (
+from src.protocols.runtime.compliance.canada.ontario.bill_194.breach_notification_ipc import (
     IPCBreachNotification,
     ComplianceResult as BreachComplianceResult,
 )
-from runtime.compliance.canada.ontario.bill_194.ai_accountability_disclosure import (
+from src.protocols.runtime.compliance.canada.ontario.bill_194.ai_accountability_disclosure import (
     OntarioAIAccountabilityDisclosure,
     ComplianceResult as AIDisclosureComplianceResult,
 )
-from runtime.compliance.canada.ontario.bill_194.commissioner_oversight import (
+from src.protocols.runtime.compliance.canada.ontario.bill_194.commissioner_oversight import (
     IPCOversightSurface,
     IPCOrderRecord,
     AuditReadinessRecord,
     ComplianceResult as OversightComplianceResult,
 )
-from runtime.compliance.canada.ontario.bill_194.childrens_data_governance import (
+from src.protocols.runtime.compliance.canada.ontario.bill_194.childrens_data_governance import (
     ChildrensDataGovernanceEngine,
     ComplianceResult as ChildrenComplianceResult,
 )
-from runtime.compliance.canada.ontario.bill_194.ai_prohibition_roadmap import (
+from src.protocols.runtime.compliance.canada.ontario.bill_194.ai_prohibition_roadmap import (
     AIProhibitionRoadmap,
     ComplianceResult as RoadmapComplianceResult,
 )
@@ -162,7 +162,7 @@ class TestPIAFippa:
             processing_activity_id="act_004",
             context=context,
         )
-        from runtime.compliance.gdpr.art35.stages import Stage1Input
+        from src.protocols.runtime.compliance.gdpr.art35.stages import Stage1Input
         # advance() should raise or return a StageResult — just verify it delegates
         stage_input = Stage1Input(
             processing_activity_id="act_004",

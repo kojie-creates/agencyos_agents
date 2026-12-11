@@ -1,5 +1,5 @@
 import pytest
-from runtime.agencyos_local.lan.preflight import LANPreflight, LANPreflightResult
+from src.protocols.runtime.agencyos_local.lan.preflight import LANPreflight, LANPreflightResult
 
 
 class TestLANPreflight:

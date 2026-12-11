@@ -22,8 +22,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Tuple
 
-from runtime.compliance.incident_response.engine import IncidentResponseEngine
-from runtime.compliance.iso_27001.schema import (
+from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
+from src.protocols.runtime.compliance.iso_27001.schema import (
     CrossReference,
     ISMSAssessmentResult,
     ISMSControl,
@@ -35,7 +35,7 @@ from runtime.compliance.iso_27001.schema import (
 # Attempt to import ControlViolationWriter for integration.
 # Graceful degradation if the dependency path is unavailable (e.g. in tests).
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationRecord,
         ControlViolationWriter,
         canonical_incident_emit,

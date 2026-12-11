@@ -28,9 +28,9 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Mapping
 
-from runtime.discovery.action_profile import ActionAssessment, ActionProfile
-from runtime.discovery.action_taxonomy import ACTION_CLASS_SIGNALS, ActionClass
-from runtime.discovery.schema import DiscoveredAgent, ScanResult
+from src.protocols.runtime.discovery.action_profile import ActionAssessment, ActionProfile
+from src.protocols.runtime.discovery.action_taxonomy import ACTION_CLASS_SIGNALS, ActionClass
+from src.protocols.runtime.discovery.schema import DiscoveredAgent, ScanResult
 
 
 PROFILER_VERSION = "action_classifier.v1"

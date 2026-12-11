@@ -8,10 +8,10 @@ Exports:
     BoundaryReporter          — reads and groups boundary_check events by decision_id
 """
 
-from runtime.boundary.schema import BoundaryCheckRecord, BoundaryVerdict
-from runtime.boundary.writer import BoundaryEnforcementWriter
-from runtime.boundary.reporter import BoundaryReporter, BoundaryDecisionSummary
-from runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
+from src.protocols.runtime.boundary.schema import BoundaryCheckRecord, BoundaryVerdict
+from src.protocols.runtime.boundary.writer import BoundaryEnforcementWriter
+from src.protocols.runtime.boundary.reporter import BoundaryReporter, BoundaryDecisionSummary
+from src.protocols.runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
 
 __all__ = [
     "BoundaryVerdict",

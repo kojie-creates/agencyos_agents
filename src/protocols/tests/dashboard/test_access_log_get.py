@@ -21,7 +21,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import dashboard.server as ds
-from runtime.audit.access_log import AccessLog
+from src.protocols.runtime.audit.access_log import AccessLog
 
 
 # ── Fake Handler ─────────────────────────────────────────────────────────────

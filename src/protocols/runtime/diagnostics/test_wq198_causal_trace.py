@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.diagnostics.causal_trace import (
+from src.protocols.runtime.diagnostics.causal_trace import (
     TraceEvent,
     TraceEmitter,
     ROUTING_MISS,
@@ -260,7 +260,7 @@ def test_rule_evaluation_and_decision_events_present_in_trace():
 
 def test_get_trace_for_turn_retrieval():
     """get_trace_for_turn retrieves events from the module-level turn registry."""
-    from runtime.diagnostics.causal_trace import get_trace_for_turn, _turn_registry
+    from src.protocols.runtime.diagnostics.causal_trace import get_trace_for_turn, _turn_registry
     # Clear any prior state
     _turn_registry.clear()
     emitter = TraceEmitter()
@@ -279,7 +279,7 @@ def test_get_trace_for_turn_retrieval():
 
 def test_get_trace_for_turn_missing_returns_empty():
     """get_trace_for_turn returns empty list for unknown turn numbers."""
-    from runtime.diagnostics.causal_trace import get_trace_for_turn, _turn_registry
+    from src.protocols.runtime.diagnostics.causal_trace import get_trace_for_turn, _turn_registry
     _turn_registry.clear()
     empty_trace = get_trace_for_turn(99)
     assert empty_trace == []
@@ -287,7 +287,7 @@ def test_get_trace_for_turn_missing_returns_empty():
 
 def test_turn_registry_accumulates_multiple_turns():
     """Multiple turns' events are persisted to the turn registry after reset."""
-    from runtime.diagnostics.causal_trace import get_trace_for_turn, _turn_registry
+    from src.protocols.runtime.diagnostics.causal_trace import get_trace_for_turn, _turn_registry
     _turn_registry.clear()
     emitter = TraceEmitter()
     # Turn 1

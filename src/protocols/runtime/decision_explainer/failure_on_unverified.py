@@ -7,7 +7,7 @@ DecisionExplainerError when fields are None or traceability cannot be establishe
 
 from __future__ import annotations
 
-from runtime.decision_explainer.exceptions import DecisionExplainerError
+from src.protocols.runtime.decision_explainer.exceptions import DecisionExplainerError
 
 
 def require_field(value: object, field_path: str) -> None:

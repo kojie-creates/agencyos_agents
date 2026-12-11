@@ -5,11 +5,11 @@ Tests for FrameworkCatalog — WQ-UNI-351 Phase 1.
 
 import pytest
 
-from runtime.compliance.frameworks.catalog import FrameworkCatalog
-from runtime.compliance.frameworks.gdpr.mapper import GDPRMapper
-from runtime.compliance.frameworks.iso_27001.mapper import ISO27001Mapper
-from runtime.compliance.frameworks.pci_dss.mapper import PCIDSSMapper
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.catalog import FrameworkCatalog
+from src.protocols.runtime.compliance.frameworks.gdpr.mapper import GDPRMapper
+from src.protocols.runtime.compliance.frameworks.iso_27001.mapper import ISO27001Mapper
+from src.protocols.runtime.compliance.frameworks.pci_dss.mapper import PCIDSSMapper
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     ComplianceStatus,
     FrameworkControlMapping,

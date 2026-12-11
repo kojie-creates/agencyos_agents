@@ -21,7 +21,7 @@ from typing import Any
 
 import pytest
 
-from runtime.evidence.lan_sync_relay import (
+from src.protocols.runtime.evidence.lan_sync_relay import (
     LanSyncRelay,
     LocalBatchIngestResult,
     ForwardBatchResult,
@@ -29,7 +29,7 @@ from runtime.evidence.lan_sync_relay import (
     MAX_RETRIES,
     RETRY_SCHEDULE_MS,
 )
-from runtime.evidence.shared_envelope import SHARED_FIELD_NAMES
+from src.protocols.runtime.evidence.shared_envelope import SHARED_FIELD_NAMES
 
 _TS = "2026-05-10T12:00:00.123456789Z"
 _EID_1 = "00000000-0000-4000-8000-000000000001"

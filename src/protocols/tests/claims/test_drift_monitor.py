@@ -17,8 +17,8 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from runtime.claims import drift_monitor as dm_module
-from runtime.claims.drift_monitor import (
+from src.protocols.runtime.claims import drift_monitor as dm_module
+from src.protocols.runtime.claims.drift_monitor import (
     ClaimEvaluator,
     CorrectionDraftQueue,
     EvaluationResult,
@@ -29,14 +29,14 @@ from runtime.claims.drift_monitor import (
     register_resolver,
     resolver_for,
 )
-from runtime.claims.store import (
+from src.protocols.runtime.claims.store import (
     Claim,
     ClaimStore,
     UnknownClaimError,
     ValidationError,
     claim_store as module_default_claim_store,
 )
-from runtime.decision_artifact.correction_receipt import (
+from src.protocols.runtime.decision_artifact.correction_receipt import (
     CorrectionKind,
     CorrectionReceipt,
 )

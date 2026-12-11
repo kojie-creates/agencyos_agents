@@ -10,7 +10,7 @@ Tests verify:
 import pytest
 from unittest.mock import MagicMock
 
-from runtime.compliance.eu_ai_act.art13_transparency import (
+from src.protocols.runtime.compliance.eu_ai_act.art13_transparency import (
     ART13TransparencyEngine,
     InstructionsForUseRecord,
     TransparencyElement,

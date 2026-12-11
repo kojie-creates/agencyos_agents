@@ -15,7 +15,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Optional
 
-from runtime.compliance.uk.duaa.schema import (
+from src.protocols.runtime.compliance.uk.duaa.schema import (
     Art22BAssessment,
     DUAAAssessmentResult,
     DUAAAssessmentVerdict,
@@ -23,16 +23,16 @@ from runtime.compliance.uk.duaa.schema import (
     SafeguardAssessment,
     ScopeDetermination,
 )
-from runtime.compliance.uk.duaa.scope import is_duaa_in_scope
-from runtime.compliance.uk.duaa.special_data import assess_special_category
-from runtime.compliance.uk.duaa.safeguards import (
+from src.protocols.runtime.compliance.uk.duaa.scope import is_duaa_in_scope
+from src.protocols.runtime.compliance.uk.duaa.special_data import assess_special_category
+from src.protocols.runtime.compliance.uk.duaa.safeguards import (
     assess_safeguards,
     check_safeguards_complete,
 )
-from runtime.compliance.uk.duaa.secretary_powers import load_active_regulations
+from src.protocols.runtime.compliance.uk.duaa.secretary_powers import load_active_regulations
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,

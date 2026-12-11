@@ -21,13 +21,13 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 import runtime.compliance.dynamic_frameworks.factory as factory_mod
-from runtime.compliance.dynamic_frameworks.factory import (
+from src.protocols.runtime.compliance.dynamic_frameworks.factory import (
     GLOBAL_ORG_ID,
     resolve_backend,
     SqliteFrameworkStore,
 )
-from runtime.compliance.dynamic_frameworks.models import Base
-from runtime.compliance.dynamic_frameworks.router import create_router
+from src.protocols.runtime.compliance.dynamic_frameworks.models import Base
+from src.protocols.runtime.compliance.dynamic_frameworks.router import create_router
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 

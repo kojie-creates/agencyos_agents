@@ -7,7 +7,7 @@ import json
 
 import pytest
 
-from runtime.discovery.coverage_gap_detector import (
+from src.protocols.runtime.discovery.coverage_gap_detector import (
     CoverageDimension,
     CoverageGapDetector,
     CoverageGapReport,

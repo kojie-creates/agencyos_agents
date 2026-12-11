@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from runtime.governance.incentive_guardrail.collectors import (
+from src.protocols.runtime.governance.incentive_guardrail.collectors import (
     compute_approval_latency_p50,
     compute_block_rate,
     compute_context_fidelity_trend,

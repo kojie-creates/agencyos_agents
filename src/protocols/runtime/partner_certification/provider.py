@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from runtime.partner_certification.schema import (
+from src.protocols.runtime.partner_certification.schema import (
     CertificationTierDefinition,
     CompetencyDomain,
 )

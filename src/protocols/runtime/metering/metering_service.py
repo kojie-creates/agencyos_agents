@@ -20,7 +20,7 @@ Fail-closed: metering that cannot confirm event capture blocks the action,
 does not permit silently.
 
 Usage:
-    from runtime.metering import MeteringService, MeteringStore, MeteringCaptureError
+    from src.protocols.runtime.metering import MeteringService, MeteringStore, MeteringCaptureError
 
     store = MeteringStore(db_backend=postgres_backend)
     buffer = MeteringBuffer(event_log=immutable_event_log)
@@ -44,9 +44,9 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any, Dict, Optional
 
-from runtime.state.immutable_event_log import ImmutableEventLog
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
-from runtime.metering.metering_models import (
+from src.protocols.runtime.metering.metering_models import (
     MeteringEvent,
     MeteringExport,
     MeteringCaptureError,
@@ -59,8 +59,8 @@ from runtime.metering.metering_models import (
 )
 
 if TYPE_CHECKING:
-    from runtime.metering.store import MeteringStore
-    from runtime.metering.buffer import MeteringBuffer
+    from src.protocols.runtime.metering.store import MeteringStore
+    from src.protocols.runtime.metering.buffer import MeteringBuffer
 
 
 class MeteringService:
@@ -255,7 +255,7 @@ class MeteringService:
     ) -> None:
         """Emit paired metering_capture_failure event to MeteringBuffer."""
         try:
-            from runtime.metering.metering_models import MeteringEvent
+            from src.protocols.runtime.metering.metering_models import MeteringEvent
 
             failure_event = MeteringEvent.create(
                 tenant_id=tenant_id,

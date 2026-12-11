@@ -19,7 +19,7 @@ from __future__ import annotations
 import pytest
 from dataclasses import FrozenInstanceError
 
-from runtime.onboarding.intake_disclosure import (
+from src.protocols.runtime.onboarding.intake_disclosure import (
     DisclosureItem,
     IntakeAcceptance,
     IntakeDisclosureEngine,

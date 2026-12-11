@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.boundary.state import ExecutionBoundaryState, SimulationMode
+from src.protocols.runtime.boundary.state import ExecutionBoundaryState, SimulationMode
 
 
 @dataclass(frozen=True)

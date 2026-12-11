@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.decision_artifact.storage.jsonl_bridge import JsonlSyncBridge
+from src.protocols.runtime.decision_artifact.storage.jsonl_bridge import JsonlSyncBridge
 
 
 @pytest.fixture

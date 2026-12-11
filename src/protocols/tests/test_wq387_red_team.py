@@ -11,14 +11,14 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.red_team.scenario_registry import (
+from src.protocols.runtime.red_team.scenario_registry import (
     AdversarialScenario,
     ScenarioRegistry,
     build_default_registry,
     BASELINE_SCENARIOS,
 )
-from runtime.red_team.exercise_runner import ExerciseResult, RedTeamExerciseRunner
-from runtime.red_team.vulnerability_log import VulnerabilityLog
+from src.protocols.runtime.red_team.exercise_runner import ExerciseResult, RedTeamExerciseRunner
+from src.protocols.runtime.red_team.vulnerability_log import VulnerabilityLog
 
 
 # ---------------------------------------------------------------------------

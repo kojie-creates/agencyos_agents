@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.storage.uploads.sanitizer import (
+from src.protocols.runtime.storage.uploads.sanitizer import (
     CorruptPdfError,
     EncryptedPdfError,
     NotPdfError,
@@ -60,5 +60,5 @@ def test_multiple_entries_all_listed():
 
 def test_corrupt_pdf_error_class_exists():
     # Defensive: CorruptPdfError is a subclass of SanitizeError.
-    from runtime.storage.uploads.sanitizer import SanitizeError
+    from src.protocols.runtime.storage.uploads.sanitizer import SanitizeError
     assert issubclass(CorruptPdfError, SanitizeError)

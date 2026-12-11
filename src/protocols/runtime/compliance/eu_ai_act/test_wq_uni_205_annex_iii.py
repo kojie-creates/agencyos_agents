@@ -16,8 +16,8 @@ Covers:
 import pytest
 from datetime import datetime, timezone
 
-from runtime.compliance.eu_ai_act.annex_iii import AnnexIIIClassificationEngine
-from runtime.compliance.eu_ai_act.annex_iii_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.annex_iii import AnnexIIIClassificationEngine
+from src.protocols.runtime.compliance.eu_ai_act.annex_iii_schema import (
     AnnexIIICategory,
     AnnexIIIClassificationError,
     AnnexIIIClassificationResult,
@@ -976,7 +976,7 @@ class TestSchemaValidations:
         assert isinstance(d["bullet_ref"], (str, type(None)))
 
     def test_annex_iii_categories_frozenset_complete(self):
-        from runtime.compliance.eu_ai_act.annex_iii_schema import ANNEX_III_CATEGORIES
+        from src.protocols.runtime.compliance.eu_ai_act.annex_iii_schema import ANNEX_III_CATEGORIES
         assert len(ANNEX_III_CATEGORIES) == 8
         assert AnnexIIICategory.BIOMETRIC in ANNEX_III_CATEGORIES
         assert AnnexIIICategory.CRITICAL_INFRASTRUCTURE in ANNEX_III_CATEGORIES

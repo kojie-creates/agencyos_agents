@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from runtime.entry import runtime_entrypoint_wired as entry
-from runtime.router.host_router import CommandContext
+from src.protocols.runtime.entry import runtime_entrypoint_wired as entry
+from src.protocols.runtime.router.host_router import CommandContext
 
 
 def _ctx(args: str = "") -> CommandContext:

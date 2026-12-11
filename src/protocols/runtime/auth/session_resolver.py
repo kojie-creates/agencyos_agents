@@ -29,9 +29,9 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Dict, Optional, Tuple
 
-from runtime.auth.schema import AuthenticationError, AuthToken, User
-from runtime.auth.user_store import UserStore
-from runtime.authorization.schema import AuthorizationRole
+from src.protocols.runtime.auth.schema import AuthenticationError, AuthToken, User
+from src.protocols.runtime.auth.user_store import UserStore
+from src.protocols.runtime.authorization.schema import AuthorizationRole
 
 
 class SessionResolver:

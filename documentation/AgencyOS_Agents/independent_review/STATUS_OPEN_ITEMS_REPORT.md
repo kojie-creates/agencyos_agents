@@ -194,7 +194,7 @@ Documentation Created:
 ## Notes
 
 - All `BlockingConnection` migrations validated with `py_compile` - no syntax errors
-- Scoped users deployed successfully to RabbitMQ vhost `/agencyos`
+- Scoped users deployed successfully to RabbitMQ vhost `agencyos`
 - ✅ Routing configuration integrated into MessageBusClient and IntakeGateService (ADR-016)
 - ✅ Scoped users migration complete across all services (ADR-017)
 - ✅ Exchange bindings applied successfully via `src/setup_rabbitmq.py` (Open Item #1 Complete)

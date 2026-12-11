@@ -20,7 +20,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, FrozenSet, List, Optional, Set, Tuple
 
-from runtime.compliance.invariant.ucl_criticality_registry import (
+from src.protocols.runtime.compliance.invariant.ucl_criticality_registry import (
     UCL_CRITICALITY_REGISTRY,
     get_tier,
     validate_control_id,

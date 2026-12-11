@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Optional
 
-from runtime.certification.schema import (
+from src.protocols.runtime.certification.schema import (
     GENESIS_HASH,
     CertificationError,
     CertifiedRecord,

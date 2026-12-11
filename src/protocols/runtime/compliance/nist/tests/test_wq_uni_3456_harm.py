@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from runtime.compliance.nist.ai_rmf_harm_assessment import (
+from src.protocols.runtime.compliance.nist.ai_rmf_harm_assessment import (
     EngagementMethod,
     HarmAssessment,
     HarmAssessmentEngine,

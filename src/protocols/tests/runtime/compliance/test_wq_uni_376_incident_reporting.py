@@ -30,7 +30,7 @@ import pytest
 from datetime import datetime, timezone, timedelta
 from typing import List, Optional
 
-from runtime.compliance.incident_reporting.schema import (
+from src.protocols.runtime.compliance.incident_reporting.schema import (
     NotificationPhase,
     IncidentSignificance,
     CrossBorderStatus,
@@ -42,7 +42,7 @@ from runtime.compliance.incident_reporting.schema import (
     get_standard_competent_authorities,
     get_competent_authority_by_country,
 )
-from runtime.compliance.incident_reporting.engine import (
+from src.protocols.runtime.compliance.incident_reporting.engine import (
     NIS2IncidentReportingEngine,
     create_nis2_reporting_engine,
     _compute_nis2_significance,

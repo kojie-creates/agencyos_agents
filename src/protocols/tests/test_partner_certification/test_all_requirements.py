@@ -14,7 +14,7 @@ from typing import Optional
 
 import pytest
 
-from runtime.partner_certification import (
+from src.protocols.runtime.partner_certification import (
     AssessmentRecord,
     CertificationEngine,
     CertificationStore,
@@ -1032,7 +1032,7 @@ class TestVerificationReturnsStatus:
 class TestOBEXGATEDoesNotDefineStandards:
     def test_no_standard_definition_methods_in_module(self):
         """Verify the partner_certification module has no standard definition methods."""
-        from runtime.partner_certification import provider as provider_mod
+        from src.protocols.runtime.partner_certification import provider as provider_mod
         # The provider interface is read-only
         provider_methods = [
             m for m in dir(NitiLogicStandardProvider)
@@ -1308,7 +1308,7 @@ class TestRenewCoverage:
         assert renewed_cert.cert_id != cert.cert_id
 
         # New credential should verify as active
-        from runtime.partner_certification.verifier import CredentialVerifier
+        from src.protocols.runtime.partner_certification.verifier import CredentialVerifier
         v = CredentialVerifier(store)
         result = v.verify_credential(renewed_cred.credential_id)
         assert result.status == "active"
@@ -1485,8 +1485,8 @@ class TestEngineEdgeCases:
     def test_niti_logic_no_self_issue_path(self):
         """Verify no Credential instances come from provider paths."""
         # The provider returns tier definitions and domains, never credentials
-        from runtime.partner_certification.schema import Credential
-        from runtime.partner_certification.provider import NitiLogicStandardProvider
+        from src.protocols.runtime.partner_certification.schema import Credential
+        from src.protocols.runtime.partner_certification.provider import NitiLogicStandardProvider
         provider_methods = [m for m in dir(NitiLogicStandardProvider) if not m.startswith("_")]
         # None of the provider methods mention Credential
         for m in provider_methods:

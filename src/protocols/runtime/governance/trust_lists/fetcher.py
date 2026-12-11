@@ -32,11 +32,11 @@ from lxml import etree  # type: ignore[import-untyped]
 from signxml import XMLVerifier  # type: ignore[import-untyped]
 from signxml.exceptions import InvalidSignature  # type: ignore[import-untyped]
 
-from runtime.governance.trust_lists.parser import (
+from src.protocols.runtime.governance.trust_lists.parser import (
     parse_lotl_pointers,
     parse_tl_anchors,
 )
-from runtime.governance.trust_lists.schema import (
+from src.protocols.runtime.governance.trust_lists.schema import (
     LOTLFetchError,
     LOTLSignatureFailureEvent,
     ServiceStatus,

@@ -3,13 +3,13 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.governance.data_classification import DataClassification
-from runtime.governance.intelligence.envelope import GovernedAction
-from runtime.governance.intelligence.situation_awareness import (
+from src.protocols.runtime.governance.data_classification import DataClassification
+from src.protocols.runtime.governance.intelligence.envelope import GovernedAction
+from src.protocols.runtime.governance.intelligence.situation_awareness import (
     Intent, ActionType, RegulatoryDomain, SituationClassification, AISystem,
     classify_situation,
 )
-from runtime.governance.intelligence.consequence_classifier import (
+from src.protocols.runtime.governance.intelligence.consequence_classifier import (
     Severity, Reversibility, ConsequenceClassification, classify_consequence,
 )
 
@@ -30,7 +30,7 @@ def _sit(
     domains: frozenset[RegulatoryDomain] = frozenset({RegulatoryDomain.NONE}),
     target_class: str = "unknown",
 ) -> SituationClassification:
-    from runtime.governance.intelligence.situation_awareness import _INTENT_TO_ACTION_TYPE
+    from src.protocols.runtime.governance.intelligence.situation_awareness import _INTENT_TO_ACTION_TYPE
     return SituationClassification(
         intent=intent,
         target_system_id=None,

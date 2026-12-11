@@ -60,7 +60,7 @@ from __future__ import annotations
 
 from typing import NamedTuple
 
-from runtime.compliance.invariant.enforcement_gate import ResolutionType
+from src.protocols.runtime.compliance.invariant.enforcement_gate import ResolutionType
 
 
 # ---------------------------------------------------------------------------

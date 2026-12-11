@@ -23,9 +23,9 @@ import logging
 from typing import TYPE_CHECKING, Optional
 
 if TYPE_CHECKING:
-    from runtime.metering.metering_service import MeteringService
-    from runtime.billing.tier_mapper import TierMapper
-    from runtime.billing.stripe_client import StripeClient
+    from src.protocols.runtime.metering.metering_service import MeteringService
+    from src.protocols.runtime.billing.tier_mapper import TierMapper
+    from src.protocols.runtime.billing.stripe_client import StripeClient
 
 logger = logging.getLogger(__name__)
 

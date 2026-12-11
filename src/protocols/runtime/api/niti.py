@@ -36,8 +36,8 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Optional
 
-from runtime.api.auth import CallerContext
-from runtime.api.errors import SubmissionNotFoundError, ValidationError
+from src.protocols.runtime.api.auth import CallerContext
+from src.protocols.runtime.api.errors import SubmissionNotFoundError, ValidationError
 
 
 # ---------------------------------------------------------------------------
@@ -406,7 +406,7 @@ def _emit_witness_deed(
     This is the first element of the tetrad chain: the creation of the
     assessment record.
     """
-    from runtime.witness.emitter import emit_witness_event as _emit
+    from src.protocols.runtime.witness.emitter import emit_witness_event as _emit
 
     return _emit(
         session_id=session_id,
@@ -431,7 +431,7 @@ def _emit_witness_witness(
 
     This is the second element of the tetrad chain: recording what was observed.
     """
-    from runtime.witness.emitter import emit_witness_event as _emit
+    from src.protocols.runtime.witness.emitter import emit_witness_event as _emit
 
     return _emit(
         session_id=session_id,
@@ -456,7 +456,7 @@ def _emit_witness_testimony(
 
     This is the third element of the tetrad chain: the testimony.
     """
-    from runtime.witness.emitter import emit_witness_event as _emit
+    from src.protocols.runtime.witness.emitter import emit_witness_event as _emit
 
     return _emit(
         session_id=session_id,
@@ -481,7 +481,7 @@ def _build_decision_artifact(
     This is the fourth element of the tetrad chain (Arbiter): the signed
     decision artifact that provides cryptographic integrity proof.
     """
-    from runtime.decision_artifact.schema import (
+    from src.protocols.runtime.decision_artifact.schema import (
         CanonicalDecisionArtifact,
         build_canonical_artifact_bytes,
         compute_input_hash,
@@ -1045,7 +1045,7 @@ def handle_scanner_results(
     # If a WitnessBridge is available and we have raw scan data, translate it
     if witness_bridge is not None and scan_result is not None:
         try:
-            from runtime.discovery.schema import ScanResult as SR
+            from src.protocols.runtime.discovery.schema import ScanResult as SR
             scan_result_obj = SR(
                 scan_id=scan_result.get("scan_id", ""),
                 environment_id=scan_result.get("environment_id", ""),
@@ -1359,7 +1359,7 @@ def handle_health(
     if now_fn is None:
         now_fn = _now_iso
 
-    from runtime.availability.capability import CapabilityState
+    from src.protocols.runtime.availability.capability import CapabilityState
 
     capabilities = {
         "discovery": CapabilityState.AVAILABLE.value,

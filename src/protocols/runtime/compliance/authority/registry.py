@@ -11,9 +11,9 @@ import uuid
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
-from runtime.compliance.authority.conflict_resolver import ConflictResolver
-from runtime.compliance.authority.schema import AuthorityDeclaration, RuleAuthority
-from runtime.state.immutable_event_log import EventType, ImmutableEventLog
+from src.protocols.runtime.compliance.authority.conflict_resolver import ConflictResolver
+from src.protocols.runtime.compliance.authority.schema import AuthorityDeclaration, RuleAuthority
+from src.protocols.runtime.state.immutable_event_log import EventType, ImmutableEventLog
 
 
 class AuthorityRegistry:

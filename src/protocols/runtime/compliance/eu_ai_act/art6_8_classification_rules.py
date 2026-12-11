@@ -36,25 +36,25 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Optional
 
-from runtime.compliance.audit_markers import AuditedWriter
-from runtime.compliance.control_violation_writer import (
+from src.protocols.runtime.compliance.audit_markers import AuditedWriter
+from src.protocols.runtime.compliance.control_violation_writer import (
     ControlViolationRecord,
     ControlViolationWriter,
     canonical_incident_emit,
 )
-from runtime.compliance.eu_ai_act.art6_8_classification_schema import (
+from src.protocols.runtime.compliance.eu_ai_act.art6_8_classification_schema import (
     ClassificationAssessment,
     ClassificationRuleType,
     SubstantialModificationAssessment,
 )
 
 try:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 except ImportError:  # pragma: no cover
     IncidentResponseEngine = None  # type: ignore
 
 if TYPE_CHECKING:
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
 
 # ---------------------------------------------------------------------------

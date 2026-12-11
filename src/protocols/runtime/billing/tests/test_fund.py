@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.billing.fund import ProgrammeFund
+from src.protocols.runtime.billing.fund import ProgrammeFund
 
 
 class TestProgrammeFund:

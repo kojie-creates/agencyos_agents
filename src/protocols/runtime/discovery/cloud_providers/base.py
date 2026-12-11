@@ -11,8 +11,8 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import Any
 
-from runtime.discovery.fingerprints import CloudFingerprint
-from runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.fingerprints import CloudFingerprint
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
 
 
 class DiscoveryQuotaError(Exception):

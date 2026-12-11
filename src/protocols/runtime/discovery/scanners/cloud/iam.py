@@ -34,15 +34,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Protocol
 
-from runtime.discovery.agent_registry import AgentRegistry
-from runtime.discovery.schema import DiscoveredAgent
-from runtime.discovery.scanners.cloud.auth import CloudCredentialResolver
-from runtime.discovery.scanners.cloud.iam_targets import (
+from src.protocols.runtime.discovery.agent_registry import AgentRegistry
+from src.protocols.runtime.discovery.schema import DiscoveredAgent
+from src.protocols.runtime.discovery.scanners.cloud.auth import CloudCredentialResolver
+from src.protocols.runtime.discovery.scanners.cloud.iam_targets import (
     AWS_TARGETS,
     AZURE_TARGETS,
     GCP_TARGETS,
 )
-from runtime.discovery.scanners.cloud.rate_limit import TokenBucket, default_bucket
+from src.protocols.runtime.discovery.scanners.cloud.rate_limit import TokenBucket, default_bucket
 
 
 SOURCE_PROVIDER = "iam_capability"

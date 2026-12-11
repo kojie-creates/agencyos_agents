@@ -20,19 +20,19 @@ from pathlib import Path
 
 import pytest
 
-from runtime.decision_artifact.storage.local_receipt import (
+from src.protocols.runtime.decision_artifact.storage.local_receipt import (
     LocalReceipt,
     ReceiptDecision,
 )
-from runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
-from runtime.decision_artifact.storage import verdict_followup as vf
-from runtime.governance.resilience import generalization_engine as ge
-from runtime.governance.resilience.learning_lifecycle import (
+from src.protocols.runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
+from src.protocols.runtime.decision_artifact.storage import verdict_followup as vf
+from src.protocols.runtime.governance.resilience import generalization_engine as ge
+from src.protocols.runtime.governance.resilience.learning_lifecycle import (
     LearningReceiptLedger,
     submit_observation,
 )
-from runtime.governance.resilience.learning_receipt import ProposalNotFoundError
-from runtime.governance.resilience.store import ResilienceStore
+from src.protocols.runtime.governance.resilience.learning_receipt import ProposalNotFoundError
+from src.protocols.runtime.governance.resilience.store import ResilienceStore
 
 
 # --------------------------------------------------------------------- fixtures

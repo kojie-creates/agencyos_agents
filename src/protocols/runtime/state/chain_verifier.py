@@ -17,7 +17,7 @@ import dataclasses
 import json
 from typing import Dict, List, Optional, Tuple
 
-from runtime.state.crypto_signer import CryptoSigner, sha256_hex
+from src.protocols.runtime.state.crypto_signer import CryptoSigner, sha256_hex
 
 # Genesis prev_hash sentinel
 GENESIS_PREV_HASH = ""

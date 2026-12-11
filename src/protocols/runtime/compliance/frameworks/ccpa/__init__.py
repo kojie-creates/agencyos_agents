@@ -5,18 +5,18 @@ Provides CCPAMapper that reads control definitions from controls.py
 and wraps the CCPA compliance engine via the FrameworkCatalog facade.
 
 This replaces the Phase 2 stub (WQ-UNI-351) while maintaining backward
-compatibility for anyone importing from runtime.compliance.frameworks.ccpa.
+compatibility for anyone importing from src.protocols.runtime.compliance.frameworks.ccpa.
 """
 
 from __future__ import annotations
 
-from runtime.compliance.frameworks.schema import (
+from src.protocols.runtime.compliance.frameworks.schema import (
     ComplianceFramework,
     ComplianceStatus,
     FrameworkControlMapping,
     FrameworkControlReport,
 )
-from runtime.compliance.frameworks.ccpa.controls import CCPA_CONTROLS
+from src.protocols.runtime.compliance.frameworks.ccpa.controls import CCPA_CONTROLS
 
 
 class CCPAMapper:

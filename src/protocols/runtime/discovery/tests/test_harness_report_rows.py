@@ -6,12 +6,12 @@ with an explicit label, refuted findings not at all.
 """
 from __future__ import annotations
 
-from runtime.discovery.action_profile import ActionAssessment, ActionProfile
-from runtime.discovery.action_taxonomy import ActionClass
-from runtime.discovery.agent_contracts import HarnessAgentKind
-from runtime.discovery.harness import run_harness
-from runtime.discovery.report_generator import build_harness_report_rows
-from runtime.discovery.schema import (
+from src.protocols.runtime.discovery.action_profile import ActionAssessment, ActionProfile
+from src.protocols.runtime.discovery.action_taxonomy import ActionClass
+from src.protocols.runtime.discovery.agent_contracts import HarnessAgentKind
+from src.protocols.runtime.discovery.harness import run_harness
+from src.protocols.runtime.discovery.report_generator import build_harness_report_rows
+from src.protocols.runtime.discovery.schema import (
     AgentRiskLevel,
     DiscoveredAgent,
     DiscoveredAgentRecord,
@@ -19,7 +19,7 @@ from runtime.discovery.schema import (
     ScanResult,
     ScanSummary,
 )
-from runtime.discovery.verification import (
+from src.protocols.runtime.discovery.verification import (
     EvidenceRef,
     Finding,
     triage_findings,

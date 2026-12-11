@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.jobs import JobQueue, Job, JobStatus, JobResult
+from src.protocols.runtime.jobs import JobQueue, Job, JobStatus, JobResult
 
 
 # ---------------------------------------------------------------------------

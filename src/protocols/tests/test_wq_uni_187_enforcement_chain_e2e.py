@@ -42,14 +42,14 @@ from typing import Any
 
 import pytest
 
-from runtime.state.immutable_event_log import ImmutableEventLog, EventRecord
-from runtime.admissibility.admissibility_gate import AdmissibilityGate
-from runtime.admissibility.construction_gates import (
+from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog, EventRecord
+from src.protocols.runtime.admissibility.admissibility_gate import AdmissibilityGate
+from src.protocols.runtime.admissibility.construction_gates import (
     CandidateConstructionGate,
     ConstructionResult,
 )
-from runtime.admissibility.role_resolver import validate_role
-from runtime.enforcement.verification_schema import VerificationStatus
+from src.protocols.runtime.admissibility.role_resolver import validate_role
+from src.protocols.runtime.enforcement.verification_schema import VerificationStatus
 
 
 # ---------------------------------------------------------------------------

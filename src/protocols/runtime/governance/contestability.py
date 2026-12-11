@@ -369,8 +369,8 @@ class ContestabilityRegistry:
 
         # reflect() — governance observation (WQ-UNI-3428 REQ-3428-004 through 006)
         from datetime import datetime as _datetime
-        from runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
-        from runtime.governance.reflection_gate import (
+        from src.protocols.runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
+        from src.protocols.runtime.governance.reflection_gate import (
             ReflectionVerdict, RuleDef, observe_drift, reflect,
         )
 

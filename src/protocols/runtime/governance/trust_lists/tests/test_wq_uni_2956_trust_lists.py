@@ -21,7 +21,7 @@ from pathlib import Path
 import pytest
 from lxml import etree  # type: ignore[import-untyped]
 
-from runtime.governance.trust_lists import (
+from src.protocols.runtime.governance.trust_lists import (
     DiskCacheStore,
     InMemoryStore,
     LOTLFetchError,
@@ -35,7 +35,7 @@ from runtime.governance.trust_lists import (
     TrustListLookup,
     TrustListSignatureError,
 )
-from runtime.governance.trust_lists.parser import parse_tl_anchors
+from src.protocols.runtime.governance.trust_lists.parser import parse_tl_anchors
 
 
 # ---------------------------------------------------------------------------

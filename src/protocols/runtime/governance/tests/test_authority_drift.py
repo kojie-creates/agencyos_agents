@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.governance.authority_drift import (
+from src.protocols.runtime.governance.authority_drift import (
     AuthorityDriftDetector,
     AuthorityDriftFinding,
     AuthorityScopeSnapshot,

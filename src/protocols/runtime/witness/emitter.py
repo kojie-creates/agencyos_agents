@@ -9,7 +9,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from runtime.witness.ack import witness_ack_write
+from src.protocols.runtime.witness.ack import witness_ack_write
 
 logger = logging.getLogger(__name__)
 

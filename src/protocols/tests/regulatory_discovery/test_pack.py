@@ -2,7 +2,7 @@
 
 import pytest
 
-from runtime.regulatory_discovery.pack import PackVersion, RegulatoryPack
+from src.protocols.runtime.regulatory_discovery.pack import PackVersion, RegulatoryPack
 
 
 def test_pack_version_parse_basic():

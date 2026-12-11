@@ -30,7 +30,7 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Dict, List, Optional, Tuple
 
-from runtime.compliance.invariant.data_classification_registry import DataClass
+from src.protocols.runtime.compliance.invariant.data_classification_registry import DataClass
 
 
 # ---------------------------------------------------------------------------

@@ -12,11 +12,11 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.compliance_output_contract import (
+from src.protocols.runtime.compliance.compliance_output_contract import (
     FrameworkCitation,
     PerControlDetail,
 )
-from runtime.compliance.regulatory_refs_bridge import (
+from src.protocols.runtime.compliance.regulatory_refs_bridge import (
     KNOWN_FRAMEWORK_PREFIXES,
     parse_regulatory_ref,
     parse_regulatory_refs,
@@ -221,7 +221,7 @@ class TestFrameworkPostureBackwardCompatibility:
 
     def test_default_controls_empty_tuple(self):
         """FrameworkPosture.controls defaults to empty tuple."""
-        from runtime.compliance.posture_engine import FrameworkPosture
+        from src.protocols.runtime.compliance.posture_engine import FrameworkPosture
 
         posture = FrameworkPosture(
             framework_id="EU_AI_ACT",
@@ -237,7 +237,7 @@ class TestFrameworkPostureBackwardCompatibility:
 
     def test_controls_with_data(self):
         """FrameworkPosture.controls accepts PerControlDetail tuples."""
-        from runtime.compliance.posture_engine import FrameworkPosture
+        from src.protocols.runtime.compliance.posture_engine import FrameworkPosture
 
         controls = (
             PerControlDetail(
@@ -269,7 +269,7 @@ class TestFrameworkPostureBackwardCompatibility:
         Integration: parse regulatory_refs through bridge and attach to
         FrameworkPosture.controls.
         """
-        from runtime.compliance.posture_engine import FrameworkPosture
+        from src.protocols.runtime.compliance.posture_engine import FrameworkPosture
 
         raw_refs = ["NIST AC-12", "ISO 27001 A.9.1.2"]
         parsed = parse_regulatory_refs(raw_refs)

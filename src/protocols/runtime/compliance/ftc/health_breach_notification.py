@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from typing import Optional, TYPE_CHECKING
 
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -33,7 +33,7 @@ except ImportError:  # pragma: no cover
     ControlViolationRecord = None  # type: ignore
 
 if TYPE_CHECKING:
-    from runtime.compliance.incident_response.engine import IncidentResponseEngine
+    from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
 
 _FTC_NOTIFICATION_THRESHOLD = 500
 

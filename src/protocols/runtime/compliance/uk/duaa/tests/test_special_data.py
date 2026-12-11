@@ -6,8 +6,8 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.compliance.uk.duaa.special_data import assess_special_category
-from runtime.compliance.uk.duaa.schema import (
+from src.protocols.runtime.compliance.uk.duaa.special_data import assess_special_category
+from src.protocols.runtime.compliance.uk.duaa.schema import (
     SpecialCategoryRestriction,
     SpecialPublicInterestCondition,
 )

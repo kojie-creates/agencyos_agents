@@ -12,20 +12,20 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.decision_artifact.local_receipt_adapter import (
+from src.protocols.runtime.decision_artifact.local_receipt_adapter import (
     LocalPersistenceError,
     boundary_state_to_decision,
     persist_trust_receipt_local,
     trust_receipt_to_local,
 )
-from runtime.decision_artifact.storage.jsonl_bridge import JsonlSyncBridge
-from runtime.decision_artifact.storage.local_receipt import (
+from src.protocols.runtime.decision_artifact.storage.jsonl_bridge import JsonlSyncBridge
+from src.protocols.runtime.decision_artifact.storage.local_receipt import (
     ReceiptDecision,
     ReceiptStatus,
 )
-from runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
-from runtime.decision_artifact.tca_receipt_mapper import build_tca_receipt
-from runtime.decision_artifact.trust_receipt import (
+from src.protocols.runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
+from src.protocols.runtime.decision_artifact.tca_receipt_mapper import build_tca_receipt
+from src.protocols.runtime.decision_artifact.trust_receipt import (
     BoundaryState,
     generate_trust_receipt,
 )
@@ -307,9 +307,9 @@ class TestBuildTcaReceiptIntegration:
 class TestArchivalUntouched:
     def test_archive_window_still_accepts_trust_receipt(self, tmp_path, monkeypatch):
         """Archival flow remains usable independent of local persistence."""
-        from runtime.governance.infrastructure import receipt_archival
-        from runtime.governance.infrastructure.retention_policy import RetentionPolicy
-        from runtime.governance.infrastructure.store import InfrastructureStore
+        from src.protocols.runtime.governance.infrastructure import receipt_archival
+        from src.protocols.runtime.governance.infrastructure.retention_policy import RetentionPolicy
+        from src.protocols.runtime.governance.infrastructure.store import InfrastructureStore
 
         # Build a trust receipt with the sync/ack duck-typed attrs that
         # archival expects. We piggyback on TrustReceipt.for_export() by

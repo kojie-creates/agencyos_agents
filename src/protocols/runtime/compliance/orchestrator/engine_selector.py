@@ -15,11 +15,11 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from runtime.compliance.orchestrator.decision_context import (
+from src.protocols.runtime.compliance.orchestrator.decision_context import (
     ComplianceDecisionContext,
     TenantComplianceConfig,
 )
-from runtime.compliance.orchestrator.jurisdiction_registry import (
+from src.protocols.runtime.compliance.orchestrator.jurisdiction_registry import (
     jurisdictions_for,
 )
 

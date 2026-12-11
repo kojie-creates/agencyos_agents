@@ -12,11 +12,11 @@ from typing import Any
 
 import requests
 
-from runtime.witness.evf_emitter import (
+from src.protocols.runtime.witness.evf_emitter import (
     WITNESS_GENESIS_HASH,
     ChainVerificationResult,
 )
-from runtime.witness.governed_action_emitter import (
+from src.protocols.runtime.witness.governed_action_emitter import (
     GovernedActionTestimony,
     WitnessGovernedActionPersistenceProtocol,
     _testimony_to_dict,

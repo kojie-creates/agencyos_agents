@@ -4,8 +4,8 @@ Tests: Format Mapper — WQ-UNI-202
 """
 
 import pytest
-from runtime.compliance.invariant.egress.format_mapper import FormatMapper
-from runtime.compliance.invariant.egress.sink_interface import (
+from src.protocols.runtime.compliance.invariant.egress.format_mapper import FormatMapper
+from src.protocols.runtime.compliance.invariant.egress.sink_interface import (
     EgressEvent,
     OutputFormat,
 )
@@ -75,7 +75,7 @@ class TestFormatMapper:
         class UnsupportedFormat:
             pass
         # Can't use non-OutputFormat enum
-        from runtime.compliance.invariant.egress.sink_interface import OutputFormat
+        from src.protocols.runtime.compliance.invariant.egress.sink_interface import OutputFormat
         # Just verify CEF/OCSF/JSON work, unsupported branch via direct call
         result = FormatMapper.map(sample_event, OutputFormat.CEF)
         assert "entry_signature" in result

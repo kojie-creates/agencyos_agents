@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from runtime.reporting.chrome._hasher import compute_html_hash
+from src.protocols.runtime.reporting.chrome._hasher import compute_html_hash
 
 
 class TestComputeHtmlHash:

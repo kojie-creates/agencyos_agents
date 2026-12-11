@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import pytest
 
-from runtime.evf.disputed_evidence.schema import (
+from src.protocols.runtime.evf.disputed_evidence.schema import (
     DisputeRecord,
     DisputeReasonCategory,
     DisputeState,

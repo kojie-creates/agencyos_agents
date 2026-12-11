@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from runtime.compliance.eu_ai_act.fria_questionnaire import (
+from src.protocols.runtime.compliance.eu_ai_act.fria_questionnaire import (
     FriaAnswer,
     FriaQuestionnaireEngine,
 )

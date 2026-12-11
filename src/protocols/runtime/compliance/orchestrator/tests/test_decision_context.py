@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from runtime.compliance.orchestrator.decision_context import (
+from src.protocols.runtime.compliance.orchestrator.decision_context import (
     AggregatedComplianceResult,
     ComplianceDecisionContext,
     FrameworkDecision,
@@ -154,7 +154,7 @@ def test_load_tenant_config_alias_frameworks_enabled(tmp_path: Path):
 
 def test_load_tenant_config_default_dir_resolution(tmp_path: Path, monkeypatch):
     """Cover the `config_dir is None` branch by patching the DEFAULT_TENANT_CONFIG_DIR."""
-    from runtime.compliance.orchestrator import compliance_orchestrator as co
+    from src.protocols.runtime.compliance.orchestrator import compliance_orchestrator as co
     monkeypatch.setattr(co, "DEFAULT_TENANT_CONFIG_DIR", tmp_path)
     cfg = load_tenant_config("absent")  # missing file → empty
     assert cfg.enabled_frameworks == frozenset()

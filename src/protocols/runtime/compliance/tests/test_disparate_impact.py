@@ -18,7 +18,7 @@ Regulatory coverage validated:
 
 import pytest
 
-from runtime.compliance.disparate_impact import (
+from src.protocols.runtime.compliance.disparate_impact import (
     ADVERSE_IMPACT_THRESHOLD,
     CADENCE_DAYS,
     REGULATORY_REFS,

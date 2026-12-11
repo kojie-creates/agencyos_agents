@@ -22,13 +22,13 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Optional
 
-from runtime.compliance.regulatory_drift import trigger_revalidation
-from runtime.governance.override_request import (
+from src.protocols.runtime.compliance.regulatory_drift import trigger_revalidation
+from src.protocols.runtime.governance.override_request import (
     OverrideClassification,
     OverrideRequest,
     OverrideStatus,
 )
-from runtime.regulatory_interpretation.store import DisputeStore, InterpretationStore
+from src.protocols.runtime.regulatory_interpretation.store import DisputeStore, InterpretationStore
 
 
 class DisputeRevalidationService:

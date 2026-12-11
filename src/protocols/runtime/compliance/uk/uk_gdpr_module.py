@@ -36,7 +36,7 @@ from typing import Dict, List, Optional
 
 # WQ-UNI-429: ControlViolationWriter integration
 try:
-    from runtime.compliance.control_violation_writer import (
+    from src.protocols.runtime.compliance.control_violation_writer import (
         ControlViolationWriter,
         ControlViolationRecord,
         canonical_incident_emit,
@@ -47,7 +47,7 @@ except ImportError:
     ControlViolationWriter = None  # type: ignore
     ControlViolationRecord = None  # type: ignore
 
-from runtime.compliance.uk.schema import (
+from src.protocols.runtime.compliance.uk.schema import (
     UKGDPRDivergenceRecord,
     ICOComplaintRecord,
     UK_REGULATORY_FAILURE_TYPES,
@@ -90,7 +90,7 @@ _incident_engine = None
 def _get_incident_engine():
     global _incident_engine
     if _incident_engine is None:
-        from runtime.compliance.incident_response.engine import IncidentResponseEngine
+        from src.protocols.runtime.compliance.incident_response.engine import IncidentResponseEngine
         _incident_engine = IncidentResponseEngine()
     return _incident_engine
 
@@ -470,7 +470,7 @@ def _emit_divergence_event(
     jurisdiction: str,
 ) -> str:
     """Emit uk_gdpr_divergence_documented to ImmutableEventLog."""
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     event_log = _get_event_log()
     if event_log is None:
@@ -506,7 +506,7 @@ def _emit_ico_complaint_event(
     jurisdiction: str,
 ) -> str:
     """Emit uk_ico_complaint_lodged to ImmutableEventLog."""
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     event_log = _get_event_log()
     if event_log is None:
@@ -543,7 +543,7 @@ def _emit_ico_response_event(
     jurisdiction: str,
 ) -> str:
     """Emit uk_ico_complaint_response_received to ImmutableEventLog."""
-    from runtime.state.immutable_event_log import ImmutableEventLog
+    from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
     event_log = _get_event_log()
     if event_log is None:
@@ -571,7 +571,7 @@ def _emit_ico_response_event(
 def _get_event_log():
     """Get the ImmutableEventLog instance if available."""
     try:
-        from runtime.state.immutable_event_log import ImmutableEventLog
+        from src.protocols.runtime.state.immutable_event_log import ImmutableEventLog
 
         from pathlib import Path
         import os

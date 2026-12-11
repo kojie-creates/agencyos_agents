@@ -23,9 +23,9 @@ import warnings
 from datetime import datetime, timezone
 from typing import Callable
 
-from runtime.reflect.agent_registry import AgentRegistry
-from runtime.reflect.drift_detector import Detector
-from runtime.reflect.witness_bridge import emit_reflect_event
+from src.protocols.runtime.reflect.agent_registry import AgentRegistry
+from src.protocols.runtime.reflect.drift_detector import Detector
+from src.protocols.runtime.reflect.witness_bridge import emit_reflect_event
 
 logger = logging.getLogger(__name__)
 

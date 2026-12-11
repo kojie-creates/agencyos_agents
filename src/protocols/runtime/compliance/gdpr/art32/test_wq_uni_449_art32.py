@@ -14,23 +14,23 @@ from __future__ import annotations
 import pytest
 from unittest.mock import MagicMock, patch
 
-from runtime.compliance.gdpr.art32.confidentiality_integrity_engine import (
+from src.protocols.runtime.compliance.gdpr.art32.confidentiality_integrity_engine import (
     ConfidentialityIntegrityEngine,
     ComplianceResult as CIResult,
 )
-from runtime.compliance.gdpr.art32.data_encryption_engine import (
+from src.protocols.runtime.compliance.gdpr.art32.data_encryption_engine import (
     DataEncryptionEngine,
     ComplianceResult as EncResult,
 )
-from runtime.compliance.gdpr.art32.security_testing_engine import (
+from src.protocols.runtime.compliance.gdpr.art32.security_testing_engine import (
     SecurityTestingEngine,
     ComplianceResult as STResult,
 )
-from runtime.compliance.gdpr.art32.processor_assessment_engine import (
+from src.protocols.runtime.compliance.gdpr.art32.processor_assessment_engine import (
     ProcessorAssessmentEngine,
     ComplianceResult as ProcResult,
 )
-from runtime.compliance.gdpr.art32.engine import (
+from src.protocols.runtime.compliance.gdpr.art32.engine import (
     Art32SecurityOfProcessingEngine,
     Art32AssessmentInput,
     ComplianceResult as OrcResult,

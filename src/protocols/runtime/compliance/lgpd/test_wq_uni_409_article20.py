@@ -14,7 +14,7 @@ import unittest
 from datetime import datetime, timezone
 from unittest.mock import MagicMock
 
-from runtime.compliance.lgpd.article_20_workflow import (
+from src.protocols.runtime.compliance.lgpd.article_20_workflow import (
     Article20ExplanationEngine,
     Article20ExplanationRequest,
     Article20ExplanationResponse,

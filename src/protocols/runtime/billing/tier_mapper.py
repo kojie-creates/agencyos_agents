@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from runtime.compliance.invariant.tier_enforcement import SubscriptionLevel
-from runtime.billing.stripe_client import BillingError
+from src.protocols.runtime.compliance.invariant.tier_enforcement import SubscriptionLevel
+from src.protocols.runtime.billing.stripe_client import BillingError
 
 if TYPE_CHECKING:
-    from runtime.metering.metering_models import MeteringExport
+    from src.protocols.runtime.metering.metering_models import MeteringExport
 
 
 # ---------------------------------------------------------------------------

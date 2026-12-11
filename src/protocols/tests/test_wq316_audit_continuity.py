@@ -19,7 +19,7 @@ from unittest.mock import patch
 
 import pytest
 
-from runtime.state.immutable_event_log import (
+from src.protocols.runtime.state.immutable_event_log import (
     AuditCompletenessReport,
     ImmutableEventLog,
     ImmutableLogError,
