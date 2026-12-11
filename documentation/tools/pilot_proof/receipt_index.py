@@ -29,7 +29,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any, Iterator, Optional, Union
 
-from src.protocols.runtime.pilot.integrity import _MISCONFIG_SENTINEL
+from runtime.pilot.integrity import _MISCONFIG_SENTINEL
 from tools.pilot_proof import warehouse
 
 _PathLike = Union[str, Path]
@@ -451,7 +451,7 @@ def _stream_json(cursor) -> Iterator[bytes]:
 
 
 def _stream_csv(cursor) -> Iterator[bytes]:
-    from src.protocols.runtime.pilot.receipt import CANONICAL_FIELD_ORDER
+    from runtime.pilot.receipt import CANONICAL_FIELD_ORDER
 
     header_buf = io.StringIO()
     csv.writer(header_buf).writerow(CANONICAL_FIELD_ORDER)

@@ -35,9 +35,7 @@ from context.governance.control_inventory.control_inventory_schema import (
 )
 
 # Path to control inventory directory
-CONTROL_INVENTORY_DIR = (
-    Path(__file__).parent.parent / "context" / "governance" / "control_inventory"
-)
+CONTROL_INVENTORY_DIR = Path(__file__).parent.parent / "context" / "governance" / "control_inventory"
 
 # Regex for URL detection
 URL_PATTERN = re.compile(r"^https?://")
@@ -61,13 +59,9 @@ class GovernanceControlInventoryStore:
     """
 
     def __init__(self, inventory_dir: Optional[str | Path] = None) -> None:
-        self._inventory_dir = (
-            Path(inventory_dir) if inventory_dir else CONTROL_INVENTORY_DIR
-        )
+        self._inventory_dir = Path(inventory_dir) if inventory_dir else CONTROL_INVENTORY_DIR
         self._lock = threading.Lock()
-        self._controls: dict[str, list[ControlEntry]] = (
-            {}
-        )  # control_id -> list of versions
+        self._controls: dict[str, list[ControlEntry]] = {}  # control_id -> list of versions
         self._latest_version: dict[str, int] = {}  # control_id -> version number
         self._current_inventory_version: int = 1
         self._load()
@@ -88,7 +82,7 @@ class GovernanceControlInventoryStore:
         # Find all inventory_v{N}.yaml files
         inventory_files = sorted(
             self._inventory_dir.glob("inventory_v*.yaml"),
-            key=lambda p: int(re.search(r"inventory_v(\d+)\.yaml", p.name).group(1)),
+            key=lambda p: int(re.search(r"inventory_v(\d+)\.yaml", p.name).group(1))
         )
 
         if not inventory_files:
@@ -156,9 +150,7 @@ class GovernanceControlInventoryStore:
         }
 
         with open(version_file, "w", encoding="utf-8") as fh:
-            yaml.dump(
-                data, fh, default_flow_style=False, sort_keys=False, allow_unicode=True
-            )
+            yaml.dump(data, fh, default_flow_style=False, sort_keys=False, allow_unicode=True)
 
     def _save(self) -> None:
         """Save current state (creates new version file)."""
@@ -169,9 +161,7 @@ class GovernanceControlInventoryStore:
     # Validation
     # ---------------------------------------------------------------------- #
 
-    def _validate_external_origin_grounding(
-        self, control_data: dict
-    ) -> tuple[bool, str]:
+    def _validate_external_origin_grounding(self, control_data: dict) -> tuple[bool, str]:
         """
         Validate that control has external origin grounding via provenance.
 
@@ -194,10 +184,7 @@ class GovernanceControlInventoryStore:
                     break
 
         if not has_external:
-            return (
-                False,
-                "provenance must contain at least one external source (external: prefix or URL)",
-            )
+            return False, "provenance must contain at least one external source (external: prefix or URL)"
 
         return True, ""
 
@@ -229,10 +216,7 @@ class GovernanceControlInventoryStore:
 
         with self._lock:
             if control_id in self._controls:
-                return (
-                    False,
-                    f"Control {control_id} already exists. Use update_control() instead.",
-                )
+                return False, f"Control {control_id} already exists. Use update_control() instead."
 
             # Create entry
             entry = ControlEntry.from_dict(control_dict)

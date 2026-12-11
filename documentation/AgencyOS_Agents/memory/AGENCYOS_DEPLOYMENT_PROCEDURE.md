@@ -1,6 +1,6 @@
 # 🚀 AGENCYOS Deployment Procedure
 
-**Last Updated:** December 9, 2026  
+**Last Updated:** December 9, 2026
 **Author:** @sentinel-vanguard (Primary Operator)
 
 ---
@@ -10,11 +10,13 @@
 Before deploying AgencyOS services, these steps **MUST** be completed in order:
 
 ### Step 1: Create Virtual Host `agencyos`
+
 ```bash
 docker exec agent_runner_rabbitmq rabbitmqctl add_vhost "agencyos"
 ```
 
 **Why?** All AgencyOS services connect to this specific vhost. Without it, connections will fail with:
+
 ```
 ConnectionClosedByBroker: (530) 'NOT_ALLOWED - vhost agencyos not found'
 ```
@@ -22,24 +24,28 @@ ConnectionClosedByBroker: (530) 'NOT_ALLOWED - vhost agencyos not found'
 ---
 
 ### Step 2: Deploy Scoped Users
+
 ```bash
 ./scripts/deploy-scoped-users.sh agent_runner_rabbitmq
 ```
 
 **Why?** The system must use scoped users (not `isig_admin`) for security:
+
 - `pi.gemma` - Gemma model services
-- `hobo.omni` - Omni model services  
+- `hobo.omni` - Omni model services
 - `bio.qwen-bit` - Qwen-bit model services
 - `bio.qwen-byte` - Qwen-byte model services
 
 ---
 
 ### Step 3: Run Topology Setup
+
 ```bash
 docker exec agent_topo_setup python /src/setup_rabbitmq.py topology_setup
 ```
 
 **Why?** Creates all required queues, exchanges, and bindings:
+
 - Exchange: `agencyos_exchange`
 - Queues: `intake_events`, `compliance_events`, `agents_direct_queue`, `agents_atlas_ttl_queue`, `traces_dlq`
 - Bindings with routing keys for message delivery
@@ -47,6 +53,7 @@ docker exec agent_topo_setup python /src/setup_rabbitmq.py topology_setup
 ---
 
 ### Step 4: Restart Services
+
 ```bash
 docker-compose down -v --remove-orphans
 docker-compose up -d
@@ -65,6 +72,7 @@ For complete automated deployment, use the new script:
 ```
 
 This script performs all 6 steps automatically:
+
 1. ✅ Creates `agencyos` vhost
 2. ✅ Deploys scoped users from `.env`
 3. ✅ Verifies user status
@@ -77,11 +85,13 @@ This script performs all 6 steps automatically:
 ## 📊 Deployment Verification
 
 ### Check Container Status
+
 ```bash
 docker-compose ps
 ```
 
 Expected output:
+
 ```
 agent_message_bus_client       Up
 agent_rabbitmq                 Up
@@ -91,11 +101,13 @@ agent_trace_consumer           Up
 ```
 
 ### Check RabbitMQ Queues
+
 ```bash
 docker exec agent_runner_rabbitmq rabbitmqctl list_queues name messages consumers tagged -p agencyos
 ```
 
 ### Verify Topology
+
 ```bash
 docker exec agent_runner_rabbitmq rabbitmqctl list_exchanges -p agencyos
 docker exec agent_runner_rabbitmq rabbitmqctl list_queues -p agencyos
@@ -106,12 +118,15 @@ docker exec agent_runner_rabbitmq rabbitmqctl list_queues -p agencyos
 ## 🔍 Troubleshooting
 
 ### "NOT_ALLOWED - vhost agencyos not found"
+
 **Solution:** Create the vhost first (Step 1) before running topology setup.
 
 ### "User does not exist" error
+
 **Solution:** Run deploy-scoped-users.sh to create scoped users.
 
 ### Services connecting to wrong vhost
+
 **Solution:** Verify `.env` file has `RABBITMQ_VHOST=agencyos` set correctly.
 
 ---

@@ -25,9 +25,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterator, Optional
 
-from src.protocols.runtime.pilot.contract import parse_input_row
-from src.protocols.runtime.pilot.receipt import PilotEnforcementState, build_pilot_receipt
-from src.protocols.runtime.pilot.scenarios import scenario_decision
+from runtime.pilot.contract import parse_input_row
+from runtime.pilot.receipt import PilotEnforcementState, build_pilot_receipt
+from runtime.pilot.scenarios import scenario_decision
 
 _GROUND_TRUTH = ("expected_enforcement_state", "governance_test_type")
 _SCALE_DIR = Path(__file__).resolve().parents[2] / "runtime_state" / "pilot_proof" / "scale"

@@ -1,7 +1,7 @@
 import collections
 
-from src.protocols.runtime.pilot.contract import parse_input_row
-from src.protocols.runtime.pilot.scenarios import scenario_decision
+from runtime.pilot.contract import parse_input_row
+from runtime.pilot.scenarios import scenario_decision
 from tools.pilot_proof import methodology_dataset as M
 
 

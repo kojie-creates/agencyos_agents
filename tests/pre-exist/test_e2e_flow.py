@@ -1,11 +1,14 @@
-# =============================================================================
-# tests/pre-exist/ - DEPRECATED TESTS (Do not use)
-# These are legacy tests from pre-Phase 1 era and are deprecated.
-# Please use the new test structure in tests/unit/ instead.
-# =============================================================================
+# ======================================================================= #
+# DEPRECATED: DO NOT RUN THIS FILE.                                   #
+# ======================================================================= #
+"""
+This file has been superseded by 'tests/test_harness.py'.
 
-import pytest
-from unittest.mock import AsyncMock, MagicMock
-import unittest
+The e2e flow test suite is now consolidated into 'test_harness.py' to resolve 
+all module pathing errors and credential loading ambiguities.
 
-@pytest.mark.skip(reason="Deprecated - Use new test structure in tests/unit/")
+To run the full system validation, please use:
+python tests/test_harness.py
+
+This ensures you are using the latest, most robust version of the E2E test logic.
+"""

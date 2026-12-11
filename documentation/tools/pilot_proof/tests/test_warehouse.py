@@ -20,7 +20,7 @@ def test_inputs_roundtrip_returns_only_contract_keys(tmp_path):
     conn.commit()
     got = warehouse.read_inputs(conn)
     assert len(got) == 1
-    from src.protocols.runtime.pilot.contract import _OPTIONAL, _REQUIRED
+    from runtime.pilot.contract import _OPTIONAL, _REQUIRED
     assert set(got[0]) == set(_REQUIRED) | set(_OPTIONAL)
     assert got[0]["scenario"] == 5
     assert got[0]["vendor_location"] is None

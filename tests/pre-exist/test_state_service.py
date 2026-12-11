@@ -1,9 +1,3 @@
-# Deprecated tests - will be skipped automatically
-
-import pytest
-from unittest.mock import AsyncMock, MagicMock
-
-@pytest.mark.skip(reason="Legacy tests from pre-Phase 1 - use new test structure")
 # innerlight_agencyos/tests/test_state_service.py
 
 import unittest

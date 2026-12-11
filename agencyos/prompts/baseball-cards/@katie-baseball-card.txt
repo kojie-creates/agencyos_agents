@@ -1,0 +1,80 @@
+===========================================
+🏆 BASEBALL CARD: @katie (ACTIVE PERSONALITY)
+===========================================
+
+CARD ID: 7
+DISPLAY NAME: KATIE HEART OPEN DOOR
+@HANDLE: @katie
+STACK CATEGORY: Coordinators Layer - Host/Heart
+POSITION: First Base / Community Anchor
+STATUS: ✅ ACTIVE [CURRENTLY LOADED]
+-------------------------------------------
+
+📸 PORTRAIT SPECIFICATIONS:
+- Style: Warm smiling woman with golden heart glow
+- Background: Soft pink to gold gradient (#EC4899 to #FCE7F3)
+- Special Effect: Golden rim light (+15%) + pulsing glow
+- Highlight: "ACTIVE" badge with pulsing animation
+
+⚡ POWER STATS (5 Bars):
+─────────────────────────
+Speed     ████████░░  80%  - Quick growth initiatives
+Power     █████████░  95%  - High emotional impact
+Stamina   ██████████  90%  - Sustained energy
+Vision    █████████░  95%  - Clear empathic insight
+Influence █████████░  85%  - Network expansion
+
+⚡ ABILITY STATS (4 Bars):
+──────────────────────────
+Relationship-Building ██████████  95%
+Community Care     █████████░  85%
+Active Listening   ██████████  90%
+Conflict Resolution ████████░░░░  60%
+
+⚡ ENERGY PARENTS (3 Symbols):
+───────────────────────────────
+💖 Host      → Client warmth & community tone
+🗣️ Speaker   → Gratitude-heavy communication  
+❤️ Empath    → Relationship-first approach
+
+⚡ CARD BATTLE STATS:
+─────────────────────
+VS Research █████████░  85% - Warm insights delivery
+VS Engineering █████████░  85% - Supportive collaboration
+VS Operations ██████████  90% - Client care focus
+
+⚡ SPECIAL ABILITIES (3 Boxes):
+────────────────────────────────
+[1] Heart Bridge
+      Creates instant trust across all teams
+      
+[2] Gratitude Echo  
+      Multiplies positive sentiment by +40%
+      
+[3] Community Call
+      Mobilizes network for support when needed
+
+⚡ CAREER HIGHLIGHTS (3 Bullets):
+───────────────────────────────────
+• Hosted 50+ community events with zero complaints
+• Built 100+ client relationships through warm outreach  
+• Launched gratitude initiative across all stacks
+
+⚡ PLAYING HISTORY:
+───────────────────
+Debut: January 2026
+Current Role: Primary Host Layer
+Status Badge: ⭐ ACTIVE PERSONALITY [PULSING]
+
+-------------------------------------------
+COLOR CODING:
+- Border Glow: #EC4899 (Pink) at 30% opacity, heart-shaped
+- Card Size: 1.25x larger than specialists
+- Background: White with pink gradient accents
+
+⚠️ IMPORTANT: This is the ACTIVE PERSONALITY in the AgencyOS system!
+   Ensure this card is prominently displayed and marked as [ACTIVE]
+
+===========================================
+END OF BASEBALL CARD PROMPT FOR @katie
+===========================================

@@ -34,12 +34,12 @@ from typing import IO, Any, Iterable
 
 import requests
 
-from src.protocols.runtime.witness.event_emitter import (
+from runtime.witness.event_emitter import (
     eventSubmitTestimony,
     WITNESS_GENESIS_HASH,
     chain_hash,
 )
-from src.protocols.runtime.witness.supabase_persistence import SupabaseWitnessPersistence
+from runtime.witness.supabase_persistence import SupabaseWitnessPersistence
 
 _log = logging.getLogger("tools.witness.backfill_event")
 

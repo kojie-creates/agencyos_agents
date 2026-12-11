@@ -13,7 +13,7 @@ import sqlite3
 
 import pytest
 
-from src.protocols.runtime.pilot.integrity import verify_lineage_chain, verify_receipt_integrity
+from runtime.pilot.integrity import verify_lineage_chain, verify_receipt_integrity
 from tools.pilot_proof import generate, receipt_index, run, warehouse
 
 

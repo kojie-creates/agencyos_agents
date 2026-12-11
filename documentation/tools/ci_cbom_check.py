@@ -40,7 +40,7 @@ def load_cbom(path: str) -> dict:
 def generate_current_cbom() -> dict:
     """Import and call the CBOM generator, returning the current inventory."""
     # Import here so the function can be patched in tests
-    from src.protocols.runtime.compliance.cbom_generator import CBOMGenerator
+    from runtime.compliance.cbom_generator import CBOMGenerator
     return CBOMGenerator().generate()
 
 

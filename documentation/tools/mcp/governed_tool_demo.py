@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from fastmcp import FastMCP  # noqa: E402
 
-from src.protocols.runtime.pilot.inline_gate import ActionDenied, enforce  # noqa: E402
+from runtime.pilot.inline_gate import ActionDenied, enforce  # noqa: E402
 
 mcp = FastMCP("agencyos-governed-demo")
 

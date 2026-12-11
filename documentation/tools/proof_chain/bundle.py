@@ -37,15 +37,15 @@ from pathlib import Path
 from typing import Any, Optional
 
 # --- shipped components (imported, never modified) -------------------------
-from src.protocols.runtime.audit.bundle_export import build_bundle_content_hash
-from src.protocols.runtime.decision_artifact.generator import DecisionArtifactGenerator
-from src.protocols.runtime.decision_artifact.schema import CanonicalDecisionArtifact
-from src.protocols.runtime.decision_artifact.storage.hash_chain import _CANONICAL_FIELDS
-from src.protocols.runtime.decision_artifact.storage.local_receipt import (
+from runtime.audit.bundle_export import build_bundle_content_hash
+from runtime.decision_artifact.generator import DecisionArtifactGenerator
+from runtime.decision_artifact.schema import CanonicalDecisionArtifact
+from runtime.decision_artifact.storage.hash_chain import _CANONICAL_FIELDS
+from runtime.decision_artifact.storage.local_receipt import (
     LocalReceipt,
     ReceiptDecision,
 )
-from src.protocols.runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
+from runtime.decision_artifact.storage.sqlite_store import LocalReceiptStore
 
 # Single-source the fixtures from the CLOSED harness module (REQ-PROOF-04-004).
 from tools.proof_chain.harness import (

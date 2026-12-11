@@ -1,65 +1,20 @@
 # Keep secrets, the virtualenv and bulk out of the build context and the image.
-.env
-.env.*
-
-# Windows paths (exclude from build on Windows)
-C:\Users*
-C:\\Users*
-
-# Git
+.env*
+CUsers*
 .git/
 .gitignore
-
-# Virtual environments
 .agencyos_virtenv/
 .venv/
 .venv-*/
 agent-env*/
-
-# Python cache
 .pytest_cache/
 __pycache__/
 **/__pycache__/
 *.pyc
-
-# Node modules
-client/node_modules/
-client/package-lock.json
-node_modules/
-package-lock.json
-
-# Build artifacts
-build/
-dist/
-*.egg-info/
-
-# Test files and reports
-tests/
-coverage*/
-htmlcov/
-.tox/
-
-# Logs
-logs/
-*.log
-
-*.txt
-!requirements.txt
-floor_*.txt
-agent_*.txt
-
-# Documentation (optional, exclude to reduce image size)
+*.zip
+*.md
 docs/
 documentation/
-
-# Temporary directories
 workspace_temp/
-.temp/
-tmp/
-
-# IDE files
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+floor_*.txt
+agent_*.txt

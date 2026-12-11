@@ -1,6 +1,6 @@
 # AgencyOS: Summary of 2026-12-05 to 12-06
 
-**created_at:** 2026-12-06T18:40:00Z  # ISO 8601 timestamp for governance tracking
+**created_at:** 2026-12-06T18:40:00Z # ISO 8601 timestamp for governance tracking
 Status summary. Built, verified, and open items, as of December 6, 2026 (Afternoon Session).
 
 ## Infrastructure

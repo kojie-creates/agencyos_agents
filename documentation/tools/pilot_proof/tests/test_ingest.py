@@ -200,8 +200,8 @@ def _f07_row(i, scenario, crs=None):
 
 
 def _decide_uploaded(raw_row):
-    from src.protocols.runtime.pilot.contract import parse_input_row
-    from src.protocols.runtime.pilot.scenarios import scenario_decision
+    from runtime.pilot.contract import parse_input_row
+    from runtime.pilot.scenarios import scenario_decision
     p = parse_input_row(ingest._to_contract_row(raw_row))
     return scenario_decision(p).enforcement_state.value
 
@@ -230,7 +230,7 @@ def test_new_csv_with_conflict_column_drives_hold_and_escalate():
 
 
 def test_invalid_conflict_resolution_status_rejected():
-    from src.protocols.runtime.pilot.contract import parse_input_row
+    from runtime.pilot.contract import parse_input_row
     bad = _f07_row(9, 1, "maybe")
     try:
         parse_input_row(ingest._to_contract_row(bad))

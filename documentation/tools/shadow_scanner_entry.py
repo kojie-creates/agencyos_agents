@@ -162,8 +162,8 @@ def _inspect_local_environment(env_id: str) -> dict:
 
 def run_scan(args: argparse.Namespace) -> dict:
     """Run surface discovery using runtime/discovery module."""
-    from src.protocols.runtime.discovery import run_scan, format_report
-    from src.protocols.runtime.discovery.schema import ScanResult
+    from runtime.discovery import run_scan, format_report
+    from runtime.discovery.schema import ScanResult
 
     providers = []
     if args.cloud:

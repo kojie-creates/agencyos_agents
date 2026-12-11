@@ -21,16 +21,16 @@ import sys
 import uuid
 from datetime import datetime, timezone
 
-from src.protocols.runtime.event.intake.session_lookup import get_submission
-from src.protocols.runtime.event.intake.supabase_persistence import SupabasePersistenceAdapter
-from src.protocols.runtime.persistence.backend import Filter
-from src.protocols.runtime.persistence.factory import get_backend
-from src.protocols.runtime.prism.api.prism_pipeline import PRISMPipeline
-from src.protocols.runtime.prism.api.report_generator import (
+from runtime.event.intake.session_lookup import get_submission
+from runtime.event.intake.supabase_persistence import SupabasePersistenceAdapter
+from runtime.persistence.backend import Filter
+from runtime.persistence.factory import get_backend
+from runtime.prism.api.prism_pipeline import PRISMPipeline
+from runtime.prism.api.report_generator import (
     PRISMDecisionPackage,
     _principal_org_id,
 )
-from src.protocols.runtime.prism.schema import PrismMode, PrismReport
+from runtime.prism.schema import PrismMode, PrismReport
 from tools.secret_loader import get_secret
 
 logging.basicConfig(
@@ -158,7 +158,7 @@ def regenerate_reports(dry_run: bool = False) -> None:
         mode_blocks = ()
         if mode is PrismMode.C_SUITE:
             try:
-                from src.protocols.runtime.prism.api.narrative_generator import (
+                from runtime.prism.api.narrative_generator import (
                     NarrativeStyle,
                     generate_narrative,
                 )
@@ -177,7 +177,7 @@ def regenerate_reports(dry_run: bool = False) -> None:
                     exc,
                 )
         elif mode is PrismMode.AUDITOR:
-            from src.protocols.runtime.prism.schema import ModeRenderBlock
+            from runtime.prism.schema import ModeRenderBlock
 
             blocks = [
                 ModeRenderBlock(
@@ -191,10 +191,10 @@ def regenerate_reports(dry_run: bool = False) -> None:
             mode_blocks = tuple(blocks)
         elif mode is PrismMode.REGULATORY:
             try:
-                from src.protocols.runtime.prism.regulatory_block_builder import (
+                from runtime.prism.regulatory_block_builder import (
                     build_regulatory_blocks,
                 )
-                from src.protocols.runtime.prism.regulatory_map_reader import (
+                from runtime.prism.regulatory_map_reader import (
                     read_regulatory_map,
                 )
 

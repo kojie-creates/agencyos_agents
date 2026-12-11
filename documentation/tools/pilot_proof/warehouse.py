@@ -10,7 +10,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any, Union
 
-from src.protocols.runtime.pilot.contract import _OPTIONAL, _REQUIRED
+from runtime.pilot.contract import _OPTIONAL, _REQUIRED
 
 #: Contract columns in a fixed order (required first, then optional incl. lineage_hash).
 _INPUT_COLUMNS: tuple[str, ...] = tuple(_REQUIRED) + tuple(_OPTIONAL)

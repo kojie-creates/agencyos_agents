@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from tools.ticketing.client import TicketingClient, _sanitize_ascii
-from src.protocols.runtime.persistence import Filter
+from runtime.persistence import Filter
 
 
 # ---------------------------------------------------------------------------

@@ -4,11 +4,31 @@
     "type": "split",
     "children": [
       {
-        "id": "bcf9a8d0c5384adb",
+        "id": "cca6241394ba965b",
         "type": "tabs",
         "children": [
           {
-            "id": "32e5c1466a33975e",
+            "id": "30e4a82d050a5312",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Welcome.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Welcome"
+            }
+          }
+        ]
+      },
+      {
+        "id": "b2d7b278f62d6ef9",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "83a45bba95ce71c5",
             "type": "leaf",
             "state": {
               "type": "graph",
@@ -17,8 +37,7 @@
               "title": "Graph view"
             }
           }
-        ],
-        "stacked": true
+        ]
       }
     ],
     "direction": "vertical"
@@ -76,11 +95,12 @@
               "title": "Bookmarks"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
-    "width": 241.5
+    "width": 300
   },
   "right": {
     "id": "fbf927b26a71506e",
@@ -96,11 +116,10 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
-                "collapseAll": true,
-                "extraContext": true,
+                "collapseAll": false,
+                "extraContext": false,
                 "sortOrder": "alphabetical",
-                "showSearch": true,
+                "showSearch": false,
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
@@ -115,7 +134,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -158,7 +176,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -171,7 +188,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 398.5,
+    "width": 300,
     "collapsed": true
   },
   "left-ribbon": {
@@ -185,52 +202,8 @@
       "bases:Create new base": false
     }
   },
-  "active": "32e5c1466a33975e",
+  "active": "8fd5e7948c872b8c",
   "lastOpenFiles": [
-    "memory/ADR_DESIGN/ADR-003_review_report.md",
-    "memory/ADR_DESIGN/ADR-007-system-implementation-signoff.md",
-    "verification_report.md",
-    "AgentOnboardingScript.md",
-    "AGENCYOS_DEPLOYMENT_PROCEDURE.md",
-    "CredentialRotation/Dashboard.md",
-    "AgencyOS_Agents/credential_rotation_flow.md",
-    "AgencyOS_Agents/knowledge_transfer_prompt.md",
-    "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
-    "memory/MISC/README_TESTS.md",
-    "memory/MISC/QUICK_FIX_SUMMARY_2026-12-03.md",
-    "memory/MISC/TEST_RESULTS_SUMMARY_2026-12-03T15-47.md",
-    "memory/MISC/TEST_FIXES_SUMMARY_2026-12-03.md",
-    "memory/MISC/SUMMARY_CLOSEOUT_SPRINT_2B_2026-12-03.md",
-    "memory/MISC/STATUS_UPDATE_QUICK_FIXES_APPLIED_2026-12-03.md",
-    "memory/MISC/STATUS_REPORT_STATESERVICE_2026-12-03.md",
-    "memory/MISC/STATUS_REPORT_MQ_TESTS_PASSING_2026-12-03.md",
-    "memory/MISC/STATUS_REPORT_FOR_GEMMA-4-E4B_2026-12-03.md",
-    "memory/MISC/STATUS_REPORT_FINAL_2026-12-03.md",
-    "memory/MISC/STATUS_REPORT_CSMM_RULES_SEEDING_2026-12-03.md",
-    "memory/MISC/STATUS_DEPLOYMENT_2026-12-04.md",
-    "memory/MISC/STARTUP_INSTRUCTIONS.md",
-    "memory/MISC/STARTUP_CHECKLIST.md",
-    "memory/MISC/start_direct_services.sh",
-    "memory/MISC/SPRINT_2C_PREPARATION_COMPLETE.md",
-    "memory/MISC/SPRINT_2B_FINAL_SUMMARY.md",
-    "memory/MISC/SPRINT_2B_FINAL_DEPLOYMENT_STATUS.md",
-    "memory/MISC/setup_rabbitmq_user.py",
-    "memory/MISC/Jaavis_Sentinel_Shield_Cinematic_Card.png",
-    "memory/MISC/Gemma_pi_gemma_baseball_card.png",
-    "memory/MISC/evidence_store_service.py",
-    "memory/MISC/create_tables.py",
-    "memory/MISC/connectivity_test.py",
-    "memory/MISC/Axiomatic_Protocol_Gate_Breach_State.png",
-    "memory/MISC/Athena_Chess_Knight_Illustrated_Vintage_Card.png",
-    "memory/MISC/Athena_Chess_Knight_Fantasy_Tech_Card.png",
-    "memory/MISC/Athena_Chess_Knight_Baseball_Card.png",
-    "memory/MISC/Aria_Bloom_Fantasy_Tech_Card.png",
-    "memory/MISC/AgencyOS_Individual_Portrait_Cards.png",
-    "memory/MISC/AgencyOS_Individual_ID_Cards.png",
-    "agencyos_base.base",
-    "memory/MISC/onboarding_scratchboard.txt",
-    "memory/MISC",
-    "memory/COMPACTION",
-    "memory/COMMUNICATION"
+    "Welcome.md"
   ]
 }

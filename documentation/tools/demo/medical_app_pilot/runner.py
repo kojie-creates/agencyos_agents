@@ -35,15 +35,15 @@ from typing import Callable, Optional
 
 from monitor.org import create_org, load_orgs, save_orgs, set_demo_mode
 from monitor.schema import Organization
-from src.protocols.runtime.event.intake.session import (
+from runtime.event.intake.session import (
     IntakePersistenceProtocol,
     IntakeSession,
     IntakeStatus,
 )
-from src.protocols.runtime.event.intake_instrument import eventIntakeInstrument
-from src.protocols.runtime.prism.api.report_generator import generate_prism_report
-from src.protocols.runtime.prism.api.report_persistence import ReportPersistence
-from src.protocols.runtime.prism.schema import PrismMode
+from runtime.event.intake_instrument import eventIntakeInstrument
+from runtime.prism.api.report_generator import generate_prism_report
+from runtime.prism.api.report_persistence import ReportPersistence
+from runtime.prism.schema import PrismMode
 
 # ---------------------------------------------------------------------------
 # Module-level constants

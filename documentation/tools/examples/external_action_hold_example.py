@@ -22,7 +22,7 @@ import time
 import os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
-from src.protocols.runtime.admissibility.external_action_hold import ExternalActionHoldRegistry, ExternalActionHold
+from runtime.admissibility.external_action_hold import ExternalActionHoldRegistry, ExternalActionHold
 
 
 def _make_registry(emit_collector: list) -> ExternalActionHoldRegistry:

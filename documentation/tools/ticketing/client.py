@@ -10,7 +10,7 @@ from typing import Any
 
 from datetime import timedelta
 
-from src.protocols.runtime.persistence import Filter, Order, get_backend
+from runtime.persistence import Filter, Order, get_backend
 from tools.secret_loader import get_secret
 from tools.ticketing.coordinator_lock import CoordinatorLock
 from tools.ticketing.handoff_evidence_schema import (

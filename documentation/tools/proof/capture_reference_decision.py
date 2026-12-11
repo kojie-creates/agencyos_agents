@@ -14,14 +14,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from src.protocols.runtime.diagnostics.causal_trace import TraceEmitter
-from src.protocols.runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
-from src.protocols.runtime.boundary.schema import BoundaryCheckRecord, BoundaryVerdict
-from src.protocols.runtime.decision_artifact.trust_receipt import TrustReceipt, BoundaryState
-from src.protocols.runtime.decision_artifact.replay_schema import ReplayResultRecord, DeterminismMode
-from src.protocols.runtime.decision_artifact.counterfactual_replay import CounterfactualReplayHarness
-from src.protocols.runtime.compliance.invariant.binding_snapshot import Snapshotter
-from src.protocols.runtime.compliance.invariant.enforcement_gate import ResolutionType
+from runtime.diagnostics.causal_trace import TraceEmitter
+from runtime.boundary.state import BoundaryResult, ExecutionBoundaryState, SimulationMode
+from runtime.boundary.schema import BoundaryCheckRecord, BoundaryVerdict
+from runtime.decision_artifact.trust_receipt import TrustReceipt, BoundaryState
+from runtime.decision_artifact.replay_schema import ReplayResultRecord, DeterminismMode
+from runtime.decision_artifact.counterfactual_replay import CounterfactualReplayHarness
+from runtime.compliance.invariant.binding_snapshot import Snapshotter
+from runtime.compliance.invariant.enforcement_gate import ResolutionType
 
 DECISION_ID = "RD-001"
 FIXED_TS = "2026-01-01T00:00:00+00:00"

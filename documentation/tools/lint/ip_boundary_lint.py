@@ -1,6 +1,6 @@
 """WQ-UNI-3111 Step 0 — IP boundary lint (warn-mode).
 
-Scans the repo for `from src.protocols.runtime.event` / `import runtime.event` and the same
+Scans the repo for `from runtime.event` / `import runtime.event` and the same
 for `runtime.prism` in Kojie-owned modules. Emits WARN lines for
 non-allowlisted offenders. Exits 0 always (warn-only this pass).
 
