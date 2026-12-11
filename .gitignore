@@ -16,3 +16,5 @@ src/
 docs/
 protocols/agent_roles/
 protocols/files/
+node_modules
+.npx
