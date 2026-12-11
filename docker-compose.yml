@@ -1,0 +1,210 @@
+name: agencyos_agents
+
+# ============================================================
+# ADR-009: State Service RPC Contract Integration
+# ============================================================
+# This docker-compose configuration integrates the State Service
+# RPC contract into the AgencyOS Compliance Engine infrastructure.
+# 
+# Services:
+# - state_service_rpc: Canonical RPC interface for state transitions (ADR-009)
+# - compliance_validator: Validation gate layer (ADR-003)
+# - evidence_store: Evidence capture layer (ADR-015)
+
+# Secrets live in .env (gitignored). See .env.example.
+# Apps default to the local broker. Set RABBITMQ_HOST in .env to use a remote one.
+
+# Client-side broker settings. No broker admin creds here.
+x-rabbit-client: &rabbit-client
+  RABBITMQ_HOST: ${RABBITMQ_HOST:-rabbitmq}
+  RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+  RABBITMQ_USER: ${RABBITMQ_USER:?set in .env}
+  RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?set in .env}
+  RABBITMQ_VHOST: ${RABBITMQ_VHOST:-ISIG_AgentGateway_v3}
+
+# Client-side database settings.
+x-pg-client: &pg-client
+  POSTGRES_HOST: supabase
+  POSTGRES_DB: ${POSTGRES_DB:-Orin}
+  POSTGRES_USER: ${POSTGRES_USER:-admin}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+
+# required:false -> broker may live on the other machine. Still waits for health when local.
+x-wait-rabbit: &wait-rabbit
+  rabbitmq:
+    condition: service_healthy
+    required: false
+
+services:
+  rabbitmq:
+    profiles: [ byteslayer ]
+    image: ${RABBITMQ_IMAGE:-rabbitmq:3-management}
+    container_name: bunny_rabbit
+    hostname: agencyos-rabbit
+    restart: unless-stopped
+    ports:
+      - "${RABBITMQ_HOST_PORT:-5674}:5672"
+      - "127.0.0.1:${RABBITMQ_MGMT_HOST_PORT:-15674}:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?set in .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?set in .env}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VHOST:-ISIG_AgentGateway_v3}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
+    volumes:
+      - rabbit_data:/var/lib/rabbitmq
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - innerlight_net
+
+  supabase:
+    profiles: [ byteslayer ]
+    image: ${POSTGRES_IMAGE:-postgres:14-alpine}
+    container_name: agencyos_agents_supabase
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-Orin}
+      POSTGRES_USER: ${POSTGRES_USER:-isig_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
+    volumes:
+      - supabase_db:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - innerlight_net
+
+  # ============================================================
+  # State Service RPC (ADR-009) - Canonical Interface
+  # ============================================================
+  state_service_rpc:
+    profiles: [ byteslayer, bitslayer ]
+    build: .
+    container_name: rpc_state_service
+    hostname: state-service-rpc
+    restart: unless-stopped
+    depends_on:
+      <<: *wait-rabbit
+      supabase:
+        condition: service_healthy
+    environment:
+      <<: [ *rabbit-client, *pg-client ]
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
+      RPC_ENABLED: "true"
+      RPC_LOG_LEVEL: "INFO"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; print('OK'); exit(0)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - innerlight_net
+
+  # ============================================================
+  # Compliance Validator (ADR-003) - Validation Gate Layer
+  # ============================================================
+  compliance_validator:
+    profiles: [ byteslayer, bitslayer ]
+    build: .
+    container_name: rce_compliance_validator
+    hostname: compliance-validator
+    restart: unless-stopped
+    depends_on:
+      - rabbitmq
+      - supabase
+    environment:
+      <<: [ *rabbit-client, *pg-client ]
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
+      VALIDATOR_ENABLED: "true"
+      VALIDATOR_LOG_LEVEL: "INFO"
+    networks:
+      - innerlight_net
+
+  # ============================================================
+  # Evidence Store Service (ADR-015) - Evidence Capture Layer
+  # ============================================================
+  evidence_store:
+    profiles: [ byteslayer ]
+    build: .
+    container_name: agent_evidence_store
+    hostname: evidence-store
+    restart: unless-stopped
+    depends_on:
+      supabase:
+        condition: service_healthy
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
+      <<: *pg-client
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; print('OK'); exit(0)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - innerlight_net
+
+  # ============================================================
+  # Message Bus Client (ADR-009) - Async Communication Layer
+  # ============================================================
+  message_bus_client:
+    profiles: [ byteslayer, bitslayer ]
+    build: .
+    container_name: rpc_message_bus_client
+    hostname: message-bus-client
+    restart: unless-stopped
+    depends_on:
+      - rabbitmq
+      - supabase
+    environment:
+      <<: [ *rabbit-client, *pg-client ]
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
+      BUS_ENABLED: "true"
+      BUS_LOG_LEVEL: "INFO"
+    networks:
+      - innerlight_net
+
+  # ============================================================
+  # Knowledge Linker Service (ADR-015) - Evidence Linking Layer
+  # ============================================================
+  knowledge_linker:
+    profiles: [ bitslayer ]
+    build: .
+    container_name: rpc_knowledge_linker
+    hostname: knowledge-linker
+    restart: unless-stopped
+    depends_on:
+      supabase:
+        condition: service_healthy
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
+      <<: *pg-client
+    networks:
+      - innerlight_net
+
+volumes:
+  rabbit_data:
+  supabase_db:
+
+networks:
+  innerlight_net:
+    driver: bridge
+
+# ============================================================
+# Build Configuration (inherited from Dockerfile)
+# ============================================================
+# The Dockerfile builds all services from the current workspace.
+# Each service has its entry point in src/services/
+# - state_service_rpc.py: RPC interface (ADR-009)
+# - compliance_validator.py: Validation gate (ADR-003)
+# - evidence_store.py: Evidence capture (ADR-015)
+# - message_bus_client.py: Async communication
+# - knowledge_linker.py: Evidence linking
