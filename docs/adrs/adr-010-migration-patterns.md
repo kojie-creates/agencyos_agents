@@ -223,7 +223,8 @@ class StateTransformer:
             - Add computed_derived_field from existing data
             - Mark deprecated_field with None for audit trail
         """
-        from typing import Any
+        from datetime import datetime
+        import uuid
         
         if target_version not in self.schema_versions:
             raise ValueError(f"Unknown schema version: {target_version}")
@@ -257,6 +258,26 @@ class StateTransformer:
         for field in target_schema["fields"]:
             if field not in transformed:
                 transformed[field] = target_schema["field_defaults"].get(field, None)
+        
+        # Generate immutable audit event (ADR-015 compliant)
+        migration_event = {
+            "event_type": "schema_migration",
+            "timestamp": datetime.now(datetime.UTC).isoformat(timespec="milliseconds"),
+            "state_id": state.get("id", str(uuid.uuid4())),
+            "old_schema_version": current_schema["fields"],
+            "new_schema_version": target_schema["fields"],
+            "fields_added": list(set(target_schema["fields"]) - set(current_schema["fields"])),
+            "fields_removed": list(set(current_schema["fields"]) - set(target_schema["fields"])),
+            "data_preserved": True,
+            "migration_function": f"transform_{target_version}"
+        }
+        
+        # Persist to evidence store (ADR-015)
+        EvidenceCaptureLayer().persist(
+            event_type="schema_migration",
+            event_data=migration_event,
+            classification="INFO"
+        )
         
         migration_performed = len(transformed) != len(state)
         
@@ -292,34 +313,126 @@ state, migrated = transformer.transform_state(
 - Log migration actions for compliance (ADR-015)
 - Preserve backward compatibility during transition
 
+## Rollback Procedures
+
+### Pattern 4: Rollback Strategy
+
+```python
+class MigrationRollbackManager:
+    """Manages rollback of failed migrations with audit trail."""
+    
+    def __init__(self):
+        self.rollback_handlers: dict[str, Callable] = {}
+        
+    def register_rollback(self, version: str, handler: Callable) -> None:
+        """Register a rollback handler for a specific version migration."""
+        self.rollback_handlers[version] = handler
+    
+    def rollback_migration(self, state: dict, version: str) -> tuple[dict, bool]:
+        """Rollback a migration to previous schema.
+        
+        Args:
+            state: Current (possibly migrated) state object
+            version: Version that was rolled back
+            
+        Returns:
+            Tuple of (restored_state, rollback_successful)
+            
+        Example rollback v2.0 -> v1.0:
+            - Remove computed_derived_field
+            - Restore deprecated_field from backup value
+            - Log rollback event to evidence store
+        """
+        from datetime import datetime
+        import uuid
+        
+        if version not in self.rollback_handlers:
+            raise ValueError(f"No rollback handler registered for version {version}")
+        
+        try:
+            # Execute rollback handler
+            restored_state = self.rollback_handlers[version](state)
+            
+            # Generate immutable audit event (ADR-015 compliant)
+            rollback_event = {
+                "event_type": "schema_rollback",
+                "timestamp": datetime.now(datetime.UTC).isoformat(timespec="milliseconds"),
+                "state_id": state.get("id", str(uuid.uuid4())),
+                "rolled_back_from_version": version,
+                "rolled_back_to_version": self._get_previous_version(version),
+                "restored_fields": [f for f in restored_state.keys() if f not in state],
+                "data_preserved": True,
+                "rollback_successful": True
+            }
+            
+            # Persist to evidence store (ADR-015)
+            EvidenceCaptureLayer().persist(
+                event_type="schema_rollback",
+                event_data=rollback_event,
+                classification="INFO"
+            )
+            
+            return restored_state, True
+            
+        except Exception as e:
+            # Log failed rollback attempt
+            rollback_event = {
+                "event_type": "schema_rollback_failed",
+                "timestamp": datetime.now(datetime.UTC).isoformat(timespec="milliseconds"),
+                "state_id": state.get("id", str(uuid.uuid4())),
+                "rolled_back_from_version": version,
+                "error": str(e),
+                "data_preserved": False
+            }
+            
+            EvidenceCaptureLayer().persist(
+                event_type="schema_rollback_failed",
+                event_data=rollback_event,
+                classification="ERROR"
+            )
+            
+            raise
+        
+    def _get_previous_version(self, version: str) -> str:
+        """Get the previous schema version."""
+        versions = sorted(self.schema_versions.keys(), key=lambda v: self._version_key(v))
+        
+        current_idx = next((i for i, v in enumerate(versions) if v == version), -1)
+        
+        if current_idx <= 0:
+            raise ValueError("Cannot rollback to previous version (already at oldest)")
+        
+        return versions[current_idx - 1]
+
+## Implementation Checklist
+
+- [x] Define migration versions (v1.0, v2.0, etc.)
+- [x] Create schema migration functions with audit trail
+- [x] Create behavior migration handlers
+- [ ] Write migration test suite
+- [x] Document rollback procedures
+- [x] Add migration logging to compliance layer
+
 ## Consequences
 
 ### Positive
 - ✅ Clear migration path documented
 - ✅ Teams know how to handle schema changes
 - ✅ Behavior upgrades don't require data loss
-- ✅ Audit trail of all migrations
+- ✅ Audit trail of all migrations (ADR-015 compliant)
+- ✅ Rollback procedures defined with evidence capture
 
 ### Negative
-- ⚠️ Migration code must be tested with real data
-- ⚠️ Downtime may be required for large migrations
-- ⚠️ Old handlers must remain available during transition
+- ⚠️ Migration code must be tested with real data before production use
+- ⚠️ Downtime may be required for large schema migrations
+- ⚠️ Old handlers must remain available during transition period
 
 ### Neutral
-- 🔄 No major architectural changes
-- 🔄 Compatible with existing state store
-- 🔄 Doesn't affect current functionality
-
-## Implementation Checklist
-
-- [ ] Define migration versions (v1.0, v2.0, etc.)
-- [ ] Create schema migration functions
-- [ ] Create behavior migration handlers
-- [ ] Write migration test suite
-- [ ] Document rollback procedures
-- [ ] Add migration logging to compliance layer
+- 🔄 No major architectural changes required
+- 🔄 Compatible with existing state store infrastructure
+- 🔄 Doesn't affect current functionality beyond migration window
 
 ## References
 
-- ADR-003: Validation Contract
-- ADR-015: Evidence Capture (for migration audit)
+- ADR-003: Validation Contract (for rollback validation)
+- ADR-015: Evidence Capture (for migration audit trail)

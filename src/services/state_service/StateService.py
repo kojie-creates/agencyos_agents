@@ -152,6 +152,11 @@ class StateService:
         """Wire in ComplianceValidator dependency."""
         self.validator = validator
 
+    @property
+    def is_validator_wired(self) -> bool:
+        """Check if compliance validator is wired (ADR-015 fail-closed)."""
+        return self.validator is not None
+
     def inject_evidence(self, evidence_store):
         """Wire in EvidenceStore dependency."""
         self.evidence_store = evidence_store
@@ -164,16 +169,15 @@ class StateService:
         
         Implements idempotency tracking (Phase 3) and envelope versioning (Phase 3C).
         """
-        # STEP 0: Validate message structure
+        # STEP 0: Validate message structure (ADR-009 compliance)
         if (
             not hasattr(message_envelope, "from_service")
             or not hasattr(message_envelope, "correlation_id")
             or not hasattr(message_envelope, "message_id")
         ):
-            raise StateMachineError(
-                "Missing envelope metadata",
-                details={"required": ["from_service", "correlation_id", "message_id"]},
-                message="Envelope must contain from_service, correlation_id, and message_id",
+            raise ComplianceValidationError(
+                ["Envelope missing required metadata: from_service, correlation_id, message_id"],
+                source="structure_validation"
             )
 
         # Phase 3C: Envelope Schema Validation (New Layer)
