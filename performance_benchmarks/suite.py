@@ -337,7 +337,7 @@ class BenchmarkSuite:
         """Run all benchmark tests and collect results."""
         
         print("=" * 70)
-        print("🚀 PERFORMANCE BENCHMARK SUITE")
+        print("PERFORMANCE BENCHMARK SUITE")
         print("=" * 70)
         
         start_time = time.perf_counter()
@@ -386,7 +386,7 @@ class BenchmarkSuite:
         """Print benchmark summary to console."""
         
         print("\n" + "=" * 70)
-        print("📊 BENCHMARK RESULTS SUMMARY")
+        print("BENCHMARK RESULTS SUMMARY")
         print("=" * 70)
         
         throughput = self.all_results.get("throughput", {})
