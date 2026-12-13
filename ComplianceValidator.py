@@ -67,8 +67,10 @@ class ComplianceValidator:
                     "expected_condition": "A verifiable user ID (UUID) must be present."
                 }
         except Exception as e:
-            # Handle exceptions during rule execution without failing the entire transaction
-            return {"error": f"Failed to run rule {rule['rule_id']}: {str(e)}"}
+            # Fail-closed (ADR-015): rule execution failure MUST raise error, not warning
+            raise ComplianceValidationError(
+                [{"field": rule['rule_id'], "detail": f"Rule execution failed: {str(e)}"}]
+            )
 
     async def _check_schema_integrity(self, envelope: AgencyOSMessageEnvelope, payload: Dict[str, Any], report: ValidationReport):
         """

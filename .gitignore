@@ -12,7 +12,7 @@ __pycache__/
 *.zip
 *.docx
 Audrey.md
-src/
-docs/
 protocols/agent_roles/
 protocols/files/
+client/node_modules*
+node_modules*

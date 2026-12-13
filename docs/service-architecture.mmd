@@ -1,0 +1,187 @@
+# AgencyOS v4.0.0 - Service Architecture Diagram
+
+## Overview
+This diagram illustrates the complete service architecture of AgencyOS Compliance Engine, showing all 8 Docker containers, their dependencies, and interconnections.
+
+```mermaid
+graph TB
+    subgraph "Infrastructure Layer (Shared Dependencies)"
+        RABBITMQ[("RabbitMQ<br/>Message Broker")]
+            ::::classDef RABBITMQ fill:#e1f5fe,stroke:#0277bd,stroke-width:4px
+        POSTGRES[("PostgreSQL<br/>Supabase Database")]
+            ::::classDef POSTGRES fill:#f3e5f5,stroke:#7b1fa2,stroke-width:4px
+    end
+
+    subgraph "Application Services"
+        MB_CLIENT[Message Bus Client]
+        RUNNER[Runner Service]
+        TRACE[Trace Consumer]
+        KNOWLEDGE[Knowledge Linker]
+        INTAKE[Intake Gateway]
+        STATE_RPC[State Service RPC]
+    end
+
+    subgraph "Monitoring & Observability"
+        PROMETHEUS[Prometheus<br/>Metrics Collector]
+        GRAFANA[Grafana<br/>Visualization UI]
+    end
+
+    %% Infrastructure Connections
+    RABBITMQ -.-> POSTGRES
+    
+    %% Application to Infrastructure Dependencies
+    MB_CLIENT -->|depends_on| RABBITMQ
+    MB_CLIENT -->|depends_on| POSTGRES
+    
+    RUNNER -->|depends_on| RABBITMQ
+    RUNNER -->|depends_on| POSTGRES
+    
+    TRACE -->|depends_on| RABBITMQ
+    TRACE -->|depends_on| POSTGRES
+    
+    KNOWLEDGE -->|depends_on| RABBITMQ
+    KNOWLEDGE -->|depends_on| POSTGRES
+    
+    INTAKE -->|depends_on| RABBITMQ
+    INTAKE -->|depends_on| POSTGRES
+    
+    STATE_RPC -->|depends_on| RABBITMQ
+    STATE_RPC -->|depends_on| POSTGRES
+
+    %% Message Bus Connections
+    MB_CLIENT -.->|Consumes: agents_routing| RABBITMQ
+    RUNNER -.->|Publishes: agents_*.queues| RABBITMQ
+    
+    %% Audit Trail Flow
+    TRACE -.->|Consumes: compliance_events, audit_logs| RABBITMQ
+    
+    %% Knowledge Management
+    KNOWLEDGE -.->|Semantic Search/Graph Ops| POSTGRES
+    
+    %% Event Ingestion
+    INTAKE -.->|External Events API Endpoint| INTERNET[Internet]
+    
+    %% State Management
+    STATE_RPC -.->|RPC Contract Interface| POSTGRES
+    
+    %% All services share same network
+    RABBITMQ --innerlight_net--> MB_CLIENT
+    RABBITMQ --innerlight_net--> RUNNER
+    RABBITMQ --innerlight_net--> TRACE
+    RABBITMQ --innerlight_net--> KNOWLEDGE
+    RABBITMQ --innerlight_net--> INTAKE
+    RABBITMQ --innerlight_net--> STATE_RPC
+    POSTGRES --innerlight_net--> MB_CLIENT
+    POSTGRES --innerlight_net--> RUNNER
+    POSTGRES --innerlight_net--> TRACE
+    POSTGRES --innerlight_net--> KNOWLEDGE
+    POSTGRES --interlink_net--> INTAKE
+    POSTGRES --innerlight_net--> STATE_RPC
+    
+    %% Monitoring Connections
+    PROMETHEUS -.->|Scrapes metrics from:| MB_CLIENT
+    PROMETHEUS -.->|Scrapes metrics from:| RUNNER
+    PROMETHEUS -.->|Scrapes metrics from:| TRACE
+    PROMETHEUS -.->|Scrapes metrics from:| KNOWLEDGE
+    PROMETHEUS -.->|Scrapes metrics from:| INTAKE
+    PROMETHEUS -.->|Scrapes metrics from:| STATE_RPC
+    
+    GRAFANA --> PROMETHEUS
+
+    %% Health Check Endpoints (Phase 3)
+    MB_CLIENT -.->|/health, /ready, /metrics:8080| MONITORING
+    RUNNER -.->|/health, /ready, /metrics:8080| MONITORING
+    TRACE -.->|/health, /ready, /metrics:8080| MONITORING
+    KNOWLEDGE -.->|/health, /ready, /metrics:8080| MONITORING
+    INTAKE -.->|/health, /ready, /events:8080| MONITORING
+    STATE_RPC -.->|/health, /ready, /metrics:8080| MONITORING
+
+    %% Data Flow Arrows
+    MB_CLIENT -.->|Routes messages to| RUNNER
+    INTAKE -.->|Ingests external events to| RUNNER
+    TRACE -.->|Consumes audit trails from| RUNNER
+    KNOWLEDGE -.->|Enriches data for| RUNNER
+    
+    %% Legend
+    subgraph "Legend"
+        L1[🟦 Infrastructure<br/>Message Queue]
+        L2[🟣 Data Storage<br/>Database]
+        L3[🟧 Application<br/>Business Logic]
+        L4[🟢 Observability<br/>Monitoring]
+    end
+    
+    class RABBITMQ fill:#e1f5fe,stroke:#0277bd,stroke-width:4px;
+    class POSTGRES fill:#f3e5f5,stroke:#7b1fa2,stroke-width:4px;
+    class MB_CLIENT,RUNNER,TRACE,KNOWLEDGE,INTAKE,STATE_RPC fill:#fff9c4,stroke:#fbc02d,stroke-width:2px;
+    class PROMETHEUS,GRAFANA fill:#e8f5e9,stroke:#388e3c,stroke-width:2px;
+
+```
+
+## Service Connection Matrix
+
+| Service | RabbitMQ | PostgreSQL | Health Endpoint | External API |
+|---------|----------|------------|-----------------|--------------|
+| **RabbitMQ** | - | N/A | 15672 (mgmt) | AMQP 5672 |
+| **Supabase** | N/A | - | N/A | PostgreSQL 5432 |
+| **Message Bus Client** | ✅ Consumer | ✅ Storage | /health:8080 | Internal routing |
+| **Runner Service** | ✅ Publisher/Consumer | ✅ State Storage | /health:8080 | Agent execution |
+| **Trace Consumer** | ✅ Consumer (audit) | ⏸️ Optional | /health:8080 | Audit trail |
+| **Knowledge Linker** | ✅ Publisher/Consumer | ✅ Knowledge DB | /health:8080 | Semantic search |
+| **Intake Gateway** | ✅ Publisher/Consumer | ✅ Event Log | /health:8080<br>/events:8080 | External ingestion |
+| **State Service RPC** | ✅ Publisher/Consumer | ✅ State Contract | /health:8080 | RPC interface |
+
+## Key Architectural Patterns
+
+### 1. Decoupling Pattern (ADR-002)
+All services publish to RabbitMQ queues, enabling loose coupling and independent scaling.
+
+### 2. Transactional State Contract (ADR-009)
+Supabase provides transactional persistence for state transitions via RPC interface.
+
+### 3. Fail-Closed Security (ADR-015)
+Trace consumer validates message identity before processing audit trails.
+
+### 4. Agent Topology Enforcement (ADR-016)
+Intake Gateway is the single entry point for all external messages.
+
+### 5. Health Check Hardening (Phase 3)
+All services expose `/health` and `/ready` endpoints on port 8080 for monitoring.
+
+## Network Architecture
+
+```mermaid
+graph LR
+    subgraph "innerlight_net (Bridge Network)"
+        RABBITMQ
+        POSTGRES
+        MB_CLIENT
+        RUNNER
+        TRACE
+        KNOWLEDGE
+        INTAKE
+        STATE_RPC
+    end
+    
+    INTERNET -.->|External Requests| INTAKE
+    MONITORING -.->|HTTP Scraping| MB_CLIENT
+    MONITORING -.->|HTTP Scraping| RUNNER
+    MONITORING -.->|HTTP Scraping| TRACE
+    MONITORING -.->|HTTP Scraping| KNOWLEDGE
+    MONITORING -.->|HTTP Scraping| INTAKE
+    MONITORING -.->|HTTP Scraping| STATE_RPC
+    
+```
+
+## Data Flow Summary
+
+1. **External Event Ingestion** → Intake Gateway API → RabbitMQ Queue → Runner Service
+2. **Message Routing** → Message Bus Client → Distributes to topic-specific queues
+3. **State Transitions** → Runner Service → State Service RPC → PostgreSQL (Transactional)
+4. **Audit Trail Logging** → Trace Consumer → Compliance Events Queue → Audit Store
+5. **Knowledge Operations** → Knowledge Linker → Semantic Search → PostgreSQL
+6. **Metrics Collection** → All Services → Prometheus → Grafana Visualization
+
+---
+
+*Generated for AgencyOS v4.0.0 Compliance Engine Documentation*
+*Last Updated: 2026-12-12*
