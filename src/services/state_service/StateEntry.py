@@ -10,7 +10,7 @@ from typing import Any, Dict, List, Optional
 
 # Import the necessary interface
 from src.core.db_gateway import DatabaseGateway
-from src.tools.AgencyOSMessageEnvelope import (
+from src.services.tools.AgencyOSMessageEnvelope import (
     AgencyOSMessageEnvelope,
     AgencyOSPayload,
     MessageEnvelope,
@@ -18,7 +18,7 @@ from src.tools.AgencyOSMessageEnvelope import (
 
 from src.core.db_gateway import DatabaseGateway
 from src.contracts.agencyos_contracts import AgencyOSMessageEnvelope
-from src.tools.AgencyOSMessageEnvelope import MessageEnvelope, AgencyOSPayload
+from src.services.tools.AgencyOSMessageEnvelope import MessageEnvelope, AgencyOSPayload
 from src.services.compliance_validator.ComplianceValidator import ComplianceValidator
 from src.services.evidence_store.EvidenceStore import EvidenceStore
 

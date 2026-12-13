@@ -116,7 +116,7 @@ def main() -> None:
     connection, channel = connect_from_env()
     channel.basic_qos(prefetch_count=1)
     channel.basic_consume(
-        queue=Q_ATLAS, on_message_callback=on_request, auto_ack=False
+        queue=Q_ATLAS, on_message_callback=on_request, auto_ack=True
     )
     logger.info("consuming %s", Q_ATLAS)
     try:

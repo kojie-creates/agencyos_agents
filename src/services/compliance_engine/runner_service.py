@@ -62,7 +62,7 @@ class RunnerService:
             from pika import ConnectionParameters, PlainCredentials
 
             username = self.rabbit_params.get("user") or os.getenv(
-                "RABBITMQ_USER", "isig_admin"
+                "RABBITMQ_USER", "admin_1796787645"
             )
             password = self.rabbit_params.get("password") or os.getenv(
                 "RABBITMQ_PASSWORD", ""
@@ -248,7 +248,7 @@ class RunnerService:
         content = message.get("message_content") or {}
         payload_data = content.get("payload") or {}
 
-        from src.tools.AgencyOSMessageEnvelope import (
+        from src.services.tools.AgencyOSMessageEnvelope import (
             AgencyOSMessageEnvelope,
             AgencyOSPayload,
             MessageEnvelope,
@@ -331,10 +331,8 @@ def main():
     rabbit_params = {
         "host": os.getenv("RABBITMQ_HOST", "localhost"),
         "port": int(os.getenv("RABBITMQ_PORT", 5672)),
-        "user": os.getenv("RABBITMQ_USER", "isig_admin"),
-        "password": os.getenv(
-            "RABBITMQ_PASSWORD", "a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f"
-        ),
+        "user": os.getenv("RABBITMQ_USER", "admin_1796787645"),
+        "password": os.getenv("RABBITMQ_PASSWORD", ""),
         "vhost": os.getenv("RABBITMQ_VHOST", "/"),
     }
 

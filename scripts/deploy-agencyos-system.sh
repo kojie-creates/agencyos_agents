@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 # ============================================================================
 # deploy-agencyos-system.sh - Complete AgencyOS Deployment Procedure v2.1
 # Purpose: Automated deployment with all required steps for clean startup
@@ -11,7 +11,7 @@ CONTAINER="${1:-agent_runner_rabbitmq}"
 VHOST="agencyos"
 
 echo "=========================================="
-echo "🚀 AGENCYOS SYSTEM DEPLOYMENT v2.1"
+echo "ðŸš€ AGENCYOS SYSTEM DEPLOYMENT v2.1"
 echo "=========================================="
 echo ""
 echo "Target Container: $CONTAINER"
@@ -29,19 +29,19 @@ step1() {
     
     # Create vhost and verify it was created
     if docker exec "$CONTAINER" rabbitmqctl add_vhost "$VHOST" 2>&1; then
-        echo "[OK] ✓ Virtual host '$VHOST' created successfully"
+        echo "[OK] âœ“ Virtual host '$VHOST' created successfully"
     else
         echo "[INFO] Vhost may already exist, checking..."
         if docker exec "$CONTAINER" rabbitmqctl list_vhosts | grep -q "$VHOST"; then
-            echo "[OK] ✓ Vhost '$VHOST' already exists"
+            echo "[OK] âœ“ Vhost '$VHOST' already exists"
         else
-            echo "[ERROR] ✗ Failed to create vhost '$VHOST'"
+            echo "[ERROR] âœ— Failed to create vhost '$VHOST'"
             echo "       This is required by message_bus_client, runner_service, trace_consumer"
             exit 1
         fi
     fi
     
-    echo "[OK] ✓ Step 1 complete: Vhost ready for dependent services"
+    echo "[OK] âœ“ Step 1 complete: Vhost ready for dependent services"
 }
 
 # ============================================================================
@@ -68,18 +68,18 @@ step2() {
             
             # Verify user was created/exists
             if docker exec "$CONTAINER" rabbitmqctl list_users | grep -q "$username"; then
-                echo "[OK] ✓ User $username is now available"
+                echo "[OK] âœ“ User $username is now available"
             else
-                echo "[WARN] ⚠️ User $username creation logged but not visible in list_users (may be in default vhost)"
+                echo "[WARN] âš ï¸ User $username creation logged but not visible in list_users (may be in default vhost)"
             fi
         else
-            echo "[ERROR] ✗ Missing env var: $env_key - required for user $username"
+            echo "[ERROR] âœ— Missing env var: $env_key - required for user $username"
             echo "       Message bus client, runner service, and trace consumer require authenticated users"
             exit 1
         fi
     done
     
-    echo "[OK] ✓ Step 2 complete: Users deployed"
+    echo "[OK] âœ“ Step 2 complete: Users deployed"
 }
 
 # ============================================================================
@@ -95,15 +95,15 @@ step3() {
     for username in "${!USERS[@]}"; do
         # Check if user can access the vhost
         if docker exec "$CONTAINER" rabbitmqctl list_permissions -p "$VHOST" "$username" 2>&1 | grep -q ".*.*"; then
-            echo "[OK] ✓ User $username has permissions in $VHOST"
+            echo "[OK] âœ“ User $username has permissions in $VHOST"
         else
-            echo "[INFO] ⚠️ User $username needs vhost permissions setup for $VHOST"
+            echo "[INFO] âš ï¸ User $username needs vhost permissions setup for $VHOST"
             # Grant all permissions to the user for this vhost
             docker exec "$CONTAINER" rabbitmqctl set_permissions -p "$VHOST" "$username" ".* .* .*" 2>&1 || true
         fi
     done
     
-    echo "[OK] ✓ Step 3 complete: User permissions verified"
+    echo "[OK] âœ“ Step 3 complete: User permissions verified"
 }
 
 # ============================================================================
@@ -122,7 +122,7 @@ step4() {
     echo "Queues in $VHOST:"
     docker exec "$CONTAINER" rabbitmqctl list_queues -p "$VHOST" 2>&1 | head -10 || true
     
-    echo "[OK] ✓ Step 4 complete: Topology setup done"
+    echo "[OK] âœ“ Step 4 complete: Topology setup done"
 }
 
 # ============================================================================
@@ -144,7 +144,7 @@ step5() {
     echo "[INFO] Waiting for services to become healthy..."
     for i in {1..60}; do
         if docker-compose ps | grep -q "Up.*healthy\|Up.*Healthy"; then
-            echo "[OK] ✓ All services healthy"
+            echo "[OK] âœ“ All services healthy"
             break
         fi
         sleep 2
@@ -156,7 +156,7 @@ step5() {
         fi
     done
     
-    echo "[OK] ✓ Step 5 complete: Services restarted"
+    echo "[OK] âœ“ Step 5 complete: Services restarted"
 }
 
 # ============================================================================
@@ -182,7 +182,7 @@ step6() {
     docker exec "$CONTAINER" rabbitmqctl list_users -p "$VHOST" 2>&1 | head -5 || true
     
     echo ""
-    echo "[OK] ✓ Step 6 complete: Health check passed"
+    echo "[OK] âœ“ Step 6 complete: Health check passed"
 }
 
 # ============================================================================
@@ -203,16 +203,17 @@ step6
 
 echo ""
 echo "=========================================="
-echo "✅ DEPLOYMENT COMPLETE!"
+echo "âœ… DEPLOYMENT COMPLETE!"
 echo "=========================================="
 echo ""
 echo "The following services can now connect to $VHOST:"
-echo "  • message_bus_client (requires vhost and authenticated user)"
-echo "  • runner_service       (requires vhost and authenticated user)"  
-echo "  • trace_consumer        (requires vhost and authenticated user)"
+echo "  â€¢ message_bus_client (requires vhost and authenticated user)"
+echo "  â€¢ runner_service       (requires vhost and authenticated user)"  
+echo "  â€¢ trace_consumer        (requires vhost and authenticated user)"
 echo ""
 echo "Next steps:"
 echo "  1. Run tests: ./scripts/run_tests.sh"
 echo "  2. Monitor logs: docker-compose logs -f"
 echo "  3. Check queues: docker exec $CONTAINER rabbitmqctl list_queues -p $VHOST"
+
 

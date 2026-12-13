@@ -47,13 +47,13 @@ def generate_api_key(length=64):
 # ============================================================================
 
 CURRENT_CREDENTIALS = {
-    "rabbitmq_default_user": "isig_admin",
-    "rabbitmq_default_pass": "testing123",
+    "rabbitmq_default_user": "admin_1796787645",
+    "rabbitmq_default_pass": "",
     "scoped_users": {
-        "pi.gemma": {"password": "a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f", "status": "exposed_in_chat"},
-        "hobo.omni": {"password": "a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f", "status": "exposed_in_chat"},
-        "bio.qwen-bit": {"password": "a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f", "status": "exposed_in_chat"},
-        "bio.qwen-byte": {"password": "a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f", "status": "exposed_in_chat"}
+        "pi.gemma": {"password": "", "status": "exposed_in_chat"},
+        "hobo.omni": {"password": "", "status": "exposed_in_chat"},
+        "bio.qwen-bit": {"password": "", "status": "exposed_in_chat"},
+        "bio.qwen-byte": {"password": "", "status": "exposed_in_chat"}
     }
 }
 
@@ -90,17 +90,15 @@ if __name__ == "__main__":
     
     print(f"\n### New Default Admin User:")
     print(f"  Username: {new_creds['rabbitmq_default_user']}")
-    print(f"  Password: {new_creds['rabbitmq_default_pass']}")
-    
+    print(f"  Password: [REDACTED - written to .env, not shown]")
+
     print(f"\n### New Scoped Users (All 4):")
     for user, creds in new_creds['scoped_users'].items():
         print(f"\n  {user}:")
-        print(f"    Password: {creds['password']}")
-        print(f"    API Key: {creds['api_key']}")
-    
+        print(f"    Password/API Key: [REDACTED - written to .env, not shown]")
+
     print(f"\n### New Supabase Service Role:")
-    print(f"  API Key: {new_creds['supabase_api_key']}")
-    print(f"  Secret: {new_creds['supabase_service_role_secret']}")
+    print(f"  API Key/Secret: [REDACTED - written to .env, not shown]")
     
     print("\nIMPORTANT:")
     print("  - Copy these credentials to your .env file")
@@ -204,7 +202,7 @@ Status: NEEDS ROTATION (exposed in chat)
 ### Credentials Generated (NEW):
 ### 3. New Default Admin User (ROTATED)
 - **Username:** `{new_creds['rabbitmq_default_user']}`
-- **Password:** `{new_creds['rabbitmq_default_pass']}`
+- **Password:** [REDACTED - written to .env, not shown]
 - **Generated:** {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
 
 ---
@@ -215,8 +213,8 @@ Status: NEEDS ROTATION (exposed in chat)
     for user, creds in new_creds['scoped_users'].items():
         rotation_log += f"""
 **{user}:**
-- **Password:** `{creds['password']}`
-- **API Key:** `{creds['api_key']}`
+- **Password:** [REDACTED - written to .env, not shown]
+- **API Key:** [REDACTED - written to .env, not shown]
 - **Generated:** {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
 
 ---
@@ -225,8 +223,8 @@ Status: NEEDS ROTATION (exposed in chat)
     rotation_log += f"""
 ### 5. New Supabase Service Role (ROTATED):
 **For Supabase/Postgres service access:**
-- **API Key:** `{new_creds['supabase_api_key']}`
-- **Service Role Secret:** `{new_creds['supabase_service_role_secret']}`
+- **API Key:** [REDACTED - written to .env, not shown]
+- **Service Role Secret:** [REDACTED - written to .env, not shown]
 
 ---
 
@@ -244,7 +242,7 @@ docker exec agent_runner_rabbitmq rabbitmqctl add_user <new_admin_username> <new
 docker exec agent_runner_rabbitmq rabbitmqctl set_permissions -p / <new_admin_username> ".*" ".*" ".*"
 
 # 2. Delete old admin user (ONLY AFTER verifying all services use new creds)
-# docker exec agent_runner_rabbitmq rabbitmqctl delete_user isig_admin
+# docker exec agent_runner_rabbitmq rabbitmqctl delete_user admin_1796787645
 
 # 3. Create new scoped users with unique passwords
 docker exec agent_runner_rabbitmq rabbitmqctl add_user pi.gemma <pi_gemma_new_password>
@@ -267,8 +265,8 @@ If rotation fails or causes issues:
 4. **Investigate:** Check why rotation failed, fix root cause
 
 ### Rollback Credentials (DO NOT DELETE):
-- Old Admin: isig_admin / testing123
-- Old Scoped Users: a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f
+- Old Admin: admin_1796787645 (deprecated; credentials rotated, do not restore)
+- Old Scoped Users: credentials rotated and revoked
 
 ---
 
@@ -319,11 +317,11 @@ docker logs agent_runner_rabbitmq | grep -i "authentication\\|unauthorized"
 ## ⚠️ SECURITY NOTES
 
 ### What Was Exposed:
-1. RabbitMQ default admin password (`testing123`) - in chat sessions
-2. All 4 scoped user passwords (`a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f`) - in chat sessions
+1. RabbitMQ default admin password - exposed in chat sessions (rotated, value no longer recorded)
+2. All 4 scoped user passwords - exposed in chat sessions (rotated, values no longer recorded)
 
 ### What Attacker Could Do:
-- Access RabbitMQ queues as `isig_admin` (admin)
+- Access RabbitMQ queues as `admin_1796787645` (admin)
 - Impersonate any of the 4 scoped users (`pi.gemma`, `hobo.omni`, etc.)
 - Potentially access linked services if credentials shared between systems
 

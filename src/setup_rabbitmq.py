@@ -20,7 +20,7 @@ def setup_topology():
     # Get connection parameters
     host = os.getenv("RABBITMQ_HOST", "localhost")
     port = int(os.getenv("RABBITMQ_PORT", 5672))
-    user = os.getenv("RABBITMQ_USER") or os.getenv("isig_admin") or "guest"
+    user = os.getenv("RABBITMQ_USER") or "admin_1796787645"
     password = os.getenv("RABBITMQ_PASSWORD") or ""
     vhost = os.getenv("RABBITMQ_VHOST", "/")
 
@@ -41,8 +41,7 @@ def setup_topology():
             pass
 
         if not password:
-            print("[WARNING] RABBITMQ_PASSWORD is empty. Using fallback.")
-            password = "testing123"
+            print("[WARNING] RABBITMQ_PASSWORD is empty.")
 
     credentials = PlainCredentials(user, password)
     params = ConnectionParameters(

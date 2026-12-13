@@ -48,12 +48,17 @@
 cat C:\Users\felix\Desktop\workspace\agencyos_agents\documentation\AgencyOS_Agents\memory\AGENTS.md
 ```
 
+```bash
+cat C:\Users\felix\Desktop\workspace\agencyos_agents\documentation\AgencyOS_Agents\memory\agent_rules_from_self-correction.md
+```
+
 **Confirm understanding of:**
 
 - [ ] Root directory: `~/Desktop/workspaceagencyos_agents`
 - [ ] Shell: Git Bash on Windows (use forward slashes)
 - [ ] Python venv: `.agencyos_virtenv`
 - [ ] Core rules (verify before asserting, CLI first, etc.)
+- [ ] 10 easy to do rules for self-correction
 
 ### Step 1.2: Review AGENTS_PI_IDENTITY.md
 
@@ -92,21 +97,19 @@ cat C:\Users\felix\Desktop\workspace\agencyos_agents\documentation\AgencyOS_Agen
 **Ready to proceed to Phase 2: Project State Verification**
 ```
 
----
-
 ## 📊 PROJECT STATE VERIFICATION
 
 ### Step 2.1: Read Tier 1 Documents (Current State)
 
 **Priority Read Order:**
 
-| Path                                                                              | Why                                         |
-| --------------------------------------------------------------------------------- | ------------------------------------------- |
-| `documentation/AgencyOS_Agents/onboarding/using_skills.md`                        | Skill lifecycle sequence                    |
-| `documentation\AgencyOS_Agents\memory\AgencyOS_Summary_of_2026-12-05_to_12-06.md` | Newest status source of truth               |
-| `documentation/AgencyOS_Agents/memory/ADR_DESIGN/\`                               | Architecture decisions (start with ADR-015) |
-| `src/contractsagencyos_contracts.py`                                              | Canonical message schemas                   |
-| `docs/mq/integration-guide.md`                                                    | RabbitMQ integration rules                  |
+| Path                                                                                      | Why                                         |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `documentation/AgencyOS_Agents/onboarding/using_skills.md`                                | Skill lifecycle sequence                    |
+| `documentation\AgencyOS_Agents\memory\# AgencyOS: Summary of 2026-12-07 to 2026-12-10.md` | Newest status source of truth               |
+| `documentation/AgencyOS_Agents/memory/ADR_DESIGN/\`                                       | Architecture decisions (start with ADR-015) |
+| `src/contractsagencyos_contracts.py`                                                      | Canonical message schemas                   |
+| `docs/mq/integration-guide.md`                                                            | RabbitMQ integration rules                  |
 
 **Commands:**
 
@@ -147,9 +150,9 @@ ls -la "C:\Users\felix\Desktop\workspace\agencyos_agents\src\core\""
 | Path                                                          | Issue                                                        | Action                                |
 | ------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------- |
 | `README.md`                                                   | Describes React client prototype, doesn't match backend work | ❌ Ignore                             |
-| `documentationagencyos_phase_status_review.md`                | Dated 2026-12-02, older than Dec 5-6 summary                 | ⚠️ Use only where not contradicted    |
-| `docs/adrs/adr-002_agent_runner_service.md`                   | Envelope schema differs from code version                    | ⚠️ Verify status header before citing |
-| `docs/mq/integration-guide.md`                                | Contains broken links to non-existent files                  | ⚠️ Skip broken links                  |
+| `agencyos_phase_status_review.md`                             | Dated 2026-12-02, older than Dec 5-6 summary                 | ⚠️ Use only where not contradicted    |
+| `memory/ADR_DESIGN/adr-002_agent_runner_service.md`           | Envelope schema differs from code version                    | ⚠️ Verify status header before citing |
+| `integration-guide.md`                                        | Contains broken links to non-existent files                  | ⚠️ Skip broken links                  |
 | Root Docker docs (`DOCKER_README.md`, `QUICK_START.md`, etc.) | Not reviewed, check against compose files                    | ⚠️ Verify before following            |
 
 **Note:** ADR numbers repeat across files in `memory/ADR_DESIGN/` - check each file's Status header before citing.
@@ -251,7 +254,7 @@ Before executing ANY task, complete this checklist with tool calls:
 docker-compose ps
 
 # Verify system state
-cat "C:\Users\felix\Desktop\workspace\agencyos_agents\documentation\AgencyOS_Agents\memory\AgencyOS_Summary_of_2026-12-05_to_12-06.md"
+cat "C:\Users\felix\Desktop\workspace\agencyos_agents\documentation\AgencyOS_Agents\memory\AgencyOS_Summary_of_2026-12-07_to_ _2026-12-10.md"
 ```
 
 ### Step 4.2: Complete Ready Checklist
@@ -293,7 +296,7 @@ cat "C:\Users\felix\Desktop\workspace\agencyos_agents\documentation\AgencyOS_Age
 I confirm I have read the necessary context and understand:
 
 - The project's core purpose: agent orchestration with compliance/transactional state management
-- Where current state is tracked: `memory/AgencyOS_Summary_of_2026-12-05_to_12-06.md`
+- Where current state is tracked: `memory/AgencyOS_Summary_of_2026-12-07_to_12-10.md`
 - Which docs are stale: {LIST}
 - Critical blockers: {LIST or NONE}
 
@@ -374,7 +377,7 @@ agent-workspace/threads/  # Workspace conversation state
 | `AGENTS.md`                                  | Core rules and read order        |
 | `AGENT_ONBOARDING.md`                        | Mandatory verification checklist |
 | `using_skills.md`                            | Agent Skills lifecycle sequence  |
-| `AgencyOS_Summary_of_2026-12-05_to_12-06.md` | Current status source of truth   |
+| `AgencyOS_Summary_of_2026-12-07_to_12-10.md` | Current status source of truth   |
 
 ### Common Issues:
 

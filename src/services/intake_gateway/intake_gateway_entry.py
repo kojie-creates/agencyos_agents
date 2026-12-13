@@ -28,9 +28,9 @@ def main():
     rabbit_params = {
         "host": os.getenv("RABBITMQ_HOST", "localhost"),
         "port": int(os.getenv("RABBITMQ_PORT", 5672)),
-        "user": os.getenv("RABBITMQ_USER", "isig_admin"),
+        "user": os.getenv("RABBITMQ_USER", "admin_1796787645"),
         "password": os.getenv("RABBITMQ_PASSWORD", ""),
-        "vhost": os.getenv("RABBITMQ_VHOST", "/"),
+        "vhost": os.getenv("RABBITMQ_VHOST", "agencyos"),
     }
 
     # Validate connection parameters

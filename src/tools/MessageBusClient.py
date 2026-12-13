@@ -18,10 +18,8 @@ class AgentMessageBus:
         self,
         host=os.getenv("RABBITMQ_HOST", "localhost"),
         port=int(os.getenv("RABBITMQ_PORT", "5672")),
-        username=os.getenv("RABBITMQ_USER", "isig_admin"),
-        password=os.getenv(
-            "RABBITMQ_PASSWORD", "a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f"
-        ),  # FIX: Empty if not provided - more secure
+        username=os.getenv("RABBITMQ_USER", "admin_1796787645"),
+        password=os.getenv("RABBITMQ_PASSWORD", ""),  # FIX: Empty if not provided - more secure
         vhost=os.getenv("RABBITMQ_VHOST", "/"),  # FIX: Match runner_service.py default
     ):
         """Initialize agent message bus with authentication"""
@@ -268,7 +266,7 @@ def main():
 
     # Create message bus for Agent A (sender)
     sender_bus = AgentMessageBus(
-        username="isig_admin",
+        username="admin_1796787645",
         password="",  # FIX: Empty if not in .env - more secure default
     )
 

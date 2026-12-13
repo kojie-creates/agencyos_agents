@@ -27,10 +27,7 @@ class AgentMessageBusClient:
         host=os.getenv("RABBITMQ_HOST", "localhost"),
         port=int(os.getenv("RABBITMQ_PORT", "5672")),
         username=os.getenv("RABBITMQ_DEFAULT_USER", "admin_1796787645"),
-        password=os.getenv(
-            "RABBITMQ_DEFAULT_PASS",
-            "8cfa3a8d-8d89bbab-37406b0b-980ab94a",  # ROTATED for security
-        ),
+        password=os.getenv("RABBITMQ_DEFAULT_PASS", ""),
         vhost=os.getenv("RABBITMQ_VHOST", "agencyos"),
     ):
         """Establish secure AMQP connection (blocking pattern for pika 1.5.0)"""
@@ -42,10 +39,7 @@ class AgentMessageBusClient:
         if not username:
             username = "admin_1796787645"  # ROTATED admin user for production
         elif not password:
-            # Use rotated credentials for security (see CREDENTIAL_ROTATION_LOG.md)
-            password = os.getenv(
-                "RABBITMQ_TEST_PASSWORD", "8cfa3a8d-8d89bbab-37406b0b-980ab94a"
-            )
+            password = os.getenv("RABBITMQ_TEST_PASSWORD", "")
 
         credentials = PlainCredentials(username=username, password=password)
 
@@ -137,7 +131,7 @@ class TraceConsumerLoop:
         host = os.getenv("RABBITMQ_HOST", "localhost")
         port = int(os.getenv("RABBITMQ_PORT", 5672))
         username = os.getenv("RABBITMQ_USER") or os.getenv("RABBITMQ_DEFAULT_USER", "admin_1796787645")
-        password = os.getenv("RABBITMQ_PASSWORD") or os.getenv("RABBITMQ_DEFAULT_PASS", "8cfa3a8d-8d89bbab-37406b0b-980ab94a")
+        password = os.getenv("RABBITMQ_PASSWORD") or os.getenv("RABBITMQ_DEFAULT_PASS", "")
 
         try:
             self.connection = BlockingConnection(
@@ -304,9 +298,7 @@ async def main():
         "host": os.getenv("RABBITMQ_HOST", "localhost"),
         "port": int(os.getenv("RABBITMQ_PORT", 5672)),
         "user": os.getenv("RABBITMQ_USER", "admin_1796787645"),
-        "password": os.getenv(
-            "RABBITMQ_PASSWORD", "8cfa3a8d-8d89bbab-37406b0b-980ab94a"
-        ),  # ROTATED admin credentials
+        "password": os.getenv("RABBITMQ_PASSWORD", ""),
         "vhost": os.getenv("RABBITMQ_VHOST", "agencyos"),
     }
 

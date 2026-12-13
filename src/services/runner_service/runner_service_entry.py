@@ -47,7 +47,7 @@ def main():
         ),
         "password": os.getenv(
             "RABBITMQ_PASSWORD",
-            os.getenv("RABBITMQ_DEFAULT_PASS", "8cfa3a8d-8d89bbab-37406b0b-980ab94a"),
+            os.getenv("RABBITMQ_DEFAULT_PASS", ""),
         ),
         "vhost": os.getenv("RABBITMQ_VHOST", "agencyos"),
     }

@@ -12,8 +12,49 @@ import os
 import sys
 import logging
 from datetime import datetime, timezone
+from flask import Flask, jsonify, request
+from prometheus_flask_exporter import PrometheusMetrics
 
 logger = logging.getLogger(__name__)
+
+app = Flask(__name__)
+
+# Initialize Prometheus metrics (auto-instruments request count and duration)
+metrics = PrometheusMetrics(app, app_name="agencyos_runner_service")
+
+
+@app.route('/health')
+def health_check():
+    """Health check endpoint for liveness and readiness probes."""
+    return jsonify({
+        "status": "healthy",
+        "service": "runner_service",
+        "timestamp": datetime.utcnow().isoformat(),
+        "version": "4.0.0"
+    }), 200
+
+
+@app.route('/ready')
+def ready_check():
+    """Readiness check endpoint."""
+    return jsonify({
+        "status": "ready",
+        "service": "runner_service",
+        "timestamp": datetime.utcnow().isoformat(),
+        "version": "4.0.0"
+    }), 200
+
+
+@app.route('/metrics')
+def metrics_endpoint():
+    """Basic metrics endpoint for Prometheus."""
+    return jsonify({
+        "service_name": "runner_service",
+        "version": "4.0.0",
+        "timestamp": datetime.utcnow().isoformat(),
+        "health_status": 1,
+        "uptime_seconds": int(datetime.now(timezone.utc).timestamp() * 1000)
+    }), 200
 
 
 def _generate_timestamp() -> str:
@@ -32,20 +73,32 @@ def main():
         "host": os.getenv("RABBITMQ_HOST", "localhost"),
         "port": int(os.getenv("RABBITMQ_PORT", 5672)),
         "user": os.getenv("RABBITMQ_USER", "admin_1796787645"),
-        "password": os.getenv("RABBITMQ_PASSWORD", "8cfa3a8d-8d89bbab-37406b0b-980ab94a"),
-        "vhost": os.getenv("RABBITMQ_VHOST", "agencyos"),
+        "password": os.getenv("RABBITMQ_PASSWORD", ""),
+        "vhost": os.getenv("RABBITMQ_VHOST", "/agencyos"),
     }
+    
+    logger.info(f"[RUNNER] RabbitMQ params: host={rabbit_params['host']}, port={rabbit_params['port']}, vhost={rabbit_params['vhost']}")
     
     logger.info("[RUNNER] Initializing Runner Service...")
     logger.info(f"[RUNNER] RabbitMQ Host: {rabbit_params['host']}:{rabbit_params['port']}")
     logger.info(f"[RUNNER] VHost: {rabbit_params['vhost']}")
     logger.info(f"[RUNNER] User: {rabbit_params['user']}")
     
-    # Import and create runner service
+    # Import and create runner service using absolute import
     try:
-        from src.services.compliance_engine.runner_service import RunnerService
+        from compliance_engine.runner_service import RunnerService
         
         runner_service = RunnerService(rabbit_params=rabbit_params)
+        
+        # Start Flask health server in daemon thread (ADR-016 - HTTP endpoints on port 8080)
+        import threading
+        flask_thread = threading.Thread(
+            target=app.run,
+            kwargs={"host": "0.0.0.0", "port": 8080, "debug": False},
+            daemon=True
+        )
+        flask_thread.start()
+        logger.info("[RUNNER] Flask health server started on port 8080")
         
         # Start consuming messages from validated queue (blocking)
         try:

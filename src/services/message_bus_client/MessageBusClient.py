@@ -52,8 +52,8 @@ class MessageBusClient:
         self.host = connection_params.get("host", os.getenv("RABBITMQ_HOST", "localhost"))
         self.port = int(connection_params.get("port", 5672))
         self.username = connection_params.get("username") or connection_params.get("user")
-        self.password = connection_params.get("password", "")
-        self.vhost = connection_params.get("vhost", os.getenv("RABBITMQ_VHOST", "agencyos"))
+        self.password = connection_params.get("password", os.getenv("RABBITMQ_PASSWORD", ""))
+        self.vhost = connection_params.get("vhost", os.getenv("RABBITMQ_VHOST", "/agencyos"))
 
     def connect(self) -> bool:
         """Establishes and verifies the MQ connection (blocking).
@@ -68,7 +68,7 @@ class MessageBusClient:
         try:
             # Use scoped user support (ADR-017) with fallback pattern
             credentials = pika.PlainCredentials(
-                username=self.username or "isig_admin",  # Scoped user or isig_admin fallback
+                username=self.username or "admin_1796787645",  # Scoped user or admin fallback
                 password=self.password,
             )
             

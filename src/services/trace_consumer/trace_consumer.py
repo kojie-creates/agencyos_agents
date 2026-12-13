@@ -46,11 +46,9 @@ class TraceConsumer:
             )
 
             if not user or not password:
-                # Fallback to isig_admin (deprecated but needed for migration)
-                user = "isig_admin"
-                password = self.rabbitmq_params.get("default_password") or os.getenv(
-                    "RABBITMQ_DEFAULT_PASS", os.getenv("RABBITMQ_PASSWORD")
-                )
+                # Fallback to scoped user ID (not a secret, safe to hardcode)
+                user = "admin_1796787645"
+                password = os.getenv("RABBITMQ_PASSWORD", "")
 
             if password is None:
                 raise ValueError("RabbitMQ password is required")
@@ -236,8 +234,8 @@ def main():
     test_params = {
         "host": os.getenv("RABBITMQ_HOST", "localhost"),
         "port": int(os.getenv("RABBITMQ_PORT", 5672)),
-        "vhost": os.getenv("RABBITMQ_VHOST", "agencyos"),
-        "user": os.getenv("RABBITMQ_USER", "isig_admin"),
+        "vhost": os.getenv("RABBITMQ_VHOST", "/agencyos"),
+        "user": os.getenv("RABBITMQ_USER", "admin_1796787645"),
         "password": os.getenv("RABBITMQ_PASSWORD", ""),
     }
 

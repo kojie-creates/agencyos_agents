@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from typing import List, Dict, Any, Optional
-from src.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
+from src.services.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
 from src.core.enums import FieldNameEnum 
 from src.core.db_gateway import DatabaseGateway
 from src.core.exceptions import ComplianceValidationError

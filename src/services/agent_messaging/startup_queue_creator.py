@@ -54,8 +54,7 @@ def declare_queues(container_host):
     
     try:
         conn = pika.BlockingConnection(
-            get_connection_params(container_host),
-            credentials=pika.PlainCredentials(user, password) if user else None
+            get_connection_params(container_host)
         )
         ch = conn.channel()
         

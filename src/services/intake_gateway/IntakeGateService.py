@@ -13,7 +13,7 @@ import uuid
 import pika
 from datetime import datetime, timezone
 from typing import Dict, Any, Optional
-from src.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
+from src.services.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
 from src.services.routing_config import routing_config
 
 
@@ -95,9 +95,7 @@ class IntakeGateService:
             password = self.rabbitmq_params.get("password") or os.getenv("RABBITMQ_PASSWORD", "")
 
             if not username:
-                username = "isig_admin"
-            elif not password:
-                password = os.getenv("RABBITMQ_TEST_PASSWORD", "testing123")  # Fallback for testing
+                username = "admin_1796787645"
 
             params = pika.ConnectionParameters(
                 host=os.getenv("RABBITMQ_HOST", "localhost"),
@@ -158,8 +156,8 @@ if __name__ == "__main__":
     gate = IntakeGateService({
         "host": "localhost",
         "port": "5672",
-        "user": "isig_admin",
-        "password": "testing123"
+        "user": "admin_1796787645",
+        "password": os.getenv("RABBITMQ_PASSWORD", "")
     })
 
     print("\n--- Test Case 1: Successful Input ---")

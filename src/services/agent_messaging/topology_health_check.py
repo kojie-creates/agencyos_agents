@@ -24,14 +24,14 @@ import pika
 class HealthCheck:
     """Health check utility for agents.atlas queue monitoring (F3). Scoped user support (ADR-017)."""
 
-    def __init__(self, host="localhost", port=5672, vhost="/", user="isig_admin"):
+    def __init__(self, host="localhost", port=5672, vhost="/", user="admin_1796787645"):
         """Initialize health checker with RabbitMQ connection parameters."""
 
         self.host = host or os.getenv("RABBITMQ_HOST", "localhost")
         self.port = int(os.getenv("RABBITMQ_PORT", port))
         self.vhost = vhost or os.getenv("RABBITMQ_VHOST", "/")
         # Scoped user credentials with fallback (ADR-017 migration pattern)
-        self.user = user or os.getenv("RABBITMQ_USER", "isig_admin")
+        self.user = user or os.getenv("RABBITMQ_USER", "admin_1796787645")
 
         # Load password from environment (secure)
         self.password = os.getenv("RABBITMQ_PASSWORD", "")

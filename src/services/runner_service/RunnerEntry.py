@@ -39,8 +39,8 @@ def main():
             "host": os.getenv("RABBITMQ_HOST", "rabbitmq"),
             "port": int(os.getenv("RABBITMQ_PORT", 5672)),
             "username": os.getenv("RABBITMQ_USER", "guest"),
-            "password": os.getenv("RABBITMQ_PASSWORD", "guest"),
-            "vhost": os.getenv("RABBITMQ_VHOST", "agencyos"),
+            "password": os.getenv("RABBITMQ_PASSWORD", ""),
+            "vhost": os.getenv("RABBITMQ_VHOST", "/agencyos"),
         }
     )
 
@@ -58,8 +58,8 @@ def main():
             "host": os.getenv("RABBITMQ_HOST", "rabbitmq"),
             "port": int(os.getenv("RABBITMQ_PORT", 5672)),
             "username": os.getenv("RABBITMQ_USER", "guest"),
-            "password": os.getenv("RABBITMQ_PASSWORD", "guest"),
-            "vhost": os.getenv("RABBITMQ_VHOST", "agencyos"),
+            "password": os.getenv("RABBITMQ_PASSWORD", ""),
+            "vhost": os.getenv("RABBITMQ_VHOST", "/agencyos"),
         }
     )
 

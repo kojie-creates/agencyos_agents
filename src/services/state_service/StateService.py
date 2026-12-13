@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Optional
 
 # Import the necessary interface
 from src.core.db_gateway import DatabaseGateway
-from src.tools.AgencyOSMessageEnvelope import (
+from src.services.tools.AgencyOSMessageEnvelope import (
     AgencyOSMessageEnvelope,
     AgencyOSPayload,
     MessageEnvelope,

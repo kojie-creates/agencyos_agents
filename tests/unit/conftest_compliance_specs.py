@@ -8,7 +8,7 @@
 import datetime
 from typing import Dict, Any
 # We assume these tools/contracts exist and are available via environment pathing.
-from src.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
+from src.services.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
 
 
 class SpecTestHarness:

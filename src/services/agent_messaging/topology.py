@@ -22,7 +22,15 @@ Q_UNROUTABLE = "agents.unroutable.q"
 Q_AUDIT = "agents.audit.q"
 ROUTING_ATLAS = "agents.atlas"
 
-# ===== CORE ORCHESTRATORS (NEW) =====
+# --- Reply Message Constants (Added) ---
+REPLY_PREFIX = "reply"
+REPLY_TTL_S = 300  # 5 minutes TTL for reply messages
+SENDER_TIMEOUT_S = 60 # Timeout for sending pings
+
+# --- Specific DLQ constants (Explicitly defined for clarity/completeness) ---
+Q_JAVIS_DLQ = "agents.jaavis.dlq"
+Q_ATHENA_DLQ = "agents.athena.dlq"
+Q_VERA_DLQ = "agents.vera.dlq"
 Q_JAVIS = "agents.jaavis"
 Q_ATHENA = "agents.athena"
 Q_VERA = "agents.vera"
@@ -169,7 +177,7 @@ def connect_from_env():
     # Use scoped user or fallback for older setups
     if not os.getenv("RABBITMQ_USER"):
         params.credentials = pika.PlainCredentials(
-            "isig_admin",
+            "admin_1796787645",
             os.getenv("RABBITMQ_PASSWORD", "")
         )
     

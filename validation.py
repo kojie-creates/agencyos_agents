@@ -38,7 +38,7 @@ from src.core.db_gateway import SupabaseDatabaseGateway
 from src.core.exceptions import ComplianceValidationError
 from src.services.compliance_validator.ComplianceValidator import ComplianceValidator
 from src.services.message_bus_client.MessageBusClient import MessageBusClient
-from src.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
+from src.services.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
 
 # Configure logging
 logging.basicConfig(
