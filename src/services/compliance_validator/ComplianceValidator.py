@@ -61,7 +61,8 @@ class ComplianceValidator:
                 violation = await self._execute_rule_check(rule, envelope, raw_payload)
 
                 if violation and "error" in violation:
-                    report.warnings.append(
+                    # Fail-closed (ADR-015): dynamic-rule errors BLOCK, not warn.
+                    report.violations.append(
                         {"source": "RuleExecution", "rule_id": rule.get("rule_id"), "error": violation["error"]}
                     )
                 elif violation:
@@ -96,10 +97,18 @@ class ComplianceValidator:
         Rule 1: Ensures the payload structure matches the expected contract defined in contracts.py.
         This is a critical structural check for message handling.
         """
-        # TODO: Implement schema validation using Pydantic or similar library against expected schema.
-        # For now, we assume basic checks pass if the dictionary keys are present.
+        # Validate payload exists and is a dict (structural integrity check)
         if "payload" not in payload or not isinstance(payload["payload"], dict):
             report.violations.append({"field": "Payload", "detail": "Missing required 'payload' block."})
+        else:
+            # Validate required fields exist in payload per contract schema
+            required_fields = ["timestamp", "user_id", "message_type"]
+            missing = [f for f in required_fields if f not in payload["payload"]]
+            if missing:
+                report.violations.append({
+                    "field": "Payload",
+                    "detail": f"Missing required fields: {', '.join(missing)}",
+                })
 
 
     async def _check_source_authority(self, envelope: AgencyOSMessageEnvelope, payload: Dict[str, Any], report: ValidationReport):
@@ -107,12 +116,22 @@ class ComplianceValidator:
         Rule 2: Validates that the sender (envelope.from_service) is authorized to send data of this type.
         This enforces system-level trust boundaries.
         """
-        # TODO: Implement check against an internal service registry/whitelist (DB lookup).
-        if envelope.from_service not in ["StateService", "EvidenceStore"]: # Example whitelist check
+        # DB lookup: fetch rules for this service to verify it's registered/active
+        try:
+            rules = await self.db.fetch_rules(envelope.from_service)
+            if not rules:
+                # Service not registered in database — fail-closed violation
+                report.violations.append({
+                    "field": FieldNameEnum.SOURCE_SERVICE,
+                    "actual_value": envelope.from_service,
+                    "expected_condition": "Source service must be registered and active in the governance registry.",
+                })
+        except Exception as e:
+            # Fail-closed (ADR-015): DB lookup errors BLOCK, not warn.
             report.violations.append({
-                "field": FieldNameEnum.SOURCE_SERVICE, 
+                "field": FieldNameEnum.SOURCE_SERVICE,
                 "actual_value": envelope.from_service,
-                "expected_condition": "Source service must be whitelisted and active.",
+                "expected_condition": f"Service registry lookup failed: {str(e)}",
             })
 
 
@@ -185,8 +204,10 @@ class ComplianceValidator:
                     "expected_condition": "A verifiable user ID (UUID) must be present.",
                 }
         except Exception as e:
-             # Handle exceptions during rule execution without failing the entire transaction
-             return {"error": f"Failed to run rule {rule['rule_id']}: {str(e)}"}
+            # Fail-closed (ADR-015): rule-execution errors BLOCK, not warn.
+            raise ComplianceValidationError(
+                f"Failed to run rule {rule['rule_id']}: {str(e)}"
+            ) from e
 
         return None
 

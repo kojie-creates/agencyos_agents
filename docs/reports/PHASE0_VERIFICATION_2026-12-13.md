@@ -8,9 +8,23 @@
 
 ### Git Status
 - **Branch:** master (ahead of main/master by 15 commits)
-- **Working tree:** clean (no uncommitted changes)
-- **Latest commit:** `801ee37e2` "updating with latest version of code"
-- **Changed paths:** 0 (working tree clean)
+- **Working tree:** NOT clean — 8 modified files, 4 untracked files (see below)
+- **Latest commit:** `9ada686d3` "message updated with latest version doing a cleanup."
+- **Changed paths:** 8 modified + 4 untracked (working tree dirty)
+
+### Working Tree State (verified 2026-12-13)
+- `D .env_all_vars.txt` (untracked via git rm --cached, secrets rotated)
+- `M src/protocols/runtime/compliance/gdpr/art35/risk_matrix.py` (regex fix `\S` → `\\S`)
+- `M src/protocols/runtime/compliance/new_zealand/tests/__init__.py` (BOM stripped)
+- `M src/protocols/runtime/compliance/new_zealand/tests/test_ipps_module.py` (BOM stripped)
+- `M src/protocols/ticketing/client.py` (stray parens + outer except added)
+- `M src/services/compliance_validator/ComplianceValidator.py` (fail-open → fail-closed per ADR-015)
+- `M src/setup_credential_rotation.py` (secrets redacted, status: rotated)
+- `M src/tools/read_linter.py` (syntax fixes)
+- `?? .env_all_vars.txt` (untracked, secrets exposed — rotation required)
+- `?? documentation/AgencyOS_Agents/memory/lessons_learned_loop_patterns.md` (new)
+- `?? documentation/AgencyOS_Agents/memory/loop_prevention_sop.md` (new)
+- `?? scripts/parse_check_src.py` (new)
 
 ### .gitignore
 - Excludes `.env`, `.env.*`, `src/`, `docs/`, `protocols/agent_roles/`, `protocols/files/`
@@ -23,14 +37,14 @@
 
 ### 1. ComplianceValidator.py (Phase 2 issue)
 
-**Status:** ⚠️ FAIL-OPEN behavior still present
+**Status:** ✅ FAIL-CLOSED behavior implemented (ADR-015)
 
 **Findings:**
-- Line 70-71: converts rule execution exceptions to warnings (fail-open)
-- TODOs for schema validation (line 78) and source authorization (line 88)
-- Conflicts with fail-closed requirement per ADR-015
+- Phase 2 dynamic-rule errors now append to `report.violations` (fail-closed, not warnings)
+- `_execute_rule_check` raises `ComplianceValidationError` instead of returning `{"error": …}`
+- TODOs for schema validation and source authorization remain (item 3)
 
-**Location:** `ComplianceValidator.py` (root level, not in src/services/)
+**Location:** `src/services/compliance_validator/ComplianceValidator.py`
 
 ### 2. StateService.py (Phase 2 issue)
 

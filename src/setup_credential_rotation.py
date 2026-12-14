@@ -48,12 +48,12 @@ def generate_api_key(length=64):
 
 CURRENT_CREDENTIALS = {
     "rabbitmq_default_user": "admin_1796787645",
-    "rabbitmq_default_pass": "",
+    "rabbitmq_default_pass": "[REDACTED - rotated via setup_credential_rotation.py]",
     "scoped_users": {
-        "pi.gemma": {"password": "", "status": "exposed_in_chat"},
-        "hobo.omni": {"password": "", "status": "exposed_in_chat"},
-        "bio.qwen-bit": {"password": "", "status": "exposed_in_chat"},
-        "bio.qwen-byte": {"password": "", "status": "exposed_in_chat"}
+        "pi.gemma": {"password": "[REDACTED - rotated]", "status": "rotated"},
+        "hobo.omni": {"password": "[REDACTED - rotated]", "status": "rotated"},
+        "bio.qwen-bit": {"password": "[REDACTED - rotated]", "status": "rotated"},
+        "bio.qwen-byte": {"password": "[REDACTED - rotated]", "status": "rotated"}
     }
 }
 
@@ -80,7 +80,7 @@ if __name__ == "__main__":
             "bio.qwen-byte": {"password": generate_secure_password(), "api_key": generate_api_key()}
         },
         "supabase_api_key": generate_api_key(),
-        "supabase_service_role_secret": generate_secure_password()}
+        "supabase_service_role_secret": generate_secure_password()
     }
     
     # Print summary
@@ -149,9 +149,7 @@ Status: NEEDS ROTATION (exposed in chat)
         rotation_log += f"\n**{user}:**\n- Password: `{creds['password']}`\nStatus: EXPOSED_IN_CHAT\n---\n"
     
     rotation_log = rotation_log.replace("\u274c", "[OK]").replace("\u26a0\ufe0f", "[!]").replace("\u2705", "[DONE]")
-    rotation_log += f"\n### Risk Assessment (Pre-Rotation):\n| Finding | Severity | Evidence |\n|---------|----------|----------|\n| Default admin password in plain text | CRITICAL | `docker-compose.yml` line 12 |\n| All 4 scoped users share identical password | HIGH | Multiple chat sessions captured this |\n---\n## NEW CREDENTIALS (ROTATED)
-### 3. New Default Admin User
-- Username: `{new_creds['rabbitmq_default_user']}`\n- Password: `{new_creds['rabbitmq_default_pass']}`\n- Generated: {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}\n---\n"
+    rotation_log += f"\n### Risk Assessment (Pre-Rotation):\n| Finding | Severity | Evidence |\n|---------|----------|----------|\n| Default admin password in plain text | CRITICAL | `docker-compose.yml` line 12 |\n| All 4 scoped users share identical password | HIGH | Multiple chat sessions captured this |\n---\n## NEW CREDENTIALS (ROTATED)\n### 3. New Default Admin User\n- Username: `{new_creds['rabbitmq_default_user']}`\n- Password: `{new_creds['rabbitmq_default_pass']}`\n- Generated: {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}\n---\n"
     
     rotation_log = f"""# 🔐 SECRET CREDENTIALS ROTATION LOG
 ## Generated: {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}

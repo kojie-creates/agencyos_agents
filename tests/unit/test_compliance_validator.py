@@ -11,9 +11,9 @@ from typing import List, Dict, Any
 
 # Assuming these are correctly imported from our services/core directories
 # These imports must be mocked extensively during testing to isolate the validator logic.
-from src.services.ComplianceValidator import ComplianceValidator 
-from src.protocols.governance.schemas.models import AgencyOSMessageEnvelope # Mocked dependency
-from core.db_gateway import DatabaseGateway # The Dependency Gateway
+from src.services.compliance_validator.ComplianceValidator import ComplianceValidator
+from src.services.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
+from src.core.db_gateway import DatabaseGateway
 
 # --- MOCKING INFRASTRUCTURE ---
 

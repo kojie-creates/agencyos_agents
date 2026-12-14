@@ -1,4 +1,4 @@
-﻿# coding: utf-8
+# coding: utf-8
 """
 Tests for runtime/compliance/new_zealand/ipps_module.py -- WQ-UNI-3079.
 """

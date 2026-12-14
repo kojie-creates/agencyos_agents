@@ -543,8 +543,7 @@ class TicketingClient:
                 )
 
         self._check_handoff_row_for_transition(
-            wq_id, from_stage, to_stage,
-            *, enforce=True
+            wq_id, from_stage, to_stage, enforce=True
         )
 
     def _check_handoff_row_for_transition(
@@ -1262,8 +1261,8 @@ def run_wq_example(
                 body=("test_exit_code: 0\n" * 2) +
                       ("test_stdout_tail: Test passed.\n" * 5) +
                       ("coverage_pct: 98\n" * 1) +
-                      ("waiver_path: none", # Ensure no waiver path is needed for the pass state
-                kind="qa_validation_complete"),
+                      "waiver_path: none",  # Ensure no waiver path is needed for the pass state
+                kind="qa_validation_complete",
             )
             logging.info(f"✅ Evidence Note added: {note3.id} (Kind: qa_validation_complete)")
 
@@ -1285,3 +1284,7 @@ def run_wq_example(
             logging.error(f"❌ FINAL FAILURE in Closure/QA Transition: {e.__class__.__name__}: {e}")
             print("🛑 Simulation failed during final closure.")
             return None
+    except Exception as e:
+        logging.error(f"❌ UNEXPECTED FAILURE in simulation: {e.__class__.__name__}: {e}")
+        print("🛑 Simulation failed unexpectedly.")
+        return None

@@ -31,7 +31,7 @@ def compute_risk_level(likelihood: int | Likelihood, severity: int | Severity) -
     Compute risk level from likelihood × severity matrix.
 
     Matrix:
-        | L\S | 1      | 2       | 3       |
+        | L\\S | 1      | 2       | 3       |
         |-----|--------|---------|---------|
         | 1   | Low    | Low     | Medium  |
         | 2   | Low    | Medium  | High    |

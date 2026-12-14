@@ -1,4 +1,4 @@
-\"\"\"Automated File Reader & Linter Agent.\"\"\"
+"""Automated File Reader & Linter Agent."""
 
 import os
 from pathlib import Path

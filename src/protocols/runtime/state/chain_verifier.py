@@ -212,6 +212,9 @@ class ChainVerifier:
         entry_hash: str,
         entry_signature: str,
         public_key: str,
+        region: str = "",
+        jurisdiction: str = "",
+        ai_system_id: str = "",
     ) -> Tuple[bool, List[str]]:
         """
         Verify a new entry appended to the chain.
@@ -253,7 +256,8 @@ class ChainVerifier:
 
         # Verify entry hash and signature (skipping prev_hash check since we did it above)
         canonical = canonical_form_for_hash(
-            event_id, trace_id, turn_number, sequence, event_type, payload, timestamp, prev_hash
+            event_id, trace_id, turn_number, sequence, event_type, payload, timestamp, prev_hash,
+            region, jurisdiction, ai_system_id,
         )
         computed_hash = sha256_hex(canonical)
         if computed_hash != entry_hash:

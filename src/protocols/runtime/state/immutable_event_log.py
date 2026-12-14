@@ -1411,24 +1411,74 @@ class ImmutableEventLog:
             # partial state may exist; this is unavoidable with append-only files
             # and is caught by the repair protocol.
             with self._lock:
-                # Pre-validate all event_ids for duplicates BEFORE writing anything
+                # WQ191: Get chain-tip hash for genesis linkage (or "" for empty log)
+                last_entry = self._get_last_entry()
+                last_hash = last_entry.entry_hash if last_entry else ""
+
+                # Pre-validate all event_ids for duplicates BEFORE any writes
                 all_ids = [ev.event_id for ev in trace_events] + [gov_dec_event.event_id]
                 for eid in all_ids:
                     if eid in self._known_ids:
                         raise ImmutableLogError(
                             f"event_id {eid!r} already exists in the log"
                         )
-                # All valid — write all events
-                try:
-                    for ev in trace_events:
-                        self._write_line(ev)
-                        self._known_ids.add(ev.event_id)
-                    self._write_line(gov_dec_event)
-                    self._known_ids.add(gov_dec_event.event_id)
-                except Exception as exc:
-                    raise ImmutableLogError(
-                        f"Atomic co-creation failed for trace_id {trace_id!r}: {exc}"
-                    ) from exc
+
+                # WQ191: Seal and write each trace event with proper chain linkage
+                for idx, ev in enumerate(trace_events):
+                    prev_hash = last_hash if idx == 0 else None
+                    if not ev.entry_hash:
+                        if prev_hash is None:
+                            raise ImmutableLogError("prev_hash not available for chain linkage")
+                        ev, _regenerated = self._regenerate_crypto_fields(ev)
+                    self._write_line(ev)
+                    self._known_ids.add(ev.event_id)
+
+                # WQ191: Chain-tip advancement after all trace events
+                last_hash = trace_events[-1].entry_hash if trace_events else ""
+
+                # WQ191: Governance decision (sequence=0) — compute crypto fields for chain linkage
+                if not gov_dec_event.entry_hash:
+                    prev_gdec_hash = last_hash
+                    if self._enable_crypto:
+                        signer = self._get_signer()
+                        public_key_hex = signer.public_key_hex
+
+                        canonical = canonical_form_for_hash(
+                            event_id=gov_dec_event.event_id,
+                            trace_id=trace_id,
+                            turn_number=turn_number,
+                            sequence=0,
+                            event_type="governance_decision",
+                            payload=dict(gov_dec_payload),
+                            timestamp=gov_dec_event.timestamp,
+                            prev_hash=prev_gdec_hash,
+                            region=gov_dec_event.region or "",
+                            jurisdiction=gov_dec_event.jurisdiction or "",
+                            ai_system_id=gov_dec_event.ai_system_id or "",
+                        )
+
+                        entry_hash = sha256_hex(canonical)
+                        entry_signature = signer.sign(canonical)
+
+                        gov_dec_event = EventRecord(
+                            event_id=gov_dec_event.event_id,
+                            trace_id=trace_id,
+                            turn_number=turn_number,
+                            sequence=0,
+                            event_type="governance_decision",
+                            payload=dict(gov_dec_payload),
+                            timestamp=gov_dec_event.timestamp,
+                            prev_hash=prev_gdec_hash,
+                            entry_hash=entry_hash,
+                            entry_signature=entry_signature,
+                            public_key=public_key_hex,
+                            region=gov_dec_event.region or "",
+                            jurisdiction=gov_dec_event.jurisdiction or "",
+                            ai_system_id=gov_dec_event.ai_system_id or "",
+                        )
+
+                self._write_line(gov_dec_event)
+                self._known_ids.add(gov_dec_event.event_id)
             return decision_id
 
         elif mode == self.MODE_TRACE_FIRST:
