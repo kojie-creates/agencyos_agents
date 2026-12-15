@@ -1,0 +1,46 @@
+{
+  "artifacts": [
+    {
+      "name": "anthropic",
+      "version": "0.25.0",
+      "type": "python",
+      "locations": [{"layerID": "sha256:layer-a"}]
+    },
+    {
+      "name": "openai",
+      "version": "1.10.0",
+      "type": "python",
+      "locations": [{"layerID": "sha256:layer-b"}]
+    },
+    {
+      "name": "requests",
+      "version": "2.31.0",
+      "type": "python",
+      "locations": [{"layerID": "sha256:layer-a"}]
+    },
+    {
+      "name": "@anthropic-ai/sdk",
+      "version": "0.20.0",
+      "type": "npm",
+      "locations": [{"layerID": "sha256:layer-c"}]
+    },
+    {
+      "name": "react",
+      "version": "18.2.0",
+      "type": "npm",
+      "locations": [{"layerID": "sha256:layer-c"}]
+    },
+    {
+      "name": "github.com/sashabaranov/go-openai",
+      "version": "1.17.0",
+      "type": "go-module",
+      "locations": []
+    },
+    {
+      "name": "ignored-binary",
+      "version": "1.0",
+      "type": "binary",
+      "locations": []
+    }
+  ]
+}

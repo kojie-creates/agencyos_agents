@@ -4,40 +4,25 @@
     "type": "split",
     "children": [
       {
-        "id": "cca6241394ba965b",
+        "id": "bcf9a8d0c5384adb",
         "type": "tabs",
         "children": [
           {
-            "id": "30e4a82d050a5312",
+            "id": "32e5c1466a33975e",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Welcome.md",
+                "file": "memory/AgentOnboardingScript.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Welcome"
+              "title": "AgentOnboardingScript"
             }
           }
-        ]
-      },
-      {
-        "id": "b2d7b278f62d6ef9",
-        "type": "tabs",
-        "children": [
-          {
-            "id": "83a45bba95ce71c5",
-            "type": "leaf",
-            "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
-            }
-          }
-        ]
+        ],
+        "stacked": true
       }
     ],
     "direction": "vertical"
@@ -71,12 +56,12 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": " agencyos",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
                 "extraContext": false,
-                "sortOrder": "alphabetical"
+                "sortOrder": "byModifiedTime"
               },
               "icon": "lucide-search",
               "title": "Search"
@@ -95,12 +80,11 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 412.5
   },
   "right": {
     "id": "fbf927b26a71506e",
@@ -116,10 +100,11 @@
             "state": {
               "type": "backlink",
               "state": {
-                "collapseAll": false,
-                "extraContext": false,
+                "file": "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
+                "collapseAll": true,
+                "extraContext": true,
                 "sortOrder": "alphabetical",
-                "showSearch": false,
+                "showSearch": true,
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
@@ -134,6 +119,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -176,6 +162,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -188,7 +175,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
+    "width": 398.5,
     "collapsed": true
   },
   "left-ribbon": {
@@ -202,8 +189,52 @@
       "bases:Create new base": false
     }
   },
-  "active": "8fd5e7948c872b8c",
+  "active": "32e5c1466a33975e",
   "lastOpenFiles": [
-    "Welcome.md"
+    "memory/AGENTS_Onboarding_Summary.md",
+    "memory/AgencyOS_Summary_of_2026-12-07_to_2026-12-10.md",
+    "memory/AgentOnboardingScript.md",
+    "memory/AGENCYOS_PI_AGENT_20261204_004215_ONBOARDING_SHEET.md",
+    "memory/AGENCYOS_DEPLOYMENT_PROCEDURE.md",
+    "onboarding/identity_confirmation.md",
+    "memory/AGENCYOS_CHECKIN_20261210T003842Z.md",
+    "memory/AGENCYOS_CHECKIN_20261208T214108Z.md",
+    "memory/ROTATION_COMPLETE.md",
+    "memory/CREDENTIAL_ROTATION_LOG.md",
+    "Welcome.md",
+    "memory/ADR_DESIGN/ADR-003_review_report.md",
+    "memory/ADR_DESIGN/ADR-007-system-implementation-signoff.md",
+    "verification_report.md",
+    "AgentOnboardingScript.md",
+    "AGENCYOS_DEPLOYMENT_PROCEDURE.md",
+    "CredentialRotation/Dashboard.md",
+    "AgencyOS_Agents/credential_rotation_flow.md",
+    "AgencyOS_Agents/knowledge_transfer_prompt.md",
+    "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
+    "memory/MISC/README_TESTS.md",
+    "memory/MISC/QUICK_FIX_SUMMARY_2026-12-03.md",
+    "memory/MISC/TEST_RESULTS_SUMMARY_2026-12-03T15-47.md",
+    "memory/MISC/TEST_FIXES_SUMMARY_2026-12-03.md",
+    "memory/MISC/SUMMARY_CLOSEOUT_SPRINT_2B_2026-12-03.md",
+    "memory/MISC/STATUS_UPDATE_QUICK_FIXES_APPLIED_2026-12-03.md",
+    "memory/MISC/start_direct_services.sh",
+    "memory/MISC/setup_rabbitmq_user.py",
+    "memory/MISC/Jaavis_Sentinel_Shield_Cinematic_Card.png",
+    "memory/MISC/Gemma_pi_gemma_baseball_card.png",
+    "memory/MISC/evidence_store_service.py",
+    "memory/MISC/create_tables.py",
+    "memory/MISC/connectivity_test.py",
+    "memory/MISC/Axiomatic_Protocol_Gate_Breach_State.png",
+    "memory/MISC/Athena_Chess_Knight_Illustrated_Vintage_Card.png",
+    "memory/MISC/Athena_Chess_Knight_Fantasy_Tech_Card.png",
+    "memory/MISC/Athena_Chess_Knight_Baseball_Card.png",
+    "memory/MISC/Aria_Bloom_Fantasy_Tech_Card.png",
+    "memory/MISC/AgencyOS_Individual_Portrait_Cards.png",
+    "memory/MISC/AgencyOS_Individual_ID_Cards.png",
+    "agencyos_base.base",
+    "memory/MISC/onboarding_scratchboard.txt",
+    "memory/MISC",
+    "memory/COMPACTION",
+    "memory/COMMUNICATION"
   ]
 }

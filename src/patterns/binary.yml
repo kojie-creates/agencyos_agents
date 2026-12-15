@@ -1,0 +1,40 @@
+# BINARY PAIR: two equal views, built-in tension. Reviewer cannot write producer's work.
+# Run: docker compose -f base.yml -f patterns/binary.yml up -d
+x-rabbit: &rabbit
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: ${RABBITMQ_DEFAULT_USER}
+  RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+  RABBITMQ_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+
+x-agent: &agent
+  build: { context: ., dockerfile: Dockerfile }
+  restart: unless-stopped
+  networks: [mesh]
+  depends_on:
+    rabbitmq: { condition: service_healthy }
+
+services:
+  producer:
+    <<: *agent
+    environment:
+      <<: *rabbit
+      AGENT_ID: producer
+      QUEUE_IN: binary.work
+      QUEUE_OUT: binary.review
+    volumes: [work:/work]            # rw
+
+  reviewer:
+    <<: *agent
+    environment:
+      <<: *rabbit
+      AGENT_ID: reviewer
+      QUEUE_IN: binary.review
+      QUEUE_OUT: binary.verdict
+    volumes:
+      - work:/work:ro                # sees output, cannot edit it
+      - reviewer_scratch:/scratch    # own context
+
+volumes:
+  work:
+  reviewer_scratch:

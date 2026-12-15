@@ -12,9 +12,17 @@ __pycache__/
 *.zip
 *.docx
 Audrey.md
-src/
-docs/
 protocols/agent_roles/
 protocols/files/
-node_modules
-.npx
+client/node_modules/*
+node_modules/
+
+# Added: local secrets dump, runtime data, caches, OS files
+*env_all_vars*
+**/obsidian-local-rest-api/data.json
+.agencyos_virtenv/
+.npx/
+*.db
+*.sqlite
+*.log
+.DS_Store

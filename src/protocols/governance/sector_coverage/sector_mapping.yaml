@@ -1,0 +1,43 @@
+sectors:
+  consumer_facing:
+    retail:
+      control_ids:
+        - "CTRL-001"
+        - "CTRL-002"
+    finance:
+      control_ids:
+        - "CTRL-001"
+        - "CTRL-003"
+    platform:
+      control_ids:
+        - "CTRL-001"
+        - "CTRL-004"
+  labor_intensive:
+    manufacturing:
+      control_ids:
+        - "CTRL-002"
+        - "CTRL-005"
+    logistics:
+      control_ids:
+        - "CTRL-002"
+        - "CTRL-006"
+    agriculture:
+      control_ids:
+        - "CTRL-003"
+        - "CTRL-005"
+  regulated:
+    healthcare:
+      control_ids:
+        - "CTRL-001"
+        - "CTRL-004"
+        - "CTRL-007"
+    energy:
+      control_ids:
+        - "CTRL-002"
+        - "CTRL-006"
+        - "CTRL-007"
+    transport:
+      control_ids:
+        - "CTRL-003"
+        - "CTRL-005"
+        - "CTRL-007"

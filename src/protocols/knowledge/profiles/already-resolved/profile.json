@@ -1,0 +1,188 @@
+{
+  "slug": "already-resolved",
+  "name": "Test User",
+  "client_name": "Test User",
+  "generated_at": "2026-01-01T00:00:00+00:00",
+  "primary_use_case": "Testing",
+  "target_audience": "Testers",
+  "biggest_current_friction": "None",
+  "desired_outcome": "Pass",
+  "summary": "A test user.",
+  "profile_context": "Unit test context.",
+  "reflection": "All good.",
+  "source_type": "profile",
+  "source_excerpt": "",
+  "candidate_admissibility": {
+    "provenance": {
+      "source_id": "profile_cache:already-resolved",
+      "authority_class": "canonical",
+      "produced_at": "2026-04-08T02:16:52+00:00",
+      "canonical_state_at": "2026-04-08T02:16:52+00:00",
+      "provenance_chain": []
+    },
+    "authority_context": {
+      "actor_id": "profile_resolver",
+      "role": "system",
+      "capability_set": [
+        "profile_materialization"
+      ],
+      "timestamp_t": "2026-04-08T02:16:52+00:00"
+    },
+    "source_artifacts": [
+      "profile_cache:already-resolved"
+    ],
+    "freshness_marker": "2026-04-08T02:16:52+00:00",
+    "admissibility_class": "constructable-authoritative"
+  },
+  "source_artifact_classes": {
+    "allowed_classes": [
+      "profile_candidate"
+    ],
+    "grounding_map": {
+      "profile_cache:already-resolved": "profile_candidate"
+    }
+  },
+  "formation_input_provenance": [
+    {
+      "source_id": "profile_cache:already-resolved",
+      "authority_class": "canonical",
+      "produced_at": "2026-04-08T02:16:52+00:00",
+      "canonical_state_at": "2026-04-08T02:16:52+00:00",
+      "provenance_chain": []
+    }
+  ],
+  "source_reference": [
+    {
+      "artifact_path": "C:\\Users\\felix\\Desktop\\innerlight_v_next\\staged\\already-resolved\\profile.json",
+      "artifact_class": "canonical",
+      "resolution_status": "resolved"
+    }
+  ],
+  "field_authority_map": {
+    "candidate_admissibility.provenance.source_id": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "candidate_admissibility.provenance.produced_at": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "candidate_admissibility.authority_context.role": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "candidate_admissibility.freshness_marker": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "candidate_admissibility.provenance.canonical_state_at": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "generated_at": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "reflection": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "candidate_admissibility.source_artifacts": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "candidate_admissibility.admissibility_class": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "biggest_current_friction": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "name": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "desired_outcome": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "client_name": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "profile_context": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "source_type": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "candidate_admissibility.authority_context.capability_set": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "target_audience": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "summary": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "source_excerpt": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "primary_use_case": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "candidate_admissibility.authority_context.timestamp_t": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "candidate_admissibility.authority_context.actor_id": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "slug": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "candidate_admissibility.provenance.authority_class": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    },
+    "candidate_admissibility.provenance.provenance_chain": {
+      "source_class": "profile_candidate",
+      "authority_class": "authoritative",
+      "source_artifact_id": "profile_cache:already-resolved"
+    }
+  }
+}

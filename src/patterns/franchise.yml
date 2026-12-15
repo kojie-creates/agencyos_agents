@@ -1,0 +1,36 @@
+# FRANCHISE / VERTICAL: same image, per-industry env. Pick verticals with profiles. Needs Compose 2.24+ (optional env_file).
+# Run: docker compose -f base.yml -f patterns/franchise.yml --profile legal --profile health up -d
+x-rabbit: &rabbit
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: ${RABBITMQ_DEFAULT_USER}
+  RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+  RABBITMQ_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+
+x-agent: &agent
+  build: { context: ., dockerfile: Dockerfile }
+  restart: unless-stopped
+  networks: [mesh]
+  depends_on:
+    rabbitmq: { condition: service_healthy }
+
+x-vertical: &vertical
+  <<: *agent
+  image: ${AGENCY_IMAGE:-agencyos-agent:latest}
+
+services:
+  legal:
+    <<: *vertical
+    profiles: [legal]
+    env_file: [{ path: ./verticals/legal.env, required: false }]
+    environment: { <<: *rabbit, VERTICAL: legal, QUEUE_PREFIX: "legal." }
+  health:
+    <<: *vertical
+    profiles: [health]
+    env_file: [{ path: ./verticals/health.env, required: false }]
+    environment: { <<: *rabbit, VERTICAL: health, QUEUE_PREFIX: "health." }
+  retail:
+    <<: *vertical
+    profiles: [retail]
+    env_file: [{ path: ./verticals/retail.env, required: false }]
+    environment: { <<: *rabbit, VERTICAL: retail, QUEUE_PREFIX: "retail." }

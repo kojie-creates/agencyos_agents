@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#ffdad6",
+                    "surface-container-high": "#282934",
+                    "tertiary-container": "#360b00",
+                    "on-surface-variant": "#c4c6cc",
+                    "primary-container": "#00193f",
+                    "on-tertiary-fixed-variant": "#822800",
+                    "on-primary-fixed-variant": "#004494",
+                    "background": "#11131d",
+                    "on-secondary-fixed": "#101b30",
+                    "on-primary-container": "#307ff8",
+                    "tertiary-fixed-dim": "#ffb59c",
+                    "tertiary-fixed": "#ffdbcf",
+                    "inverse-primary": "#005ac2",
+                    "on-tertiary-fixed": "#390c00",
+                    "tertiary": "#ffb59c",
+                    "primary-fixed": "#d8e2ff",
+                    "on-tertiary": "#5c1900",
+                    "on-secondary-container": "#adb8d3",
+                    "on-error": "#690005",
+                    "primary-fixed-dim": "#adc6ff",
+                    "secondary-fixed-dim": "#bbc6e2",
+                    "secondary-fixed": "#d7e2ff",
+                    "on-secondary-fixed-variant": "#3c475d",
+                    "surface-variant": "#32343f",
+                    "surface-dim": "#11131d",
+                    "on-background": "#e1e1f0",
+                    "surface-container-low": "#191b26",
+                    "on-tertiary-container": "#e84d00",
+                    "inverse-on-surface": "#2e303b",
+                    "primary": "#adc6ff",
+                    "surface-bright": "#373844",
+                    "secondary": "#bbc6e2",
+                    "surface-container-lowest": "#0c0e18",
+                    "on-primary-fixed": "#001a41",
+                    "inverse-surface": "#e1e1f0",
+                    "surface-container-highest": "#32343f",
+                    "outline-variant": "#44474c",
+                    "surface-tint": "#adc6ff",
+                    "on-surface": "#e1e1f0",
+                    "secondary-container": "#3e4960",
+                    "error": "#ffb4ab",
+                    "on-primary": "#002e69",
+                    "on-secondary": "#263046",
+                    "surface-container": "#1d1f2a",
+                    "error-container": "#93000a",
+                    "surface": "#11131d",
+                    "outline": "#8e9196"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-primary {
+            box-shadow: 0 0 20px rgba(173, 198, 255, 0.08);
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background: rgba(50, 52, 63, 0.6);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #11131d; }
+        ::-webkit-scrollbar-thumb { background: #373844; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 bg-[#11131d] shadow-[0_0_20px_rgba(173,198,255,0.06)] flex justify-between items-center px-8 py-4">
+<div class="flex items-center gap-8">
+<div class="text-2xl font-bold tracking-tighter text-[#adc6ff] font-['Space_Grotesk']">InnerLight OS</div>
+<div class="hidden md:flex gap-6 font-['Space_Grotesk'] text-sm uppercase tracking-widest">
+<a class="text-[#373844] font-medium hover:text-[#adc6ff] transition-colors duration-300" href="#">Observatory</a>
+<a class="text-[#adc6ff] font-bold border-b-2 border-[#adc6ff]" href="#">Workflows</a>
+<a class="text-[#373844] font-medium hover:text-[#adc6ff] transition-colors duration-300" href="#">Gate Chains</a>
+<a class="text-[#373844] font-medium hover:text-[#adc6ff] transition-colors duration-300" href="#">Memory Arch</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex flex-col text-right">
+<span class="text-[10px] uppercase tracking-tighter text-outline">System Status: Active</span>
+<span class="text-[10px] uppercase tracking-tighter text-primary">Gate Chain: Online</span>
+</div>
+<div class="flex items-center gap-4 text-outline">
+<button class="cursor-pointer active:opacity-80 hover:text-[#adc6ff] transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="cursor-pointer active:opacity-80 hover:text-[#adc6ff] transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-container-highest border border-outline/20 overflow-hidden">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a high-tech digital avatar with subtle glowing blue circuitry patterns on dark skin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN5dxtWu6-jz1oosWe7ebBJkHqrPAho2Z7bseOExN7epM8kugUXqJ_ECT1ZbAdIJXrIrP9fOc7rqjo6wvfbm6HiwLGLSlo_uCHsh_pEZqDHVJcuf4zVAGPMkUd109JbQ1m7icevTgvihkOi7lmJeunV8ZzABxW9l0Z1KcE6XTdLdAmFuDULz0sxW03vGpUAyEiTMI1YoIOe5IffB_njHdzn86Tbbu2wUpl4fp6TAL52aSoVbsnCWc3w3rLdqoJDkeLjqSaam0QYUUq"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex min-h-screen">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 pt-24 pb-8 bg-gradient-to-r from-[#191b26] to-[#11131d] z-40">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-2 h-8 bg-primary rounded-full"></div>
+<div>
+<div class="text-lg font-black text-[#adc6ff] font-['Space_Grotesk']">InnerLight OS</div>
+<div class="text-[10px] uppercase tracking-[0.2em] text-outline">Governance Engine v4.0</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col flex-grow font-['Space_Grotesk'] text-sm uppercase tracking-widest">
+<a class="text-[#373844] py-3 px-6 w-full flex items-center gap-4 hover:bg-[#1d1f2a] hover:text-[#adc6ff] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+                Observatory
+            </a>
+<a class="text-[#adc6ff] bg-[#1d1f2a] border-l-2 border-[#adc6ff] font-bold py-3 px-6 w-full flex items-center gap-4" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+                Workflows
+            </a>
+<a class="text-[#373844] py-3 px-6 w-full flex items-center gap-4 hover:bg-[#1d1f2a] hover:text-[#adc6ff] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+                Gate Chains
+            </a>
+<a class="text-[#373844] py-3 px-6 w-full flex items-center gap-4 hover:bg-[#1d1f2a] hover:text-[#adc6ff] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="storage">storage</span>
+                Memory Arch
+            </a>
+</div>
+<div class="mt-auto px-6 space-y-2">
+<button class="w-full py-3 px-4 rounded-xl bg-gradient-to-br from-primary to-on-primary-container text-on-primary font-bold text-xs uppercase tracking-widest shadow-lg shadow-primary/10 active:scale-95 transition-all">
+                Submit Workflow
+            </button>
+<div class="pt-6 border-t border-outline/10 space-y-1">
+<a class="text-[#373844] py-3 px-6 w-full flex items-center gap-4 hover:bg-[#1d1f2a] hover:text-[#adc6ff] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="help_outline">help_outline</span> Support
+                </a>
+<a class="text-[#adc6ff] bg-[#1d1f2a] border-l-2 border-[#adc6ff] font-bold py-3 px-6 w-full flex items-center gap-4" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="terminal">terminal</span> Terminal
+                </a>
+</div>
+</div>
+</nav>
+<!-- Main Canvas -->
+<div class="flex-1 md:ml-64 p-8 lg:p-12">
+<!-- Header Section -->
+<div class="max-w-5xl mx-auto mb-12">
+<div class="flex items-end justify-between gap-4 border-b border-outline/10 pb-8">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-widest mb-4">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Draft Mode
+                    </div>
+<h1 class="text-5xl font-bold font-headline tracking-tighter text-primary mb-2">Submit Workflow</h1>
+<p class="text-on-surface-variant max-w-2xl font-light">Configure a high-fidelity governance audit cycle. Define steps, input/output mappings, and authority bindings for the InnerLight ecosystem.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-4 py-2.5 rounded-xl text-outline font-headline font-bold text-sm uppercase tracking-widest hover:text-primary transition-colors">Discard</button>
+<button class="px-6 py-2.5 rounded-xl bg-surface-container text-secondary font-headline font-bold text-sm uppercase tracking-widest border border-outline/10 hover:bg-surface-bright transition-all active:scale-95">Save Workflow</button>
+<button class="px-8 py-2.5 rounded-xl bg-gradient-to-r from-primary to-on-primary-container text-on-primary font-headline font-bold text-sm uppercase tracking-widest glow-primary active:scale-95 transition-all">Run Audit</button>
+</div>
+</div>
+</div>
+<!-- Configuration Form -->
+<div class="max-w-5xl mx-auto space-y-12 pb-32">
+<!-- Primary Identity Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-1">
+<h2 class="font-headline text-xl font-bold text-on-surface mb-2">Workflow Identity</h2>
+<p class="text-sm text-outline">Establish the foundational metadata for the governance audit.</p>
+</div>
+<div class="lg:col-span-2 space-y-6">
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-widest text-outline ml-1">Workflow Name</label>
+<input class="w-full bg-surface-container border-none focus:ring-1 focus:ring-primary/40 rounded-xl px-4 py-3 text-on-surface placeholder:text-surface-bright font-medium transition-all" placeholder="e.g., Q4 Financial Governance Audit" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-widest text-outline ml-1">Description</label>
+<textarea class="w-full bg-surface-container border-none focus:ring-1 focus:ring-primary/40 rounded-xl px-4 py-3 text-on-surface placeholder:text-surface-bright font-medium transition-all" placeholder="Define the scope and primary objectives of this audit sequence..." rows="3"></textarea>
+</div>
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-widest text-outline ml-1">Regression Alert Webhook</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-lg" data-icon="link">link</span>
+<input class="w-full bg-surface-container border-none focus:ring-1 focus:ring-primary/40 rounded-xl pl-12 pr-4 py-3 text-on-surface placeholder:text-surface-bright font-medium transition-all" placeholder="https://api.governance.internal/webhooks/alerts" type="url"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Steps Definition Section -->
+<section class="space-y-8">
+<div class="flex items-center justify-between border-b border-outline/10 pb-4">
+<div class="flex items-center gap-4">
+<h2 class="font-headline text-xl font-bold text-on-surface">Workflow Steps</h2>
+<span class="px-2 py-0.5 rounded text-[10px] bg-surface-container-highest text-primary font-bold">2 STEPS DEFINED</span>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container text-primary hover:bg-surface-bright transition-all text-sm font-bold">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+                        ADD STEP
+                    </button>
+</div>
+<!-- Step Card 1 -->
+<div class="bg-surface-container-low rounded-xl p-8 relative group overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary opacity-50"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div class="lg:col-span-1 flex flex-col items-center">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center font-headline font-bold text-primary">01</div>
+<div class="w-px h-full bg-outline-variant/30 my-4"></div>
+</div>
+<div class="lg:col-span-11 space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-widest text-outline ml-1">Step Name</label>
+<input class="w-full bg-surface-container border-none rounded-xl px-4 py-3 text-on-surface font-medium" type="text" value="Ingest Ledger Metadata"/>
+</div>
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-widest text-outline ml-1">Input Source</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-lg" data-icon="database">database</span>
+<input class="w-full bg-surface-container border-none rounded-xl pl-12 pr-4 py-3 text-on-surface font-medium" type="text" value="Internal_Mainframe_L4"/>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-widest text-outline ml-1">Input/Output Fields</label>
+<div class="flex flex-wrap gap-2 p-2 bg-surface-container rounded-xl min-h-[48px]">
+<span class="px-2 py-1 rounded-md bg-primary/10 text-primary text-[10px] font-bold">TX_HASH</span>
+<span class="px-2 py-1 rounded-md bg-primary/10 text-primary text-[10px] font-bold">VAL_USD</span>
+<span class="material-symbols-outlined text-outline text-sm self-center ml-auto px-2" data-icon="edit">edit</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-widest text-outline ml-1">Transformation</label>
+<div class="flex items-center gap-3 p-3 bg-surface-container rounded-xl">
+<span class="material-symbols-outlined text-outline" data-icon="code">code</span>
+<span class="text-xs text-on-surface font-mono">Normalize(val) =&gt; scale(2)</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-widest text-outline ml-1">Verification Method</label>
+<select class="w-full bg-surface-container border-none rounded-xl px-4 py-3 text-on-surface font-medium appearance-none">
+<option>Cryptographic Proof</option>
+<option>Statistical Sampling</option>
+<option>Manual Override</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-outline-variant/10">
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-widest text-outline ml-1">Handoff Type</label>
+<select class="w-full bg-surface-container border-none rounded-xl px-4 py-3 text-on-surface font-medium appearance-none">
+<option>Sequential Atomic</option>
+<option>Parallel Async</option>
+<option>Conditional Branch</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="block text-[10px] font-bold uppercase tracking-widest text-outline ml-1">Authority Binding</label>
+<div class="flex items-center gap-3 p-3 bg-surface-container-highest rounded-xl">
+<span class="material-symbols-outlined text-primary" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-xs text-on-surface font-bold uppercase tracking-widest">Global Governance Root</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="absolute top-6 right-6 text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- Step Card 2 (Empty/Focus state) -->
+<div class="bg-surface-container-low/50 border border-dashed border-outline/20 rounded-xl p-8 relative">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 opacity-60">
+<div class="lg:col-span-1 flex flex-col items-center">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-outline/10 flex items-center justify-center font-headline font-bold text-outline">02</div>
+</div>
+<div class="lg:col-span-11 flex flex-col items-center justify-center py-12">
+<span class="material-symbols-outlined text-4xl text-outline/30 mb-4" data-icon="add_circle">add_circle</span>
+<p class="text-outline font-headline font-bold uppercase tracking-widest">Define Sequential Logic</p>
+<button class="mt-4 px-6 py-2 rounded-xl bg-surface-container-highest text-primary text-xs font-bold uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-all">Initialize Step</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Specs Bento -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-6 rounded-xl space-y-4">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+<span class="text-xs font-bold uppercase tracking-widest">Compute Profile</span>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-xs">
+<span class="text-outline">Max Latency</span>
+<span class="text-on-surface font-mono">250ms</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[40%]"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl space-y-4">
+<div class="flex items-center gap-3 text-tertiary">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="text-xs font-bold uppercase tracking-widest">Security Level</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="shield" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="text-sm font-headline font-bold text-on-surface">LEVEL 4 - ENCLAVE</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl space-y-4">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="text-xs font-bold uppercase tracking-widest">Node Reach</span>
+</div>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border-2 border-surface-container-low flex items-center justify-center text-[10px] font-bold">DC</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border-2 border-surface-container-low flex items-center justify-center text-[10px] font-bold">NY</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border-2 border-surface-container-low flex items-center justify-center text-[10px] font-bold">LD</div>
+<div class="w-8 h-8 rounded-full bg-primary/20 border-2 border-surface-container-low flex items-center justify-center text-[10px] font-bold text-primary">+8</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#191b26] border-t border-outline/10 flex justify-around py-4 z-50">
+<button class="flex flex-col items-center gap-1 text-[#373844]">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+<span class="text-[8px] uppercase tracking-widest font-bold">Observatory</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#adc6ff]">
+<span class="material-symbols-outlined" data-icon="account_tree" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+<span class="text-[8px] uppercase tracking-widest font-bold">Workflows</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#373844]">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="text-[8px] uppercase tracking-widest font-bold">Gate Chain</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#373844]">
+<span class="material-symbols-outlined" data-icon="storage">storage</span>
+<span class="text-[8px] uppercase tracking-widest font-bold">Memory</span>
+</button>
+</nav>
+<!-- Floating Action Button Contextual -->
+<button class="fixed bottom-24 right-8 w-14 h-14 rounded-full bg-gradient-to-br from-primary to-on-primary-container text-on-primary shadow-2xl flex items-center justify-center active:scale-90 transition-all z-40 md:hidden">
+<span class="material-symbols-outlined text-2xl" data-icon="save">save</span>
+</button>
+</body></html>

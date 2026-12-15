@@ -1,0 +1,42 @@
+# COUNCIL PATTERN: near-term decision, many lenses. Ephemeral, timeout + quorum, exits with verdict.
+# Run: docker compose -f base.yml -f patterns/council.yml --profile council up --abort-on-container-exit --exit-code-from convener
+x-rabbit: &rabbit
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: ${RABBITMQ_DEFAULT_USER}
+  RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+  RABBITMQ_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+
+x-agent: &agent
+  build: { context: ., dockerfile: Dockerfile }
+  restart: unless-stopped
+  networks: [mesh]
+  depends_on:
+    rabbitmq: { condition: service_healthy }
+
+x-member: &member
+  <<: *agent
+  profiles: [council]
+  restart: "no"
+  read_only: true
+  tmpfs: [/tmp]
+
+services:
+  member_a:
+    <<: *member
+    environment: { <<: *rabbit, AGENT_ID: member_a, EXCHANGE: council.question, QUEUE_OUT: council.votes }
+  member_b:
+    <<: *member
+    environment: { <<: *rabbit, AGENT_ID: member_b, EXCHANGE: council.question, QUEUE_OUT: council.votes }
+  member_c:
+    <<: *member
+    environment: { <<: *rabbit, AGENT_ID: member_c, EXCHANGE: council.question, QUEUE_OUT: council.votes }
+  convener:
+    <<: *member
+    environment:
+      <<: *rabbit
+      AGENT_ID: convener
+      EXCHANGE: council.question
+      QUEUE_IN: council.votes
+      QUORUM: ${COUNCIL_QUORUM:-2}
+      TIMEOUT_SEC: ${COUNCIL_TIMEOUT:-300}

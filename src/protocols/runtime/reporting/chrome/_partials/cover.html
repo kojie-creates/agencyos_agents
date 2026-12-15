@@ -1,0 +1,23 @@
+<div class="cover-page">
+  <div class="cover-brand-bar"></div>
+  <div class="cover-container">
+    <h1 class="cover-title">{{title}}</h1>
+    <p class="cover-subtitle">{{subtitle}}</p>
+    <hr class="cover-divider" />
+    <table class="cover-meta">
+      <tr><td class="cover-label">Document Type</td><td class="cover-value">{{doc_type}}</td></tr>
+      <tr><td class="cover-label">Practitioner</td><td class="cover-value">{{practitioner_name}}</td></tr>
+      <tr><td class="cover-label">Client</td><td class="cover-value">{{client_org}}</td></tr>
+      <tr><td class="cover-label">Report Ref</td><td class="cover-value">{{report_ref}}</td></tr>
+      <tr><td class="cover-label">Date</td><td class="cover-value">{{date}}</td></tr>
+    </table>
+    <hr class="cover-divider" />
+    <div class="cover-seal">
+      <p class="cover-seal-label">Content Integrity Seal</p>
+      <p class="cover-seal-hash">{{sha256_hash}}</p>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <p>CONFIDENTIAL — For intended recipient only</p>
+  </div>
+</div>

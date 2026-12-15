@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Executive Summary — {window_label}</title>
+  <style>
+    /* Stakeholder-readable CSS — clean, minimal, executive-friendly */
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+    header {
+      border-bottom: 2px solid #1a1a1a;
+      padding-bottom: 1rem;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+    }
+    .period, .generated {
+      font-size: 0.875rem;
+      color: #666;
+      margin: 0.25rem 0;
+    }
+    .posture-score {
+      font-size: 4rem;
+      font-weight: bold;
+      margin: 0;
+      line-height: 1;
+    }
+    .posture-label {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 0.5rem 0 1rem 0;
+    }
+    .section {
+      margin: 2rem 0;
+    }
+    .section-title {
+      font-weight: 600;
+      font-size: 1rem;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    ul {
+      padding-left: 1.5rem;
+      margin: 0.5rem 0;
+    }
+    li {
+      margin: 0.75rem 0;
+    }
+    .confidentiality {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ccc;
+      font-size: 0.75rem;
+      color: #666;
+      text-align: center;
+    }
+    strong {
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Executive Compliance Summary</h1>
+    <p class="period">Reporting Period: {window_label}</p>
+    <p class="generated">Generated: {generated_at}</p>
+  </header>
+  <main>
+    <section class="posture">
+      <h2 class="section-title">Governance Posture Score</h2>
+      <p class="posture-score">{posture_score}</p>
+      <p class="posture-label">{posture_label}</p>
+      <p>{posture_explanation}</p>
+    </section>
+    <section class="risk-trend">
+      <h2 class="section-title">Risk Trend</h2>
+      <p><strong>{risk_trend}</strong></p>
+      <p>{risk_trend_narrative}</p>
+    </section>
+    <section class="top-violations">
+      <h2 class="section-title">Top Violations This Period</h2>
+      {top_violations_html}
+    </section>
+    <section class="remediation">
+      <h2 class="section-title">Remediation Status</h2>
+      <p>{remediation_summary}</p>
+    </section>
+    <section class="regulatory-coverage">
+      <h2 class="section-title">Regulatory Coverage</h2>
+      <p><strong>{regulatory_coverage_percent}%</strong></p>
+      <p>{regulatory_coverage_narrative}</p>
+    </section>
+  </main>
+  <footer>
+    <p class="confidentiality">CONFIDENTIAL — For intended recipient only</p>
+  </footer>
+</body>
+</html>

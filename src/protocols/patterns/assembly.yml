@@ -1,0 +1,32 @@
+# ASSEMBLY LINE: sequence matters. Each stage reads queue N, writes queue N+1. Failures go to DLQ.
+# Run: docker compose -f base.yml -f patterns/assembly.yml up -d
+x-rabbit: &rabbit
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: ${RABBITMQ_DEFAULT_USER}
+  RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+  RABBITMQ_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+
+x-agent: &agent
+  build: { context: ., dockerfile: Dockerfile }
+  restart: unless-stopped
+  networks: [mesh]
+  depends_on:
+    rabbitmq: { condition: service_healthy }
+
+x-stage: &stage
+  <<: *agent
+
+services:
+  stage_parse:
+    <<: *stage
+    environment: { <<: *rabbit, AGENT_ID: parse, QUEUE_IN: line.in, QUEUE_OUT: line.parsed, DEAD_LETTER: line.dlq, PREFETCH: "1" }
+  stage_transform:
+    <<: *stage
+    environment: { <<: *rabbit, AGENT_ID: transform, QUEUE_IN: line.parsed, QUEUE_OUT: line.transformed, DEAD_LETTER: line.dlq, PREFETCH: "1" }
+  stage_validate:
+    <<: *stage
+    environment: { <<: *rabbit, AGENT_ID: validate, QUEUE_IN: line.transformed, QUEUE_OUT: line.validated, DEAD_LETTER: line.dlq, PREFETCH: "1" }
+  stage_deliver:
+    <<: *stage
+    environment: { <<: *rabbit, AGENT_ID: deliver, QUEUE_IN: line.validated, DEAD_LETTER: line.dlq, PREFETCH: "1" }

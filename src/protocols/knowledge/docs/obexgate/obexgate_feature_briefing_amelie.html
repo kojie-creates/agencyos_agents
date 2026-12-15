@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OBEXGATE Feature Briefing — Amelie / Niti Logic</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #1a1a2e;
+    background: #fff;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 48px 56px;
+  }
+
+  @media print {
+    body { padding: 32px 40px; }
+    .no-print { display: none; }
+    h2 { page-break-before: always; }
+    h2:first-of-type { page-break-before: avoid; }
+  }
+
+  /* Header */
+  .doc-header {
+    border-bottom: 2px solid #1a1a2e;
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+  }
+  .doc-header .label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 6px;
+  }
+  .doc-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 4px;
+  }
+  .doc-header .meta {
+    font-size: 11px;
+    color: #666;
+  }
+
+  /* Sections */
+  h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 36px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e0e0e8;
+  }
+  h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin: 20px 0 8px;
+  }
+  p {
+    color: #333;
+    margin-bottom: 12px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 20px;
+    font-size: 12px;
+  }
+  th {
+    background: #f4f4f8;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    color: #1a1a2e;
+  }
+  td {
+    padding: 7px 10px;
+    border: 1px solid #e4e4ec;
+    color: #333;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  /* Callout boxes */
+  .callout {
+    border-left: 3px solid #4f46e5;
+    background: #f5f3ff;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .callout.yellow {
+    border-left-color: #d97706;
+    background: #fffbeb;
+  }
+  .callout.green {
+    border-left-color: #059669;
+    background: #ecfdf5;
+  }
+  .callout p { margin: 0; font-size: 12px; }
+  .callout strong { color: #1a1a2e; }
+
+  /* Code */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: #f0f0f8;
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #4f46e5;
+  }
+  pre {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: #1a1a2e;
+    color: #e0e0f0;
+    padding: 14px 16px;
+    border-radius: 6px;
+    margin: 12px 0;
+    overflow-x: auto;
+    line-height: 1.55;
+  }
+
+  /* Lists */
+  ul, ol {
+    padding-left: 20px;
+    margin: 8px 0 14px;
+    color: #333;
+  }
+  li { margin-bottom: 4px; }
+
+  /* Phase sequence */
+  .phase-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+  }
+  .phase-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 12px;
+    border: 1px solid #e4e4ec;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    background: #fafafa;
+  }
+  .phase-list .step-num {
+    font-size: 11px;
+    font-weight: 700;
+    background: #1a1a2e;
+    color: #fff;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .phase-list .step-body strong {
+    display: block;
+    font-size: 12px;
+    color: #1a1a2e;
+  }
+  .phase-list .step-body span {
+    font-size: 11px;
+    color: #666;
+  }
+
+  /* Observer mode toggle diagram */
+  .toggle-diagram {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 16px 0;
+  }
+  .toggle-box {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .toggle-box.active {
+    border-color: #4f46e5;
+    background: #f5f3ff;
+  }
+  .toggle-box .mode-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .toggle-box.active .mode-label { color: #4f46e5; }
+  .toggle-box .mode-desc { font-size: 11px; color: #666; margin-top: 4px; }
+  .toggle-arrow {
+    padding: 0 12px;
+    font-size: 16px;
+    color: #999;
+  }
+
+  /* Footer */
+  .doc-footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid #e0e0e8;
+    font-size: 10px;
+    color: #999;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Print button */
+  .print-btn {
+    display: inline-block;
+    margin-bottom: 24px;
+    padding: 8px 18px;
+    background: #1a1a2e;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .print-btn:hover { background: #2d2d50; }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<div class="doc-header">
+  <div class="label">OBEXGATE — Partner Briefing</div>
+  <h1>Feature Reference: Reflect, Decommissioning, Cross-Mapping, Observer Mode &amp; Deployment Topology</h1>
+  <div class="meta">Prepared for: Amelie / Niti Logic &nbsp;·&nbsp; Date: 2026-04-30 &nbsp;·&nbsp; Confidential</div>
+</div>
+
+<!-- ============================================================ -->
+<h2>1. Reflect — Post-Governance Learning Loop</h2>
+
+<p>
+  Reflect is OBEXGATE's post-execution intelligence layer. It reads from the Witness event log and produces
+  drift signals, trust scores, and policy feedback artifacts. It is asymmetrically coupled: Reflect reads
+  from Witness but never writes back to Witness, Enforce, EVF, or PRISM. The Jester continuous loop runs
+  asynchronously and never blocks runtime gates.
+</p>
+
+<div class="callout green">
+  <p><strong>Positioning note:</strong> Reflect maps directly to EU AI Act Article 9 post-deployment monitoring
+  obligations and Hood lifecycle steps 29–31 (outcome review, model drift, policy feedback). This makes it
+  a compliance-required capability for EU high-risk AI deployments — not a "nice to have" addition.</p>
+</div>
+
+<h3>Component inventory</h3>
+<table>
+  <tr><th>Component</th><th>What it does</th><th>Status</th></tr>
+  <tr><td><code>Detector</code></td><td>Orchestrates all five drift dimensions in a single pass</td><td>Shipped</td></tr>
+  <tr><td><code>_action_drift</code></td><td>Detects shifts in the types of actions an agent attempts</td><td>Shipped</td></tr>
+  <tr><td><code>_target_drift</code></td><td>Detects shifts in which resources/targets an agent accesses</td><td>Shipped</td></tr>
+  <tr><td><code>_temporal_drift</code></td><td>Detects shifts in timing patterns (frequency, burst, off-hours activity)</td><td>Shipped</td></tr>
+  <tr><td><code>_outcome_drift</code></td><td>Detects shifts in outcome distributions (block rate, allow rate, score)</td><td>Shipped</td></tr>
+  <tr><td><code>_semantic_drift</code></td><td>Detects semantic/meaning-level drift in agent behaviour</td><td>Shipped</td></tr>
+  <tr><td><code>ReviewerMonitor</code></td><td>Monitors human reviewer behaviour for consistency and drift</td><td>Shipped</td></tr>
+  <tr><td><code>TrustCalibrator</code></td><td>Adjusts per-agent trust scores: decays on violation, increments on success</td><td>Shipped</td></tr>
+  <tr><td><code>IncidentReview</code></td><td>Structures post-incident retrospectives as governed artifacts</td><td>Shipped</td></tr>
+  <tr><td><code>PolicyFeedbackLoop</code></td><td>Feeds violation patterns back toward policy revision</td><td>Shipped</td></tr>
+  <tr><td><code>ModelRefreshGovernance</code></td><td>Governs model update and retraining events as auditable lifecycle transitions</td><td>Shipped</td></tr>
+  <tr><td><code>IntelligenceLayer</code></td><td>Cross-dimension pattern detection across all Reflect outputs</td><td>Shipped</td></tr>
+  <tr><td><code>JesterLoop</code></td><td>Continuous, always-on drift detection; async, non-blocking</td><td>Shipped (wired at boot)</td></tr>
+</table>
+
+<h3>Coupling model</h3>
+<pre>Witness event log  →  WitnessStreamReader  →  Reflect (read-only)
+                                                   ↓
+                                    DriftSignal / TrustScore / PolicyFeedback
+                                    (consumed by PRISM, Intelligence, dashboard)
+
+Reflect NEVER writes back to: Witness · Enforce · EVF · PRISM</pre>
+
+<h3>Disclosure position</h3>
+<p>
+  Code is shipped and wired at runtime boot. Current product disclosure lists Reflect as roadmap
+  (trigger: first EU high-risk-scope customer). This is a commercial pacing decision — the capability
+  exists and can be promoted immediately once the trigger condition is met.
+</p>
+
+<!-- ============================================================ -->
+<h2>2. Decommissioning — Agent Sunset Ceremony</h2>
+
+<p>
+  When an agent is retired, OBEXGATE executes a structured "sunset ceremony": a sequenced, auditable
+  teardown that satisfies regulatory requirements for AI system disposal (EU AI Act Art. 17, ISO 42001
+  lifecycle documentation, SOC 2 asset decommissioning controls).
+</p>
+
+<div class="callout yellow">
+  <p><strong>Key property:</strong> Decommissioning is not a delete operation — it is a governed lifecycle
+  transition. Every phase is recorded to the immutable event log. Regulators can verify what was removed,
+  when, and in what order.</p>
+</div>
+
+<h3>Five-phase sequence</h3>
+<ul class="phase-list">
+  <li>
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <strong>Credentials</strong>
+      <span>Revoke all API keys, tokens, and authentication credentials bound to the agent.</span>
+    </div>
+  </li>
+  <li>
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <strong>Access</strong>
+      <span>Remove all org-scoped access permissions and role bindings.</span>
+    </div>
+  </li>
+  <li>
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <strong>Memory</strong>
+      <span>Purge agent data from the org's data store (supports GDPR Art. 17 right-to-erasure flows).</span>
+    </div>
+  </li>
+  <li>
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <strong>Audit</strong>
+      <span>Close and seal the audit trail for this agent. Writes the ceremony record to disk.</span>
+    </div>
+  </li>
+  <li>
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <strong>Identity</strong>
+      <span>Decommission the agent's identity record in the org's registry.</span>
+    </div>
+  </li>
+</ul>
+
+<h3>Rollback</h3>
+<p>
+  If any phase fails, completed phases are rolled back in reverse order. The ceremony transitions to
+  <code>ROLLING_BACK</code> then <code>FAILED</code> status. Every state transition is persisted —
+  a failed ceremony is still a fully auditable artifact, not a silent error.
+</p>
+
+<h3>Entry point</h3>
+<pre>from runtime.decommission.orchestrator import execute_ceremony
+
+record = execute_ceremony(agent_id="agent-007", org_id="org-abc")
+# Returns CeremonyRecord with per-phase results and final status</pre>
+
+<h3>Regulatory alignment</h3>
+<table>
+  <tr><th>Regulation</th><th>Requirement satisfied</th></tr>
+  <tr><td>EU AI Act Art. 17</td><td>Post-market monitoring + system disposal documentation</td></tr>
+  <tr><td>ISO 42001</td><td>AI system lifecycle documentation (decommission phase)</td></tr>
+  <tr><td>GDPR Art. 17</td><td>Right to erasure — Memory phase + org-scoped purge</td></tr>
+  <tr><td>SOC 2</td><td>Asset decommissioning + access revocation controls</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>3. Cross-Mapping — Framework Control Bridge</h2>
+
+<p>
+  CrossMappingSurface answers the question: <em>"If this control fires under EU AI Act Art. 13, what does
+  that mean for GDPR, eIDAS, and FTC at the same time?"</em> It derives all cross-references from
+  existing per-framework mappers via a shared <code>internal_control_id</code> bridge. No separate
+  mapping tables are maintained — adding a new framework mapper to the catalog automatically includes
+  it in all cross-mapping queries.
+</p>
+
+<div class="callout">
+  <p><strong>Sales point:</strong> A single workflow violation can simultaneously surface findings across
+  EU AI Act, GDPR, eIDAS, FTC, and FDA. No other platform derives multi-framework implications
+  automatically from one enforcement event.</p>
+</div>
+
+<h3>Architecture</h3>
+<pre>FrameworkCatalog (per-framework mappers)
+       ↓
+CrossMappingSurface
+  · _rebuild_index()  — reverse index: internal_control_id → [FrameworkControlMapping, ...]
+  · get_references(framework, control_id)  → CrossMappingResult
+  · get_all_cross_mappings()              → tuple[CrossMappingResult, ...]
+  · list_bridge_count()                   → dict[internal_control_id → int]</pre>
+
+<h3>API reference</h3>
+<table>
+  <tr><th>Method</th><th>Returns</th><th>Use case</th></tr>
+  <tr>
+    <td><code>get_references(framework, control_id)</code></td>
+    <td><code>CrossMappingResult</code></td>
+    <td>Given one control, find all controls in other frameworks that share the same internal mapping</td>
+  </tr>
+  <tr>
+    <td><code>get_all_cross_mappings()</code></td>
+    <td><code>tuple[CrossMappingResult]</code></td>
+    <td>Full cross-mapping matrix across all Phase 1 frameworks</td>
+  </tr>
+  <tr>
+    <td><code>list_bridge_count()</code></td>
+    <td><code>dict[str, int]</code></td>
+    <td>Identify high-impact controls: those with many cross-framework references</td>
+  </tr>
+</table>
+
+<h3>Currently mapped frameworks (Phase 1)</h3>
+<table>
+  <tr><th>Framework</th><th>Module path</th></tr>
+  <tr><td>EU AI Act</td><td><code>runtime/compliance/eu_ai_act/</code></td></tr>
+  <tr><td>eIDAS</td><td><code>runtime/compliance/eidas/</code></td></tr>
+  <tr><td>FTC</td><td><code>runtime/compliance/ftc/</code></td></tr>
+  <tr><td>FDA</td><td><code>runtime/compliance/fda/</code></td></tr>
+  <tr><td>GDPR Art. 17</td><td><code>runtime/compliance/gdpr/art17/</code></td></tr>
+</table>
+
+<h3>Niti Logic integration point</h3>
+<p>
+  EVF domain assessments produce <code>internal_control_id</code>-tagged signals. CrossMappingSurface
+  consumes those same IDs. This means an EVF finding automatically propagates to every framework that
+  maps the same control — PRISM reports can surface multi-framework implications from a single EVF
+  domain signal without additional integration work.
+</p>
+
+<h3>Frontend</h3>
+<p>
+  <code>CrossMappingPanel.tsx</code> renders cross-mapping references inline in the Governance renderer,
+  scoped per-control. Visible in the PRISM Governance view.
+</p>
+
+<!-- ============================================================ -->
+<h2>4. Observer Mode</h2>
+
+<p>
+  Every OBEXGATE deployment starts in Observer Mode. Enforcement is off — every workflow is evaluated
+  and flagged, but nothing is blocked. The customer sees their full compliance posture before committing
+  to enforcement.
+</p>
+
+<div class="toggle-diagram">
+  <div class="toggle-box active">
+    <div class="mode-label">Observer (default)</div>
+    <div class="mode-desc">Evaluates + logs.<br/>Nothing blocked.</div>
+  </div>
+  <div class="toggle-arrow">→</div>
+  <div class="toggle-box">
+    <div class="mode-label">Enforce</div>
+    <div class="mode-desc">Evaluates + blocks.<br/>Violations halt execution.</div>
+  </div>
+</div>
+
+<div class="callout yellow">
+  <p><strong>No code change required to flip.</strong> The same SDK integration, the same
+  <code>evaluate()</code> call. Only the verdict changes: <code>"observe"</code> → <code>"block"</code>.
+  The toggle is a super-admin action on the Organizations page.</p>
+</div>
+
+<h3>What Observer Mode does</h3>
+<ul>
+  <li>Evaluates every submitted workflow against all active compliance engines</li>
+  <li>Records all violations (including fired-but-not-enforced) to the immutable Witness event log</li>
+  <li>Surfaces gaps in the Governance dashboard and PRISM reports</li>
+  <li>Tags every Risk feed entry with an <code>observed</code> pill — auditors can distinguish
+    "rule fired, not enforced" from "rule fired, action blocked"</li>
+  <li><strong>Does NOT block or reject any workflow</strong></li>
+</ul>
+
+<h3>Recommended rollout sequence</h3>
+<ol>
+  <li><strong>Deploy in Observer Mode</strong> — zero disruption to existing workflows</li>
+  <li><strong>Watch the Risk feed</strong> — <code>OBSERVE</code> entries are calls that would block under Enforce</li>
+  <li><strong>Fix violations at source</strong> — populate missing fields, resolve missing owners, renew attestations</li>
+  <li><strong>Review PRISM reports</strong> — identify which frameworks have highest violation density</li>
+  <li><strong>Enforce one framework at a time</strong> — start with highest-coverage framework first</li>
+  <li><strong>Flip the toggle</strong> — super admin switches org to Enforce; no redeploy needed</li>
+</ol>
+
+<h3>Current granularity and roadmap</h3>
+<table>
+  <tr><th>Scope</th><th>Status</th></tr>
+  <tr><td>Per-org toggle (all rules, all workflows within org)</td><td>Shipped</td></tr>
+  <tr><td>Per-rule granularity (enforce rule X, observe rule Y)</td><td>Roadmap</td></tr>
+  <tr><td>Per-workflow granularity (enforce on workflow type A only)</td><td>Roadmap</td></tr>
+</table>
+
+<h3>Pricing / adoption note</h3>
+<p>
+  Observer Mode default is deliberate strategy. It removes the "we're not ready to block anything yet"
+  objection from enterprise sales. Customer can deploy to production with OBEXGATE from day one,
+  accumulate a clean baseline of violation data, validate their rule set against real traffic,
+  and graduate to enforcement when confident — all without a second deployment event.
+</p>
+
+<!-- ============================================================ -->
+<h2>5. Deployment Topology — All Options</h2>
+
+<p>
+  OBEXGATE supports four deployment topologies, customer-selected at onboarding. The choice is a
+  tenant-level configuration property that drives runtime enforcement behavior (Pillar 5 admission gate),
+  data classification rules, and authority layer binding — not just a deployment script difference.
+</p>
+
+<div class="callout">
+  <p><strong>Key principle:</strong> The deployment topology decision starts from the tenant's governance
+  context, not from technical requirements. Indigenous and non-indigenous contexts have opposite defaults.</p>
+</div>
+
+<h3>Four topology tiers</h3>
+<table>
+  <tr><th>Tier</th><th>Name</th><th>Infrastructure</th><th>Key control</th><th>Data sovereignty</th><th>Relative cost</th><th>Status</th></tr>
+  <tr>
+    <td><strong>Tier 1</strong></td>
+    <td>On-prem (Indigenous-governed)</td>
+    <td>Customer-owned / Indigenous-owned hardware</td>
+    <td>Customer-held — zero cloud dependency</td>
+    <td>Highest — data never leaves controlled facility</td>
+    <td>$$$$</td>
+    <td>Shipping (IDA MVP)</td>
+  </tr>
+  <tr>
+    <td><strong>Tier 2</strong></td>
+    <td>Sovereign cloud</td>
+    <td>Certified provider (Catalyst Cloud NZ, IONOS, OVHcloud, AWS GovCloud, Azure Sovereign)</td>
+    <td>Customer-held encryption keys; independently-rooted governance board required</td>
+    <td>High — data stays in national jurisdiction; provider has no key access</td>
+    <td>$$$</td>
+    <td>Shipping (architecture complete)</td>
+  </tr>
+  <tr>
+    <td><strong>Tier 3</strong></td>
+    <td>Partner cloud (standard)</td>
+    <td>AWS / Azure / GCP standard or sovereign regions</td>
+    <td>Standard cloud provider terms; customer manages OBEXGATE; provider manages infra</td>
+    <td>Medium — data residency configurable; provider retains infrastructure-level access</td>
+    <td>$$</td>
+    <td>Shipping (non-indigenous default)</td>
+  </tr>
+  <tr>
+    <td><strong>Tier 4</strong></td>
+    <td>Federated (data stays home)</td>
+    <td>Edge nodes at each community / authority + governed aggregator</td>
+    <td>Community-held at edge; aggregator governed by central authority</td>
+    <td>Highest posture — raw data never crosses community boundary; governed results only</td>
+    <td>$$–$$$$ (varies)</td>
+    <td>Architectural; roadmap (maps to Witness tetrad)</td>
+  </tr>
+</table>
+
+<h3>Decision by governance context</h3>
+<table>
+  <tr><th>Context</th><th>Default tier</th><th>Permitted</th><th>Prohibited</th></tr>
+  <tr><td>Indigenous (NZ MVP — IDA)</td><td>Tier 1</td><td>1, 2, 4</td><td>3 — partner cloud insufficient for collective/cultural data</td></tr>
+  <tr><td>Indigenous (AU) — future</td><td>Tier 1 or 2</td><td>1, 2, 4</td><td>3</td></tr>
+  <tr><td>Indigenous (CA) — future</td><td>Tier 1 or 2</td><td>1, 2, 4</td><td>3</td></tr>
+  <tr><td>Non-indigenous (healthcare, finance, platform)</td><td>Tier 3</td><td>2, 3</td><td>None</td></tr>
+  <tr><td>Non-indigenous + GDPR/LGPD data residency required</td><td>Tier 2</td><td>2, 3</td><td>None</td></tr>
+</table>
+
+<h3>Sovereign cloud cost benchmarks (WQ-UNI-463 research)</h3>
+<table>
+  <tr><th>Provider</th><th>Sovereign product</th><th>Premium vs standard AWS</th><th>CLOUD Act immunity</th></tr>
+  <tr><td>AWS European Sovereign Cloud</td><td>ESC</td><td>+15–17%</td><td>Contested — Microsoft testified cannot guarantee</td></tr>
+  <tr><td>Azure Sovereign</td><td>EU sovereign regions</td><td>+15–30%</td><td>Contested</td></tr>
+  <tr><td><strong>IONOS</strong> (Germany)</td><td>BSI C5 Type 2</td><td><strong>~83% cheaper than AWS</strong></td><td>Yes — outside US CLOUD Act</td></tr>
+  <tr><td><strong>OVHcloud</strong> (France)</td><td>SecNumCloud 3.2</td><td><strong>~73% cheaper than AWS</strong></td><td>Yes — egress fees eliminated Dec 2025</td></tr>
+  <tr><td><strong>Catalyst Cloud</strong> (NZ)</td><td>DIA all-of-government framework</td><td>Comparable to standard commercial</td><td>NZ-owned; outside US jurisdiction</td></tr>
+  <tr><td>Hetzner (Germany)</td><td>BSI C5 Type 2</td><td>~88% cheaper than AWS</td><td>Yes</td></tr>
+</table>
+
+<div class="callout yellow">
+  <p><strong>EU deployment recommendation:</strong> IONOS or OVHcloud SecNumCloud — 50–80% cheaper than
+  AWS/Azure sovereign offerings while providing genuine CLOUD Act immunity. AWS ESC only if customer has
+  deep existing AWS commitment and can accept service gaps (~60% of standard AWS services unavailable).</p>
+</div>
+
+<h3>Connection to pricing tiers</h3>
+<p>
+  Deployment topology connects directly to the commercial tier model. The current plan tiers coded in the
+  dashboard map approximately as follows:
+</p>
+<table>
+  <tr><th>Plan tier</th><th>Topology available</th><th>Enforcement mode</th><th>Current workflow cap</th></tr>
+  <tr><td>Starter</td><td>Tier 3 (partner cloud, OBEXGATE-hosted)</td><td>Observer only</td><td>1 workflow</td></tr>
+  <tr><td>Pro</td><td>Tier 3 (partner cloud)</td><td>Observer + Enforce</td><td>10 workflows</td></tr>
+  <tr><td>Enterprise / Tier D</td><td>Tier 1, 2, or 3 (customer-selected)</td><td>Observer + Enforce</td><td>50 workflows (expandable)</td></tr>
+  <tr><td>Indigenous / Sovereign (not yet priced)</td><td>Tier 1 or 2 (mandatory)</td><td>Observer + Enforce + aku/oku classification</td><td>Negotiated</td></tr>
+</table>
+
+<div class="callout">
+  <p><strong>Pricing note (2026-04-28 observation):</strong> The $499/mo Pro → $50K Enterprise jump is
+  ~100x. A mid-tier ($10K–$20K) is flagged as missing. Tier D ($150K–$750K+) requires deployment evidence
+  (SOC 2, penetration testing, SLAs) not yet proven for Tier 1/2. No engineering changes needed to runtime
+  for any pricing model — gating is contractual (API key scope), not technical.</p>
+</div>
+
+<h3>Niti Logic integration note</h3>
+<p>
+  EVF and PRISM (Niti Logic IP) are topology-agnostic by design — they operate over the Witness event
+  log which is the same regardless of deployment tier. An on-prem (Tier 1) OBEXGATE deployment running
+  for IDA produces the same PRISM artifact schema as a Tier 3 SaaS deployment. Amelie's packages do not
+  need topology-specific variants.
+</p>
+
+<!-- ============================================================ -->
+<div class="doc-footer">
+  <span>OBEXGATE — Confidential / Partner Use Only</span>
+  <span>InnerLight / Kojie Montanez · 2026-04-30</span>
+</div>
+
+</body>
+</html>

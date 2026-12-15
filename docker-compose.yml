@@ -1,210 +1,278 @@
-name: agencyos_agents
+name: agencyos_agents_v4_0_0
 
 # ============================================================
-# ADR-009: State Service RPC Contract Integration
+# AGENCYOS COMPLIANCE ENGINE - Full Service Stack v4.0.0
 # ============================================================
-# This docker-compose configuration integrates the State Service
-# RPC contract into the AgencyOS Compliance Engine infrastructure.
+# This docker-compose configuration integrates ALL core services with monitoring:
 # 
-# Services:
-# - state_service_rpc: Canonical RPC interface for state transitions (ADR-009)
-# - compliance_validator: Validation gate layer (ADR-003)
-# - evidence_store: Evidence capture layer (ADR-015)
+# Services (in dependency order):
+# 1. rabbitmq: Message broker (REQUIRED - ADR-002 Decoupling Pattern)
+# 2. supabase: PostgreSQL database for transactional state storage (ADR-009)
+# 3. message_bus_client: Client service for message handling
+# 4. runner_service: Main agent runner service
+# 5. trace_consumer: Audit trail consumer
+# 6. knowledge_linker: Knowledge base linking service
+# 7. intake_gateway: Intake gateway for incoming events
+# 8. state_service_rpc: State service RPC contract interface (ADR-009)
+# 9. authorization_engine: ADR-020 auth + governance stack (PDP, IdP federation,
+#    retention, credential binding, approval gate)
+# 10. prometheus: Metrics collection (Port 9090)
+# 11. grafana: Monitoring UI (Port 3000)
 
 # Secrets live in .env (gitignored). See .env.example.
-# Apps default to the local broker. Set RABBITMQ_HOST in .env to use a remote one.
-
-# Client-side broker settings. No broker admin creds here.
-x-rabbit-client: &rabbit-client
-  RABBITMQ_HOST: ${RABBITMQ_HOST:-rabbitmq}
-  RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
-  RABBITMQ_USER: ${RABBITMQ_USER:?set in .env}
-  RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?set in .env}
-  RABBITMQ_VHOST: ${RABBITMQ_VHOST:-ISIG_AgentGateway_v3}
-
-# Client-side database settings.
-x-pg-client: &pg-client
-  POSTGRES_HOST: supabase
-  POSTGRES_DB: ${POSTGRES_DB:-Orin}
-  POSTGRES_USER: ${POSTGRES_USER:-admin}
-  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
-
-# required:false -> broker may live on the other machine. Still waits for health when local.
-x-wait-rabbit: &wait-rabbit
-  rabbitmq:
-    condition: service_healthy
-    required: false
 
 services:
+  # ============================================================================
+  # RABBITMQ MESSAGE BROKER (REQUIRED - ADR-002 Decoupling Pattern)
+  # Hardcoded vhost to /agencyos for all services
+  # ============================================================================
   rabbitmq:
-    profiles: [ byteslayer ]
-    image: ${RABBITMQ_IMAGE:-rabbitmq:3-management}
-    container_name: bunny_rabbit
-    hostname: agencyos-rabbit
-    restart: unless-stopped
-    ports:
-      - "${RABBITMQ_HOST_PORT:-5674}:5672"
-      - "127.0.0.1:${RABBITMQ_MGMT_HOST_PORT:-15674}:15672"
+    image: rabbitmq:3-management
+    container_name: agent_runner_rabbitmq
+    env_file:
+      - .env
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?set in .env}
-      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?set in .env}
-      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VHOST:-ISIG_AgentGateway_v3}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASSWORD:?set in .env}  # No hardcoded fallback
+      RABBITMQ_VHOST: /agencyos
     volumes:
-      - rabbit_data:/var/lib/rabbitmq
+      - rabbitmq_data:/var/lib/rabbitmq
+    ports:
+      - "5672:5672"       # AMQP port for agent communication
+      - "15672:15672"     # Management UI (optional)
+    networks:
+      - innerlight_net
     healthcheck:
-      test: [ "CMD", "rabbitmq-diagnostics", "ping" ]
-      interval: 10s
-      timeout: 5s
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      interval: 30s
+      timeout: 10s
       retries: 5
+
+  # ============================================================================
+  # SUPABASE POSTGRESQL DATABASE (REQUIRED - ADR-009 Transactional Contract)
+  # ============================================================================
+  supabase:
+    image: postgres:16-alpine
+    container_name: agencyos_agents_supabase
+    environment:
+      POSTGRES_HOST: supabase
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-Orin}
+      POSTGRES_USER: ${POSTGRES_USER:-admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes:
+      - supabase_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "${POSTGRES_USER}", "-d", "${POSTGRES_DB}" ]
+      interval: 5s
+      timeout: 10s
+      retries: 12
       start_period: 30s
+
+  # ============================================================================
+  # MESSAGE BUS CLIENT SERVICE (AUDIT TRAIL - NEW)
+  # Runs in background, healthy immediately after start
+  # Handles message routing and client communications
+  # ============================================================================
+  message_bus_client:
+    build:
+      context: ./src/services
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    command: ["python", "-u", "message_bus_client_entry.py"]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
     networks:
       - innerlight_net
 
-  supabase:
-    profiles: [ byteslayer ]
-    image: ${POSTGRES_IMAGE:-postgres:14-alpine}
-    container_name: agencyos_agents_supabase
-    restart: unless-stopped
+  # ============================================================================
+  # AGENT RUNNER SERVICE (MAIN)
+  # Processes messages and executes agent tasks
+  # Central orchestration point for all agents
+  # ============================================================================
+  runner_service:
+    build:
+      context: ./src/services
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    command: ["python", "-u", "runner_service_entry.py"]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
+    ports:
+      - "8082:8080"  # Runner Service - distinct host port to avoid collision
+    networks:
+      - innerlight_net
+
+  # ============================================================================
+  # TRACE CONSUMER SERVICE (AUDIT TRAIL)
+  # Consumes trace messages for audit logging
+  # Runs in background, healthy immediately after start
+  # ============================================================================
+  trace_consumer:
+    build:
+      context: ./src/services
+      dockerfile: Dockerfile
+    env_file:
+      - .env
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-Orin}
-      POSTGRES_USER: ${POSTGRES_USER:-isig_admin}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
-    volumes:
-      - supabase_db:/var/lib/postgresql/data
+      PYTHONPATH: /agencyos_agents
+    command: ["python", "-u", "trace_consumer_entry.py"]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
+    ports:
+      - "8083:8080"  # Trace Consumer - distinct host port to avoid collision
+    networks:
+      - innerlight_net
+
+  # ============================================================================
+  # KNOWLEDGE LINKER SERVICE (NEW)
+  # Links knowledge bases and manages knowledge retrieval
+  # Handles semantic search and knowledge graph operations
+  # ============================================================================
+  knowledge_linker:
+    build:
+      context: ./src/services
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    command: ["python", "-u", "knowledge_linker_entry.py"]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
+    ports:
+      - "8084:8080"  # Knowledge Linker - distinct host port to avoid collision
+    networks:
+      - innerlight_net
+
+  # ============================================================================
+  # INTAKE GATEWAY SERVICE (NEW)
+  # Handles incoming events and external integrations
+  # Ingestion point for all external data sources
+  # ============================================================================
+  intake_gateway:
+    build:
+      context: ./src/services
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    command: ["python", "-u", "intake_gateway_entry.py"]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
+    ports:
+      - "8080:8080"  # Intake Gateway - single entry point (ADR-016)
+    networks:
+      - innerlight_net
+
+  # ============================================================================
+  # AUTHORIZATION ENGINE (NEW - ADR-020 + governance pillars)
+  # Token engine, human approval gate, PDP, identity federation,
+  # credential binding, retention service. Depends on supabase + rabbitmq.
+  # ============================================================================
+  authorization_engine:
+    build:
+      context: .
+      dockerfile: src/services/Dockerfile.authorization_engine
+    env_file:
+      - .env
+    command: ["python", "-u", "src/services/authorization_engine_entry.py"]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
+    ports:
+      - "8087:8080"  # Authorization Engine - distinct host port
+    networks:
+      - innerlight_net
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
-      interval: 10s
-      timeout: 5s
+      test: ["CMD", "python", "-c", "import src.auth.token_engine; print('auth engine ready')"]
+      interval: 30s
+      timeout: 10s
       retries: 5
       start_period: 20s
-    networks:
-      - innerlight_net
 
-  # ============================================================
-  # State Service RPC (ADR-009) - Canonical Interface
-  # ============================================================
+  # ============================================================================
+  # STATE SERVICE RPC (NEW - ADR-009)
+  # Provides canonical RPC interface for state transitions
+  # Transactional state management with validation gate
+  # ============================================================================
   state_service_rpc:
-    profiles: [ byteslayer, bitslayer ]
-    build: .
-    container_name: rpc_state_service
-    hostname: state-service-rpc
-    restart: unless-stopped
+    build:
+      context: ./src/services
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    command: ["python", "-u", "state_service_rpc_entry.py"]
     depends_on:
-      <<: *wait-rabbit
+      rabbitmq:
+        condition: service_healthy
       supabase:
         condition: service_healthy
-    environment:
-      <<: [ *rabbit-client, *pg-client ]
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
-      RPC_ENABLED: "true"
-      RPC_LOG_LEVEL: "INFO"
-    healthcheck:
-      test: ["CMD", "python", "-c", "import sys; print('OK'); exit(0)"]
-      interval: 10s
-      timeout: 5s
-      retries: 3
-      start_period: 15s
+    ports:
+      - "8086:8080"  # State Service RPC - distinct host port to avoid collision
     networks:
       - innerlight_net
 
-  # ============================================================
-  # Compliance Validator (ADR-003) - Validation Gate Layer
-  # ============================================================
-  compliance_validator:
-    profiles: [ byteslayer, bitslayer ]
-    build: .
-    container_name: rce_compliance_validator
-    hostname: compliance-validator
+  # ============================================================================
+  # PROMETHEUS MONITORING SERVICE (Port 9090) - Phase 4 Implementation
+  # ============================================================================
+  prometheus:
+    image: prom/prometheus:v2.48.0
+    container_name: agencyos_prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.enable-lifecycle'
     restart: unless-stopped
-    depends_on:
-      - rabbitmq
-      - supabase
-    environment:
-      <<: [ *rabbit-client, *pg-client ]
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
-      VALIDATOR_ENABLED: "true"
-      VALIDATOR_LOG_LEVEL: "INFO"
     networks:
       - innerlight_net
 
-  # ============================================================
-  # Evidence Store Service (ADR-015) - Evidence Capture Layer
-  # ============================================================
-  evidence_store:
-    profiles: [ byteslayer ]
-    build: .
-    container_name: agent_evidence_store
-    hostname: evidence-store
-    restart: unless-stopped
-    depends_on:
-      supabase:
-        condition: service_healthy
+  # ============================================================================
+  # GRAFANA MONITORING UI (Port 3000) - Phase 4 Implementation
+  # ============================================================================
+  grafana:
+    image: grafana/grafana:latest
+    container_name: agencyos_grafana
+    ports:
+      - "3000:3000"
     environment:
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
-      <<: *pg-client
-    healthcheck:
-      test: ["CMD", "python", "-c", "import sys; print('OK'); exit(0)"]
-      interval: 10s
-      timeout: 5s
-      retries: 3
-      start_period: 15s
-    networks:
-      - innerlight_net
-
-  # ============================================================
-  # Message Bus Client (ADR-009) - Async Communication Layer
-  # ============================================================
-  message_bus_client:
-    profiles: [ byteslayer, bitslayer ]
-    build: .
-    container_name: rpc_message_bus_client
-    hostname: message-bus-client
-    restart: unless-stopped
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=agenciesec
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/datasources:/etc/grafana/provisioning/datasources
+      - ./grafana/dashboards:/etc/grafana/provisioning/dashboards
     depends_on:
-      - rabbitmq
-      - supabase
-    environment:
-      <<: [ *rabbit-client, *pg-client ]
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
-      BUS_ENABLED: "true"
-      BUS_LOG_LEVEL: "INFO"
-    networks:
-      - innerlight_net
-
-  # ============================================================
-  # Knowledge Linker Service (ADR-015) - Evidence Linking Layer
-  # ============================================================
-  knowledge_linker:
-    profiles: [ bitslayer ]
-    build: .
-    container_name: rpc_knowledge_linker
-    hostname: knowledge-linker
+      - prometheus
     restart: unless-stopped
-    depends_on:
-      supabase:
-        condition: service_healthy
-    environment:
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
-      <<: *pg-client
-    networks:
-      - innerlight_net
 
 volumes:
-  rabbit_data:
-  supabase_db:
+  rabbitmq_data:
+  supabase_data:
+  prometheus_data:
+  grafana_data:
 
 networks:
   innerlight_net:
     driver: bridge
-
-# ============================================================
-# Build Configuration (inherited from Dockerfile)
-# ============================================================
-# The Dockerfile builds all services from the current workspace.
-# Each service has its entry point in src/services/
-# - state_service_rpc.py: RPC interface (ADR-009)
-# - compliance_validator.py: Validation gate (ADR-003)
-# - evidence_store.py: Evidence capture (ADR-015)
-# - message_bus_client.py: Async communication
-# - knowledge_linker.py: Evidence linking

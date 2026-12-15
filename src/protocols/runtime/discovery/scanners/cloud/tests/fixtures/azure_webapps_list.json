@@ -1,0 +1,11 @@
+{
+  "apps": [
+    {
+      "id": "/subscriptions/sub/resourceGroups/rg/providers/Microsoft.Web/sites/llm-app",
+      "name": "llm-app",
+      "resource_group": "rg",
+      "kind": "functionapp",
+      "location": "westeurope"
+    }
+  ]
+}

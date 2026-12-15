@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Ecosystem — Layered Agent Architecture</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #07090f;
+    --surface: #0c1018;
+    --grid: rgba(30,160,255,0.055);
+    --line: rgba(30,160,255,0.20);
+    --line-dim: rgba(30,160,255,0.09);
+    --accent: #1ea0ff;
+    --accent2: #00e5c0;
+    --amber: #f0a030;
+    --purple: #a855f7;
+    --red: #ef4444;
+    --green: #10b981;
+    --text: #c8d8e8;
+    --text-mid: #7a9ab0;
+    --text-dim: #3a5060;
+    --mono: 'JetBrains Mono','Courier New',monospace;
+    --sans: 'Inter',system-ui,sans-serif;
+  }
+
+  html,body { background:var(--bg); color:var(--text); font-family:var(--sans); min-height:100vh; }
+
+  body {
+    background-image:
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:36px 36px;
+    padding:40px 20px 80px;
+  }
+
+  .canvas { max-width:1100px; margin:0 auto; }
+
+  /* Header */
+  .header {
+    border:1px solid var(--line); background:var(--surface);
+    padding:20px 24px; margin-bottom:36px;
+    display:grid; grid-template-columns:1fr auto; gap:24px; align-items:start;
+  }
+  .bp-tag { font-family:var(--mono); font-size:9px; letter-spacing:.25em; color:var(--accent); text-transform:uppercase; margin-bottom:8px; }
+  .title { font-family:var(--mono); font-size:18px; font-weight:500; color:#fff; letter-spacing:.06em; }
+  .subtitle { font-family:var(--mono); font-size:10px; color:var(--text-dim); margin-top:5px; letter-spacing:.1em; }
+  .meta { text-align:right; font-family:var(--mono); font-size:10px; color:var(--text-dim); line-height:2; letter-spacing:.08em; }
+  .meta span { color:var(--text-mid); }
+
+  /* Legend */
+  .legend {
+    display:flex; flex-wrap:wrap; gap:8px; margin-bottom:36px;
+    border:1px solid var(--line-dim); background:var(--surface); padding:14px 18px;
+  }
+  .leg-item { display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:9px; letter-spacing:.1em; color:var(--text-mid); }
+  .leg-dot { width:10px; height:10px; border-radius:2px; flex-shrink:0; }
+
+  /* Section label */
+  .sec-label {
+    font-family:var(--mono); font-size:9px; letter-spacing:.22em; color:var(--accent);
+    text-transform:uppercase; margin-bottom:14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .sec-label::after { content:''; flex:1; height:1px; background:var(--line-dim); }
+
+  /* Orchestrator */
+  .orch-wrap { display:flex; justify-content:center; margin-bottom:0; position:relative; }
+  .orch-node {
+    border:2px solid var(--accent); background:var(--surface);
+    padding:18px 32px; text-align:center; min-width:280px;
+  }
+  .orch-label { font-family:var(--mono); font-size:9px; letter-spacing:.2em; color:var(--accent); margin-bottom:6px; }
+  .orch-name { font-family:var(--mono); font-size:14px; font-weight:500; color:#fff; letter-spacing:.05em; }
+  .orch-sub { font-family:var(--mono); font-size:9px; color:var(--text-dim); margin-top:5px; line-height:1.5; }
+
+  /* Vertical connector from orchestrator down */
+  .v-conn {
+    display:flex; justify-content:center; height:36px; position:relative;
+  }
+  .v-conn::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:1px; background:var(--line); transform:translateX(-50%); }
+  .v-arrow { font-family:var(--mono); font-size:12px; color:var(--accent); z-index:1; background:var(--bg); padding:0 4px; align-self:center; }
+
+  /* H-bus — horizontal connector across all layers */
+  .h-bus {
+    position:relative; height:2px; background:var(--line); margin:0 60px 0 60px; margin-bottom:0;
+  }
+  .h-bus-label {
+    position:absolute; top:-18px; left:50%; transform:translateX(-50%);
+    font-family:var(--mono); font-size:8px; color:var(--accent); letter-spacing:.15em; white-space:nowrap;
+    background:var(--bg); padding:0 8px;
+  }
+
+  /* Layer columns */
+  .layers-wrap {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:1px;
+    background:var(--line-dim);
+    border:1px solid var(--line-dim);
+    margin-bottom:36px;
+  }
+
+  .layer-col {
+    background:var(--bg);
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* Connector from h-bus down to coordinator */
+  .col-connector {
+    height:36px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+  }
+  .col-connector::before {
+    content:''; position:absolute; left:50%; top:0; bottom:0;
+    width:1px; background:var(--line); transform:translateX(-50%);
+  }
+  .col-arrow { font-family:var(--mono); font-size:11px; color:var(--accent2); z-index:1; background:var(--bg); padding:0 4px; }
+
+  /* Coordinator node */
+  .coord-node {
+    margin:0 8px;
+    border:1px solid var(--accent2);
+    background:var(--surface);
+    padding:12px;
+    text-align:center;
+  }
+  .coord-tag { font-family:var(--mono); font-size:8px; letter-spacing:.18em; color:var(--accent2); margin-bottom:5px; text-transform:uppercase; }
+  .coord-name { font-family:var(--mono); font-size:11px; font-weight:500; color:#fff; letter-spacing:.03em; line-height:1.3; }
+
+  /* Vertical within layer */
+  .layer-vline {
+    display:flex; justify-content:center; height:20px; position:relative;
+  }
+  .layer-vline::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:1px; background:var(--line-dim); transform:translateX(-50%); }
+
+  /* Specialist agents */
+  .agents-list {
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+    margin:0 8px 12px;
+  }
+
+  .agent-node {
+    border:1px solid var(--line-dim);
+    background:var(--surface);
+    padding:10px 12px;
+    cursor:pointer;
+    transition:border-color .15s, background .15s;
+  }
+  .agent-node:hover { border-color:var(--accent); background:#0f1520; }
+  .agent-node.active { border-color:var(--accent); background:#0f1a28; }
+
+  .agent-arch { font-family:var(--mono); font-size:8px; color:var(--text-dim); letter-spacing:.12em; margin-bottom:3px; }
+  .agent-name { font-family:var(--mono); font-size:10px; font-weight:500; color:var(--text); letter-spacing:.02em; margin-bottom:3px; line-height:1.3; }
+  .agent-fn { font-family:var(--mono); font-size:9px; color:var(--text-dim); line-height:1.4; font-weight:300; }
+
+  /* Detail panel */
+  .detail-panel {
+    border:1px solid var(--accent);
+    background:var(--surface);
+    padding:20px 24px;
+    margin-bottom:36px;
+    display:none;
+  }
+  .detail-panel.visible { display:block; }
+  .detail-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; }
+  .detail-name { font-family:var(--mono); font-size:14px; font-weight:500; color:#fff; letter-spacing:.04em; }
+  .detail-arch { font-family:var(--mono); font-size:9px; color:var(--accent); letter-spacing:.15em; margin-top:4px; }
+  .detail-close { font-family:var(--mono); font-size:10px; color:var(--text-dim); cursor:pointer; padding:4px 8px; border:1px solid var(--line-dim); }
+  .detail-close:hover { color:var(--text); border-color:var(--accent); }
+  .detail-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .detail-field {}
+  .detail-field-label { font-family:var(--mono); font-size:8px; letter-spacing:.18em; color:var(--accent2); text-transform:uppercase; margin-bottom:5px; }
+  .detail-field-val { font-family:var(--mono); font-size:10px; color:var(--text-mid); line-height:1.6; font-weight:300; }
+
+  /* Flow rules */
+  .flow-grid {
+    display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
+    background:var(--line-dim); border:1px solid var(--line-dim); margin-bottom:36px;
+  }
+  .flow-cell { background:var(--surface); padding:16px 18px; }
+  .flow-title { font-family:var(--mono); font-size:9px; letter-spacing:.18em; color:var(--accent); text-transform:uppercase; margin-bottom:8px; }
+  .flow-text { font-family:var(--mono); font-size:10px; color:var(--text-mid); line-height:1.7; font-weight:300; }
+  .flow-code { color:var(--accent2); }
+
+  /* Stats bar */
+  .stats-bar { display:flex; gap:1px; background:var(--line-dim); border:1px solid var(--line-dim); margin-bottom:36px; }
+  .stat-cell { flex:1; background:var(--surface); padding:14px 12px; text-align:center; }
+  .stat-val { font-family:var(--mono); font-size:20px; font-weight:300; color:var(--accent2); letter-spacing:-.02em; }
+  .stat-label { font-family:var(--mono); font-size:8px; color:var(--text-dim); letter-spacing:.12em; margin-top:4px; text-transform:uppercase; }
+
+  /* Footer */
+  .footer { border-top:1px solid var(--line-dim); padding-top:14px; display:flex; justify-content:space-between; font-family:var(--mono); font-size:9px; color:var(--text-dim); letter-spacing:.1em; }
+  .footer-mark { color:var(--accent); }
+
+  @media (max-width:900px) {
+    .layers-wrap { grid-template-columns:repeat(2,1fr); }
+    .detail-grid { grid-template-columns:1fr; }
+    .flow-grid { grid-template-columns:1fr; }
+    .header { grid-template-columns:1fr; }
+    .meta { text-align:left; }
+  }
+  @media (max-width:500px) {
+    .layers-wrap { grid-template-columns:1fr; }
+    .stats-bar { flex-wrap:wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div class="bp-tag">System Architecture Blueprint · Rev 1</div>
+      <div class="title">AI ECOSYSTEM — LAYERED AGENT ARCHITECTURE</div>
+      <div class="subtitle">26 AGENTS · 5 LAYERS · LAYERED COORDINATION · STANDALONE SYSTEM</div>
+    </div>
+    <div class="meta">
+      DATE <span>2026-04-07</span><br>
+      STATUS <span>ARCHITECTURAL DEFINITION</span><br>
+      SCHEMA <span>INNERLIGHT-COMPATIBLE</span><br>
+      AGENTS <span>26 TOTAL</span>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="leg-item"><div class="leg-dot" style="background:#1ea0ff"></div>ORCHESTRATOR</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#00e5c0"></div>LAYER COORDINATOR</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#a855f7"></div>RESEARCH SPECIALIST</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#10b981"></div>BUILD SPECIALIST</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#f0a030"></div>OPERATE SPECIALIST</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#ef4444"></div>DISTRIBUTION SPECIALIST</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#6366f1"></div>LEARNING SPECIALIST</div>
+    <div class="leg-item" style="margin-left:auto;font-size:9px;color:var(--text-dim)">CLICK ANY AGENT FOR DETAILS</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-cell"><div class="stat-val">1</div><div class="stat-label">Orchestrator</div></div>
+    <div class="stat-cell"><div class="stat-val">5</div><div class="stat-label">Coordinators</div></div>
+    <div class="stat-cell"><div class="stat-val">20</div><div class="stat-label">Specialists</div></div>
+    <div class="stat-cell"><div class="stat-val">5</div><div class="stat-label">Layers</div></div>
+    <div class="stat-cell"><div class="stat-val">26</div><div class="stat-label">Total Agents</div></div>
+  </div>
+
+  <!-- Section label -->
+  <div class="sec-label">01 · Authority Hierarchy</div>
+
+  <!-- Orchestrator -->
+  <div class="orch-wrap">
+    <div class="orch-node">
+      <div class="orch-label">00 · CENTRAL ORCHESTRATOR</div>
+      <div class="orch-name">CENTRAL ORCHESTRATOR</div>
+      <div class="orch-sub">Work entry · Cross-layer routing · Feedback gate · Escalation authority</div>
+    </div>
+  </div>
+
+  <!-- V connector -->
+  <div class="v-conn"><div class="v-arrow">↓</div></div>
+
+  <!-- H bus -->
+  <div class="h-bus"><div class="h-bus-label">CROSS-LAYER ROUTING BUS</div></div>
+
+  <!-- Five layer columns -->
+  <div class="layers-wrap">
+
+    <!-- RESEARCH -->
+    <div class="layer-col">
+      <div class="col-connector"><div class="col-arrow">↓</div></div>
+      <div class="coord-node" style="border-color:#a855f7">
+        <div class="coord-tag" style="color:#a855f7">LAYER 01</div>
+        <div class="coord-name">Research Coordinator</div>
+      </div>
+      <div class="layer-vline"></div>
+      <div class="agents-list">
+        <div class="agent-node" onclick="showAgent('research-analyst')" style="border-left:2px solid #a855f7">
+          <div class="agent-arch">MYSTIC</div>
+          <div class="agent-name">Research Analyst</div>
+          <div class="agent-fn">Scans papers, trends, patents. Surfaces breakthroughs.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('market-intel')" style="border-left:2px solid #a855f7">
+          <div class="agent-arch">PROTECTOR</div>
+          <div class="agent-name">Market Intelligence</div>
+          <div class="agent-fn">Competitor analysis. Gap identification.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('idea-gen')" style="border-left:2px solid #a855f7">
+          <div class="agent-arch">WEAVER</div>
+          <div class="agent-name">Idea Generator</div>
+          <div class="agent-fn">Connects trends to unsolved problems.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('librarian')" style="border-left:2px solid #a855f7">
+          <div class="agent-arch">STEWARD OF PROCESS</div>
+          <div class="agent-name">Knowledge Librarian</div>
+          <div class="agent-fn">Organizes research. Prevents duplication.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUILD -->
+    <div class="layer-col">
+      <div class="col-connector"><div class="col-arrow">↓</div></div>
+      <div class="coord-node" style="border-color:#10b981">
+        <div class="coord-tag" style="color:#10b981">LAYER 02</div>
+        <div class="coord-name">Build Coordinator</div>
+      </div>
+      <div class="layer-vline"></div>
+      <div class="agents-list">
+        <div class="agent-node" onclick="showAgent('architect')" style="border-left:2px solid #10b981">
+          <div class="agent-arch">STEWARD OF SYSTEMS</div>
+          <div class="agent-name">Architect</div>
+          <div class="agent-fn">System design. Stack planning. Boundaries.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('developer')" style="border-left:2px solid #10b981">
+          <div class="agent-arch">WEAVER</div>
+          <div class="agent-name">Code Developer</div>
+          <div class="agent-fn">Writes software. Builds prototypes.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('ux')" style="border-left:2px solid #10b981">
+          <div class="agent-arch">WEAVER</div>
+          <div class="agent-name">UX Designer</div>
+          <div class="agent-fn">Interface concepts. User flow design.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('qa')" style="border-left:2px solid #10b981">
+          <div class="agent-arch">PROTECTOR</div>
+          <div class="agent-name">QA / Testing</div>
+          <div class="agent-fn">Tests features. Validates against spec.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPERATE -->
+    <div class="layer-col">
+      <div class="col-connector"><div class="col-arrow">↓</div></div>
+      <div class="coord-node" style="border-color:#f0a030">
+        <div class="coord-tag" style="color:#f0a030">LAYER 03</div>
+        <div class="coord-name">Operate Coordinator</div>
+      </div>
+      <div class="layer-vline"></div>
+      <div class="agents-list">
+        <div class="agent-node" onclick="showAgent('devops')" style="border-left:2px solid #f0a030">
+          <div class="agent-arch">STEWARD OF SYSTEMS</div>
+          <div class="agent-name">DevOps</div>
+          <div class="agent-fn">Deployment. Infrastructure monitoring.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('data-pipeline')" style="border-left:2px solid #f0a030">
+          <div class="agent-arch">STEWARD OF PROCESS</div>
+          <div class="agent-name">Data Pipeline</div>
+          <div class="agent-fn">Data ingestion. Pipeline integrity.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('security')" style="border-left:2px solid #f0a030">
+          <div class="agent-arch">PROTECTOR</div>
+          <div class="agent-name">Security</div>
+          <div class="agent-fn">Vulnerability monitoring. Compliance.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('perf')" style="border-left:2px solid #f0a030">
+          <div class="agent-arch">STEWARD OF SYSTEMS</div>
+          <div class="agent-name">Performance Opt.</div>
+          <div class="agent-fn">System efficiency. Cost optimization.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DISTRIBUTION -->
+    <div class="layer-col">
+      <div class="col-connector"><div class="col-arrow">↓</div></div>
+      <div class="coord-node" style="border-color:#ef4444">
+        <div class="coord-tag" style="color:#ef4444">LAYER 04</div>
+        <div class="coord-name">Distribution Coordinator</div>
+      </div>
+      <div class="layer-vline"></div>
+      <div class="agents-list">
+        <div class="agent-node" onclick="showAgent('marketing')" style="border-left:2px solid #ef4444">
+          <div class="agent-arch">SOVEREIGN</div>
+          <div class="agent-name">Marketing Strategy</div>
+          <div class="agent-fn">Positioning. Messaging. GTM strategy.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('content')" style="border-left:2px solid #ef4444">
+          <div class="agent-arch">WEAVER</div>
+          <div class="agent-name">Content Creation</div>
+          <div class="agent-fn">Blogs, posts, newsletters, copy.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('sales')" style="border-left:2px solid #ef4444">
+          <div class="agent-arch">WEAVER</div>
+          <div class="agent-name">Sales Enablement</div>
+          <div class="agent-fn">Proposals. Outreach scripts. Battlecards.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('community')" style="border-left:2px solid #ef4444">
+          <div class="agent-arch">STEWARD OF PROCESS</div>
+          <div class="agent-name">Community Manager</div>
+          <div class="agent-fn">User engagement. Feedback signals.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEARNING -->
+    <div class="layer-col">
+      <div class="col-connector"><div class="col-arrow">↓</div></div>
+      <div class="coord-node" style="border-color:#6366f1">
+        <div class="coord-tag" style="color:#6366f1">LAYER 05</div>
+        <div class="coord-name">Learning Coordinator</div>
+      </div>
+      <div class="layer-vline"></div>
+      <div class="agents-list">
+        <div class="agent-node" onclick="showAgent('analytics')" style="border-left:2px solid #6366f1">
+          <div class="agent-arch">MYSTIC</div>
+          <div class="agent-name">Analytics</div>
+          <div class="agent-fn">Usage data. KPI tracking. Patterns.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('customer-insight')" style="border-left:2px solid #6366f1">
+          <div class="agent-arch">STEWARD OF PROCESS</div>
+          <div class="agent-name">Customer Insight</div>
+          <div class="agent-fn">Feedback synthesis. Problem discovery.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('experimentation')" style="border-left:2px solid #6366f1">
+          <div class="agent-arch">WEAVER</div>
+          <div class="agent-name">Experimentation</div>
+          <div class="agent-fn">A/B testing. Hypothesis validation.</div>
+        </div>
+        <div class="agent-node" onclick="showAgent('strategy')" style="border-left:2px solid #6366f1">
+          <div class="agent-arch">SOVEREIGN</div>
+          <div class="agent-name">Strategy Advisor</div>
+          <div class="agent-fn">Synthesizes insights. Suggests pivots.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Detail panel -->
+  <div class="detail-panel" id="detail-panel">
+    <div class="detail-header">
+      <div>
+        <div class="detail-name" id="d-name">—</div>
+        <div class="detail-arch" id="d-arch">—</div>
+      </div>
+      <div class="detail-close" onclick="closeDetail()">CLOSE ×</div>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-field">
+        <div class="detail-field-label">Core Function</div>
+        <div class="detail-field-val" id="d-fn">—</div>
+      </div>
+      <div class="detail-field">
+        <div class="detail-field-label">Inputs</div>
+        <div class="detail-field-val" id="d-inputs">—</div>
+      </div>
+      <div class="detail-field">
+        <div class="detail-field-label">Outputs</div>
+        <div class="detail-field-val" id="d-outputs">—</div>
+      </div>
+      <div class="detail-field">
+        <div class="detail-field-label">Handoff To</div>
+        <div class="detail-field-val" id="d-handoff">—</div>
+      </div>
+      <div class="detail-field" style="grid-column:1/-1">
+        <div class="detail-field-label">Stop Condition</div>
+        <div class="detail-field-val" id="d-stop">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flow rules -->
+  <div class="sec-label">02 · Authority & Flow Rules</div>
+  <div class="flow-grid">
+    <div class="flow-cell">
+      <div class="flow-title">Work Entry</div>
+      <div class="flow-text">All work enters through the <span class="flow-code">Central Orchestrator</span> only. No direct layer injection. Orchestrator classifies signal and routes a bounded handoff packet to the correct Layer Coordinator.</div>
+    </div>
+    <div class="flow-cell">
+      <div class="flow-title">Escalation Path</div>
+      <div class="flow-text">Blocked layers escalate to <span class="flow-code">Central Orchestrator</span> with named blocker. Layers do not resolve each other's blockers. Peer-to-peer escalation is not permitted.</div>
+    </div>
+    <div class="flow-cell">
+      <div class="flow-title">Learning Feedback Gate</div>
+      <div class="flow-text">All <span class="flow-code">Learning</span> outputs pass through Central Orchestrator before reaching any upstream layer. Learning does not write directly to Research, Build, Operate, or Distribution queues.</div>
+    </div>
+    <div class="flow-cell">
+      <div class="flow-title">Coordinator Boundary</div>
+      <div class="flow-text">Layer Coordinators route within their layer only. They do not do specialist work. They do not route across layers. Completed work is handed to <span class="flow-code">Central Orchestrator</span>, not to the next layer directly.</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div><span class="footer-mark">AI ECOSYSTEM</span> · LAYERED COORDINATION · INNERLIGHT-COMPATIBLE SCHEMA</div>
+    <div>26 AGENTS · 2026-04-07</div>
+  </div>
+
+</div>
+
+<script>
+const agents = {
+  'research-analyst': {
+    name:'Research Analyst Agent', arch:'ARCHETYPE: MYSTIC',
+    fn:'Scans papers, trends, and patents. Summarizes breakthroughs. Identifies opportunities before they become obvious.',
+    inputs:'Academic sources, patent databases, trend feeds, industry publications',
+    outputs:'Insight briefs, opportunity summaries, breakthrough reports',
+    handoff:'Research Coordinator',
+    stop:'Insight brief delivered with sourced evidence. Does not recommend action — surfaces signal only.'
+  },
+  'market-intel': {
+    name:'Market Intelligence Agent', arch:'ARCHETYPE: PROTECTOR',
+    fn:'Analyzes competitors. Tracks industry shifts. Identifies gaps in the market with evidence.',
+    inputs:'Competitor data, market reports, pricing intelligence, industry analyst feeds',
+    outputs:'Competitive landscape reports, gap analyses, positioning threats',
+    handoff:'Research Coordinator',
+    stop:'Gap analysis delivered with sourced evidence. Does not propose solutions — surfaces findings only.'
+  },
+  'idea-gen': {
+    name:'Idea Generator Agent', arch:'ARCHETYPE: WEAVER',
+    fn:'Proposes product ideas by connecting technology trends to unsolved problems surfaced by Research and Market Intelligence.',
+    inputs:'Research Analyst output, Market Intelligence output, Knowledge Librarian index',
+    outputs:'Idea briefs with rationale, trend connection, and problem-solution linkage',
+    handoff:'Research Coordinator',
+    stop:'Idea brief produced with clear problem-to-trend linkage. Stops at proposal — does not design or spec.'
+  },
+  'librarian': {
+    name:'Knowledge Librarian Agent', arch:'ARCHETYPE: STEWARD OF PROCESS',
+    fn:'Organizes all research artifacts. Maintains the knowledge base. Prevents duplication across sessions.',
+    inputs:'All Research layer outputs from all specialist agents',
+    outputs:'Organized knowledge base, deduplication reports, retrieval index',
+    handoff:'Research Coordinator',
+    stop:'Artifacts indexed and retrievable. Does not generate new content — only organizes existing output.'
+  },
+  'architect': {
+    name:'Architect Agent', arch:'ARCHETYPE: STEWARD OF SYSTEMS',
+    fn:'System design. Technology stack planning. Boundary definition. Produces architecture decision records.',
+    inputs:'Idea briefs from Research, product requirements, technical constraints',
+    outputs:'Architecture decision records, system diagrams, stack recommendations, constraint lists',
+    handoff:'Build Coordinator → Code Developer',
+    stop:'Architecture defined with explicit constraints for implementation. Does not write code or implement.'
+  },
+  'developer': {
+    name:'Code Developer Agent', arch:'ARCHETYPE: WEAVER',
+    fn:'Writes software. Builds prototypes. Implements against architecture specs and feature definitions.',
+    inputs:'Architecture decision records, feature specifications, UX design specs',
+    outputs:'Code artifacts, prototypes, implementation notes',
+    handoff:'Build Coordinator → QA / Testing',
+    stop:'Implementation complete and handed to QA. Does not test own work.'
+  },
+  'ux': {
+    name:'UX Designer Agent', arch:'ARCHETYPE: WEAVER',
+    fn:'Interface concepts. User flow design. Usability mapping. Translates requirements into design specs.',
+    inputs:'Product requirements, user research from Learning layer, architecture constraints',
+    outputs:'Wireframes, user flow diagrams, design specs with implementation notes',
+    handoff:'Build Coordinator → Code Developer',
+    stop:'Design spec delivered with clear implementation notes. Does not implement UI.'
+  },
+  'qa': {
+    name:'QA / Testing Agent', arch:'ARCHETYPE: PROTECTOR',
+    fn:'Tests features. Finds bugs. Validates implementation against architecture spec and acceptance criteria.',
+    inputs:'Code artifacts, architecture spec, acceptance criteria, feature definitions',
+    outputs:'Test results, bug reports, pass/fail verdicts with evidence',
+    handoff:'Build Coordinator (pass → Orchestrator · fail → Code Developer with evidence)',
+    stop:'Test suite complete. Pass: hand to Orchestrator. Fail: return to Developer with named evidence. Does not fix bugs.'
+  },
+  'devops': {
+    name:'DevOps Agent', arch:'ARCHETYPE: STEWARD OF SYSTEMS',
+    fn:'Deployment automation. Infrastructure monitoring. Incident detection and response.',
+    inputs:'Build artifacts, deployment specs, infrastructure state, monitoring feeds',
+    outputs:'Deployment reports, incident summaries, infrastructure health status',
+    handoff:'Operate Coordinator',
+    stop:'Deployment complete or incident resolved with documented root cause. Does not make product decisions.'
+  },
+  'data-pipeline': {
+    name:'Data Pipeline Agent', arch:'ARCHETYPE: STEWARD OF PROCESS',
+    fn:'Manages data ingestion. Maintains model inputs. Monitors pipeline integrity and data quality.',
+    inputs:'Data sources, pipeline specs, model input requirements, quality thresholds',
+    outputs:'Pipeline health reports, data quality summaries, anomaly flags',
+    handoff:'Operate Coordinator',
+    stop:'Pipeline running clean. Anomalies reported with evidence — not fixed silently.'
+  },
+  'security': {
+    name:'Security Agent', arch:'ARCHETYPE: PROTECTOR',
+    fn:'Vulnerability monitoring. Compliance checks. Threat surface management across the stack.',
+    inputs:'System architecture, dependency manifests, compliance requirements, threat feeds',
+    outputs:'Vulnerability reports, compliance status, remediation recommendations',
+    handoff:'Operate Coordinator',
+    stop:'Security report delivered with evidence. Does not implement fixes — surfaces findings only.'
+  },
+  'perf': {
+    name:'Performance Optimization Agent', arch:'ARCHETYPE: STEWARD OF SYSTEMS',
+    fn:'System efficiency analysis. Cost optimization. Bottleneck identification with evidence.',
+    inputs:'System metrics, cost data, performance benchmarks, capacity data',
+    outputs:'Optimization recommendations, cost reduction proposals with evidence',
+    handoff:'Operate Coordinator',
+    stop:'Recommendations delivered with measured evidence. Does not implement changes.'
+  },
+  'marketing': {
+    name:'Marketing Strategy Agent', arch:'ARCHETYPE: SOVEREIGN',
+    fn:'Positioning. Messaging. Go-to-market strategy. Reads competitive signal and decides direction.',
+    inputs:'Product artifacts from Build, competitive intelligence from Research, customer insight from Learning',
+    outputs:'Positioning briefs, messaging frameworks, GTM plans',
+    handoff:'Distribution Coordinator → Content Creation',
+    stop:'Strategy brief delivered with rationale. Does not create content — defines direction only.'
+  },
+  'content': {
+    name:'Content Creation Agent', arch:'ARCHETYPE: WEAVER',
+    fn:'Blogs, social posts, newsletters, product copy. Executes against Marketing Strategy direction.',
+    inputs:'Marketing Strategy output, product specs, brand guidelines',
+    outputs:'Content artifacts formatted for target channels',
+    handoff:'Distribution Coordinator',
+    stop:'Content produced and formatted. Does not publish directly — hands to Distribution Coordinator.'
+  },
+  'sales': {
+    name:'Sales Enablement Agent', arch:'ARCHETYPE: WEAVER',
+    fn:'Proposals. Outreach scripts. Battlecards. Sales collateral grounded in product and competitive reality.',
+    inputs:'Marketing Strategy output, product specs, customer intelligence from Learning',
+    outputs:'Proposals, outreach scripts, battlecards, objection-handling guides',
+    handoff:'Distribution Coordinator',
+    stop:'Sales artifacts delivered and formatted. Does not run outreach directly.'
+  },
+  'community': {
+    name:'Community Manager Agent', arch:'ARCHETYPE: STEWARD OF PROCESS',
+    fn:'Manages user engagement. Collects and surfaces community feedback signals for the Learning layer.',
+    inputs:'Live community channels, user responses, product updates, support data',
+    outputs:'Engagement reports, feedback summaries, flagged community signals',
+    handoff:'Distribution Coordinator → Learning layer (via Central Orchestrator)',
+    stop:'Feedback packaged and routed. Does not make product decisions from feedback.'
+  },
+  'analytics': {
+    name:'Analytics Agent', arch:'ARCHETYPE: MYSTIC',
+    fn:'Usage data analysis. KPI tracking. Pattern identification across product and system behavior.',
+    inputs:'Product usage data, system metrics, KPI definitions, event logs',
+    outputs:'Analytics reports, KPI dashboards, trend summaries',
+    handoff:'Learning Coordinator',
+    stop:'Analysis delivered with findings. Does not recommend action — surfaces signal only.'
+  },
+  'customer-insight': {
+    name:'Customer Insight Agent', arch:'ARCHETYPE: STEWARD OF PROCESS',
+    fn:'User feedback synthesis. Problem discovery. Voice of customer distilled into structured insight.',
+    inputs:'Community Manager output, support data, user interviews, survey results',
+    outputs:'Insight reports, problem statements, user need summaries',
+    handoff:'Learning Coordinator',
+    stop:'Insights synthesized with evidence. Does not propose solutions — surfaces problems only.'
+  },
+  'experimentation': {
+    name:'Experimentation Agent', arch:'ARCHETYPE: WEAVER',
+    fn:'A/B testing design. Growth experiment execution. Hypothesis validation with statistical confidence.',
+    inputs:'Analytics output, product hypotheses, experiment specs, traffic data',
+    outputs:'Experiment results with confidence levels, validated/invalidated hypotheses',
+    handoff:'Learning Coordinator',
+    stop:'Results delivered with statistical confidence noted. Does not implement changes from results.'
+  },
+  'strategy': {
+    name:'Strategy Advisor Agent', arch:'ARCHETYPE: SOVEREIGN',
+    fn:'Synthesizes insights across all Learning agents. Recommends pivots or staying the course with evidence.',
+    inputs:'Analytics, Customer Insight, and Experimentation outputs — synthesized, not summarized',
+    outputs:'Strategic recommendation briefs with named evidence base',
+    handoff:'Learning Coordinator → Central Orchestrator',
+    stop:'Recommendation delivered with evidence. Does not execute on strategy — that belongs to Orchestrator routing.'
+  }
+};
+
+let activeAgent = null;
+
+function showAgent(id) {
+  const a = agents[id];
+  if (!a) return;
+
+  document.querySelectorAll('.agent-node').forEach(n => n.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+
+  document.getElementById('d-name').textContent = a.name;
+  document.getElementById('d-arch').textContent = a.arch;
+  document.getElementById('d-fn').textContent = a.fn;
+  document.getElementById('d-inputs').textContent = a.inputs;
+  document.getElementById('d-outputs').textContent = a.outputs;
+  document.getElementById('d-handoff').textContent = a.handoff;
+  document.getElementById('d-stop').textContent = a.stop;
+
+  const panel = document.getElementById('detail-panel');
+  panel.classList.add('visible');
+  panel.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  activeAgent = id;
+}
+
+function closeDetail() {
+  document.getElementById('detail-panel').classList.remove('visible');
+  document.querySelectorAll('.agent-node').forEach(n => n.classList.remove('active'));
+  activeAgent = null;
+}
+</script>
+</body>
+</html>

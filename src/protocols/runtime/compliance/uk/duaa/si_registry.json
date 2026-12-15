@@ -1,0 +1,26 @@
+{
+  "$schema": "https://obexgate.com/schemas/si_registry_v1.json",
+  "description": "UK DUAA Art 22D Statutory Instrument registry -- illustrative entries only.",
+  "instruments": [
+    {
+      "instrument_reference": "SI 2027/0001",
+      "title": "The Automated Decisions (Additional Significant Categories) Regulations 2027",
+      "issued_at": "2027-03-15",
+      "in_force_at": "2027-06-01",
+      "summary": "Adds housing_assistance and social_welfare_eligibility as significant decision categories under Art 22A(6).",
+      "category_additions": ["housing_assistance", "social_welfare_eligibility"],
+      "safeguard_specifications": {}
+    },
+    {
+      "instrument_reference": "SI 2027/0002",
+      "title": "The Automated Decisions (Enhanced Safeguards) Regulations 2027",
+      "issued_at": "2027-04-01",
+      "in_force_at": "2027-09-01",
+      "summary": "Requires enhanced contest mechanism and independent review board for credit-reference automated decisions.",
+      "category_additions": ["credit_reference"],
+      "safeguard_specifications": {
+        "additional_safeguards": ["enhanced_contest_mechanism", "independent_review_board"]
+      }
+    }
+  ]
+}

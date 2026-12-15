@@ -1,0 +1,12 @@
+{
+  "_meta": {"hash": {"sha256": "x"}},
+  "default": {
+    "anthropic": {"version": "==0.25.0"},
+    "requests": {"version": "==2.31.0"},
+    "transformers": {"version": "==4.40.0"}
+  },
+  "develop": {
+    "pytest": {"version": "==7.4.0"},
+    "mistralai": {"version": "==0.1.0"}
+  }
+}

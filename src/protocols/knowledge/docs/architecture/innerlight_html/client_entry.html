@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InnerLight OS - Initialize Connection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#adc6ff",
+                    "primary-container": "#00193f",
+                    "on-tertiary-fixed": "#390c00",
+                    "inverse-surface": "#e1e1f0",
+                    "inverse-primary": "#005ac2",
+                    "on-primary-container": "#307ff8",
+                    "on-secondary-container": "#adb8d3",
+                    "surface-variant": "#32343f",
+                    "surface-container-low": "#191b26",
+                    "on-secondary-fixed-variant": "#3c475d",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary": "#263046",
+                    "outline-variant": "#44474c",
+                    "outline": "#8e9196",
+                    "primary": "#adc6ff",
+                    "on-background": "#e1e1f0",
+                    "secondary": "#bbc6e2",
+                    "on-tertiary-fixed-variant": "#822800",
+                    "tertiary": "#ffb59c",
+                    "on-secondary-fixed": "#101b30",
+                    "inverse-on-surface": "#2e303b",
+                    "on-error-container": "#ffdad6",
+                    "error-container": "#93000a",
+                    "on-tertiary": "#5c1900",
+                    "surface-container-highest": "#32343f",
+                    "surface": "#11131d",
+                    "primary-fixed-dim": "#adc6ff",
+                    "tertiary-fixed-dim": "#ffb59c",
+                    "surface-container-high": "#282934",
+                    "on-surface": "#e1e1f0",
+                    "secondary-fixed-dim": "#bbc6e2",
+                    "secondary-fixed": "#d7e2ff",
+                    "secondary-container": "#3e4960",
+                    "background": "#11131d",
+                    "tertiary-container": "#360b00",
+                    "on-error": "#690005",
+                    "on-surface-variant": "#c4c6cc",
+                    "tertiary-fixed": "#ffdbcf",
+                    "surface-container": "#1d1f2a",
+                    "surface-dim": "#11131d",
+                    "surface-bright": "#373844",
+                    "on-primary-fixed": "#001a41",
+                    "error": "#ffb4ab",
+                    "on-primary": "#002e69",
+                    "on-tertiary-container": "#e84d00",
+                    "on-primary-fixed-variant": "#004494",
+                    "surface-container-lowest": "#0c0e18"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #11131d;
+            color: #e1e1f0;
+            font-family: 'Manrope', sans-serif;
+            overflow: hidden;
+        }
+        .glass-panel {
+            background: rgba(50, 52, 63, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .glow-primary {
+            box-shadow: 0 0 40px 0px rgba(173, 198, 255, 0.06);
+        }
+        .pulse-green {
+            box-shadow: 0 0 8px 2px rgba(173, 255, 184, 0.2);
+        }
+        .tech-gradient {
+            background: linear-gradient(135deg, #adc6ff 0%, #307ff8 100%);
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col items-center justify-center">
+<!-- TopNavBar (Shared Component Execution) -->
+<nav class="fixed top-0 w-full flex justify-between items-center px-8 py-6 bg-transparent text-blue-200 dark:text-blue-300 font-['Space_Grotesk'] tracking-tight z-50">
+<div class="text-xl font-bold tracking-widest uppercase text-blue-200 dark:text-blue-300">InnerLight OS</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-slate-500 opacity-50 cursor-not-allowed" data-icon="lock">lock</span>
+<span class="material-symbols-outlined text-slate-500 opacity-50 cursor-not-allowed" data-icon="settings">settings</span>
+</div>
+</nav>
+<!-- SideNavBar (Locked State) -->
+<aside class="h-full w-64 fixed left-0 top-0 hidden md:flex flex-col py-8 bg-[#191b26] border-r border-white/5 z-40">
+<div class="px-6 mb-10">
+<div class="text-lg font-black text-blue-300 font-['Manrope']">InnerLight OS</div>
+<div class="text-[10px] uppercase tracking-widest text-slate-600 opacity-40 font-['Inter']">Terminal Locked</div>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<!-- Nav Items Inactive/Locked -->
+<div class="flex items-center gap-4 px-6 py-3 text-slate-600 grayscale opacity-40 cursor-not-allowed">
+<span class="material-symbols-outlined text-sm" data-icon="database">database</span>
+<span class="font-['Manrope'] font-medium">Registry</span>
+</div>
+<div class="flex items-center gap-4 px-6 py-3 text-slate-600 grayscale opacity-40 cursor-not-allowed">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+<span class="font-['Manrope'] font-medium">Monitor</span>
+</div>
+<div class="flex items-center gap-4 px-6 py-3 text-slate-600 grayscale opacity-40 cursor-not-allowed">
+<span class="material-symbols-outlined text-sm" data-icon="history">history</span>
+<span class="font-['Manrope'] font-medium">Archival</span>
+</div>
+<div class="flex items-center gap-4 px-6 py-3 text-slate-600 grayscale opacity-40 cursor-not-allowed">
+<span class="material-symbols-outlined text-sm" data-icon="terminal">terminal</span>
+<span class="font-['Manrope'] font-medium">System</span>
+</div>
+</div>
+<div class="px-6">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center opacity-30 grayscale">
+<span class="material-symbols-outlined text-on-surface" data-icon="person">person</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-2xl px-6 md:pl-72 relative">
+<!-- Background Ambient Glows -->
+<div class="absolute -top-40 -left-40 w-96 h-96 bg-primary/5 blur-[120px] rounded-full"></div>
+<div class="absolute -bottom-40 -right-40 w-96 h-96 bg-tertiary/5 blur-[120px] rounded-full"></div>
+<section class="relative z-10 space-y-12">
+<!-- Header Section -->
+<div class="space-y-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container text-on-primary-container border border-primary/10">
+<span class="material-symbols-outlined text-[14px]" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="text-[10px] font-['Inter'] font-bold tracking-widest uppercase">System Initialization</span>
+</div>
+<h1 class="text-5xl font-['Space_Grotesk'] font-bold tracking-tighter text-on-surface">
+                    Authenticate Organization
+                </h1>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-lg font-['Manrope']">
+                    Enter your system-level API key to establish a secure link between your server instance and the <span class="text-primary">InnerLight Governance Mesh</span>.
+                </p>
+</div>
+<!-- Authentication Card -->
+<div class="bg-surface-container p-8 rounded-xl glow-primary border border-white/5 relative overflow-hidden">
+<!-- Visual Accent Bar -->
+<div class="absolute top-0 left-0 w-1 h-full bg-surface-tint"></div>
+<div class="space-y-6">
+<div class="space-y-2">
+<label class="text-xs font-['Inter'] uppercase tracking-widest text-on-surface-variant flex justify-between" for="api_key">
+                            Organization API Key
+                            <span class="text-outline">Required Field</span>
+</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-low border border-outline-variant/30 text-primary-fixed focus:border-primary focus:ring-1 focus:ring-primary/20 rounded-xl px-4 py-4 font-['Space_Grotesk'] placeholder:text-slate-700 transition-all outline-none" id="api_key" placeholder="sk_sentinel_••••••••••••••••••••" type="password"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline-variant cursor-pointer hover:text-primary transition-colors" data-icon="visibility">visibility</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="tech-gradient text-on-primary-fixed-variant px-8 py-4 rounded-xl font-['Space_Grotesk'] font-bold text-sm tracking-widest uppercase flex items-center gap-2 hover:opacity-90 transition-all active:scale-[0.98]">
+                            Connect
+                            <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<div class="flex-grow"></div>
+<!-- Technical Meta Info -->
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#4ADE80] animate-pulse pulse-green"></span>
+<span class="text-[10px] font-['Inter'] text-on-surface-variant uppercase tracking-tighter">Server Status: Active</span>
+</div>
+<div class="text-[10px] font-['Inter'] text-slate-500 uppercase tracking-tighter mt-1">
+                                Connection: <span class="text-tertiary">Pending</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento/Grid Decorative Technical State -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-5 rounded-xl border border-white/5">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary/50 text-[18px]" data-icon="lan">lan</span>
+<span class="text-[10px] font-['Inter'] text-on-surface-variant uppercase tracking-widest">Gateway</span>
+</div>
+<div class="text-on-surface font-['Space_Grotesk'] font-medium truncate">sgm-main-cluster-04</div>
+</div>
+<div class="bg-surface-container-low p-5 rounded-xl border border-white/5">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-tertiary/50 text-[18px]" data-icon="memory">memory</span>
+<span class="text-[10px] font-['Inter'] text-on-surface-variant uppercase tracking-widest">Observable State</span>
+</div>
+<div class="text-on-surface font-['Space_Grotesk'] font-medium truncate">Awaiting Handshake...</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component Execution) -->
+<footer class="fixed bottom-0 w-full flex justify-center items-center gap-8 pb-8 bg-transparent text-blue-200/40 font-['Inter'] text-[10px] tracking-widest uppercase z-50">
+<div class="opacity-100 transition-opacity">© 2024 InnerLight OS | InnerLight Interface</div>
+<div class="flex gap-6">
+<a class="hover:text-blue-300 transition-colors" href="#">Documentation</a>
+<a class="hover:text-blue-300 transition-colors" href="#">Security Protocols</a>
+</div>
+</footer>
+<!-- Background Decor -->
+<div class="fixed inset-0 pointer-events-none z-[-1] opacity-20">
+<div class="absolute inset-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvlAG3DtRYHhlaPb3OQ9xJnhrV8z68Bp2eu-MBV-y9dWME5SMr_5nxQQp9lUAKkYiWmbdmfAGJb0hJWJThm1cj6cK7DPkoLKGU8lDM3DnXP1gjB4A0oiFE3dIpMW2TvN-R5JiYN79QVWENIgk-WWRco_naty_ZGUqgbOoH48RVHtnOskzwRn1zqME2co2MUfqjyUqciInU8GI5b58kkVdd7nqsuqn-D2y4Kq40O_V_bYzIbIdhrfSLuFhIIx1Z1jKMgjhsxguXkeY6');"></div>
+</div>
+</body></html>

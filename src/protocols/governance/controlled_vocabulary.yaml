@@ -1,0 +1,54 @@
+# WQ-UNI-3351 REQ-1: Product-Steward-curated controlled vocabulary.
+#
+# Each entry binds a canonical project term to:
+#   - canonical_form: the single approved spelling/casing
+#   - allowed_aliases: tolerated variants (informal but not drift)
+#   - banned_aliases: surface forms that MUST NOT appear without a
+#     VocabAcceptance row (REQ-4)
+#   - owner: PS contact responsible for the term
+#
+# Editing this file is itself a governance act. New entries land via
+# PS handoff packets; banned_aliases enumerate retired vocabulary.
+terms:
+  - term: obexgate
+    canonical_form: OBEXGATE
+    allowed_aliases:
+      - OBEXGATE governance
+    banned_aliases:
+      - Invariant
+      - INVARIANT
+    owner: product_steward
+
+  - term: innerlight
+    canonical_form: InnerLight
+    allowed_aliases:
+      - InnerLight OS
+      - InnerLight companion
+    banned_aliases:
+      - Inner Light
+      - inner-light
+    owner: product_steward
+
+  - term: witness
+    canonical_form: Witness
+    allowed_aliases:
+      - Witness tetrad
+    banned_aliases:
+      - witness-core
+    owner: product_steward
+
+  - term: evf
+    canonical_form: EVF
+    allowed_aliases:
+      - Ethical Verification Framework
+    banned_aliases:
+      - E.V.F.
+    owner: niti_logic
+
+  - term: prism
+    canonical_form: PRISM
+    allowed_aliases: []
+    banned_aliases:
+      - Prism
+      - prism-engine
+    owner: niti_logic

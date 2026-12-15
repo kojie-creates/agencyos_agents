@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EVENT Diagnostic Summary Validator",
+  "schema_version": "2.0.0",
+  "attribution": {
+    "derived_from": [],
+    "copyright": "",
+    "license": ""
+  },
+  "type": "object",
+  "required": [
+    "schema_version",
+    "customer_id",
+    "assessment_id",
+    "assessed_at",
+    "assessed_by",
+    "assessment_type",
+    "domains",
+    "composite_indicators",
+    "recommended_tier",
+    "blockers",
+    "next_review_due"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "uuid_format": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "iso8601_datetime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "domain_diagnostic": {
+      "type": "object",
+      "required": [
+        "domain_id",
+        "domain_name",
+        "risk_signal",
+        "confidence",
+        "evidence_refs",
+        "practitioner_notes",
+        "priority_action"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "domain_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "domain_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk_signal": {
+          "type": "string",
+          "enum": ["indicator_present", "partial_unclear", "not_present"]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "practitioner_notes": {
+          "type": "string"
+        },
+        "priority_action": {
+          "type": "string"
+        }
+      }
+    },
+    "composite_indicators": {
+      "type": "object",
+      "required": [
+        "execution_boundary_owned_by_operator",
+        "incentive_inversion_present",
+        "mandate_applies",
+        "adversarial_robustness_demonstrated",
+        "drift_detection_active"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "execution_boundary_owned_by_operator": { "type": "boolean" },
+        "incentive_inversion_present": { "type": "boolean" },
+        "mandate_applies": { "type": "boolean" },
+        "adversarial_robustness_demonstrated": { "type": "boolean" },
+        "drift_detection_active": { "type": "boolean" }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "customer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assessment_id": {
+      "$ref": "#/definitions/uuid_format"
+    },
+    "assessed_at": {
+      "$ref": "#/definitions/iso8601_datetime"
+    },
+    "assessed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assessment_type": {
+      "type": "string",
+      "enum": ["initial", "reassessment", "drift_triggered"]
+    },
+    "domains": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/domain_diagnostic" }
+    },
+    "composite_indicators": {
+      "$ref": "#/definitions/composite_indicators"
+    },
+    "recommended_tier": {
+      "type": "string",
+      "enum": ["practitioner", "tier_1", "tier_2", "tier_3"]
+    },
+    "blockers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "next_review_due": {
+      "$ref": "#/definitions/iso8601_datetime"
+    }
+  }
+}

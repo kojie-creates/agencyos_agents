@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "schema_name": "compliance_posture_handoff",
+  "schema_source": "OBEXGATE Compliance Posture Framework",
+  "attribution": {
+    "derived_from": [
+      "Niti Logic Execution Viability Framework (EVF), DOI: 10.5281/zenodo.19410642",
+      "Adversarial Sufficiency, DOI: 10.5281/zenodo.19583197",
+      "The Governance Window, DOI: 10.5281/zenodo.19433302",
+      "PRISM Framework (Niti Logic proprietary)"
+    ],
+    "copyright": "2026 Niti Logic LLC. CC BY 4.0 for derived schema structure.",
+    "license": "CC BY 4.0"
+  },
+  "type": "object",
+  "required": [
+    "schema_version",
+    "handoff_id",
+    "source_role",
+    "target_role",
+    "handoff_timestamp",
+    "assessment_id",
+    "customer_id",
+    "posture_summary",
+    "tamper_evidence",
+    "next_handoff_due"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "handoff_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for this handoff"
+    },
+    "source_role": {
+      "type": "string",
+      "description": "Role handing off the compliance posture"
+    },
+    "target_role": {
+      "type": "string",
+      "description": "Role receiving the compliance posture"
+    },
+    "handoff_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO8601 timestamp of the handoff"
+    },
+    "assessment_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Associated EVF assessment identifier"
+    },
+    "customer_id": {
+      "type": "string",
+      "description": "Customer organisation identifier"
+    },
+    "posture_summary": {
+      "type": "object",
+      "description": "Summary of current compliance posture",
+      "required": ["recommended_tier", "blockers", "composite_indicators", "governance_window_positioning"],
+      "additionalProperties": false,
+      "properties": {
+        "recommended_tier": {
+          "type": "string",
+          "enum": ["practitioner", "tier_1", "tier_2", "tier_3"]
+        },
+        "blockers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "composite_indicators": {
+          "type": "object",
+          "required": [
+            "execution_boundary_owned_by_operator",
+            "incentive_inversion_present",
+            "mandate_applies",
+            "adversarial_robustness_demonstrated",
+            "drift_detection_active"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "execution_boundary_owned_by_operator": { "type": "boolean" },
+            "incentive_inversion_present": { "type": "boolean" },
+            "mandate_applies": { "type": "boolean" },
+            "adversarial_robustness_demonstrated": { "type": "boolean" },
+            "drift_detection_active": { "type": "boolean" }
+          }
+        },
+        "governance_window_positioning": {
+          "type": "object",
+          "required": ["window_id", "window_phase", "window_status"],
+          "additionalProperties": true
+        }
+      }
+    },
+    "tamper_evidence": {
+      "type": "object",
+      "description": "Tamper-evident chain entry for this handoff",
+      "required": ["handoff_hash", "previous_handoff_hash", "signing_algorithm", "signature", "signed_by_role"],
+      "additionalProperties": false,
+      "properties": {
+        "handoff_hash": {
+          "type": "string"
+        },
+        "previous_handoff_hash": {
+          "type": "string"
+        },
+        "signing_algorithm": {
+          "type": "string",
+          "enum": ["ed25519"]
+        },
+        "signature": {
+          "type": "string"
+        },
+        "signed_by_role": {
+          "type": "string"
+        }
+      }
+    },
+    "next_handoff_due": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO8601 timestamp for the next scheduled handoff"
+    },
+    "handoff_notes": {
+      "type": "string",
+      "description": "Optional notes accompanying the handoff"
+    }
+  }
+}

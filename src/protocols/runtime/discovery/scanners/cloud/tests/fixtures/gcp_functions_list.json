@@ -1,0 +1,9 @@
+{
+  "functions": [
+    {
+      "name": "projects/p/locations/us-central1/functions/llm-fn",
+      "environment_variables": {"OPENAI_API_KEY": "REDACTED"},
+      "build_config": {"source": "gcs://bucket/anthropic-handler"}
+    }
+  ]
+}

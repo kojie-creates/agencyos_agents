@@ -17,5 +17,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Relative path inside the container. The old CMD pointed at a Windows host path.
-# Fixed: Use absolute Unix paths and appropriate entry points for RPC services
-CMD ["python", "src/services/state_service/state_service_rpc.py"]
+# NOTE: main.py currently fails on import (src.services.compliance_engine is missing).
+CMD ["python", "tests\pre-exist\test_harness.py"]

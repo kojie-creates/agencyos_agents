@@ -1,0 +1,26 @@
+{
+  "current_by_engine": {
+    "eidas_admission_gate": {
+      "engine_id": "eidas_admission_gate",
+      "framework_id": "EIDAS",
+      "bound_version": "2.0",
+      "bound_effective_date": "2024-05-20",
+      "ingested_at": "2026-06-24T07:32:11.164782+00:00",
+      "ingested_by": "Architect",
+      "source_ref": "Regulation (EU) 2024/1183",
+      "is_current": true
+    }
+  },
+  "all_versions": {
+    "EIDAS::2.0": {
+      "engine_id": "eidas_admission_gate",
+      "framework_id": "EIDAS",
+      "bound_version": "2.0",
+      "bound_effective_date": "2024-05-20",
+      "ingested_at": "2026-06-24T07:32:11.164782+00:00",
+      "ingested_by": "Architect",
+      "source_ref": "Regulation (EU) 2024/1183",
+      "is_current": true
+    }
+  }
+}

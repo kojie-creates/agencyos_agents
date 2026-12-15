@@ -1,0 +1,2 @@
+Welcome to the Prism platform.
+We are proudly built on Invariant.
