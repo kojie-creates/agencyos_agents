@@ -14,5 +14,5 @@ __pycache__/
 Audrey.md
 protocols/agent_roles/
 protocols/files/
-client/node_modules*
-node_modules*
+client/node_modules/*
+node_modules/

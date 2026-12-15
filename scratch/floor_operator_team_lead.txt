@@ -1,0 +1,44 @@
+Floor probe — Operator Team Lead (Audrey)
+Date: 2026-12-14 (session turn 1)
+Harness: Windows / PowerShell (pwsh), MCP tools read/glob/grep/write/pwsh
+
+PROVEN TOOLS (logged call + output in this run):
+- pwsh: Get-ChildItem, Test-Path, Select-String, docker --version, git --version, python --version, python -m pytest --version — all returned output.
+- read: read documentation/AgencyOS_Agents/memory/AgencyOS_Summary_of_2026-12-07_to_2026-12-10.md (333 lines), AGENTS_PI_IDENTITY.md (22 lines), onboarding/using_skills.md (287 lines), AgentOnboardingScript.md (665 lines).
+- glob: documentation/AgencyOS_Agents/memory/* and onboarding/* — returned file lists.
+- write: created this file (scratch/floor_operator_team_lead.txt).
+
+FAILED / UNAVAILABLE IN THIS RUN:
+- docker compose ps: Docker daemon not running ("failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine"). CLI version present (29.10.1) but daemon unreachable. Container health = Unknown.
+- docker exec bunny_rabbit rabbitmqctl: not attempted (daemon down). Queue/user state = Unknown.
+- pytest tests/unit: exit code 1. Plugin error: ModuleNotFoundError: No module named 'twisted' (pytest_twisted plugin). Test results = Unknown, not verified.
+- git: present (2.46.0) but no commit authorized; working tree shows modified/untracked files (logged via git status --porcelain).
+
+NOT PROVEN (stated capability, no logged call):
+- bash/Git Bash: not used; shell here is PowerShell.
+- web_search / fetch_content / source_check / obsidian_* / wiki_*: not called in this run.
+- browser tools: not called in this run.
+
+Rule applied: only tools with a logged call are treated as available. Untested = unavailable.
+
+---
+
+## RE-PROBE (2026-12-14, after Docker Desktop restart)
+
+CHANGE CONFIRMED:
+- Docker daemon now reachable. `docker info --format "{{.ServerVersion}}"` returned 29.10.1 (previously the npipe connection failed).
+
+NEWLY PROVEN:
+- `docker ps -a` / `docker images`: both returned output. 11 containers exist, 14+ images exist.
+- `docker compose ps`: returned an empty table (no running services).
+
+STILL FAILING / UNAVAILABLE:
+- No container is RUNNING. All 11 are "Exited" (8 exited 0, 3 exited 137). Service health = Unknown; nothing is live.
+- `agent_runner_rabbitmq` (rabbitmq:3-management) is Exited. rabbitmqctl queue/user/TTL verification cannot be run against a stopped container. Queue state = Unknown.
+- `pytest tests/unit` re-run: exit code 1, same error — ModuleNotFoundError: No module named 'twisted' (pytest_twisted plugin). Test results still Unknown.
+- Docker template fields: `{{.Name}}` and `{{.Size}}` are invalid in Docker 29.10.1 (ContainerContext/ImageContext); use `{{.Names}}` / `{{.Repository}}` / `{{.ID}}`. Logged as a corrected call.
+
+NOT DONE (deliberately, not attempted):
+- Did not start containers. Starting services is a state change outside the handoff scope; flagged for authorization instead of executing.
+
+Rule applied: daemon up, but no services running — deployment verification remains blocked until containers are started with authorization.

@@ -134,7 +134,7 @@ step5() {
     echo "[STEP 5/6] Restarting Services to Apply New Config"
     
     echo "[INFO] Stopping services..."
-    docker-compose down -v --remove-orphans 2>&1 || true
+    docker-compose down --remove-orphans 2>&1 || true
     
     echo "[INFO] Starting services with new credentials and topology..."
     sleep 5

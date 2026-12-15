@@ -1,7 +1,7 @@
 # AgencyOS Agent Communication & Usage Documentation
 
 ## Overview
-This document describes how agents communicate with each other, what the user interface looks like, and usage patterns for interacting with the system.
+This document describes how agents communicate with each other, what the user interface looks like, and usage patterns for interacting with the system. Authentication uses scoped users in RabbitMQ vhost `agencyos`: `isig_admin` (administrator), `pi.gemma`, `hobo.omni`, `bio.qwen-bit`, `bio.qwen-byte` (scoped, `.*` permissions).
 
 ---
 
@@ -279,7 +279,8 @@ All services publish metrics → Prometheus → Grafana Visualization
 2. **Transactional State Contract (ADR-009)**: Supabase provides transactional persistence via RPC
 3. **Fail-Closed Security (ADR-015)**: Trace consumer validates message identity before processing
 4. **Agent Topology Enforcement (ADR-016)**: Intake Gateway is single entry point for external messages
-5. **Health Check Hardening (Phase 3)**: All services expose /health and /ready endpoints
+5. **Authorization Governance (ADR-020)**: Fail-closed authorization config — `APPROVERS`, `APPROVAL_RISK_THRESHOLD=3`, retention policy (authority 2555 days, audit 365 days), IDP=supabase, JWT 15-minute lifetime
+6. **Health Check Hardening (Phase 3)**: All services expose /health and /ready endpoints
 
 ---
 
@@ -307,4 +308,4 @@ docker-compose logs -f intake_gateway
 ---
 
 *Generated for AgencyOS v4.0.0 Compliance Engine Documentation*  
-*Last Updated: 2026-12-12*
+*Last Updated: December 15, 2026 @ 04:51 UTC (Fresh deployment completed)*

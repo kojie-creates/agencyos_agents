@@ -10,6 +10,12 @@ Port 8080 exposed for external health checks (ADR-016).
 
 import os
 import sys
+
+# Add src/services to Python path for module imports (compliance_engine is in src/services/)
+# Dockerfile copies everything to /agencyos_agents/src/services/, so we need:
+sys.path.insert(0, '/agencyos_agents/src/services')
+sys.path.insert(1, '/agencyos_agents/src')
+
 import logging
 from datetime import datetime, timezone
 from flask import Flask, jsonify, request

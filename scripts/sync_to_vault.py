@@ -7,8 +7,7 @@ Copies any .md file in AGENCYOS that doesn't already exist in the vault
 Usage:
     python sync_to_vault.py                          # dry run
     python sync_to_vault.py --apply                  # actually copy
-    python sync_to_vault.py --watch                  # watch for changes and auto-sync
-    python sync_to_vault.py --watch --interval 30    # poll every 30 seconds
+    python sync_to_vault.py --whats-new              # review vault changes since last review
 
 Paths default to sibling folders on Desktop. Override with env vars:
 AGENCYOS_ROOT=C:/Users/felix/Desktop/workspace/agencyos_agents/
@@ -29,13 +28,17 @@ from pathlib import Path
 AGENCYOS_ROOT = Path(
     os.environ.get(
         "AGENCYOS_ROOT",
-        Path(__file__).resolve().parents[3],  # two levels up from tools/scripts/
+        Path(__file__).resolve().parents[1],  # one level up from scripts/
     )
 )
 
 VAULT_ROOT = Path(
-    os.environ.get("VAULT_ROOT", AGENCYOS_ROOT.parent / "workspace/agencyos_agents")
+    os.environ.get(
+        "VAULT_ROOT", Path(__file__).resolve().parents[3] / "InnerLight Vault"
+    )
 )
+
+CHECKPOINT_FILE = Path(__file__).resolve().parent / "whats_new_checkpoint.txt"
  
 EXCLUDE_DIRS = {
     ".git",
@@ -91,19 +94,26 @@ def sync(apply: bool = False) -> list[tuple[str, str]]:
     return [(rel, reason) for rel, reason, _, _ in actions]
 
 
-def watch(interval: int = 10) -> None:
-    """Poll for changes and sync automatically."""
-    print(f"Watching {AGENCYOS_ROOT}")
-    print(f"Syncing to {VAULT_ROOT}")
-    print(f"Polling every {interval}s. Ctrl+C to stop.\n")
+def whats_new() -> None:
+    """Print vault .md files added or changed since the last review."""
+    cutoff = 0.0
+    if CHECKPOINT_FILE.exists():
+        cutoff = float(CHECKPOINT_FILE.read_text().strip())
 
-    while True:
-        actions = sync(apply=True)
-        if actions:
-            for rel, reason in actions:
-                print(f"  [{reason}] {rel}")
-            print(f"  → {len(actions)} file(s) synced\n")
-        time.sleep(interval)
+    entries = [
+        str(f.relative_to(VAULT_ROOT))
+        for f in VAULT_ROOT.rglob("*.md")
+        if f.stat().st_mtime > cutoff and not should_exclude(f.relative_to(VAULT_ROOT))
+    ]
+
+    if entries:
+        print(f"{len(entries)} new/changed file(s) in the vault:")
+        for rel in entries:
+            print(f"  {rel}")
+    else:
+        print("Nothing new in the vault since the last review.")
+
+    CHECKPOINT_FILE.write_text(str(time.time()))
 
 
 # ---------------------------------------------------------------------------
@@ -114,12 +124,8 @@ def watch(interval: int = 10) -> None:
 def main() -> None:
     args = sys.argv[1:]
 
-    if "--watch" in args:
-        interval = 10
-        if "--interval" in args:
-            idx = args.index("--interval")
-            interval = int(args[idx + 1])
-        watch(interval=interval)
+    if "--whats-new" in args:
+        whats_new()
         return
 
     apply = "--apply" in args

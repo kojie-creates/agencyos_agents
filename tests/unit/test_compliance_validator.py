@@ -5,17 +5,21 @@
 # ==================================================
 
 import pytest
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import ANY, AsyncMock, MagicMock
 from datetime import datetime
 from typing import List, Dict, Any
 
 # Assuming these are correctly imported from our services/core directories
 # These imports must be mocked extensively during testing to isolate the validator logic.
-from src.services.compliance_validator.ComplianceValidator import ComplianceValidator
+from src.services.compliance_validator.ComplianceValidator import (
+    ComplianceValidationError,
+    ComplianceValidator,
+)
 from src.services.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
 from src.core.db_gateway import DatabaseGateway
 
 # --- MOCKING INFRASTRUCTURE ---
+
 
 @pytest.fixture(scope="module")
 def mock_db_gateway():
@@ -27,21 +31,27 @@ def mock_db_gateway():
 @pytest.fixture(scope="function")
 async def validator(mock_db_gateway):
     """Fixture to instantiate the Validator with the mock gateway for each test function."""
-    validator_instance = ComplianceValidator(mock_gateway)
+    validator_instance = ComplianceValidator(mock_db_gateway)
     # Set a placeholder context ID for predictable testing
-    setattr(validator_instance, 'current_context', "TEST-CONTEXT-UUID") 
+    setattr(validator_instance, "current_context", "TEST-CONTEXT-UUID")
     return validator_instance
+
 
 # --- TEST SUITE: CORE FUNCTIONALITY AND CONTRACT VALIDATION ---
 
+
 async def test_successful_validation(mock_db_gateway, validator):
     """Test Case 1: The ideal path. Message passes all checks and no violation is logged."""
-    mock_envelope = MagicMock(spec=AgencyOSMessageEnvelope) # Mock the input envelope
+    mock_envelope = MagicMock(spec=AgencyOSMessageEnvelope)  # Mock the input envelope
     mock_payload = {"source_actor_id": "valid-uuid-123", "data": "test"}
 
     # 1. Setup Mocks: Ensure no violations are found anywhere.
-    mock_db_gateway.fetch_rules.return_value = [{"rule_id": "GOV-R001", "description": "Must have user ID"}]
-    mock_db_gateway.fetch_recent_violations.return_value = [] # Key: No DB violation found
+    mock_db_gateway.fetch_rules.return_value = [
+        {"rule_id": "GOV-R001", "description": "Must have user ID"}
+    ]
+    mock_db_gateway.fetch_recent_violations.return_value = (
+        []
+    )  # Key: No DB violation found
 
     # 2. Execution
     report = await validator.validate_message(mock_envelope, mock_payload)
@@ -56,11 +66,13 @@ async def test_successful_validation(mock_db_gateway, validator):
 async def test_validation_failure_due_to_missing_user_id(mock_db_gateway, validator):
     """Test Case 2: Failure when the Python logic detects a mandatory missing field."""
     mock_envelope = MagicMock(spec=AgencyOSMessageEnvelope)
-    mock_payload = {"source_actor_id": "anonymous", "data": "test"} # Violates GOV-R001
+    mock_payload = {"source_actor_id": "anonymous", "data": "test"}  # Violates GOV-R001
 
     # 1. Setup Mocks: Force the validator's Python logic path to trigger a violation.
-    mock_db_gateway.fetch_rules.return_value = [{"rule_id": "GOV-R001", "description": "Must have user ID"}]
-    
+    mock_db_gateway.fetch_rules.return_value = [
+        {"rule_id": "GOV-R001", "description": "Must have user ID"}
+    ]
+
     # 2. Execution & Assertion: Must raise the specific compliance exception.
     with pytest.raises(ComplianceValidationError) as excinfo:
         await validator.validate_message(mock_envelope, mock_payload)
@@ -68,16 +80,18 @@ async def test_validation_failure_due_to_missing_user_id(mock_db_gateway, valida
     # 3. Assertions (Verification):
     assert len(excinfo.value.violations) == 1
     violation = excinfo.value.violations[0]
-    assert violation['rule_id'] == "GOV-R001"
-    assert violation['details'].startswith("Violation detected; state transition MUST FAIL.")
+    assert violation["rule_id"] == "GOV-R001"
+    assert violation["details"].startswith(
+        "Violation detected; state transition MUST FAIL."
+    )
 
     # Verify the gateway was instructed to log this failure in the DB.
     mock_db_gateway.log_violation.assert_called_with(
-        rule_id="GOV-R001", 
-        message_uuid=pytest.ANY, # UUID is hard to mock exactly, so check pattern
-        failed_field="source_actor_id", 
-        actual_value="anonymous", 
-        expected_condition="Must be a syntactically correct UUID."
+        rule_id="GOV-R001",
+        message_uuid=ANY,  # UUID is hard to mock exactly, so check pattern
+        failed_field="source_actor_id",
+        actual_value="anonymous",
+        expected_condition="Must be a syntactically correct UUID.",
     )
 
 
@@ -87,11 +101,16 @@ async def test_validation_failure_due_to_db_trigger(mock_db_gateway, validator):
     mock_payload = {"source_actor_id": "valid-uuid-123", "data": "test"}
 
     # 1. Setup Mocks: Simulate that the DB trigger caught an error first (Priority Check).
-    mock_db_gateway.fetch_rules.return_value = [{"rule_id": "GOV-R001", "description": "Must have user ID"}]
-    
+    mock_db_gateway.fetch_rules.return_value = [
+        {"rule_id": "GOV-R001", "description": "Must have user ID"}
+    ]
+
     # We mock fetch_recent_violations to return a record, forcing the Python logic to trust the DB flag.
     mock_db_gateway.fetch_recent_violations.return_value = [
-        {'rule_identifier': 'ADR-002/MandatoryActorID', 'timestamp_detected': datetime.now()}
+        {
+            "rule_identifier": "ADR-002/MandatoryActorID",
+            "timestamp_detected": datetime.now(),
+        }
     ]
 
     # 2. Execution & Assertion: The validator must raise an error based on the DB flag, ignoring Python logic for now.
@@ -101,22 +120,25 @@ async def test_validation_failure_due_to_db_trigger(mock_db_gateway, validator):
     # 3. Assertions (Verification):
     assert len(excinfo.value.violations) == 1
     violation = excinfo.value.violations[0]
-    assert "DB Trigger" in violation['details']
+    assert "DB Trigger" in violation["details"]
 
 
-async def test_validation_failure_due_to_gateway_connection_error(mock_db_gateway, validator):
+async def test_validation_failure_due_to_gateway_connection_error(
+    mock_db_gateway, validator
+):
     """Test Case 4: Resilience check. If the DB gateway itself fails, what happens? (Failure Cascade Test)"""
     mock_envelope = MagicMock(spec=AgencyOSMessageEnvelope)
     mock_payload = {"source_actor_id": "valid-uuid-123", "data": "test"}
 
     # 1. Setup Mock: Force the dependency call to fail with a connection error.
-    mock_db_gateway.fetch_rules.side_effect = GatewayConnectionError("Timeout connecting to Supabase.")
+    mock_db_gateway.fetch_rules.side_effect = ConnectionError(
+        "Timeout connecting to Supabase."
+    )
 
-    # 2. Execution & Assertion: The validator must catch this and re-raise it as a fatal operational failure, 
+    # 2. Execution & Assertion: The validator must catch this and re-raise it as a fatal operational failure,
     # preventing the system from pretending everything is okay.
-    with pytest.raises(GatewayConnectionError) as excinfo:
+    with pytest.raises(ConnectionError) as excinfo:
         await validator.validate_message(mock_envelope, mock_payload)
 
     # 3. Assertion (Verification):
     assert "Timeout connecting to Supabase" in str(excinfo.value)
-

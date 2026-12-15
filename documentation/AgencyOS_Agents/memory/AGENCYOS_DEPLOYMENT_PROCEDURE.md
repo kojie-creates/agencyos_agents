@@ -52,14 +52,39 @@ docker exec agent_topo_setup python /src/setup_rabbitmq.py topology_setup
 
 ---
 
-### Step 4: Restart Services
+### Step 4: Restart Services (with Monitoring)
 
 ```bash
+# Clean restart with volume persistence preserved
 docker-compose down -v --remove-orphans
-docker-compose up -d
+docker-compose up -d rabbitmq supabase
 ```
 
 **Why?** Ensures all services start fresh with new credentials and topology.
+
+### Step 5: Grant vhost Permissions (CRITICAL)
+
+```bash
+# Create the agencyos vhost
+docker exec agent_runner_rabbitmq rabbitmqctl add_vhost "agencyos"
+
+# Grant permissions to admin user (isig_admin) on agencyos vhost
+docker exec agent_runner_rabbitmq rabbitmqctl set_permissions \
+  -p agencyos isig_admin ".*" ".*" ".*"
+```
+
+**Why?** Services connect using `isig_admin` by default. Without permissions, they'll fail with:
+- `NOT_ALLOWED - access to vhost 'agencyos' refused for user 'isig_admin'`
+
+### Step 6: Start Application Services
+
+```bash
+docker-compose up -d
+```
+
+**Wait:** Allow 2-3 minutes for services to become healthy.
+
+**Why?** Ensures all services start fresh with new credentials, vhost exists, and permissions are set.
 
 ---
 
@@ -83,6 +108,59 @@ This script performs all 6 steps automatically:
 ---
 
 ## 📊 Deployment Verification
+
+### Health Check Script (Automated)
+
+```bash
+./scripts/monitoring-check.sh
+```
+
+**Output:** Shows container status, health endpoint results, RabbitMQ vhosts, and queues.
+
+### Manual Health Endpoint Checks
+
+Run these commands to verify all services are healthy:
+
+```bash
+curl http://localhost:8080/health    # intake_gateway
+curl http://localhost:8082/health    # runner_service
+curl http://localhost:8083/health    # trace_consumer  
+curl http://localhost:8086/health    # state_service_rpc
+```
+
+**Expected Response:** `{"service":"xxx","status":"healthy",...}` for each service.
+
+### Check Container Status (with Health Status)
+
+```bash
+docker-compose ps --all
+```
+
+Look for all services showing **Up** status. Services may take 2-3 minutes after deployment to show healthy.
+
+**Warning:** If containers show "Exited (0)", check logs:
+```bash
+docker logs <service_name> --tail=50
+```
+
+Common causes:
+1. Vhost doesn't exist - create with `rabbitmqctl add_vhost "agencyos"`
+2. User lacks permissions - grant with `rabbitmqctl set_permissions` on agencyos vhost
+
+### Check RabbitMQ Queues
+
+```bash
+docker exec agent_runner_rabbitmq rabbitmqctl list_queues name messages consumers tagged -p agencyos
+```
+
+### Verify Topology
+
+```bash
+docker exec agent_runner_rabbitmq rabbitmqctl list_exchanges -p agencyos
+docker exec agent_runner_rabbitmq rabbitmqctl list_bindings -p agencyos
+```
+
+**Expected:** Multiple exchanges and queues including `intake_events`, `compliance_events`, `agents_direct_queue`, etc.
 
 ### Check Container Status
 
@@ -119,11 +197,28 @@ docker exec agent_runner_rabbitmq rabbitmqctl list_queues -p agencyos
 
 ### "NOT_ALLOWED - vhost agencyos not found"
 
-**Solution:** Create the vhost first (Step 1) before running topology setup.
+**Solution:** Create the vhost first (Step 5) before starting application services:
+```bash
+docker exec agent_runner_rabbitmq rabbitmqctl add_vhost "agencyos"
+docker-compose restart
+```
 
-### "User does not exist" error
+### "NOT_ALLOWED - access to vhost 'agencyos' refused for user 'isig_admin'"
 
-**Solution:** Run deploy-scoped-users.sh to create scoped users.
+**Solution:** Grant permissions to admin user on agencyos vhost:
+```bash
+docker exec agent_runner_rabbitmq rabbitmqctl set_permissions \
+  -p agencyos isig_admin ".*" ".*" ".*"
+```
+
+### "Exited (0)" status on services
+
+**Solution:** All 6 deployment steps must be completed:
+1. Create vhost `agencyos`
+2. Deploy scoped users OR set permissions for `isig_admin`
+3. Restart containers
+4. Wait 2-3 minutes for health check
+5. Verify endpoints respond with `{"status":"healthy"}`
 
 ### Services connecting to wrong vhost
 
@@ -131,14 +226,57 @@ docker exec agent_runner_rabbitmq rabbitmqctl list_queues -p agencyos
 
 ---
 
+## 📊 Monitoring and Health Checks
+
+### Automated Health Check Script
+
+```bash
+./scripts/monitoring-check.sh
+```
+
+This script performs:
+- Container status check
+- Health endpoint verification (ports 8080, 8082, 8083, 8086)
+- RabbitMQ vhost verification
+- Queue listing for agencyos vhost
+
+### Manual Health Monitoring
+
+After deployment or restart:
+
+```bash
+# Wait 15 seconds for services to initialize
+sleep 15
+
+# Check all containers
+docker-compose ps --all
+
+# Verify health endpoints
+curl http://localhost:8080/health
+curl http://localhost:8082/health
+curl http://localhost:8083/health
+curl http://localhost:8086/health
+```
+
+### Continuous Monitoring Recommendation
+
+Add to crontab for hourly checks:
+```bash
+crontab -l | { echo; echo '0 * * * * cd /path/to/workspace && ./scripts/monitoring-check.sh >> logs/deployment-monitor.log 2>&1; }'
+```
+
+Or run manually after each deployment/change:
+
+---
+
 ## 📋 Pre-flight Checklist
 
 Before deploying, verify:
 
-- [ ] Docker containers are running (`docker-compose ps`)
-- [ ] `.env` file has all scoped user passwords populated
-- [ ] `agencyos` vhost exists (optional - script will create)
-- [ ] `deploy-agencyos-system.sh` is executable (`chmod +x`)
+- [ ] Docker containers are stopped or in healthy state (`docker-compose ps`)
+- [ ] `.env` file has all scoped user passwords populated (or use `isig_admin` with password from env var)
+- [ ] Clean workspace recommended for fresh deployments
+- [ ] `deploy-agencyos-system.sh` is executable (`chmod +x scripts/deploy-agencyos-system.sh`)
 
 ---
 

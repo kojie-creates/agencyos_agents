@@ -35,7 +35,7 @@ AgencyOS wraps every state mutation in a single atomic transaction, gated by man
 
 ## Canonical State Machine (CSMM)
 
-State transitions are governed by transition rules; each transition requires a Proof of Compliance artifact (`regulatory_articles_met`, `compliance_evidence_hash` SHA-256). See `documentation/ADR-001-state-machine-model.md`.
+State transitions are governed by transition rules; each transition requires a Proof of Compliance artifact (`regulatory_articles_met`, `compliance_evidence_hash` SHA-256). See `documentation/AgencyOS_Agents/memory/ADR_DESIGN/final/adr-002-state-machine-model.md`.
 
 ---
 
@@ -46,32 +46,42 @@ State transitions are governed by transition rules; each transition requires a P
 - **Machine #1** — MacBook Pro (primary orchestrator)
 - **Machine #2 & #3** — compute PCs (agent models / inference)
 
-Infrastructure: RabbitMQ + PostgreSQL via `docker-compose.yml`. Deploy script: `scripts/deploy-agencyos-system.sh`. Full strategy: `MULTI_NODE_DEPLOYMENT.md`; hardware inventory: `SYSTEM_INVENTORY.md`.
+Infrastructure: RabbitMQ + PostgreSQL via `docker-compose.yml`. Deploy script: `scripts/deploy-agencyos-system.sh`.  
+**Deployment Procedure:** `docs/reports/deployment_agencyos_procedure_2026-12-13_revised.md` (v2.2 procedure with ADR-020 auth config)
 
 ---
 
 ## Agent communication & authentication
 
-- **Handoff protocol:** `docs/USAGE-AGENT-COMMUNICATION.md`
-- **Authentication:** `docs/AI-AGENT-LOGIN-GUIDE.md` — agents require explicit username + password login (the "no login needed" assumption was wrong; auth is mandatory)
-- **Onboarding:** `docs/ONBOARDING-GUIDE.md`
+- **Handoff protocol:** agent-agent bus via RabbitMQ vhost `agencyos` (queues: `compliance_events`, `compliance_validated`, `compliance_events_dlq`)
+- **Authentication:** scoped users in vhost `agencyos` — `isig_admin` (administrator), `pi.gemma`, `hobo.omni`, `bio.qwen-bit`, `bio.qwen-byte` (scoped, `.*` permissions)
+- **Onboarding:** `documentation/AgencyOS_Agents/memory/AgentOnboardingScript.md` (latest status points to deployment report)
+- **Authorization:** ADR-020 governance — `APPROVERS`, `APPROVAL_RISK_THRESHOLD=3`, retention policy (authority 2555 days, audit 365 days), IDP=supabase, JWT 15-minute lifetime
 
 ---
 
 ## Documentation map
 
-- **`docs/`** — operational docs: onboarding, deployment report, login guide, agent-communication usage, seed data, service-architecture diagram (`.mmd`), ADRs (`docs/adrs/`), runbooks (`docs/runbooks/`), probes (`docs/tests/`), reports (`docs/reports/`)
-- **`documentation/`** — canonical ADR set (001–010), `AgencyOS_Agents/` Obsidian vault (memory, onboarding, projects), `tools/` scripts
+- **`docs/reports/`** — latest deployment status: `AgencyOS_Clean Deployment_Report_Claude_Code_2026-12-15_04-51-UTC.md` (source of truth)
+- **`docs/methodology/`** — operational standards: tool-aware incremental deployment, observed patterns, quick reference checklist
+- **`docs/USAGE-AGENT-COMMUNICATION.md`** — agent-to-agent communication protocol, handoff contract schema, usage patterns
+- **`documentation/AgencyOS_Agents/memory/`** — agent memory: ADR-020 governance, deployment procedure, onboarding script
 - **`documentation/AgencyOS_Agents/independent_review/`** — independent ADR reviews (incl. ADR-016 message routing configuration)
+- **`kitchen_sink/`** — miscellaneous items (backup files, scratch files, old handover documents) not part of core structure
 
 ---
 
 ## ADRs
 
-Canonical ADR numbering index: `documentation/ADR_REGISTRY.md`. ADR-001 = State Machine Model, ADR-002 = Service Runner, … ADR-010 = Universal Time / Migration Patterns. See the registry for collision resolution and canonical assignments.
+**Current Status:** 41 ADRs total (001–041) — all Status: Accepted  
+**Key ADR:** ADR-020 = Authorization Config (fail-closed governance, APPROVERS, APPROVAL_RISK_THRESHOLD=3, retention policy)  
+**ADR Registry:** `documentation/AgencyOS_Agents/memory/ADR_DESIGN/final/` — 41 ADRs (001–041), all Status: Accepted — architecture decisions, governance, key management, observability, incident response, disaster recovery
 
 ---
 
 ## Version
 
-**AgencyOS v4.0.0** — Compliance Engine. Generated 2026-12-12. Built on Qwen/local-LLM agent infrastructure.
+**AgencyOS v4.0.0** — Compliance Engine.  
+**Deployment Status:** ✅ OPERATIONAL — Fresh deployment completed December 15, 2026 @ 04:51 UTC.  
+**Current Status:** All services operational, scoped users deployed, ADR-020 governance active.  
+**Source of Truth:** `docs/reports/AgencyOS_Clean Deployment_Report_Claude_Code_2026-12-15_04-51-UTC.md`

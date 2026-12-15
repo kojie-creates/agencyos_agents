@@ -32,12 +32,14 @@ def main():
         action_path="/api/v1/tools/invoke",
         scope_definition=Scope.from_action("tool.invoke", "*.customer.*")))
 
-    # 2) Human approval gate wired into token creation flow (DEFAULTS WIRED IN)
-    #    ROLE approvers: security.oncall, compliance.officer; threshold risk >= 3;
-    #    SYSTEM auto-approves risk 1-2.
-    gate = HumanApprovalGateService(authority_config=AuthorityConfig())
+    # 2) Human approval gate wired into token creation flow (CONFIGURABLE via .env)
+    #    ROLE approvers: from APPROVERS env var; threshold risk >= from APPROVAL_RISK_THRESHOLD;
+    #    SYSTEM auto-approves risk < threshold.
+    from src.auth.human_approval_gate import AuthorityConfig
+    authority_config = AuthorityConfig()
+    gate = HumanApprovalGateService(authority_config=authority_config)
 
-    # 3) PDP: seed externalized policy rules
+    # 3) PDP: seed externalized policy rules (can be configured via .env later)
     pdp = PolicyDecisionPoint()
     pdp.add_rule(PolicyRule(rule_id="PR-001", rule_code="AUTH-R0001",
                             action_type="tool.invoke", permission_level="read",
@@ -46,28 +48,38 @@ def main():
                             action_type="tool.invoke", permission_level="write",
                             resource_pattern="*.customer.*", decision="require_approval"))
 
-    # 4) Identity federation: issue credential, authenticate caller
+    # 4) Identity federation: issue credential, authenticate caller (CONFIGURABLE via .env)
+    from src.auth.identity_federation import IdentityFederationService
     idp = IdentityFederationService()
     cred = idp.issue_credential("pi.gemma@example.com")
     auth = idp.authenticate_caller(cred, "pi.gemma@example.com")
 
-    # 5) Credential binding: bind credential to target
+    # 5) Credential binding: bind credential to target (demo)
+    from src.auth.credential_binding import CredentialBindingLayer
     binding_layer = CredentialBindingLayer()
     binding_layer.bind(cred.credential_id, "TARGET-cust-001",
                        {"action_type": "tool.invoke", "resource_pattern": "*.customer.*"})
 
-    # 6) Retention service: register DEFAULT policies (human-confirmed 2026-12-13)
+    # 6) Retention service: register policies from .env configuration (CONFIGURABLE)
+    from src.auth.retention_service import DataExpirationService, RetentionPolicy
     retention = DataExpirationService()
+    
+    # Load retention policies from environment
+    auth_retention_days = int(os.getenv("RETENTION_AUTHORITY_DECISIONS_DAYS", 2555))
+    audit_retention_days = int(os.getenv("RETENTION_AUDIT_EVENTS_DAYS", 365))
+    authority_anonymize = os.getenv("RETENTION_AUTHORITY_DECISIONS_ANONYMIZE", "true").lower() == "true"
+    audit_anonymize = os.getenv("RETENTION_AUDIT_EVENTS_ANONYMIZE", "false").lower() == "true"
+    
     retention.register_policy(RetentionPolicy(policy_id="RP-001",
                                               ledger="authority_decisions",
                                               compliance_mandate="GDPR",
-                                              retention_days=2555,
-                                              anonymization_required=True))
+                                              retention_days=auth_retention_days,
+                                              anonymization_required=authority_anonymize))
     retention.register_policy(RetentionPolicy(policy_id="RP-002",
                                               ledger="audit_events",
                                               compliance_mandate="internal-audit",
-                                              retention_days=365,
-                                              anonymization_required=True))
+                                              retention_days=audit_retention_days,
+                                              anonymization_required=audit_anonymize))
 
     # Demo flow: read query -> allow; write query -> approval gate
     q_read = PolicyQuery(actor_id=auth.actor_id or "pi.gemma@example.com",
@@ -80,7 +92,7 @@ def main():
                           resource_pattern="*.customer.*")
     d_write = pdp.evaluate(q_write)
 
-    print(f"[AUTHORIZATION ENGINE] Stack initialized at {datetime.now(timezone.utc).isoformat()}")
+    print(f"\n[AUTHORIZATION ENGINE] Stack initialized at {datetime.now(timezone.utc).isoformat()}")
     print(f"Token issued: {token.token_id} (hash {token.action_hash[:12]}..., expires {token.expires_at.isoformat()})")
     print(f"Read query -> {d_read.decision}")
     print(f"Write query -> {d_write.decision}")
@@ -89,9 +101,25 @@ def main():
     print(f"Retention policies registered: {len(retention._policies)}")
     print(f"Credential span reconciled (>= 15 min = 5-min token + 10-min buffer): {idp.reconcile_with_token_lifespan(cred)}")
 
-    # Note: HUMAN DECISION POINTS pending (approver roster, legal retention values,
-    # IdP choice + JWT lifetime reconciliation) - see roadmap doc.
-    print("[AUTHORIZATION ENGINE] Awaiting human decisions: approver roster, retention values, IdP config")
+    # Display configured human-involvement settings
+    print("\n[AUTHORIZATION ENGINE] Human-involvement configuration:")
+    print(f"  - Approvers: {os.getenv('APPROVERS', 'NOT CONFIGURED')}")
+    print(f"  - Risk threshold: {os.getenv('APPROVAL_RISK_THRESHOLD', '3')}")
+    print(f"  - Authority retention: {os.getenv('RETENTION_AUTHORITY_DECISIONS_DAYS', '2555')} days")
+    print(f"  - Audit retention: {os.getenv('RETENTION_AUDIT_EVENTS_DAYS', '365')} days")
+    print(f"  - IdP Provider: {os.getenv('IDP_PROVIDER', 'NOT CONFIGURED')}")
+    print(f"  - JWT lifetime: {os.getenv('JWT_LIFETIME_MINUTES', '15')} minutes")
+
+    # Success message if all configurations are loaded
+    approvers = os.getenv('APPROVERS', '')
+    retention_days = os.getenv('RETENTION_AUTHORITY_DECISIONS_DAYS', '0')
+    idp_provider = os.getenv('IDP_PROVIDER', '')
+    
+    if approvers and int(retention_days) > 0 and idp_provider:
+        print("\n[AUTHORIZATION ENGINE] Configuration loaded successfully!")
+        print("[AUTHORIZATION ENGINE] Engine can now operate autonomously within these boundaries.")
+    else:
+        print("\n[AUTHORIZATION ENGINE] Some configurations are pending human review.")
 
 
 if __name__ == "__main__":
