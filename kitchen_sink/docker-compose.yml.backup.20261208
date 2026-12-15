@@ -1,0 +1,213 @@
+name: agencyos_agents_v3_9_4
+services:
+  # ============================================================================
+  # RABBITMQ MESSAGE BROKER (REQUIRED - ADR-002 Decoupling Pattern)
+  # ============================================================================
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: agent_runner_rabbitmq
+    environment:
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-localhost}
+      RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-isig_admin}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-testing123}  # Simple password - rotate for production!
+      RABBITMQ_USER: ${RABBITMQ_DEFAULT_USER:-isig_admin}
+      RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS:-testing123}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    ports:
+      - "5672:5672" # AMQP port for agent communication
+      - "15672:15672" # Management UI (optional)
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+  # ============================================================================
+  # SUPABASE POSTGRESQL DATABASE (REQUIRED - ADR-009 Transactional Contract)
+  # ============================================================================
+  supabase:
+    image: postgres:16-alpine
+    container_name: agencyos_agents_supabase
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-Orin}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-LovingParent2026!}
+    volumes:
+      - supabase_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "${POSTGRES_USER:-postgres}", "-d", "${POSTGRES_DB:-Orin}", "-h", "0.0.0.0" ]
+      interval: 5s
+      timeout: 10s
+      retries: 12
+      start_period: 30s
+  # ============================================================================
+  # RABBITMQ TOPOLOGY SETUP (CRITICAL - NEW)
+  # Purpose: Declaratively defines the central exchange, queues, and bindings based on ADRs.
+  # Must run before any service attempts to publish or consume messages.
+  # ============================================================================
+  rabbitmq-topology-setup:
+    build: . # Assumes a script exists in the root or src/ setup folder
+    container_name: agent_topo_setup
+    environment:
+      PYTHONPATH: /src:/src/services:${PYTHONPATH:-}
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-192.168.68.106}
+      RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+      RABBITMQ_USER: ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST}
+    # We assume a dedicated script is placed in the root for this task,
+    # or we use agent_runner's logic to handle it if no new file is allowed.
+    # For now, assuming a setup script exists at src/setup_rabbitmq.py
+    command: >
+      python src/setup_rabbitmq.py topology_setup
+    volumes:
+      - ./src:/src:ro
+      - .env:/.env:ro
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+  # ============================================================================
+  # RUNNER SERVICE ORCHESTRATOR (MAIN AGENT PROCESSOR)
+  # Purpose: Orchestrates all AgencyOS services - main message processor
+  # ADR-002 Decoupling Pattern, ADR-009 Transactional Contract
+  # ============================================================================
+  runner_service:
+    build: .
+    container_name: agent_runner_service
+    environment:
+      PYTHONPATH: /src:/src/services:${PYTHONPATH:-}
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-192.168.68.106}
+      RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+      RABBITMQ_USER: ${RABBITMQ_USER:-isig_admin}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST}
+      SUPABASE_URL: ${SUPABASE_URL}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY} # Required for artifact generation
+    command: >
+      python src/services/runner_service_entry.py
+    volumes:
+      - ./src:/src:ro
+      - .env:/.env:ro
+      - vault_staging:/vault_staging:rw
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "python", "-c", "print('RunnerService health OK')" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # ============================================================================
+  # TRACE CONSUMER SERVICE (AUDIT TRAIL - NEW)
+  # Purpose: Consumes trace events for audit trail and compliance
+  # ADR-016 Routing Configuration, ADR-015 Fail-Closed Security
+  # ============================================================================
+  trace_consumer:
+    build: .
+    container_name: agent_trace_consumer
+    environment:
+      PYTHONPATH: /src:/src/services:${PYTHONPATH:-}
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-192.168.68.106}
+      RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+      RABBITMQ_USER: ${RABBITMQ_USER:-isig_admin}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST}
+    command: >
+      python src/services/trace_consumer_entry.py
+    volumes:
+      - ./src:/src:ro
+      - .env:/.env:ro
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "python", "-c", "print('TraceConsumer health OK')" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # ============================================================================
+  # MESSAGE BUS CLIENT SERVICE (AGENT-TO-AGENT COMMUNICATION)
+  # Purpose: Handles publish/subscribe operations between agents
+  # ADR-002 Decoupling Pattern - Optional but recommended for agent communication
+  # ============================================================================
+  message_bus_client:
+    build: .
+    container_name: agent_message_bus_client
+    environment:
+      PYTHONPATH: /src:/src/services:${PYTHONPATH:-}
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-192.168.68.106}
+      RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+      RABBITMQ_USER: ${RABBITMQ_USER:-isig_admin}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST}
+    command: >
+      python src/services/message_bus_client_entry.py
+    volumes:
+      - ./src:/src:ro
+      - .env:/.env:ro
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import os, pika; pika.BlockingConnection(pika.ConnectionParameters(host=os.environ['RABBITMQ_HOST'], port=int(os.environ.get('RABBITMQ_PORT', '5672')), virtual_host=os.environ.get('RABBITMQ_VHOST', '/'), credentials=pika.PlainCredentials(os.environ['RABBITMQ_USER'], os.environ['RABBITMQ_PASSWORD']), socket_timeout=5)).close()" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # ============================================================================
+  # KNOWLEDGE LINKER SERVICE (OUTPUT ARTIFACT GENERATION)
+  # Purpose: Generates output artifacts for completed state transitions
+  # ADR-002 Decoupling Pattern - Optional but recommended
+  # ============================================================================
+  knowledge_linker:
+    build: .
+    container_name: agent_knowledge_linker
+    environment:
+      PYTHONPATH: /src:/src/services:${PYTHONPATH:-}
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-localhost}
+      RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+      RABBITMQ_USER: ${RABBITMQ_USER:-isig_admin}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-testing123}  # Simple password for testing - rotate!
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST}
+      SUPABASE_URL: ${SUPABASE_URL}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY} # Required for artifact generation
+      OBSIDIAN_API_URL: ${OBSIDIAN_API_URL} # ← Your Obsidian REST API URL
+      OBSIDIAN_API_KEY: ${OBSIDIAN_API_KEY} # ← Already in your .env
+    command: >
+      python src/services/knowledge_linker_entry.py
+    volumes:
+      - ./src:/src:ro
+      - .env:/.env:ro
+      - vault_staging:/vault_staging:rw
+    depends_on:
+      supabase:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import socket; socket.create_connection(('supabase', 5432), timeout=5).close()" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+# ============================================================================
+# VOLUME DEFINITIONS (persistent data)
+# ============================================================================
+volumes:
+  rabbitmq_data:
+  supabase_data:
+  vault_staging:
+    # For KnowledgeLinker output artifacts
+    # ============================================================================
+    # NETWORK CONFIGURATION (optional - enables inter-container communication)
+    # ============================================================================
+networks:
+  default:
+    driver: bridge

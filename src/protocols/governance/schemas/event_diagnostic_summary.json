@@ -1,0 +1,150 @@
+{
+  "schema_version": "2.0.0",
+  "schema_name": "event_diagnostic_summary",
+  "schema_source": "",
+  "attribution": {
+    "derived_from": [],
+    "copyright": "",
+    "license": ""
+  },
+  "type": "object",
+  "required": [
+    "schema_version",
+    "customer_id",
+    "assessment_id",
+    "assessed_at",
+    "assessed_by",
+    "assessment_type",
+    "domains",
+    "composite_indicators",
+    "recommended_tier",
+    "blockers",
+    "next_review_due"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "customer_id": {
+      "type": "string",
+      "description": "Customer organisation identifier"
+    },
+    "assessment_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for this assessment"
+    },
+    "assessed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO8601 timestamp of assessment completion"
+    },
+    "assessed_by": {
+      "type": "string",
+      "description": "Practitioner who completed the assessment"
+    },
+    "assessment_type": {
+      "type": "string",
+      "enum": ["initial", "reassessment", "drift_triggered"],
+      "description": "Type of assessment conducted"
+    },
+    "domains": {
+      "type": "array",
+      "description": "Per-domain diagnostic results (10 entries, one per EVENT domain)",
+      "items": {
+        "type": "object",
+        "required": [
+          "domain_id",
+          "domain_name",
+          "risk_signal",
+          "confidence",
+          "evidence_refs",
+          "practitioner_notes",
+          "priority_action"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "domain_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "EVENT domain identifier"
+          },
+          "domain_name": {
+            "type": "string",
+            "description": "Human-readable domain name"
+          },
+          "risk_signal": {
+            "type": "string",
+            "enum": ["indicator_present", "partial_unclear", "not_present"],
+            "description": "Risk signal state for this domain"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "low"],
+            "description": "Confidence level in the risk signal assessment"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "References to evidence artefacts supporting this assessment"
+          },
+          "practitioner_notes": {
+            "type": "string",
+            "description": "Practitioner observations and notes for this domain"
+          },
+          "priority_action": {
+            "type": "string",
+            "description": "Priority action recommended for this domain"
+          }
+        }
+      }
+    },
+    "composite_indicators": {
+      "type": "object",
+      "description": "Derived composite indicator booleans",
+      "required": [
+        "execution_boundary_owned_by_operator",
+        "incentive_inversion_present",
+        "mandate_applies",
+        "adversarial_robustness_demonstrated",
+        "drift_detection_active"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "execution_boundary_owned_by_operator": {
+          "type": "boolean"
+        },
+        "incentive_inversion_present": {
+          "type": "boolean"
+        },
+        "mandate_applies": {
+          "type": "boolean"
+        },
+        "adversarial_robustness_demonstrated": {
+          "type": "boolean"
+        },
+        "drift_detection_active": {
+          "type": "boolean"
+        }
+      }
+    },
+    "recommended_tier": {
+      "type": "string",
+      "enum": ["practitioner", "tier_1", "tier_2", "tier_3"],
+      "description": "Recommended service tier based on composite indicators and blockers"
+    },
+    "blockers": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of identified blockers preventing tier qualification"
+    },
+    "next_review_due": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO8601 timestamp for next scheduled review"
+    }
+  }
+}

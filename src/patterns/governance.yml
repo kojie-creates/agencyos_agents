@@ -1,0 +1,44 @@
+# GOVERNANCE OVERLAY: claims, evidence, audit. Stack ON TOP of any shape. Auditor taps all traffic; only it writes evidence.
+# Run: docker compose -f base.yml -f patterns/<shape>.yml -f patterns/governance.yml up -d ; docker compose ... --profile gate run --rm gate
+x-rabbit: &rabbit
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: ${RABBITMQ_DEFAULT_USER}
+  RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+  RABBITMQ_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+
+x-agent: &agent
+  build: { context: ., dockerfile: Dockerfile }
+  restart: unless-stopped
+  networks: [mesh]
+  depends_on:
+    rabbitmq: { condition: service_healthy }
+
+services:
+  auditor:                                  # @vera
+    <<: *agent
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      <<: *rabbit
+      AGENT_ID: auditor
+      BINDING_KEY: "#"                      # every routing key on the tapped exchanges
+      EXCHANGES: ${AUDIT_EXCHANGES:-hub.requests,board.advice,council.question}
+      EVIDENCE_DIR: /evidence
+    volumes: [evidence:/evidence]           # only rw mount in the system
+
+  gate:                                     # @soren-gate: completion gate, run at close
+    <<: *agent
+    profiles: [gate]
+    restart: "no"
+    read_only: true
+    tmpfs: [/tmp]
+    depends_on:
+      auditor: { condition: service_started }
+    environment: { <<: *rabbit, AGENT_ID: gate, EVIDENCE_DIR: /evidence }
+    volumes: [evidence:/evidence:ro]
+
+volumes:
+  evidence:

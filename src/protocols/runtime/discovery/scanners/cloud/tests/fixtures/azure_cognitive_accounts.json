@@ -1,0 +1,6 @@
+{
+  "accounts": [
+    {"id": "/subs/sub/openai-1", "name": "openai-1", "kind": "OpenAI", "location": "eastus"},
+    {"id": "/subs/sub/face-1",   "name": "face-1",   "kind": "Face",   "location": "eastus"}
+  ]
+}

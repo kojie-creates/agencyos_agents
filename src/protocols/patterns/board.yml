@@ -1,0 +1,34 @@
+# BOARD MODEL: strategic advice, many lenses. Fanout to lenses, chair synthesizes. Advisory only: read-only fs.
+# Run: docker compose -f base.yml -f patterns/board.yml up -d
+x-rabbit: &rabbit
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: ${RABBITMQ_DEFAULT_USER}
+  RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+  RABBITMQ_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+
+x-agent: &agent
+  build: { context: ., dockerfile: Dockerfile }
+  restart: unless-stopped
+  networks: [mesh]
+  depends_on:
+    rabbitmq: { condition: service_healthy }
+
+x-lens: &lens
+  <<: *agent
+  read_only: true
+  tmpfs: [/tmp]
+
+services:
+  lens_finance:
+    <<: *lens
+    environment: { <<: *rabbit, AGENT_ID: finance, EXCHANGE: board.advice, QUEUE_OUT: board.opinions }
+  lens_risk:
+    <<: *lens
+    environment: { <<: *rabbit, AGENT_ID: risk, EXCHANGE: board.advice, QUEUE_OUT: board.opinions }
+  lens_growth:
+    <<: *lens
+    environment: { <<: *rabbit, AGENT_ID: growth, EXCHANGE: board.advice, QUEUE_OUT: board.opinions }
+  chair:
+    <<: *lens
+    environment: { <<: *rabbit, AGENT_ID: chair, EXCHANGE: board.advice, QUEUE_IN: board.opinions }

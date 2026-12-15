@@ -1,0 +1,43 @@
+# STUDIO MODEL: many outputs, one brand. Brand config read-only, shared output volume.
+# Run: docker compose -f base.yml -f patterns/studio.yml up -d   (add --profile audio for extra output type)
+x-rabbit: &rabbit
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: ${RABBITMQ_DEFAULT_USER}
+  RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+  RABBITMQ_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+
+x-agent: &agent
+  build: { context: ., dockerfile: Dockerfile }
+  restart: unless-stopped
+  networks: [mesh]
+  depends_on:
+    rabbitmq: { condition: service_healthy }
+
+x-brand: &brand ./brand:/brand:ro
+
+services:
+  creator:
+    <<: *agent
+    environment: { <<: *rabbit, AGENT_ID: creator, QUEUE_IN: studio.ideas, QUEUE_OUT: studio.drafts }
+    volumes: [*brand, drafts:/drafts]
+
+  packager:
+    <<: *agent
+    environment: { <<: *rabbit, AGENT_ID: packager, QUEUE_IN: studio.drafts, QUEUE_OUT: studio.packages }
+    volumes: [*brand, drafts:/drafts:ro, packages:/packages]
+
+  publisher:
+    <<: *agent
+    environment: { <<: *rabbit, AGENT_ID: publisher, QUEUE_IN: studio.packages }
+    volumes: [packages:/packages:ro]
+
+  audio_creator:                      # extra output type, opt-in
+    <<: *agent
+    profiles: [audio]
+    environment: { <<: *rabbit, AGENT_ID: audio_creator, QUEUE_IN: studio.audio, QUEUE_OUT: studio.drafts }
+    volumes: [*brand, drafts:/drafts]
+
+volumes:
+  drafts:
+  packages:

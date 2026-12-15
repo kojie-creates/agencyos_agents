@@ -1,0 +1,7 @@
+{
+  "Events": [
+    {"Username": "alice", "EventTime": "2026-05-08T00:00:00+00:00"},
+    {"Username": "bob",   "EventTime": "2026-05-08T00:00:01+00:00"},
+    {"Username": "alice", "EventTime": "2026-05-08T00:00:02+00:00"}
+  ]
+}

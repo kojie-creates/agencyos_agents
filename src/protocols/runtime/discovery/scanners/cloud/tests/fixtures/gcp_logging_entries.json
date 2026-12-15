@@ -1,0 +1,6 @@
+{
+  "entries": [
+    {"principal": "alice@example.com", "timestamp": "2026-05-08T00:00:00Z"},
+    {"principal": "bob@example.com",   "timestamp": "2026-05-08T00:00:01Z"}
+  ]
+}

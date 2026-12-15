@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "schema_name": "adversarial_sufficiency_gap_map",
+  "schema_source": "Adversarial Sufficiency Framework",
+  "attribution": {
+    "derived_from": [
+      "Niti Logic Execution Viability Framework (EVF), DOI: 10.5281/zenodo.19410642",
+      "Adversarial Sufficiency, DOI: 10.5281/zenodo.19583197",
+      "The Governance Window, DOI: 10.5281/zenodo.19433302",
+      "PRISM Framework (Niti Logic proprietary)"
+    ],
+    "copyright": "2026 Niti Logic LLC. CC BY 4.0 for derived schema structure.",
+    "license": "CC BY 4.0"
+  },
+  "type": "object",
+  "required": [
+    "schema_version",
+    "gap_id",
+    "gap_name",
+    "gap_type",
+    "gap_description",
+    "evf_domains_affected",
+    "sufficiency_criterion"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "gap_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "description": "Canonical gap identifier (1-6)"
+    },
+    "gap_name": {
+      "type": "string",
+      "description": "Canonical gap name from the six-gap taxonomy",
+      "enum": [
+        "activity_vs_correctness",
+        "incentive_distortion",
+        "edge_case_exploitation",
+        "post_decision_integrity",
+        "drift_under_live_conditions",
+        "outcome_correctness"
+      ]
+    },
+    "gap_type": {
+      "type": "string",
+      "enum": ["epistemic", "structural"],
+      "description": "Classification of gap type"
+    },
+    "gap_description": {
+      "type": "string",
+      "description": "Detailed description of the gap"
+    },
+    "evf_domains_affected": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10
+      },
+      "description": "List of EVF domain IDs affected by this gap"
+    },
+    "sufficiency_criterion": {
+      "type": "string",
+      "description": "The sufficiency condition that must be met to close this gap"
+    },
+    "adversarial_test_conducted": {
+      "type": "boolean",
+      "description": "Whether an adversarial test has been conducted for this gap"
+    },
+    "test_outcome": {
+      "type": "string",
+      "enum": ["passed", "failed", "partial", "not_conducted"],
+      "description": "Outcome of the adversarial test"
+    },
+    "bypass_scenarios": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Known bypass scenarios for this gap"
+    },
+    "mitigation_refs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "References to mitigation measures in place"
+    }
+  }
+}

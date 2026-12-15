@@ -1,0 +1,58 @@
+# HOLDING COMPANY: distinct ventures, fully separate context. Own broker, DB, network, volumes.
+# STANDALONE. Do not combine with base.yml. One project per venture:
+# Run: docker compose -p acme --env-file ventures/acme.env -f patterns/holding.yml up -d
+name: ${VENTURE}
+
+services:
+  broker:
+    image: ${RABBITMQ_IMAGE:-rabbitmq:3-management}
+    restart: unless-stopped
+    networks: [private]
+    ports: ["127.0.0.1:${BROKER_PORT}:5672"]     # unique per venture
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+    volumes: [broker_data:/var/lib/rabbitmq]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  db:
+    image: ${POSTGRES_IMAGE:-postgres:14-alpine}
+    restart: unless-stopped
+    networks: [private]
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [db_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  agent:
+    build: { context: ., dockerfile: Dockerfile }
+    restart: unless-stopped
+    networks: [private]
+    depends_on:
+      broker: { condition: service_healthy }
+      db: { condition: service_healthy }
+    environment:
+      RABBITMQ_HOST: broker
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+      RABBITMQ_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+      VENTURE: ${VENTURE}
+
+networks:
+  private: {}
+
+volumes:
+  broker_data:
+  db_data:

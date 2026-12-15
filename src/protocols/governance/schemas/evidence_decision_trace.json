@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0.0",
+  "schema_name": "evidence_decision_trace",
+  "schema_source": "",
+  "attribution": {
+    "derived_from": [],
+    "copyright": "",
+    "license": ""
+  },
+  "type": "object",
+  "required": [
+    "trace_id",
+    "session_id",
+    "trace_timestamp",
+    "assessment_type",
+    "evidence_result",
+    "tamper_evidence",
+    "compliance_window_positioning"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "trace_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for this EVIDENCE decision trace"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Associated EVENT session identifier"
+    },
+    "trace_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO8601 timestamp when the trace was generated"
+    },
+    "assessment_type": {
+      "type": "string",
+      "enum": ["initial", "reassessment", "drift_triggered"],
+      "description": "Type of EVENT assessment that produced this trace"
+    },
+    "evidence_result": {
+      "type": "object",
+      "description": "EVIDENCE framework proprietary decision analysis output",
+      "required": [
+        "domain_scores",
+        "composite_readiness_flag",
+        "decision_determinants"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "domain_scores": {
+          "type": "array",
+          "description": "Per-domain EVIDENCE readiness scores",
+          "items": {
+            "type": "object",
+            "required": [
+              "domain_id",
+              "domain_name",
+              "readiness_score",
+              "confidence_band"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "domain_id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10,
+                "description": "EVENT domain identifier (1-10)"
+              },
+              "domain_name": {
+                "type": "string",
+                "description": "EVENT domain name"
+              },
+              "readiness_score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "EVIDENCE readiness score for this domain"
+              },
+              "confidence_band": {
+                "type": "string",
+                "enum": ["high", "medium", "low"],
+                "description": "Confidence band for the readiness score"
+              }
+            }
+          }
+        },
+        "composite_readiness_flag": {
+          "type": "boolean",
+          "description": "True if all composite indicators pass; false otherwise"
+        },
+        "decision_determinants": {
+          "type": "array",
+          "description": "Key decision-influencing factors identified by EVIDENCE",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tamper_evidence": {
+      "type": "object",
+      "description": "Tamper-evident chain entry for this trace",
+      "required": [
+        "handoff_hash",
+        "previous_handoff_hash",
+        "signing_algorithm",
+        "signature",
+        "signed_by_role"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "handoff_hash": {
+          "type": "string",
+          "description": "Hash of this trace entry"
+        },
+        "previous_handoff_hash": {
+          "type": "string",
+          "description": "Hash of the previous trace entry (genesis '00000000' for first entry)"
+        },
+        "signing_algorithm": {
+          "type": "string",
+          "enum": ["ed25519"],
+          "description": "Cryptographic signing algorithm"
+        },
+        "signature": {
+          "type": "string",
+          "description": "Ed25519 signature over the canonical form of this entry"
+        },
+        "signed_by_role": {
+          "type": "string",
+          "description": "Role of the signing entity"
+        }
+      }
+    },
+    "compliance_window_positioning": {
+      "type": "object",
+      "description": "Governance window context for this decision trace",
+      "required": ["window_id", "window_phase", "window_open", "window_close"],
+      "additionalProperties": false,
+      "properties": {
+        "window_id": {
+          "type": "string",
+          "description": "Identifier of the active governance window"
+        },
+        "window_phase": {
+          "type": "string",
+          "enum": ["preparation", "assessment", "decision", "closure"],
+          "description": "Current phase within the governance window"
+        },
+        "window_open": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO8601 opening timestamp of the governance window"
+        },
+        "window_close": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO8601 closing timestamp of the governance window"
+        }
+      }
+    }
+  }
+}

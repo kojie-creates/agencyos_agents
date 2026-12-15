@@ -1,0 +1,225 @@
+{
+  "template_id": "annex_iv_sme_v1",
+  "framework": "EU_AI_ACT_SME",
+  "description": "SME simplified Annex IV technical documentation form (Art 11(2)). Pre-built from full Annex IV requirements. Activate when EU Commission publishes official simplified form.",
+  "version": "1.0",
+  "commission_publication_date": null,
+  "effective_date": null,
+  "is_active": false,
+  "publication_source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-4",
+  "activation_instructions": "Set is_active=true, commission_publication_date, and effective_date when EU publishes official SME simplified form. Update simplified_fields mapping if Commission prescribes different field names.",
+  "simplified_fields": [],
+  "mapping_rules": {},
+  "sections": [
+    {
+      "section_id": "annex_iv_1",
+      "title": "1. General Description of the AI System",
+      "paragraph": "art_11_1_a",
+      "body": "",
+      "subsections": [
+        {
+          "id": "1a",
+          "label": "Intended purpose, provider name, version",
+          "fields": ["provider_name", "system_name", "system_version", "intended_purpose", "relation_to_prior_versions"]
+        },
+        {
+          "id": "1b",
+          "label": "Hardware/software/AI system interactions",
+          "fields": ["external_hardware_interactions", "external_software_interactions", "other_ai_system_interactions"]
+        },
+        {
+          "id": "1c",
+          "label": "Software/firmware versions and update requirements",
+          "fields": ["software_versions", "firmware_versions", "update_requirements"]
+        },
+        {
+          "id": "1d",
+          "label": "Forms of market placement",
+          "fields": ["market_placement_forms"]
+        },
+        {
+          "id": "1e",
+          "label": "Target hardware description",
+          "fields": ["target_hardware_description"]
+        },
+        {
+          "id": "1f",
+          "label": "Product component illustrations (if applicable)",
+          "fields": ["component_illustrations"],
+          "optional": true
+        },
+        {
+          "id": "1g",
+          "label": "User interface description",
+          "fields": ["user_interface_description"]
+        },
+        {
+          "id": "1h",
+          "label": "Instructions for use",
+          "fields": ["instructions_for_use"]
+        }
+      ]
+    },
+    {
+      "section_id": "annex_iv_2",
+      "title": "2. Detailed Description of System Elements and Development Process",
+      "paragraph": "art_11_1_b",
+      "body": "",
+      "subsections": [
+        {
+          "id": "2a",
+          "label": "Development methods and steps",
+          "fields": ["development_methods", "pre_trained_systems_used", "third_party_tools_used", "integration_methods"]
+        },
+        {
+          "id": "2b",
+          "label": "Design specifications",
+          "fields": ["system_logic", "algorithms", "key_design_choices", "design_rationale", "optimization_targets", "expected_output", "output_quality", "trade_off_decisions"]
+        },
+        {
+          "id": "2c",
+          "label": "System architecture",
+          "fields": ["architecture_description", "component_integration", "computational_resources"]
+        },
+        {
+          "id": "2d",
+          "label": "Data requirements and datasheets",
+          "fields": ["training_data_description", "data_provenance", "data_scope", "data_labeling_procedures", "data_cleaning_methods"],
+          "optional": true
+        },
+        {
+          "id": "2e",
+          "label": "Human oversight measures (Art 14)",
+          "fields": ["human_oversight_measures", "output_interpretation_measures"]
+        },
+        {
+          "id": "2f",
+          "label": "Pre-determined changes",
+          "fields": ["pre_determined_changes", "ongoing_compliance_measures"],
+          "optional": true
+        },
+        {
+          "id": "2g",
+          "label": "Validation and testing procedures",
+          "fields": ["validation_procedures", "testing_data_description", "accuracy_metrics", "robustness_metrics", "test_logs", "test_reports"]
+        },
+        {
+          "id": "2h",
+          "label": "Cybersecurity measures",
+          "fields": ["cybersecurity_measures"]
+        }
+      ]
+    },
+    {
+      "section_id": "annex_iv_3",
+      "title": "3. Detailed Information About Monitoring, Functioning, and Control",
+      "paragraph": "art_11_1_c",
+      "body": "",
+      "subsections": [
+        {
+          "id": "3a",
+          "label": "Capabilities and performance limitations",
+          "fields": ["capabilities_description", "performance_limitations", "accuracy_degrees_by_group", "expected_accuracy_level"]
+        },
+        {
+          "id": "3b",
+          "label": "Foreseeable unintended outcomes",
+          "fields": ["unintended_outcomes", "sources_of_risk", "health_safety_risks", "fundamental_rights_risks", "discrimination_risks"]
+        },
+        {
+          "id": "3c",
+          "label": "Human oversight measures (Art 14)",
+          "fields": ["oversight_measures", "output_interpretation_technical_measures"]
+        },
+        {
+          "id": "3d",
+          "label": "Input data specifications",
+          "fields": ["input_data_specifications"]
+        }
+      ]
+    },
+    {
+      "section_id": "annex_iv_4",
+      "title": "4. Description of Performance Metrics Appropriateness",
+      "paragraph": "art_11_1_d",
+      "body": "",
+      "subsections": [
+        {
+          "id": "4a",
+          "label": "Performance metrics justification",
+          "fields": ["performance_metrics", "metrics_justification", "metrics_appropriateness_assessment"]
+        }
+      ]
+    },
+    {
+      "section_id": "annex_iv_5",
+      "title": "5. Detailed Description of the Risk Management System",
+      "paragraph": "art_11_1_e",
+      "body": "",
+      "subsections": [
+        {
+          "id": "5a",
+          "label": "Risk management system (Art 9)",
+          "fields": ["risk_identification", "hazard_analysis", "risk_mitigation_measures", "residual_risk_acceptance", "risk_management_documentation"]
+        }
+      ]
+    },
+    {
+      "section_id": "annex_iv_6",
+      "title": "6. Description of Relevant Changes Through the Lifecycle",
+      "paragraph": "art_11_1_f",
+      "body": "",
+      "subsections": [
+        {
+          "id": "6a",
+          "label": "Lifecycle changes",
+          "fields": ["lifecycle_changes_log", "substantial_modifications", "change_dates", "change_descriptions"]
+        }
+      ]
+    },
+    {
+      "section_id": "annex_iv_7",
+      "title": "7. Harmonised Standards and Alternative Solutions",
+      "paragraph": "art_11_1_g",
+      "body": "",
+      "subsections": [
+        {
+          "id": "7a",
+          "label": "Applied harmonised standards",
+          "fields": ["harmonised_standards_list", "oj_references"]
+        },
+        {
+          "id": "7b",
+          "label": "Alternative solutions (if no harmonised standards)",
+          "fields": ["alternative_solutions_description", "other_standards_applied", "technical_specifications_applied"]
+        }
+      ]
+    },
+    {
+      "section_id": "annex_iv_8",
+      "title": "8. EU Declaration of Conformity",
+      "paragraph": "art_11_1_h",
+      "body": "",
+      "subsections": [
+        {
+          "id": "8a",
+          "label": "EU declaration of conformity (Art 47)",
+          "fields": ["eu_declaration_of_conformity", "declaration_reference", "declaration_date"]
+        }
+      ]
+    },
+    {
+      "section_id": "annex_iv_9",
+      "title": "9. Post-Market Performance Evaluation System",
+      "paragraph": "art_11_1_i",
+      "body": "",
+      "subsections": [
+        {
+          "id": "9a",
+          "label": "Post-market monitoring system (Art 72)",
+          "fields": ["post_market_monitoring_system", "post_market_monitoring_plan", "drift_detection_process", "incident_reporting_process", "performance_evaluation_cadence"]
+        }
+      ]
+    }
+  ]
+}

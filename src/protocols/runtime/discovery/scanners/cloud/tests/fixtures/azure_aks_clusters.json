@@ -1,0 +1,5 @@
+{
+  "clusters": [
+    {"id": "/subs/sub/aks-1", "name": "aks-1", "location": "eastus"}
+  ]
+}

@@ -1,0 +1,39 @@
+# DEPARTMENT MODEL: ongoing specialized functions. Always on, resource-capped.
+# Run: docker compose -f base.yml -f patterns/department.yml up -d
+x-rabbit: &rabbit
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: ${RABBITMQ_DEFAULT_USER}
+  RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+  RABBITMQ_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+
+x-agent: &agent
+  build: { context: ., dockerfile: Dockerfile }
+  restart: unless-stopped
+  networks: [mesh]
+  depends_on:
+    rabbitmq: { condition: service_healthy }
+
+x-dept: &dept
+  <<: *agent
+  restart: always
+  deploy:
+    resources:
+      limits: { cpus: "1.0", memory: 1g }   # tune per department
+
+services:
+  research:
+    <<: *dept
+    environment: { <<: *rabbit, AGENT_ID: atlas, QUEUE_IN: dept.research }
+  build:
+    <<: *dept
+    environment: { <<: *rabbit, AGENT_ID: bob, QUEUE_IN: dept.build }
+  operate:
+    <<: *dept
+    environment: { <<: *rabbit, AGENT_ID: maya, QUEUE_IN: dept.operate }
+  distribution:
+    <<: *dept
+    environment: { <<: *rabbit, AGENT_ID: miles, QUEUE_IN: dept.distribution }
+  learning:
+    <<: *dept
+    environment: { <<: *rabbit, AGENT_ID: elias, QUEUE_IN: dept.learning }

@@ -1,0 +1,19 @@
+{
+  "registry_version": "1.0.0",
+  "signatures": [
+    {"ecosystem": "python", "canonical_name": "anthropic", "aliases": ["anthropic"], "provider": "anthropic", "sdk_kind": "llm_client", "min_version": null},
+    {"ecosystem": "python", "canonical_name": "openai", "aliases": ["openai"], "provider": "openai", "sdk_kind": "llm_client", "min_version": null},
+    {"ecosystem": "python", "canonical_name": "langchain", "aliases": ["langchain", "langchain-core", "langchain_core"], "provider": "langchain", "sdk_kind": "agent_framework", "min_version": null},
+    {"ecosystem": "python", "canonical_name": "llama-index", "aliases": ["llama_index", "llama-index-core", "llama_index_core"], "provider": "llamaindex", "sdk_kind": "agent_framework", "min_version": null},
+    {"ecosystem": "python", "canonical_name": "transformers", "aliases": ["transformers"], "provider": "huggingface", "sdk_kind": "model_runtime", "min_version": null},
+    {"ecosystem": "python", "canonical_name": "cohere", "aliases": ["cohere"], "provider": "cohere", "sdk_kind": "llm_client", "min_version": null},
+    {"ecosystem": "python", "canonical_name": "mistralai", "aliases": ["mistralai"], "provider": "mistral", "sdk_kind": "llm_client", "min_version": null},
+    {"ecosystem": "python", "canonical_name": "google-generativeai", "aliases": ["google_generativeai", "google.generativeai"], "provider": "google", "sdk_kind": "llm_client", "min_version": null},
+    {"ecosystem": "python", "canonical_name": "vertexai", "aliases": ["google-cloud-aiplatform", "google_cloud_aiplatform"], "provider": "google", "sdk_kind": "llm_client", "min_version": null},
+    {"ecosystem": "javascript", "canonical_name": "@anthropic-ai/sdk", "aliases": [], "provider": "anthropic", "sdk_kind": "llm_client", "min_version": null},
+    {"ecosystem": "javascript", "canonical_name": "openai", "aliases": [], "provider": "openai", "sdk_kind": "llm_client", "min_version": null},
+    {"ecosystem": "javascript", "canonical_name": "langchain", "aliases": ["@langchain/core"], "provider": "langchain", "sdk_kind": "agent_framework", "min_version": null},
+    {"ecosystem": "javascript", "canonical_name": "llamaindex", "aliases": ["@llamaindex/core"], "provider": "llamaindex", "sdk_kind": "agent_framework", "min_version": null},
+    {"ecosystem": "javascript", "canonical_name": "@google/generative-ai", "aliases": [], "provider": "google", "sdk_kind": "llm_client", "min_version": null}
+  ]
+}

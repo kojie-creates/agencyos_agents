@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#d8e2ff",
+                    "on-error": "#690005",
+                    "secondary-fixed": "#d7e2ff",
+                    "secondary-container": "#3e4960",
+                    "surface-container-highest": "#32343f",
+                    "outline-variant": "#44474c",
+                    "secondary-fixed-dim": "#bbc6e2",
+                    "on-surface": "#e1e1f0",
+                    "on-primary": "#002e69",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-secondary-container": "#adb8d3",
+                    "on-error-container": "#ffdad6",
+                    "on-background": "#e1e1f0",
+                    "surface-tint": "#adc6ff",
+                    "error": "#ffb4ab",
+                    "background": "#11131d",
+                    "on-tertiary-fixed-variant": "#822800",
+                    "tertiary-fixed-dim": "#ffb59c",
+                    "on-tertiary": "#5c1900",
+                    "tertiary-container": "#360b00",
+                    "on-primary-container": "#307ff8",
+                    "outline": "#8e9196",
+                    "error-container": "#93000a",
+                    "tertiary-fixed": "#ffdbcf",
+                    "tertiary": "#ffb59c",
+                    "surface-container-low": "#191b26",
+                    "surface-container-high": "#282934",
+                    "on-secondary-fixed": "#101b30",
+                    "inverse-primary": "#005ac2",
+                    "surface-bright": "#373844",
+                    "inverse-on-surface": "#2e303b",
+                    "inverse-surface": "#e1e1f0",
+                    "primary-container": "#00193f",
+                    "on-primary-fixed-variant": "#004494",
+                    "surface-variant": "#32343f",
+                    "primary": "#adc6ff",
+                    "surface-container": "#1d1f2a",
+                    "on-secondary-fixed-variant": "#3c475d",
+                    "on-tertiary-fixed": "#390c00",
+                    "on-surface-variant": "#c4c6cc",
+                    "surface-container-lowest": "#0c0e18",
+                    "on-tertiary-container": "#e84d00",
+                    "surface": "#11131d",
+                    "on-secondary": "#263046",
+                    "surface-dim": "#11131d",
+                    "secondary": "#bbc6e2",
+                    "on-primary-fixed": "#001a41"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .technical-gradient {
+            background: linear-gradient(135deg, #adc6ff 0%, #307ff8 100%);
+        }
+        .glass-panel {
+            background: rgba(50, 52, 63, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .glow-primary {
+            box-shadow: 0 0 40px rgba(173, 198, 255, 0.08);
+        }
+        .circuit-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(173, 198, 255, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary-container circuit-bg min-h-screen overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="bg-[#11131d] text-[#adc6ff] flex justify-between items-center w-full px-8 h-16 fixed top-0 z-50 shadow-[0_0_40px_rgba(173,198,255,0.06)] bg-[#191b26] no-border tonal-shift">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#adc6ff] font-space-grotesk">The Sentinel Interface</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-400 font-medium hover:text-[#adc6ff] transition-colors duration-300" href="#">Registry</a>
+<a class="text-slate-400 font-medium hover:text-[#adc6ff] transition-colors duration-300" href="#">Architectures</a>
+<a class="text-slate-400 font-medium hover:text-[#adc6ff] transition-colors duration-300" href="#">Gate Chains</a>
+<a class="text-slate-400 font-medium hover:text-[#adc6ff] transition-colors duration-300" href="#">Observables</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<button class="p-2 text-slate-400 hover:text-[#adc6ff] transition-all"><span class="material-symbols-outlined">settings</span></button>
+<button class="p-2 text-slate-400 hover:text-[#adc6ff] transition-all"><span class="material-symbols-outlined">notifications</span></button>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Portrait of a technology professional in a soft-lit modern workspace environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVo1aiNTCO0R_8pBdTyaeJNinvWoFp852IcHoQHRz1YDrP9bb0FgkkgHRnDjDOWG8Z3xw9e3f1dV69o-Dk46Xk2-n6aL6JsioUsK-_g5EuYiQ-HiJZk3_HuW1zwboqmt076Fs22JfjHUzf9hxWUkkzP1o73kf7zTHYAUkCpIBK18IhlulXIkmwl7n2U92hnqVvaCbhQ0GO0S2_DKwpistKNsMYflklQYf_fFABm0PDwh-r1twjlOGCqTBfKN6-iAd4X3-2qdrBsaX0"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-16 flex flex-col items-center justify-center min-h-screen px-4">
+<!-- Background Ambient Glows -->
+<div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="fixed top-1/4 right-1/4 w-[300px] h-[300px] bg-tertiary/5 rounded-full blur-[80px] pointer-events-none"></div>
+<!-- Success Animation/Graphic Section -->
+<div class="relative mb-8 flex flex-col items-center text-center">
+<!-- Animated Shield/Success Hub -->
+<div class="relative w-32 h-32 flex items-center justify-center">
+<div class="absolute inset-0 border-2 border-primary/20 rounded-full scale-125"></div>
+<div class="absolute inset-0 border border-primary/40 rounded-full animate-ping opacity-20"></div>
+<div class="w-20 h-20 technical-gradient rounded-full flex items-center justify-center glow-primary">
+<span class="material-symbols-outlined text-on-primary text-4xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+</div>
+<h1 class="mt-8 font-headline text-4xl md:text-5xl font-bold tracking-tight text-on-surface">
+                Workflow Successfully Ingested
+            </h1>
+<p class="mt-4 text-on-surface-variant font-body max-w-md">
+                The observational engine has validated the gate configuration. Nodes are now active and synchronized across the governance mesh.
+            </p>
+</div>
+<!-- Summary Card: Bento Style Layout -->
+<div class="w-full max-w-2xl grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+<!-- Left Information Panel -->
+<div class="md:col-span-2 bg-surface-container rounded-xl p-6 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary/40"></div>
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-[10px] uppercase tracking-widest font-label text-primary/70 block mb-1">Workflow Identity</span>
+<h3 class="font-headline text-xl text-on-surface">Sentience_Auth_v2.4</h3>
+</div>
+<div class="bg-secondary-container/30 px-3 py-1 rounded-full border border-outline-variant/20">
+<span class="text-xs font-label text-secondary">ID: 8842-AX-09</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-2">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<span class="block text-[10px] uppercase tracking-widest font-label text-on-surface-variant">Policy Engine</span>
+<span class="text-sm font-medium text-primary">Standard Compliance</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg">
+<span class="block text-[10px] uppercase tracking-widest font-label text-on-surface-variant">Deployment Tier</span>
+<span class="text-sm font-medium text-tertiary">Production-High</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Status Panel -->
+<div class="bg-surface-container rounded-xl p-6 flex flex-col justify-center items-center text-center">
+<span class="text-[10px] uppercase tracking-widest font-label text-on-surface-variant block mb-2">Live Status</span>
+<div class="text-4xl font-headline font-bold text-primary">12</div>
+<div class="text-xs font-label text-primary/70 mt-1">Nodes Active</div>
+<div class="mt-4 flex gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(173,198,255,0.6)]"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-primary opacity-60"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-primary opacity-40"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-primary opacity-20"></div>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row gap-4 w-full max-w-md justify-center">
+<button class="flex-1 technical-gradient text-on-primary-container font-headline font-bold py-4 px-6 rounded-md shadow-lg flex items-center justify-center gap-2 hover:brightness-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg">list_alt</span>
+                View Workflow in Registry
+            </button>
+<button class="flex-1 bg-surface-bright/20 border border-outline/20 text-primary font-headline font-bold py-4 px-6 rounded-md flex items-center justify-center gap-2 hover:bg-surface-bright/40 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg">refresh</span>
+                Run Another Audit
+            </button>
+</div>
+<!-- Footer Metadata -->
+<div class="mt-16 flex items-center gap-6 opacity-40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-[10px] font-label uppercase tracking-widest">Processed: 14:02:11 GMT</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">terminal</span>
+<span class="text-[10px] font-label uppercase tracking-widest">Lat: 14ms</span>
+</div>
+</div>
+</main>
+<!-- Side Navigation Bar (Anchored) -->
+<aside class="hidden lg:flex flex-col h-full w-64 fixed left-0 top-0 bg-[#191b26] dark:bg-[#191b26] py-6 z-40 bg-[#11131d] no-border tonal-depth">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">security</span>
+</div>
+<div>
+<h2 class="text-white font-black text-lg font-headline leading-tight">Aether Governance</h2>
+<p class="text-[10px] text-slate-500 font-label uppercase tracking-widest">Observational Engine v2.4</p>
+</div>
+</div>
+<nav class="flex-grow space-y-2 px-3">
+<div class="mb-4">
+<span class="px-4 text-[10px] uppercase tracking-widest font-label text-slate-500">Global Control</span>
+</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-[#373844] transition-all" href="#">
+<span class="material-symbols-outlined text-xl">grid_view</span>
+<span class="text-xs uppercase tracking-widest font-label font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#1d1f2a] text-[#adc6ff] border-l-2 border-[#adc6ff] translate-x-1" href="#">
+<span class="material-symbols-outlined text-xl">account_tree</span>
+<span class="text-xs uppercase tracking-widest font-label font-medium">Gate Chains</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-[#373844] transition-all" href="#">
+<span class="material-symbols-outlined text-xl">memory</span>
+<span class="text-xs uppercase tracking-widest font-label font-medium">Memory Arch</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-[#373844] transition-all" href="#">
+<span class="material-symbols-outlined text-xl">security</span>
+<span class="text-xs uppercase tracking-widest font-label font-medium">Policy Engine</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-[#373844] transition-all" href="#">
+<span class="material-symbols-outlined text-xl">history</span>
+<span class="text-xs uppercase tracking-widest font-label font-medium">Audit Logs</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-2">
+<button class="w-full bg-surface-bright/10 hover:bg-surface-bright/20 text-on-surface-variant text-xs uppercase tracking-widest font-label py-3 rounded-lg border border-outline-variant/10 transition-all flex items-center justify-center gap-2 mb-4">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Gate
+            </button>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-300 text-xs font-label transition-all" href="#">
+<span class="material-symbols-outlined text-lg">help_outline</span>
+                Documentation
+            </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-300 text-xs font-label transition-all" href="#">
+<span class="material-symbols-outlined text-lg">support_agent</span>
+                Support
+            </a>
+</div>
+</aside>
+</body></html>

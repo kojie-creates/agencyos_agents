@@ -1,0 +1,8 @@
+{
+  "services": [
+    {
+      "name": "projects/p/locations/us-central1/services/llm-svc",
+      "containers": [{"image": "gcr.io/p/openai-svc:1", "env": [{"name": "OPENAI_API_KEY"}]}]
+    }
+  ]
+}

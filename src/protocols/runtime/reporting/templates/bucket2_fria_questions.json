@@ -1,0 +1,150 @@
+{
+  "template_id": "fria_art27_questionnaire_v1",
+  "framework": "EU_AI_ACT",
+  "description": "FRIA questionnaire scaffold mapping EU AI Act Article 27(1) paragraphs (a)-(g). Remappable when AI Office publishes official template.",
+  "version": "1.0",
+  "ai_office_template_available": false,
+  "ai_office_template_expected_date": "2026-08-02",
+  "sections": [
+    {
+      "section_id": "art27_1_a",
+      "heading": "Description of Deployer's Processes",
+      "paragraph": "27_1_a",
+      "questions": [
+        {
+          "id": "fria_a_001",
+          "question": "Describe the specific processes the deployer will use to operate the high-risk AI system.",
+          "response_type": "text",
+          "required": true,
+          "evidence_required": true
+        },
+        {
+          "id": "fria_a_002",
+          "question": "Describe the operational context and environment where the system will be deployed.",
+          "response_type": "text",
+          "required": true,
+          "evidence_required": false
+        }
+      ]
+    },
+    {
+      "section_id": "art27_1_b",
+      "heading": "Period and Frequency of Use",
+      "paragraph": "27_1_b",
+      "questions": [
+        {
+          "id": "fria_b_001",
+          "question": "Specify the expected period over which the system will be used.",
+          "response_type": "text",
+          "required": true,
+          "evidence_required": false
+        },
+        {
+          "id": "fria_b_002",
+          "question": "Specify the expected frequency of use (e.g. continuous, daily, per-transaction).",
+          "response_type": "text",
+          "required": true,
+          "evidence_required": false
+        }
+      ]
+    },
+    {
+      "section_id": "art27_1_c",
+      "heading": "Categories of Natural Persons Affected",
+      "paragraph": "27_1_c",
+      "questions": [
+        {
+          "id": "fria_c_001",
+          "question": "Identify the categories of natural persons who may be affected by the system's use.",
+          "response_type": "text",
+          "required": true,
+          "evidence_required": false
+        },
+        {
+          "id": "fria_c_002",
+          "question": "Identify any vulnerable groups or protected characteristics relevant to the deployment.",
+          "response_type": "text",
+          "required": false,
+          "evidence_required": false
+        }
+      ]
+    },
+    {
+      "section_id": "art27_1_d",
+      "heading": "Specific Risks of Harm",
+      "paragraph": "27_1_d",
+      "questions": [
+        {
+          "id": "fria_d_001",
+          "question": "Identify specific risks of harm to fundamental rights that may arise from system use.",
+          "response_type": "text",
+          "required": true,
+          "evidence_required": true
+        },
+        {
+          "id": "fria_d_002",
+          "question": "Assess the severity and likelihood of each identified risk.",
+          "response_type": "text",
+          "required": true,
+          "evidence_required": false
+        }
+      ]
+    },
+    {
+      "section_id": "art27_1_e",
+      "heading": "Measures of Human Oversight",
+      "paragraph": "27_1_e",
+      "questions": [
+        {
+          "id": "fria_e_001",
+          "question": "Describe the human oversight measures in place for the system.",
+          "response_type": "text",
+          "required": true,
+          "evidence_required": true
+        },
+        {
+          "id": "fria_e_002",
+          "question": "Describe oversight review cadence and escalation procedures.",
+          "response_type": "text",
+          "required": true,
+          "evidence_required": false
+        }
+      ]
+    },
+    {
+      "section_id": "art27_1_f",
+      "heading": "Remedy and Redress Mechanisms",
+      "paragraph": "27_1_f",
+      "questions": [
+        {
+          "id": "fria_f_001",
+          "question": "Describe the remedy and redress mechanisms available to affected persons.",
+          "response_type": "text",
+          "required": true,
+          "evidence_required": true
+        },
+        {
+          "id": "fria_f_002",
+          "question": "Describe the process for contesting decisions made by or with the system.",
+          "response_type": "text",
+          "required": false,
+          "evidence_required": false
+        }
+      ]
+    },
+    {
+      "section_id": "art27_1_g",
+      "heading": "Member State Specificities",
+      "paragraph": "27_1_g",
+      "questions": [
+        {
+          "id": "fria_g_001",
+          "question": "Identify any relevant member state specificities under Article 6(2) context.",
+          "response_type": "text",
+          "required": false,
+          "evidence_required": false
+        }
+      ]
+    }
+  ]
+}

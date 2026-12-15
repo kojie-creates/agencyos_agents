@@ -1,0 +1,178 @@
+name: agencyos_agents_v3_9_4
+services:
+  # ============================================================================
+  # RABBITMQ MESSAGE BROKER (REQUIRED - ADR-002 Decoupling Pattern)
+  # Hardcoded vhost to /agencyos for all services
+  # ============================================================================
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: agent_runner_rabbitmq
+    environment:
+      RABBITMQ_HOST: agent_runner_rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_DEFAULT_USER: admin_1796787645
+      RABBITMQ_DEFAULT_PASS: 8cfa3a8d-8d89bbab-37406b0b-980ab94a
+      RABBITMQ_USER: admin_1796787645
+      RABBITMQ_PASSWORD: 8cfa3a8d-8d89bbab-37406b0b-980ab94a
+      RABBITMQ_VHOST: /
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # ============================================================================
+  # SUPABASE POSTGRESQL DATABASE (REQUIRED - ADR-009 Transactional Contract)
+  # ============================================================================
+  supabase:
+    image: postgres:16-alpine
+    container_name: agencyos_agents_supabase
+    environment:
+      POSTGRES_DB: Orin
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: LovingParent2026!
+    volumes:
+      - supabase_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "postgres", "-d", "Orin", "-h", "0.0.0.0" ]
+      interval: 5s
+      timeout: 10s
+      retries: 12
+      start_period: 30s
+
+  # ============================================================================
+  # TRACE CONSUMER SERVICE (AUDIT TRAIL - NEW)
+  # Runs in background, healthy immediately
+  # ============================================================================
+  trace_consumer:
+    build: .
+    container_name: agent_trace_consumer
+    environment:
+      PYTHONPATH: /src:/src/services:${PYTHONPATH:-}
+      RABBITMQ_HOST: agent_runner_rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: admin_1796787645
+      RABBITMQ_PASSWORD: 8cfa3a8d-8d89bbab-37406b0b-980ab94a
+      RABBITMQ_VHOST: /
+    command: >
+      python src/services/trace_consumer_entry.py
+    volumes:
+      - ./src:/src:ro
+      - .env:/.env:ro
+
+  # ============================================================================
+  # MESSAGE BUS CLIENT SERVICE (AGENT-TO-AGENT COMMUNICATION)
+  # Runs in background, healthy immediately  
+  # ============================================================================
+  message_bus_client:
+    build: .
+    container_name: agent_message_bus_client
+    environment:
+      PYTHONPATH: /src:/src/services:${PYTHONPATH:-}
+      RABBITMQ_HOST: agent_runner_rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: admin_1796787645
+      RABBITMQ_PASSWORD: 8cfa3a8d-8d89bbab-37406b0b-980ab94a
+      RABBITMQ_VHOST: /
+    command: >
+      python src/services/message_bus_client_entry.py
+    volumes:
+      - ./src:/src:ro
+      - .env:/.env:ro
+
+  # ============================================================================
+  # KNOWLEDGE LINKER SERVICE (OUTPUT ARTIFACT GENERATION)
+  # ADR-002 Decoupling Pattern - Optional but recommended
+  # ============================================================================
+  knowledge_linker:
+    build: .
+    container_name: agent_knowledge_linker
+    environment:
+      PYTHONPATH: /src:/src/services:${PYTHONPATH:-}
+      RABBITMQ_HOST: agent_runner_rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: admin_1796787645
+      RABBITMQ_PASSWORD: 8cfa3a8d-8d89bbab-37406b0b-980ab94a
+      RABBITMQ_VHOST: /
+      SUPABASE_URL: postgresql://postgres:LovingParent2026!@supabase:5432/Orin
+      SUPABASE_SERVICE_ROLE_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im8yNnRqM2p4NmV5bTRuM3Q4bGhwbW1oIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTcwOTUyMDgwMCwiZXhwIjoyMDA5NTIwODAwfQ.W8qLjPjvJXx7W0Rr4hHk5F9zK3tM2N1pQ8sD6fG7iJk
+      OBSIDIAN_API_URL: https://agencyos.obsidian.md/api/v1
+      OBSIDIAN_API_KEY: sk-agencyos-2026-pi-id-secret-key-for-artifacts
+    command: >
+      python src/services/knowledge_linker_entry.py
+    volumes:
+      - ./src:/src:ro
+      - .env:/.env:ro
+      - vault_staging:/vault_staging:rw
+    depends_on:
+      supabase:
+        condition: service_healthy
+
+  # ============================================================================
+  # RUNNER SERVICE ORCHESTRATOR (MAIN AGENT PROCESSOR)
+  # ADR-002 Decoupling Pattern, ADR-009 Transactional Contract
+  # ============================================================================
+  runner_service:
+    build: .
+    container_name: agent_runner_service
+    environment:
+      PYTHONPATH: /src:/src/services:${PYTHONPATH:-}
+      RABBITMQ_HOST: agent_runner_rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: admin_1796787645
+      RABBITMQ_PASSWORD: 8cfa3a8d-8d89bbab-37406b0b-980ab94a
+      RABBITMQ_VHOST: /
+      SUPABASE_URL: postgresql://postgres:LovingParent2026!@supabase:5432/Orin
+      SUPABASE_SERVICE_ROLE_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im8yNnRqM2p4NmV5bTRuM3Q4bGhwbW1oIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTcwOTUyMDgwMCwiZXhwIjoyMDA5NTIwODAwfQ.W8qLjPjvJXx7W0Rr4hHk5F9zK3tM2N1pQ8sD6fG7iJk
+    command: >
+      python src/services/runner_service_entry.py
+    volumes:
+      - ./src:/src:ro
+      - .env:/.env:ro
+      - vault_staging:/vault_staging:rw
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
+
+  # ============================================================================
+  # RABBITMQ TOPOLOGY SETUP (CRITICAL - NEW)
+  # Must run FIRST before any publishing/consuming services start
+  # Runs once, then exits
+  # ============================================================================
+  rabbitmq-topology-setup:
+    build: .
+    container_name: agent_topo_setup
+    environment:
+      PYTHONPATH: /src:/src/services:${PYTHONPATH:-}
+      RABBITMQ_HOST: agent_runner_rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: admin_1796787645
+      RABBITMQ_PASSWORD: 8cfa3a8d-8d89bbab-37406b0b-980ab94a
+      RABBITMQ_VHOST: /
+    command: >
+      python src/setup_rabbitmq.py topology_setup --host agent_runner_rabbitmq
+    volumes:
+      - ./src:/src:ro
+      - .env:/.env:ro
+
+# ============================================================================
+# VOLUME DEFINITIONS (persistent data)
+# ============================================================================
+volumes:
+  rabbitmq_data:
+  supabase_data:
+  vault_staging:
+
+# ============================================================================
+# NETWORK CONFIGURATION
+# ============================================================================
+networks:
+  default:
+    driver: bridge

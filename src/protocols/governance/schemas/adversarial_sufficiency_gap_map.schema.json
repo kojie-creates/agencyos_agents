@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Adversarial Sufficiency Gap Map Validator",
+  "schema_version": "1.0.0",
+  "attribution": {
+    "derived_from": [
+      "Niti Logic Execution Viability Framework (EVF), DOI: 10.5281/zenodo.19410642",
+      "Adversarial Sufficiency, DOI: 10.5281/zenodo.19583197",
+      "The Governance Window, DOI: 10.5281/zenodo.19433302",
+      "PRISM Framework (Niti Logic proprietary)"
+    ],
+    "copyright": "2026 Niti Logic LLC. CC BY 4.0 for derived schema structure.",
+    "license": "CC BY 4.0"
+  },
+  "type": "object",
+  "required": [
+    "schema_version",
+    "gap_id",
+    "gap_name",
+    "gap_type",
+    "gap_description",
+    "evf_domains_affected",
+    "sufficiency_criterion"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "gap_name_enum": {
+      "type": "string",
+      "enum": [
+        "activity_vs_correctness",
+        "incentive_distortion",
+        "edge_case_exploitation",
+        "post_decision_integrity",
+        "drift_under_live_conditions",
+        "outcome_correctness"
+      ]
+    },
+    "evf_domain_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "gap_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "gap_name": {
+      "$ref": "#/definitions/gap_name_enum"
+    },
+    "gap_type": {
+      "type": "string",
+      "enum": ["epistemic", "structural"]
+    },
+    "gap_description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evf_domains_affected": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/evf_domain_id" }
+    },
+    "sufficiency_criterion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adversarial_test_conducted": {
+      "type": "boolean"
+    },
+    "test_outcome": {
+      "type": "string",
+      "enum": ["passed", "failed", "partial", "not_conducted"]
+    },
+    "bypass_scenarios": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "mitigation_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

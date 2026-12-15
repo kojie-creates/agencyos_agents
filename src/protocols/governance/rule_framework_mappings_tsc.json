@@ -1,0 +1,373 @@
+{
+  "mappings": [
+    {
+      "rule_id": "UCL-011",
+      "framework": "TSC",
+      "control_id": "CC6.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-013",
+      "framework": "TSC",
+      "control_id": "CC6.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-021",
+      "framework": "TSC",
+      "control_id": "CC6.2",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-019",
+      "framework": "TSC",
+      "control_id": "CC6.3",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-012",
+      "framework": "TSC",
+      "control_id": "CC6.4",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-017",
+      "framework": "TSC",
+      "control_id": "CC6.4",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-001",
+      "framework": "TSC",
+      "control_id": "CC6.5",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-008",
+      "framework": "TSC",
+      "control_id": "CC6.6",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-002",
+      "framework": "TSC",
+      "control_id": "CC6.7",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-010",
+      "framework": "TSC",
+      "control_id": "CC6.8",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-018",
+      "framework": "TSC",
+      "control_id": "CC6.9",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-020",
+      "framework": "TSC",
+      "control_id": "CC1.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-014",
+      "framework": "TSC",
+      "control_id": "CC1.2",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-011",
+      "framework": "TSC",
+      "control_id": "CC2.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-013",
+      "framework": "TSC",
+      "control_id": "CC2.2",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-006",
+      "framework": "TSC",
+      "control_id": "CC3.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-020",
+      "framework": "TSC",
+      "control_id": "CC3.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-014",
+      "framework": "TSC",
+      "control_id": "CC3.2",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-012",
+      "framework": "TSC",
+      "control_id": "CC4.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-014",
+      "framework": "TSC",
+      "control_id": "CC4.2",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-014",
+      "framework": "TSC",
+      "control_id": "CC5.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-014",
+      "framework": "TSC",
+      "control_id": "CC5.2",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-013",
+      "framework": "TSC",
+      "control_id": "CC5.3",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-018",
+      "framework": "TSC",
+      "control_id": "A1.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-001",
+      "framework": "TSC",
+      "control_id": "A1.2",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-014",
+      "framework": "TSC",
+      "control_id": "A1.3",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-001",
+      "framework": "TSC",
+      "control_id": "PI1.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-001",
+      "framework": "TSC",
+      "control_id": "PI1.2",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-002",
+      "framework": "TSC",
+      "control_id": "PI1.2",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-012",
+      "framework": "TSC",
+      "control_id": "PI1.3",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-008",
+      "framework": "TSC",
+      "control_id": "C1.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-009",
+      "framework": "TSC",
+      "control_id": "C1.2",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-008",
+      "framework": "TSC",
+      "control_id": "P3.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-007",
+      "framework": "TSC",
+      "control_id": "P4.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-007",
+      "framework": "TSC",
+      "control_id": "P6.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-003",
+      "framework": "TSC",
+      "control_id": "CC6.7",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-004",
+      "framework": "TSC",
+      "control_id": "CC6.7",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-005",
+      "framework": "TSC",
+      "control_id": "CC6.8",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-015",
+      "framework": "TSC",
+      "control_id": "CC6.4",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-016",
+      "framework": "TSC",
+      "control_id": "CC6.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-014",
+      "framework": "TSC",
+      "control_id": "P1.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-007",
+      "framework": "TSC",
+      "control_id": "P1.2",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-007",
+      "framework": "TSC",
+      "control_id": "P1.3",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-012",
+      "framework": "TSC",
+      "control_id": "P1.4",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-007",
+      "framework": "TSC",
+      "control_id": "P1.5",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-008",
+      "framework": "TSC",
+      "control_id": "P1.6",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-007",
+      "framework": "TSC",
+      "control_id": "P1.7",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-014",
+      "framework": "TSC",
+      "control_id": "P1.8",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-008",
+      "framework": "TSC",
+      "control_id": "P1.9",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-012",
+      "framework": "TSC",
+      "control_id": "P5.1",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-007",
+      "framework": "TSC",
+      "control_id": "P5.2",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    },
+    {
+      "rule_id": "UCL-008",
+      "framework": "TSC",
+      "control_id": "P5.3",
+      "version": "1.0.0",
+      "mapped_at": "2026-04-17T00:00:00Z"
+    }
+  ],
+  "_metadata": {
+    "schema_version": "1.0.0",
+    "last_updated": "2026-04-17T00:00:00Z",
+    "description": "Governance rule to framework mappings for AICPA Trust Services Criteria (TSC). Maps UCL controls to TSC criteria for SOC 2 audit readiness."
+  }
+}

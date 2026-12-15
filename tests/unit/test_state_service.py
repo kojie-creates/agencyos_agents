@@ -6,12 +6,19 @@
 
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
-from core.db_gateway import DatabaseGateway 
-from src.services.StateService import StateService # Assuming this structure
-from src.core.exceptions import GatewayConnectionError, ComplianceValidationError, StateMachineError
+from src.core.db_gateway import DatabaseGateway
+from src.services.state_service.StateService import (
+    StateService,
+)  # Assuming this structure
+from src.core.exceptions import (
+    GatewayConnectionError,
+    ComplianceValidationError,
+    StateMachineError,
+)
 from src.contracts.agencyos_contracts import AgencyOSMessageEnvelope
 
 # --- MOCKING INFRASTRUCTURE ---
+
 
 @pytest.fixture(scope="module")
 def mock_db_gateway():
@@ -26,6 +33,7 @@ async def state_service(mock_db_gateway):
     state_service_instance = StateService(db_gateway=mock_db_gateway)
     return state_service_instance
 
+
 # --- TEST SUITE: CORE ORCHESTRATION AND ACID GUARANTEES ---
 
 
@@ -36,14 +44,19 @@ async def test_successful_message_processing_flow(state_service, mock_db_gateway
 
     # Setup Mocks for success:
     # 1. Validator passes (no error raised)
-    with patch('src.services.ComplianceValidator', spec=True) as MockValidator:
-        MockValidator.return_value.validate_message.return_value = type('SuccessReport', (object,), {'is_compliant': True, 'violations': []})()
-        
+    with patch("src.services.ComplianceValidator", spec=True) as MockValidator:
+        MockValidator.return_value.validate_message.return_value = type(
+            "SuccessReport", (object,), {"is_compliant": True, "violations": []}
+        )()
+
         # 2. EvidenceStore succeeds
-        from src.services import EvidenceStore # Assume the service exists for mocking
+        from src.services.evidence_store.EvidenceStore import (
+            EvidenceStore,
+        )  # Assume the service exists for mocking
+
         MockEvidenceStore = AsyncMock(spec=EvidenceStore)
         MockEvidenceStore.generate_proof.return_value = "PROOF-UUID-ABC"
-        state_service.__init__.__globals__['EvidenceStore'] = MockEvidenceStore
+        state_service.__init__.__globals__["EvidenceStore"] = MockEvidenceStore
 
     # 3. Execution
     await state_service.process_message(mock_envelope, mock_payload)
@@ -52,23 +65,29 @@ async def test_successful_message_processing_flow(state_service, mock_db_gateway
     # - Must prove the transaction was opened and closed correctly
     mock_db_gateway.begin_transaction.assert_called_once()
     mock_db_gateway.commit_transaction.assert_called_once()
-    mock_db_gateway.rollback.assert_not_called() # Crucial check!
+    mock_db_gateway.rollback.assert_not_called()  # Crucial check!
 
     # - Must prove all services were called in sequence (Validator -> EvidenceStore -> CMSM Write)
     MockValidator.return_value.validate_message.assert_awaited_once()
-    MockEvidenceStore.generate_proof.return_value = "PROOF-UUID-ABC" # Resetting the mock return value for clarity
+    MockEvidenceStore.generate_proof.return_value = (
+        "PROOF-UUID-ABC"  # Resetting the mock return value for clarity
+    )
     # We assume a call to StateService's internal method to commit state:
     mock_db_gateway.save_state.assert_called_once()
 
 
-async def test_transaction_rollback_on_validator_failure(state_service, mock_db_gateway):
+async def test_transaction_rollback_on_validator_failure(
+    state_service, mock_db_gateway
+):
     """Test Case 2: Critical failure path. If Validator fails, transaction MUST roll back."""
     mock_envelope = MagicMock(spec=AgencyOSMessageEnvelope)
     mock_payload = {"source_actor_id": "anonymous", "data": "test"}
 
     # Setup Mocks: Force the validator to fail with a specific exception.
-    with patch('src.services.ComplianceValidator', spec=True) as MockValidator:
-        MockValidator.return_value.validate_message.side_effect = ComplianceValidationError([{'rule_id': 'GOV-R001'}])
+    with patch("src.services.ComplianceValidator", spec=True) as MockValidator:
+        MockValidator.return_value.validate_message.side_effect = (
+            ComplianceValidationError([{"rule_id": "GOV-R001"}])
+        )
 
     # Execution & Assertion: The transaction must fail gracefully.
     with pytest.raises(ComplianceValidationError):
@@ -81,21 +100,29 @@ async def test_transaction_rollback_on_validator_failure(state_service, mock_db_
     mock_db_gateway.rollback.assert_awaited_once()
 
 
-async def test_transaction_rollback_on_evidence_store_failure(state_service, mock_db_gateway):
+async def test_transaction_rollback_on_evidence_store_failure(
+    state_service, mock_db_gateway
+):
     """Test Case 3: Failure mid-stream. If EvidenceStore fails, transaction MUST roll back."""
     mock_envelope = MagicMock(spec=AgencyOSMessageEnvelope)
     mock_payload = {"source_actor_id": "valid-uuid-123", "data": "test"}
 
     # Setup Mocks: Validator succeeds, but the EvidenceStore fails.
-    with patch('src.services.ComplianceValidator', spec=True) as MockValidator:
-        MockValidator.return_value.validate_message.return_value = type('SuccessReport', (object,), {'is_compliant': True, 'violations': []})()
+    with patch("src.services.ComplianceValidator", spec=True) as MockValidator:
+        MockValidator.return_value.validate_message.return_value = type(
+            "SuccessReport", (object,), {"is_compliant": True, "violations": []}
+        )()
 
     # 2. Setup Mocks: Force the EvidenceStore call to fail with a connection error.
-    from src.services import EvidenceStore # Assume the service exists for mocking
-    MockEvidenceStore = AsyncMock(spec=EvidenceStore)
-    MockEvidenceStore.generate_proof.side_effect = GatewayConnectionError("DB Write failure during proof generation.")
-    state_service.__init__.__globals__['EvidenceStore'] = MockEvidenceStore
+    from src.services.evidence_store.EvidenceStore import (
+        EvidenceStore,
+    )  # Assume the service exists for mocking
 
+    MockEvidenceStore = AsyncMock(spec=EvidenceStore)
+    MockEvidenceStore.generate_proof.side_effect = GatewayConnectionError(
+        "DB Write failure during proof generation."
+    )
+    state_service.__init__.__globals__["EvidenceStore"] = MockEvidenceStore
 
     # Execution & Assertion: The transaction must fail gracefully due to the Evidence Store.
     with pytest.raises(GatewayConnectionError):

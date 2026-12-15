@@ -1,0 +1,12 @@
+# yarn lockfile v1
+
+"@anthropic-ai/sdk@^0.20.0":
+  version "0.20.1"
+  resolved "https://registry.yarnpkg.com/@anthropic-ai/sdk/-/sdk-0.20.1.tgz"
+
+"openai@^4.20.0":
+  version "4.20.0"
+  resolved "https://registry.yarnpkg.com/openai/-/openai-4.20.0.tgz"
+
+react@^18.0.0:
+  version "18.2.0"

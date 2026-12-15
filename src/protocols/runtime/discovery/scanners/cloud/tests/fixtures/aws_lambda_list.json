@@ -1,0 +1,18 @@
+{
+  "Functions": [
+    {
+      "FunctionName": "shadow-bot",
+      "FunctionArn": "arn:aws:lambda:us-east-1:111:function:shadow-bot",
+      "Runtime": "python3.11",
+      "Layers": [{"Arn": "arn:aws:lambda:us-east-1:111:layer:langchain:1"}],
+      "Environment": {"Variables": {"OPENAI_API_KEY": "REDACTED"}}
+    },
+    {
+      "FunctionName": "plain",
+      "FunctionArn": "arn:aws:lambda:us-east-1:111:function:plain",
+      "Runtime": "python3.11",
+      "Layers": [],
+      "Environment": {"Variables": {"DB_URL": "REDACTED"}}
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InnerLight OS - Organization Created</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@200;300;400;500;600;700;800&amp;family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#005ac2",
+                        "error": "#ffb4ab",
+                        "secondary": "#bbc6e2",
+                        "tertiary-fixed-dim": "#ffb59c",
+                        "primary-fixed-dim": "#adc6ff",
+                        "outline-variant": "#44474c",
+                        "on-primary": "#002e69",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "surface-bright": "#373844",
+                        "primary-container": "#00193f",
+                        "surface-container-highest": "#32343f",
+                        "secondary-container": "#3e4960",
+                        "on-secondary": "#263046",
+                        "on-primary-fixed": "#001a41",
+                        "surface-tint": "#adc6ff",
+                        "on-tertiary": "#5c1900",
+                        "surface-container": "#1d1f2a",
+                        "primary": "#adc6ff",
+                        "on-tertiary-container": "#e84d00",
+                        "secondary-fixed": "#d7e2ff",
+                        "on-secondary-fixed-variant": "#3c475d",
+                        "on-primary-container": "#307ff8",
+                        "inverse-on-surface": "#2e303b",
+                        "surface-container-low": "#191b26",
+                        "secondary-fixed-dim": "#bbc6e2",
+                        "tertiary-fixed": "#ffdbcf",
+                        "surface-dim": "#11131d",
+                        "outline": "#8e9196",
+                        "tertiary-container": "#360b00",
+                        "surface-variant": "#32343f",
+                        "on-primary-fixed-variant": "#004494",
+                        "surface-container-lowest": "#0c0e18",
+                        "on-secondary-fixed": "#101b30",
+                        "inverse-surface": "#e1e1f0",
+                        "tertiary": "#ffb59c",
+                        "background": "#11131d",
+                        "on-surface": "#e1e1f0",
+                        "error-container": "#93000a",
+                        "on-background": "#e1e1f0",
+                        "primary-fixed": "#d8e2ff",
+                        "surface": "#11131d",
+                        "on-tertiary-fixed-variant": "#822800",
+                        "on-tertiary-fixed": "#390c00",
+                        "surface-container-high": "#282934",
+                        "on-surface-variant": "#c4c6cc",
+                        "on-secondary-container": "#adb8d3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-primary {
+            box-shadow: 0 0 40px rgba(173, 198, 255, 0.06);
+        }
+        .holographic-btn {
+            background: linear-gradient(135deg, #adc6ff 0%, #307ff8 100%);
+        }
+        .glass-panel {
+            background-color: rgba(50, 52, 63, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .technical-gradient {
+            background: linear-gradient(to bottom right, #1d1f2a, #11131d);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30">
+<!-- Success Background Element -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute -top-[20%] -right-[10%] w-[60%] h-[60%] rounded-full bg-primary/5 blur-[120px]"></div>
+<div class="absolute -bottom-[10%] -left-[5%] w-[40%] h-[40%] rounded-full bg-tertiary/5 blur-[100px]"></div>
+</div>
+<!-- Main Content Canvas -->
+<main class="relative z-10 min-h-screen flex items-center justify-center p-6 sm:p-12">
+<div class="max-w-2xl w-full">
+<!-- Success Header -->
+<div class="text-center mb-10">
+<div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-surface-container mb-6 glow-primary">
+<span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h1 class="font-headline text-4xl font-bold tracking-tight text-on-surface mb-3">Organization Established</h1>
+<p class="text-on-surface-variant font-body max-w-md mx-auto">The new entity has been successfully registered within the InnerLight OS neural registry.</p>
+</div>
+<!-- Deployment Details Card -->
+<div class="surface-container-low rounded-xl overflow-hidden shadow-2xl relative">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary/40"></div>
+<div class="p-8 space-y-8">
+<!-- Organization Info -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<label class="font-label text-xs uppercase tracking-widest text-outline mb-2 block">Organization Name</label>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-xl">domain</span>
+<span class="text-xl font-headline font-semibold text-on-surface">Acme Corp</span>
+</div>
+</div>
+<div>
+<label class="font-label text-xs uppercase tracking-widest text-outline mb-2 block">Organization ID</label>
+<div class="flex items-center justify-between bg-surface-container px-4 py-2 rounded-lg group">
+<code class="font-mono text-sm text-primary-fixed-dim">a1b2c3d4-8e9f-4b5c-a123-f6e5d4c3b2a1</code>
+<button class="text-outline hover:text-primary transition-colors active:scale-95" title="Copy ID">
+<span class="material-symbols-outlined text-lg">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Critical API Key Section -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<label class="font-label text-xs uppercase tracking-widest text-outline">Private API Key</label>
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-tighter flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">security</span> 
+                                Sensitive
+                            </span>
+</div>
+<div class="relative group">
+<div class="flex items-center justify-between bg-surface-container-lowest border border-outline-variant/20 px-5 py-4 rounded-xl">
+<code class="font-mono text-lg text-tertiary-fixed-dim break-all">ilk_a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6</code>
+<button class="holographic-btn p-3 rounded-lg text-on-primary shadow-lg hover:brightness-110 active:scale-95 transition-all ml-4" title="Copy Secret Key">
+<span class="material-symbols-outlined font-bold">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Warning Banner -->
+<div class="bg-error-container/10 border-l-2 border-error p-5 rounded-r-lg">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<p class="font-headline font-bold text-error text-sm mb-1">IMPORTANT: ACTION REQUIRED</p>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                                        Copy and save your API key now. For security reasons, <span class="text-on-surface font-semibold underline decoration-error/40">it will never be displayed again.</span> If lost, you must regenerate it, which may disrupt active services.
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Action Area -->
+<div class="bg-surface-container-highest/30 px-8 py-6 flex flex-col sm:flex-row gap-4 items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-label text-outline uppercase tracking-wider">System Operational</span>
+</div>
+<button class="holographic-btn px-8 py-3 rounded-full text-on-primary font-headline font-bold flex items-center gap-2 shadow-xl hover:shadow-primary/20 transition-all active:scale-95">
+                        Finish Onboarding
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Secondary Help -->
+<div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6">
+<div class="p-4 rounded-xl bg-surface-container/40 border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary mb-3">description</span>
+<h4 class="text-sm font-bold text-on-surface mb-1">View Docs</h4>
+<p class="text-xs text-outline leading-tight">Implement the API within your stack.</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container/40 border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary mb-3">hub</span>
+<h4 class="text-sm font-bold text-on-surface mb-1">Invite Members</h4>
+<p class="text-xs text-outline leading-tight">Add administrators to Acme Corp.</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container/40 border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary mb-3">shield_person</span>
+<h4 class="text-sm font-bold text-on-surface mb-1">IAM Settings</h4>
+<p class="text-xs text-outline leading-tight">Configure roles and permissions.</p>
+</div>
+</div>
+<p class="text-center mt-12 text-outline text-xs font-label">
+                © 2024 InnerLight OS. Neural Registry Protocol v4.02.
+            </p>
+</div>
+</main>
+<!-- Decorative Top Accent -->
+<div class="fixed top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-primary/30 to-transparent z-50"></div>
+</body></html>

@@ -1,0 +1,5 @@
+{
+  "taskDefinitionArns": [
+    "arn:aws:ecs:us-east-1:111:task-definition/llm-svc:1"
+  ]
+}

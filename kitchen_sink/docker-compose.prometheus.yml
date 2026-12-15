@@ -1,0 +1,37 @@
+name: agencyos_prometheus
+services:
+  # ============================================================================
+  # PROMETHEUS METRICS COLLECTOR (Port 9090)
+  # ============================================================================
+  prometheus:
+    image: prom/prometheus:v2.48.0
+    container_name: agencyos_prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.enable-lifecycle'
+    restart: unless-stopped
+
+  # ============================================================================
+  # PROMETHEUS ALERTMANAGER (Optional - for alerting)
+  # Uncomment to enable
+  # ============================================================================
+  # alertmanager:
+  #   image: prom/alertmanager:v0.25.0
+  #   container_name: agencyos_alertmanager
+  #   ports:
+  #     - "9093:9093"
+  #   volumes:
+  #     - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+  #   command:
+  #     - '--config.file=/etc/alertmanager/alertmanager.yml'
+  #     - '--storage.path=/alertmanager'
+  #   restart: unless-stopped
+
+volumes:
+  prometheus_data:

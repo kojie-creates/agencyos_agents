@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0.0",
+  "schema_name": "governance_window_positioning",
+  "schema_source": "The Governance Window Framework",
+  "attribution": {
+    "derived_from": [
+      "Niti Logic Execution Viability Framework (EVF), DOI: 10.5281/zenodo.19410642",
+      "Adversarial Sufficiency, DOI: 10.5281/zenodo.19583197",
+      "The Governance Window, DOI: 10.5281/zenodo.19433302",
+      "PRISM Framework (Niti Logic proprietary)"
+    ],
+    "copyright": "2026 Niti Logic LLC. CC BY 4.0 for derived schema structure.",
+    "license": "CC BY 4.0"
+  },
+  "type": "object",
+  "required": [
+    "schema_version",
+    "window_id",
+    "window_phase",
+    "window_open",
+    "window_close",
+    "governance_context",
+    "active_constraints",
+    "window_status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "window_id": {
+      "type": "string",
+      "description": "Unique identifier for this governance window"
+    },
+    "window_phase": {
+      "type": "string",
+      "enum": ["preparation", "assessment", "decision", "closure"],
+      "description": "Current phase of the governance window lifecycle"
+    },
+    "window_open": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO8601 timestamp when the window opened"
+    },
+    "window_close": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO8601 timestamp when the window closes"
+    },
+    "governance_context": {
+      "type": "object",
+      "description": "Context describing what governance action this window enables",
+      "required": ["governance_action", "regulatory_instruments", "assessment_scope"],
+      "additionalProperties": false,
+      "properties": {
+        "governance_action": {
+          "type": "string",
+          "description": "The governance action being enabled by this window"
+        },
+        "regulatory_instruments": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Regulatory instruments relevant to this window"
+        },
+        "assessment_scope": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "description": "EVF domain IDs in scope for this window"
+        }
+      }
+    },
+    "active_constraints": {
+      "type": "array",
+      "description": "Constraints active during this window",
+      "items": {
+        "type": "object",
+        "required": ["constraint_id", "constraint_type", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "constraint_id": {
+            "type": "string"
+          },
+          "constraint_type": {
+            "type": "string",
+            "enum": ["temporal", "procedural", "evidentiary", "authority"]
+          },
+          "description": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "window_status": {
+      "type": "string",
+      "enum": ["active", "suspended", "closed", "breached"],
+      "description": "Current status of the governance window"
+    }
+  }
+}

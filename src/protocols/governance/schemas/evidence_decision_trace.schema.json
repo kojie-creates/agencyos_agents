@@ -1,0 +1,160 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PRISM Decision Trace Validator",
+  "schema_version": "1.0.0",
+  "attribution": {
+    "derived_from": [
+      "Niti Logic Execution Viability Framework (EVF), DOI: 10.5281/zenodo.19410642",
+      "Adversarial Sufficiency, DOI: 10.5281/zenodo.19583197",
+      "The Governance Window, DOI: 10.5281/zenodo.19433302",
+      "PRISM Framework (Niti Logic proprietary)"
+    ],
+    "copyright": "2026 Niti Logic LLC. CC BY 4.0 for derived schema structure.",
+    "license": "CC BY 4.0"
+  },
+  "type": "object",
+  "required": [
+    "schema_version",
+    "trace_id",
+    "session_id",
+    "trace_timestamp",
+    "assessment_type",
+    "prism_result",
+    "tamper_evidence",
+    "compliance_window_positioning"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "uuid_format": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "UUID v4 format"
+    },
+    "iso8601_datetime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO8601 date-time format"
+    },
+    "domain_score_item": {
+      "type": "object",
+      "required": ["domain_id", "domain_name", "readiness_score", "confidence_band"],
+      "additionalProperties": false,
+      "properties": {
+        "domain_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "domain_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "readiness_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "confidence_band": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        }
+      }
+    },
+    "tamper_evidence_entry": {
+      "type": "object",
+      "required": ["handoff_hash", "previous_handoff_hash", "signing_algorithm", "signature", "signed_by_role"],
+      "additionalProperties": false,
+      "properties": {
+        "handoff_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previous_handoff_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signing_algorithm": {
+          "type": "string",
+          "enum": ["ed25519"]
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signed_by_role": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "compliance_window_positioning_entry": {
+      "type": "object",
+      "required": ["window_id", "window_phase", "window_open", "window_close"],
+      "additionalProperties": false,
+      "properties": {
+        "window_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "window_phase": {
+          "type": "string",
+          "enum": ["preparation", "assessment", "decision", "closure"]
+        },
+        "window_open": {
+          "$ref": "#/definitions/iso8601_datetime"
+        },
+        "window_close": {
+          "$ref": "#/definitions/iso8601_datetime"
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "trace_id": {
+      "$ref": "#/definitions/uuid_format"
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trace_timestamp": {
+      "$ref": "#/definitions/iso8601_datetime"
+    },
+    "assessment_type": {
+      "type": "string",
+      "enum": ["initial", "reassessment", "drift_triggered"]
+    },
+    "prism_result": {
+      "type": "object",
+      "required": ["domain_scores", "composite_readiness_flag", "decision_determinants"],
+      "additionalProperties": false,
+      "properties": {
+        "domain_scores": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/domain_score_item"
+          }
+        },
+        "composite_readiness_flag": {
+          "type": "boolean"
+        },
+        "decision_determinants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tamper_evidence": {
+      "$ref": "#/definitions/tamper_evidence_entry"
+    },
+    "compliance_window_positioning": {
+      "$ref": "#/definitions/compliance_window_positioning_entry"
+    }
+  }
+}

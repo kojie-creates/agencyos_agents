@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InnerLight OS - Org Setup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#005ac2",
+            "error": "#ffb4ab",
+            "secondary": "#bbc6e2",
+            "tertiary-fixed-dim": "#ffb59c",
+            "primary-fixed-dim": "#adc6ff",
+            "outline-variant": "#44474c",
+            "on-primary": "#002e69",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "surface-bright": "#373844",
+            "primary-container": "#00193f",
+            "surface-container-highest": "#32343f",
+            "secondary-container": "#3e4960",
+            "on-secondary": "#263046",
+            "on-primary-fixed": "#001a41",
+            "surface-tint": "#adc6ff",
+            "on-tertiary": "#5c1900",
+            "surface-container": "#1d1f2a",
+            "primary": "#adc6ff",
+            "on-tertiary-container": "#e84d00",
+            "secondary-fixed": "#d7e2ff",
+            "on-secondary-fixed-variant": "#3c475d",
+            "on-primary-container": "#307ff8",
+            "inverse-on-surface": "#2e303b",
+            "surface-container-low": "#191b26",
+            "secondary-fixed-dim": "#bbc6e2",
+            "tertiary-fixed": "#ffdbcf",
+            "surface-dim": "#11131d",
+            "outline": "#8e9196",
+            "tertiary-container": "#360b00",
+            "surface-variant": "#32343f",
+            "on-primary-fixed-variant": "#004494",
+            "surface-container-lowest": "#0c0e18",
+            "on-secondary-fixed": "#101b30",
+            "inverse-surface": "#e1e1f0",
+            "tertiary": "#ffb59c",
+            "background": "#11131d",
+            "on-surface": "#e1e1f0",
+            "error-container": "#93000a",
+            "on-background": "#e1e1f0",
+            "primary-fixed": "#d8e2ff",
+            "surface": "#11131d",
+            "on-tertiary-fixed-variant": "#822800",
+            "on-tertiary-fixed": "#390c00",
+            "surface-container-high": "#282934",
+            "on-surface-variant": "#c4c6cc",
+            "on-secondary-container": "#adb8d3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "fontFamily": {
+            "headline": ["Space Grotesk"],
+            "body": ["Manrope"],
+            "label": ["Inter"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-gradient-primary {
+      background: linear-gradient(135deg, #adc6ff 0%, #307ff8 100%);
+    }
+    .glass-panel {
+      background: rgba(50, 52, 63, 0.6);
+      backdrop-filter: blur(20px);
+    }
+    body {
+      background-color: #11131d;
+      color: #e1e1f0;
+      font-family: 'Manrope', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#11131d] shadow-[0_0_40px_rgba(173,198,255,0.06)] h-16 flex justify-between items-center px-8">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold tracking-tighter text-[#adc6ff] font-['Space_Grotesk']">InnerLight OS</span>
+<div class="hidden md:flex space-x-6">
+<a class="text-slate-400 hover:text-slate-200 transition-all duration-300 font-['Space_Grotesk'] font-bold tracking-tight" href="#">Dashboard</a>
+<a class="text-slate-400 hover:text-slate-200 transition-all duration-300 font-['Space_Grotesk'] font-bold tracking-tight" href="#">Registry</a>
+<a class="text-slate-400 hover:text-slate-200 transition-all duration-300 font-['Space_Grotesk'] font-bold tracking-tight" href="#">Governance</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-400 hover:text-slate-200 transition-transform active:scale-95">notifications</button>
+<button class="material-symbols-outlined text-slate-400 hover:text-slate-200 transition-transform active:scale-95">settings</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+<img alt="User Profile" data-alt="minimalist user avatar silhouette in slate blue tones with technical grid pattern background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-KFQ0mFpIjXXqLaAZExRM1GLugGraaX4t-Kr1znTB5Xnrd8kZl18CoF-djg-eyscsafMJ3qTErnuFR9M8NRZG7zv3gXdUgIFGD4dkytpNyp5Av8YdVVy48N_FvdbcqmTqC-vEw0GTYErt8zrAbIXqj5Q697KL79cXyOiqQx68J_h9gEXUdCsWNLTM9pWBOIm8GekPyrMPvS2HCGQ6zYWs_GQPzv8RdT-YsfhJEM51CuLue06dlwzT8_mI021znDveu0FLtFXJTYqK"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 h-full w-64 z-40 bg-[#191b26] flex flex-col py-6 space-y-4 pt-20">
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<div>
+<p class="font-['Space_Grotesk'] font-bold text-[#adc6ff] text-sm">The Sentinel</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">Active Session</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1 px-3">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-[#373844] hover:text-white transition-colors duration-200 font-['Manrope'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span>Gate Chains</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-[#373844] hover:text-white transition-colors duration-200 font-['Manrope'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">memory</span>
+<span>Memory Arch</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-[#373844] hover:text-white transition-colors duration-200 font-['Manrope'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">visibility</span>
+<span>Observables</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#adc6ff] bg-[#1d1f2a] rounded-r-lg border-l-4 border-[#adc6ff] font-['Manrope'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">domain</span>
+<span>Org Setup</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-[#373844] hover:text-white transition-colors duration-200 font-['Manrope'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">shield</span>
+<span>Security</span>
+</a>
+</nav>
+<div class="px-3 border-t border-outline-variant/10 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-[#373844] hover:text-white transition-colors duration-200 font-['Manrope'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Docs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-[#373844] hover:text-white transition-colors duration-200 font-['Manrope'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 pt-24 px-12 pb-12 min-h-screen bg-surface-dim">
+<div class="max-w-4xl mx-auto">
+<!-- Header Section -->
+<header class="mb-12">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase bg-secondary-container text-on-secondary-container">System Provisioning</span>
+<div class="h-px flex-1 bg-outline-variant/20"></div>
+</div>
+<h1 class="text-5xl font-['Space_Grotesk'] font-bold tracking-tighter text-on-surface">Organization Onboarding</h1>
+<p class="mt-4 text-on-surface-variant max-w-2xl font-['Manrope'] text-lg leading-relaxed">
+          Initialize a new logical governance unit within the InnerLight ecosystem. This process formalizes authority structures and generates unique cryptographic identifiers.
+        </p>
+</header>
+<!-- Configuration Grid (Bento Style) -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Column: Input Form -->
+<div class="col-span-12 lg:col-span-7 space-y-6">
+<section class="bg-surface-container-low rounded-xl p-8 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-surface-tint"></div>
+<h2 class="text-on-surface font-['Space_Grotesk'] font-bold text-xl mb-6">Identity Definition</h2>
+<div class="space-y-4">
+<div class="group">
+<label class="block text-xs font-['Inter'] font-semibold text-primary mb-2 uppercase tracking-widest">Organization Name</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none ring-1 ring-outline-variant focus:ring-2 focus:ring-primary rounded-lg px-4 py-4 text-on-surface font-['Manrope'] transition-all placeholder:text-outline/40" placeholder="e.g. Aether Dynamics Core" type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2 opacity-40">
+<span class="text-[10px] font-mono">CLI: --name</span>
+</div>
+</div>
+</div>
+<div class="pt-4">
+<button class="custom-gradient-primary w-full py-4 rounded-xl flex items-center justify-center gap-3 text-on-primary font-['Space_Grotesk'] font-bold text-lg active:scale-[0.98] transition-transform shadow-[0_4px_20px_rgba(48,127,248,0.2)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">key</span>
+                  Generate Credentials
+                </button>
+</div>
+</div>
+</section>
+<!-- Result State: Credentials -->
+<section class="bg-surface-container rounded-xl p-8 border border-outline-variant/10 relative">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-on-surface font-['Space_Grotesk'] font-bold text-xl">Generated Parameters</h2>
+<span class="flex items-center gap-1.5 text-xs text-[#adc6ff] font-medium bg-primary-container px-2 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                ACTIVE STATE
+              </span>
+</div>
+<div class="space-y-6">
+<!-- Org ID Field -->
+<div class="space-y-2">
+<label class="block text-xs font-['Inter'] font-medium text-on-surface-variant uppercase tracking-wider">org_id</label>
+<div class="flex items-center gap-3 bg-surface-container-lowest p-4 rounded-lg group">
+<code class="flex-1 font-mono text-primary-fixed-dim text-sm overflow-hidden text-ellipsis">il_org_842a_9912_fb82_x001</code>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors text-xl">content_copy</button>
+</div>
+</div>
+<!-- API Key Field -->
+<div class="space-y-2">
+<label class="block text-xs font-['Inter'] font-medium text-on-surface-variant uppercase tracking-wider">api_key</label>
+<div class="flex items-center gap-3 bg-surface-container-lowest p-4 rounded-lg group border border-primary/20">
+<code class="flex-1 font-mono text-primary text-sm overflow-hidden text-ellipsis">sk_live_928374_innerlight_governance_alpha_v1_0092</code>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors text-xl">content_copy</button>
+</div>
+</div>
+<!-- Security Warning -->
+<div class="bg-error-container/20 p-5 rounded-xl flex gap-4 items-start border border-error/20">
+<span class="material-symbols-outlined text-error mt-0.5" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<p class="text-error font-['Space_Grotesk'] font-bold text-sm">SECURITY ALERT</p>
+<p class="text-on-error-container text-xs mt-1 leading-relaxed font-['Manrope']">
+                    Save this key — it will not be shown again. InnerLight OS does not store raw private keys. If lost, this organization must be re-provisioned via secure override.
+                  </p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Context/Meta -->
+<div class="col-span-12 lg:col-span-5 space-y-6">
+<!-- Terminal Preview Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden shadow-2xl">
+<div class="bg-surface-container-highest px-4 py-2 flex items-center gap-2">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-error/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/40"></div>
+</div>
+<span class="text-[10px] font-mono text-outline uppercase tracking-widest ml-4">Monitor.Onboard_Terminal</span>
+</div>
+<div class="p-6 font-mono text-[11px] leading-relaxed text-slate-400">
+<div class="flex gap-2">
+<span class="text-primary">$</span>
+<span>python -m monitor.onboard --name "..."</span>
+</div>
+<div class="mt-2 text-slate-500">
+                [SYSTEM] Initializing node handshake...<br/>
+                [SYSTEM] Establishing memory architecture...<br/>
+                [SYSTEM] Generating cryptographic seed...<br/>
+<span class="text-secondary-fixed">&gt;&gt; Handshake successful.</span><br/>
+<span class="text-primary">&gt;&gt; Awaiting finalization of Org ID.</span>
+</div>
+</div>
+</div>
+<!-- Documentation Card -->
+<div class="glass-panel rounded-xl p-8 border border-outline-variant/10">
+<h3 class="text-on-surface font-['Space_Grotesk'] font-bold text-lg mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+              Governance Context
+            </h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6 font-['Manrope']">
+              Organizations are top-level containers for 'Gate Chains' and 'Observables'. Once initialized, you can begin attaching memory architectures to the Sentinel agent for live monitoring.
+            </p>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                Read-only by default for 24 hours
+              </li>
+<li class="flex items-center gap-3 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                Requires valid JWT for all API calls
+              </li>
+<li class="flex items-center gap-3 text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                Audit logging enabled automatically
+              </li>
+</ul>
+</div>
+<!-- Visual Decoration -->
+<div class="h-48 rounded-xl relative overflow-hidden group">
+<img alt="Technical Visualization" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="abstract architectural blueprint with glowing blue circuits and geometric data streams on a dark digital void background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFsCc6-vFjlVhneAD03jvB1EG_MJnNjAbD7YG1ka36GRlfIJ4vC2xwEM1UN303jjI2gfc6RZ83zn1ci54t9tmefkpql6dPklSXRXtLQ2vjLjvQoE6w0uv3zbued5xJdfR4fAsQmFVWWdG-c3ovgYeyKcSm73J9w1sBUWriO9YtX7r62B2EySNIIgOsgnbAk7Npkfnhv6nSDqXPzB-DnP4rIgiMw4-wuhVivfT-BzVKTh9CT_JS_Ba6N8CMGPJJHJai4MHEpPMGmlvd"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-80"></div>
+<div class="absolute bottom-4 left-4">
+<p class="text-[10px] font-mono text-primary font-bold uppercase tracking-[0.2em]">Registry Visualizer</p>
+<p class="text-xs text-on-surface/60 font-['Manrope']">Node v1.0.4 Provisioned</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Nav Placeholder (Hidden on Desktop) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full bg-[#191b26] h-16 flex items-center justify-around border-t border-outline-variant/10 z-50">
+<button class="material-symbols-outlined text-[#adc6ff]">dashboard</button>
+<button class="material-symbols-outlined text-slate-500">account_tree</button>
+<button class="material-symbols-outlined text-slate-500">visibility</button>
+<button class="material-symbols-outlined text-slate-500">settings</button>
+</div>
+</body></html>

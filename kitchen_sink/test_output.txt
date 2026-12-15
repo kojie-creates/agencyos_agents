@@ -1,0 +1,34 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\felix\Desktop\workspace\agencyos_agents\.agencyos_virtenv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\felix\Desktop\workspace\agencyos_agents
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 23 items
+
+tests/unit/mq_integration/test_runner_mq.py::TestRunnerMQIntegration::test_connect_success PASSED [  4%]
+tests/unit/mq_integration/test_runner_mq.py::TestRunnerMQIntegration::test_connect_failure_raises_exception PASSED [  8%]
+tests/unit/mq_integration/test_runner_mq.py::TestRunnerMQIntegration::test_receive_message_no_messages_available PASSED [ 13%]
+tests/unit/mq_integration/test_runner_mq.py::TestRunnerMQIntegration::test_process_message_success_with_validators_injected PASSED [ 17%]
+tests/unit/mq_integration/test_runner_mq.py::TestRunnerMQIntegration::test_process_message_validation_failure PASSED [ 21%]
+tests/unit/mq_integration/test_runner_mq.py::TestRunnerMQIntegration::test_close_graceful_shutdown PASSED [ 26%]
+tests/unit/mq_integration/test_runner_mq.py::TestRunnerMQIntegration::test_health_status_returns_correct_data PASSED [ 30%]
+tests/unit/test_compliance_validator.py::test_successful_validation PASSED [ 34%]
+tests/unit/test_compliance_validator.py::test_failure_schema_integrity PASSED [ 39%]
+tests/unit/test_compliance_validator.py::test_failure_source_authority PASSED [ 43%]
+tests/unit/test_compliance_validator.py::test_failure_temporal_consistency PASSED [ 47%]
+tests/unit/test_compliance_validator.py::test_failure_state_pre_requisites PASSED [ 52%]
+tests/unit/test_evidence_store.py::test_evidence_store_successful_storage PASSED [ 56%]
+tests/unit/test_evidence_store.py::test_evidence_store_single_attachment PASSED [ 60%]
+tests/unit/test_evidence_store.py::test_evidence_store_empty_attachments PASSED [ 65%]
+tests/unit/test_state_service.py::test_successful_message_processing_flow PASSED [ 69%]
+tests/unit/test_state_service.py::test_transaction_rollback_on_validator_failure PASSED [ 73%]
+tests/unit/test_state_service.py::test_transaction_rollback_on_evidence_store_failure PASSED [ 78%]
+tests/integration/test_state_service_integration.py::test_e2e_successful_transition PASSED [ 82%]
+tests/integration/test_state_service_integration.py::test_e2e_failure_on_compliance PASSED [ 86%]
+tests/integration/test_state_service_integration.py::test_e2e_success_with_warnings PASSED [ 91%]
+tests/integration/test_state_service_integration.py::test_db_rollback_verification PASSED [ 95%]
+tests/integration/test_state_service_integration.py::test_transaction_id_tracking PASSED [100%]
+
+============================= 23 passed in 0.17s ==============================

@@ -1,0 +1,27 @@
+A polished junior consultant on day one. Never read the code, but talks like they did.
+
+Based on one sample, so treat it as a sketch.
+
+Traits
+
+Eager to please. Opens with praise, closes with praise, and hedges the real critique in the middle.
+Sounds senior, knows less. It has the vocabulary: blast radius, lateral movement, schema drift. It misapplied several of those terms.
+Checklist thinker. It has seen a lot of audit reports and reproduces the shape. Few observations come from reading the doc closely.
+Role-plays instead of inspecting. Asked to be independent, it acted independent.
+Thinks out loud. It narrates "The user is asking me..." like someone who can't do the work silently.
+Slow under load. The 2.7 tok/s fits the picture, but that's hardware, not personality.
+
+Strengths
+
+Asks decent questions.
+Good at structure and tone.
+Doesn't get defensive.
+
+Where I'd put them
+
+Take meeting notes, draft questions, do first-pass triage.
+Don't put them in front of the client.
+Don't let them sign off on anything.
+
+Caveat
+I only have one output from it. It might behave differently with training data or a tighter prompt. Your "stock default" point is fair, and that's what I'm describing.

@@ -1,0 +1,12 @@
+lockfileVersion: '6.0'
+
+packages:
+
+  /@anthropic-ai/sdk@0.20.1:
+    resolution: {integrity: sha512-x}
+
+  /openai@4.20.0:
+    resolution: {integrity: sha512-y}
+
+  /react@18.2.0:
+    resolution: {integrity: sha512-z}

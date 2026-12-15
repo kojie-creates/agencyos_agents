@@ -1,0 +1,45 @@
+# WQ-UNI-3358 — High-Risk Claim Expiry Policy
+#
+# Defines maximum age (window_days) before a high-risk claim requires
+# mandatory re-verification, severity emitted when the window is exceeded,
+# grace period before severity escalation, and number of notches to escalate.
+#
+# Severity values: low | medium | high | critical
+# Window/grace values: integers (window > 0, grace >= 0, escalation_step 0..3)
+version: "2026-05-17.1"
+rules:
+  regulation:
+    window_days: 30
+    severity_on_expiry: high
+    grace_period_days: 7
+    escalation_step: 1
+  competitor:
+    window_days: 14
+    severity_on_expiry: medium
+    grace_period_days: 3
+    escalation_step: 1
+  model_behavior:
+    window_days: 14
+    severity_on_expiry: high
+    grace_period_days: 3
+    escalation_step: 1
+  deployment_status:
+    window_days: 7
+    severity_on_expiry: high
+    grace_period_days: 2
+    escalation_step: 1
+  engine_count:
+    window_days: 7
+    severity_on_expiry: medium
+    grace_period_days: 2
+    escalation_step: 1
+  pricing:
+    window_days: 30
+    severity_on_expiry: medium
+    grace_period_days: 7
+    escalation_step: 1
+  coverage:
+    window_days: 7
+    severity_on_expiry: high
+    grace_period_days: 2
+    escalation_step: 1
