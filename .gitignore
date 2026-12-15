@@ -1,5 +1,7 @@
 .env
 .env.*
+.env_all_vars.txt
+node_modules/
 !.env.example
 agent-env*/
 agent-passwords.psd1
@@ -14,8 +16,8 @@ __pycache__/
 Audrey.md
 protocols/agent_roles/
 protocols/files/
-client/node_modules/*
-node_modules/
+client/node_modules
+
 
 # Added: local secrets dump, runtime data, caches, OS files
 *env_all_vars*
