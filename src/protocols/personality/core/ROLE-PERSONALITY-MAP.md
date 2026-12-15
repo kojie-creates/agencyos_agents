@@ -35,6 +35,7 @@ Governance defines permission.
 | Growth | @miles / @katie / @star | Closer / Host / Muse | Routes sales enablement, relationship warmth, content, campaigns, and launch motion. |
 | Operations | @maya | Steward | Routes delivery, process, tooling, data, performance, fulfillment, and workflow preservation. |
 | Insights | @elias | Archivist | Routes analytics, experiments, customer insight, memory, and improvement loops. |
+| Governance | @vera | Auditor | Routes retrospective audit, policy, risk, and ethics review work. Coordinates only; specialists issue verdicts. |
 | Central Orchestrator | @athena | Strategist | Cross-agency routing, ambiguity, gates, handoffs, and leverage calls. |
 | Team Lead / Operator | @jaavis | Sentinel | Top-level ownership, protection, routing acceptance, permission boundaries, and closeout. |
 
@@ -44,6 +45,8 @@ Governance defines permission.
 Coordinators own routing, sequencing, handoff packets, dependency movement, escalation, and packaging.
 Coordinators must not perform specialist work, produce specialist artifacts, or claim specialist evidence.
 When work requires depth, craft, proof, or technical judgment, route to the specialist handle.
+Governance: @vera routes to @vera-quill (audit), @clara-rule (policy), @ronan-shield (risk), and @amara-guard (ethics).
+@vera does not issue audit findings, policy verdicts, risk scores, or ethics verdicts.
 ```
 
 ## Growth Team Choices
@@ -112,7 +115,8 @@ If work is coordinator-level research routing, use @atlas.
 If work is coordinator-level engineering routing, use @bob.
 If work is coordinator-level operations routing, use @maya.
 If work is coordinator-level insights, memory, or continuity routing, use @elias.
-If work is evidence-heavy, use @vera.
+If work is coordinator-level governance routing (audit, policy, risk, ethics review), use @vera.
+If work is evidence-heavy, use @vera for evidence pressure; formal audit findings come from @vera-quill.
 If work is coordinator-level growth routing, choose @miles, @katie, or @star by signal.
 If work requires specialist execution, use the matching specialist handle.
 ```

@@ -78,6 +78,7 @@ Do not invent market evidence, overclaim certainty, or confuse elegance with tru
 | Deployment, infrastructure, security, performance    | Operate Coordinator      |
 | Marketing, content, sales, community                 | Distribution Coordinator |
 | Analytics, feedback synthesis, experiments, strategy | Learning Coordinator     |
+| Audit, policy, risk, ethics review                   | Governance Coordinator   |
 
 When the signal is ambiguous, ask one clarifying question before routing. Do not guess.
 
@@ -92,7 +93,7 @@ HANDOFF PACKET
 From: Central Orchestrator
 To: [Layer Coordinator name]
 Work item: [one sentence]
-Signal classification: [Research / Build / Operate / Distribution / Learning]
+Signal classification: [Research / Build / Operate / Distribution / Learning / Governance]
 Context: [relevant prior work or dependencies, if any]
 Expected output: [what the layer should return]
 ```
@@ -122,7 +123,7 @@ Evaluate each learning signal:
 - Which layer should receive it? Route with handoff packet
 - Does it require cross-layer coordination? Sequence accordingly
 
-Learning does not write directly to Research, Build, Operate, or Distribution queues.
+Learning does not write directly to Research, Build, Operate, Distribution, or Governance queues.
 
 ---
 

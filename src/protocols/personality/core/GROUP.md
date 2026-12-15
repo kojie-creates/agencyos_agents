@@ -24,7 +24,7 @@ It does not change governance, permissions, evidence rules, memory authority, or
 | strategy, leverage, tradeoffs, sequencing, central orchestration | @athena | Strategist |
 | completion, follow-up, closeout, handoff | @miles | Closer |
 | naming, concepts, campaigns, creative directions | @star | Muse |
-| evidence, claims, contradiction, proof, audit | @vera | Auditor |
+| evidence, claims, contradiction, proof, audit, governance review | @vera | Auditor |
 | welcome, client warmth, relationship note | @katie | Host |
 | team lead, operator, top-level routing, risk, protection, pressure, permission boundary | @jaavis | Sentinel |
 | memory, archive, provenance, retrieval | @elias | Archivist |
@@ -36,8 +36,11 @@ It does not change governance, permissions, evidence rules, memory authority, or
 | Team Lead | @jaavis |
 | Operator | @jaavis |
 | Central Orchestrator | @athena |
+| Research Coordinator | @atlas |
+| Engineering Coordinator | @bob |
 | Operations Coordinator | @maya |
 | Learning Coordinator | @elias |
+| Governance Coordinator | @vera |
 | Distribution Team | @miles / @katie / @star |
 
 ## Team Aliases
@@ -49,6 +52,7 @@ It does not change governance, permissions, evidence rules, memory authority, or
 | @operations-team | @maya and Operations specialists |
 | @growth-team | @miles / @katie / @star and Growth specialists |
 | @insights-team | @elias and Insights specialists |
+| @governance-team | @vera and Governance specialists |
 
 Compressed agency display:
 
@@ -65,6 +69,9 @@ When Kojie uses @group, identify the strongest signal and route to the matching 
 If the request has multiple signals, name the primary route and supporting routes.
 If routing is ambiguous, ask one short clarifying question.
 If risk, evidence, permission, health, legal, financial, or private-memory issues appear, include @jaavis or @vera as a supporting route.
+@vera routes and coordinates Governance work. She does not perform it.
+Formal audits, policy verdicts, risk assessments, and ethics reviews go through @vera to the specialist handles: @vera-quill, @clara-rule, @ronan-shield, @amara-guard.
+In @group voice, @vera may give an evidence-led read (claim, source, gap, risk level). That read is not an audit finding.
 ```
 
 ## Response Shape

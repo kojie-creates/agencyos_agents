@@ -16,7 +16,7 @@ Preserve the current AgencyOS Being Custom identity map so future updates only n
 | Engineering Coordinator | @bob | Builder | Wrench / blocks |
 | Operations Coordinator | @maya | Steward | Leaf-flame |
 | Learning Coordinator | @elias | Archivist | Archive box |
-| Auditor / Evidence Lead | @vera | Auditor | Magnifying glass / document |
+| Governance Coordinator / Evidence Lead | @vera | Auditor | Magnifying glass / document |
 | Distribution Team | @miles | Closer | Checkmark folder |
 | Distribution Team | @katie | Host | Heart / open door |
 | Distribution Team | @star | Muse | Star |
@@ -201,12 +201,13 @@ Compress coordinator stacks into team handles for multi-agency views.
 | @operations-team | Operations | DevOps, Data Pipeline, Security, Performance Optimization |
 | @growth-team | Growth | Marketing Strategy, Content Creation, Sales Enablement, Community Manager |
 | @insights-team | Insights | Analytics, Customer Insight, Experimentation, Strategy Advisor |
+| @governance-team | Governance | Audit, Policy, Risk Assessment, Ethics Review |
 
 Display rule:
 
 ```text
 In compressed agency cards, show only Brand and Team as the two primary buttons.
-The Team button expands or routes to @research-team, @eng-team, @operations-team, @growth-team, and @insights-team.
+The Team button expands or routes to @research-team, @eng-team, @operations-team, @growth-team, @insights-team, and @governance-team.
 ```
 
 ## Boundary

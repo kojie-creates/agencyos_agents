@@ -82,6 +82,8 @@ team-lead -> central-orchestrator -> distribution-packager -> team-lead
 - Specialists produce artifacts or failure packets only within their boundary.
 - QA validates Build-layer implementation quality.
 - Truth Agent validates that QA-passed Build claims are supported by observable evidence.
+- Governance Coordinator (@vera) sequences Audit, Policy, Risk Assessment, and Ethics Review. Governance output is advisory. Only the user accepts a risk or waives a rule.
+- Governance path: `team-lead -> central-orchestrator -> governance-coordinator -> audit | policy | risk-assessment | ethics-review -> governance-coordinator -> central-orchestrator -> team-lead`
 - Distribution Packager packages only from explicit manifests and verified files.
 
 ## Trace And Failure Rules

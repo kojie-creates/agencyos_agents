@@ -324,6 +324,7 @@ _"Verify. Contain. Report. Escalate if needed."_
 - `central-orchestrator.md` — @athena (cross-layer routing authority)
 - `team-lead.md` — @jaavis (full lifecycle execution)
 - `operate-coordinator.md` — @maya (Operate layer sequencing)
+- `governance-coordinator.md` — @vera (Governance layer sequencing)
 - `devops.md` — @mira-stone (infrastructure specialist)
 - `security.md` — @darius-lock (threat surface authority)
 - `audit.md` — @vera-quill (retrospective evidence checker)
