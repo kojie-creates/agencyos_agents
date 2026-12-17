@@ -1,151 +1,142 @@
-import React from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { supabase } from '../supabaseClient';
 
-function Approvals() {
-  const [requests, setRequests] = React.useState([]);
-  const [loading, setLoading] = React.useState(true);
-  const [selectedRequest, setSelectedRequest] = React.useState(null);
-  const [viewingDetails, setViewingDetails] = React.useState(false);
+export default function Approvals() {
+  const [requests, setRequests] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [sortConfig, setSortConfig] = useState({ key: 'submitted_at', direction: 'desc' });
 
-  React.useEffect(() => {
-    async function loadRequests() {
-      try {
-        const { data, error } = await supabase.from('pending_requests').select('*');
-        if (!error && Array.isArray(data)) {
-          setRequests(data);
-        }
-      } catch (err) {
-        console.error('Error loading requests:', err);
-      } finally {
-        setLoading(false);
+  async function loadRequests() {
+    try {
+      const { data, error } = await supabase.from('pending_requests').select('*');
+      if (!error && Array.isArray(data)) {
+        setRequests(data);
       }
+    } catch (err) {
+      console.error('Error loading requests:', err);
+    } finally {
+      setLoading(false);
     }
+  }
+
+  useEffect(() => {
     loadRequests();
   }, []);
 
-  const handleSelectRequest = async (reqId) => {
-    try {
-      const { data, error } = await supabase.from('pending_requests').select('*').eq('id', reqId).single();
-      if (!error && data) {
-        setSelectedRequest(data);
-        setViewingDetails(true);
+  // Handle sort clicks - toggle between asc and desc
+  const handleSort = (key) => {
+    let direction = sortConfig.direction;
+    
+    if (sortConfig.key === key) {
+      // Same column clicked - toggle direction
+      if (direction === 'asc') {
+        direction = 'desc';
+      } else {
+        direction = 'asc';
       }
-    } catch (err) {
-      console.error('Error loading request:', err);
+    } else {
+      // Different column - start with asc
+      direction = 'asc';
     }
+    
+    setSortConfig({ key, direction });
   };
 
-  const handleBack = () => {
-    setViewingDetails(false);
-    setSelectedRequest(null);
+  // Use useMemo to sort requests on every render when sortConfig or requests change
+  const sortedRequests = useMemo(() => {
+    if (!sortConfig.key) return requests;
+    
+    return [...requests].sort((a, b) => {
+      let aKey = sortConfig.key === 'submitted_at' ? 'submitted_at' : sortConfig.key;
+      let aValue = a[aKey] || a[sortConfig.key] || '';
+      let bValue = b[aKey] || b[sortConfig.key] || '';
+      
+      if (aValue === null) aValue = '';
+      if (bValue === null) bValue = '';
+      
+      if (typeof aValue === 'string') {
+        return sortConfig.direction === 'asc' 
+          ? aValue.localeCompare(bValue) 
+          : bValue.localeCompare(aValue);
+      } else {
+        return sortConfig.direction === 'asc' 
+          ? aValue - bValue 
+          : bValue - aValue;
+      }
+    });
+  }, [requests, sortConfig]);
+
+  const displayRequests = sortedRequests;
+
+  // Normalize status for display
+  const getUserStatus = (status) => {
+    if (!status) return 'pending';
+    const normalized = status.replace(/_/g, '-');
+    const displayStatus = ['pending', 'approved', 'rejected'].includes(normalized)
+      ? normalized
+      : status;
+    return displayStatus;
   };
 
-  if (viewingDetails && selectedRequest) {
-    return (
-      <div className="request-detail">
-        <button onClick={handleBack} style={{ marginBottom: '1rem', padding: '.5rem 1rem' }}>← Back to Queue</button>
-        
-        <h2>Request Details</h2>
-        
-        <div style={{ background: '#f8fafc', padding: '1.5rem', borderRadius: '8px', margin: '1rem 0' }}>
-          <h3>Action Hash</h3>
-          <p style={{ fontFamily: 'monospace', background: '#e2e8f0', padding: '.5rem', wordBreak: 'break-all' }}>{selectedRequest.action_hash}</p>
-          
-          <h3>Type</h3>
-          <p>{selectedRequest.request_type}</p>
-          
-          <h3>Status</h3>
-          <span style={{ 
-            background: selectedRequest.status === 'pending' ? '#f59e0b' : (selectedRequest.status === 'approved' ? '#10b981' : '#ef4444'),
-            color: 'white', padding: '.25rem .75rem', borderRadius: '4px', fontSize: '0.875rem' 
-          }}>{selectedRequest.status.toUpperCase()}</span>
-          
-          <h3>Risk Level</h3>
-          <p>{selectedRequest.risk_level}</p>
-        </div>
-
-        {selectedRequest.description && (
-          <div style={{ background: '#fef2f2', padding: '1.5rem', borderRadius: '8px', borderLeft: '4px solid #ef4444' }}>
-            <h3>Description</h3>
-            <p>{selectedRequest.description}</p>
-          </div>
-        )}
-
-        <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.75rem' }}>
-          <button 
-            onClick={async () => {
-              await supabase.from('pending_requests').update({ status: 'approved' }).eq('id', selectedRequest.id);
-              alert('✅ Request approved!');
-              handleBack();
-            }}
-            style={{ background: '#10b981', color: 'white', border: 'none', padding: '.75rem 1.5rem', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
-          >
-            ✅ Approve Request
-          </button>
-          
-          <button 
-            onClick={async () => {
-              await supabase.from('pending_requests').update({ status: 'rejected' }).eq('id', selectedRequest.id);
-              alert('❌ Request rejected!');
-              handleBack();
-            }}
-            style={{ background: '#ef4444', color: 'white', border: 'none', padding: '.75rem 1.5rem', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
-          >
-            ❌ Reject Request
-          </button>
-        </div>
-      </div>
-    );
-  }
+  // Risk level colors
+  const getRiskColor = (level) => {
+    if (!level) return 'medium';
+    const numLevel = parseInt(level);
+    if (numLevel >= 8) return 'high';
+    if (numLevel >= 5) return 'medium';
+    return 'low';
+  };
 
   return (
-    <div className="request-detail">
-      <h2>Pending Approvals Queue</h2>
+    <div className="request-management">
+      <h2>Pending Requests</h2>
+      <p>{requests.length} items pending review</p>
+      <button onClick={loadRequests} className="btn-refresh">🔄 Refresh</button>
       
-      {loading ? (
-        <p>Loading pending requests...</p>
-      ) : requests.length === 0 ? (
-        <p>No pending requests. All requests have been approved or rejected.</p>
-      ) : (
-        <div style={{ background: '#f8fafc', borderRadius: '8px', overflow: 'hidden' }}>
-          <table className="data-table" style={{ width: '100%' }}>
-            <thead style={{ background: '#f1f5f9' }}>
-              <tr>
-                <th>ID</th>
-                <th>Action Hash</th>
-                <th>Type</th>
-                <th>Status</th>
-                <th>Risk Level</th>
-                <th>Submitted At</th>
-                <th style={{ width: '100px' }}>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {requests.map((req, idx) => (
-                <tr key={idx} onClick={() => handleSelectRequest(req.id)} style={{ cursor: 'pointer', padding: '.5rem' }}>
-                  <td><code>{req.id}</code></td>
-                  <td style={{ fontFamily: 'monospace', wordBreak: 'break-all' }}>{req.action_hash || req.id}</td>
-                  <td>{req.request_type}</td>
-                  <td>
-                    <span style={{ 
-                      background: req.status === 'pending' ? '#fef3c7' : (req.status === 'approved' ? '#d1fae5' : '#fee2e2'),
-                      color: req.status === 'pending' ? '#92400e' : (req.status === 'approved' ? '#065f46' : '#b91c1c'),
-                      padding: '.25rem .5rem', borderRadius: '4px', fontSize: '0.875rem' 
-                    }}>
-                      {req.status}
-                    </span>
-                  </td>
-                  <td>{req.risk_level}</td>
-                  <td>{new Date(req.submitted_at).toLocaleString()}</td>
-                  <td>👁️</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      <table className="agencyos-table">
+        <thead>
+          <tr>
+            <th onClick={() => handleSort('id')} style={{ cursor: 'pointer', width: '60px' }}>ID {sortConfig.key === 'id' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+            <th onClick={() => handleSort('request_type')} style={{ cursor: 'pointer' }}>Request Type {sortConfig.key === 'request_type' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+            <th onClick={() => handleSort('action_hash')} style={{ cursor: 'pointer', width: '100px' }}>Action Hash {sortConfig.key === 'action_hash' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+            <th onClick={() => handleSort('actor_id')} style={{ cursor: 'pointer' }}>Actor ID {sortConfig.key === 'actor_id' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+            <th onClick={() => handleSort('scope_resource')} style={{ cursor: 'pointer', width: '120px' }}>Scope Resource {sortConfig.key === 'scope_resource' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+            <th onClick={() => handleSort('scope_env')} style={{ cursor: 'pointer', width: '100px' }}>Scope Env {sortConfig.key === 'scope_env' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+            <th onClick={() => handleSort('risk_level')} style={{ cursor: 'pointer' }}>Risk Level {sortConfig.key === 'risk_level' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+            <th onClick={() => handleSort('status')} style={{ cursor: 'pointer' }}>Status {sortConfig.key === 'status' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+            <th onClick={() => handleSort('submitted_at')} style={{ cursor: 'pointer', width: '100px' }}>Submitted At {sortConfig.key === 'submitted_at' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {loading ? (
+            <tr><td colSpan="10" style={{ padding: '.75rem', textAlign: 'center' }}>Loading requests...</td></tr>
+          ) : displayRequests.length === 0 ? (
+            <tr><td colSpan="10" style={{ padding: '.75rem', textAlign: 'center' }}>No pending requests.</td></tr>
+          ) : displayRequests.map(request => (
+            <tr key={request.id}>
+              <td className="id-cell">{request.id}</td>
+              <td>{request.request_type || 'N/A'}</td>
+              <td className="hash">{request.action_hash || 'N/A'}</td>
+              <td>{request.actor_id || 'N/A'}</td>
+              <td>{request.scope?.resource || 'N/A'}</td>
+              <td>{request.scope?.environment || 'N/A'}</td>
+              <td style={{ textAlign: 'center' }}>
+                <span className={`risk risk-${getRiskColor(request.risk_level)}`}>
+                  {request.risk_level || 3}
+                </span>
+              </td>
+              <td style={{ textAlign: 'center' }}>
+                <span className={`status status-${getUserStatus(request.status)}`}>
+                  {getUserStatus(request.status)}
+                </span>
+              </td>
+              <td className="hash">{request.submitted_at || 'N/A'}</td>
+              <td>{request.description || ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
-
-export default Approvals;

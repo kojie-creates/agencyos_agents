@@ -1,12 +1,39 @@
 import React, { useState, useEffect } from 'react';
-import './main.css';
-import Approvals from './components/Approvals';
 import Evidence from './components/Evidence';
 import Users from './components/Users';
+import Approvals from './components/Approvals';
 import { supabase } from './supabaseClient';
 
-// Dashboard component with real data fetching
-function Dashboard() {
+// Error boundary for graceful error handling
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error, errorInfo) {
+    console.error('React Error:', error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{ padding: '2rem', background: '#fee', color: '#900' }}>
+          <h2>Error loading application</h2>
+          <p>Please refresh the page or check console for errors.</p>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
+function App() {
   const [stats, setStats] = useState({ pending: 0, approved: 0, rejected: 0 });
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -16,171 +43,115 @@ function Dashboard() {
     async function fetchData() {
       try {
         const { data: requestsData, error: reqError } = await supabase.from('pending_requests').select('*');
-        
+
         if (reqError) {
           console.error('Error fetching requests:', reqError);
         } else {
           setRequests(requestsData || []);
-          setStats({ pending: requestsData?.length || 0 });
-        }
+          
+          // Calculate stats from the fetched data using status field
+          const pending = requestsData.filter(r => r.status === 'pending').length;
+          const approved = requestsData.filter(r => r.status === 'approved').length;
+          const rejected = requestsData.filter(r => r.status === 'rejected').length;
+          
+          setStats({ pending, approved, rejected });
 
-        const { data: userData, error: userError } = await supabase.from('users').select('*');
-        
-        if (userError) {
-          console.error('Error fetching users:', userError);
-          const demoUsers = [
-            { username: 'bio.qwen-byte', email: 'bio.qwen-byte@agencyos.com', role: 'system_actor', department: 'Model Service', status: 'active' },
-            { username: 'bio.qwen-bit', email: 'bio.qwen-bit@agencyos.com', role: 'system_actor', department: 'Model Service', status: 'active' }
-          ];
-          setUsers(demoUsers);
-        } else {
-          setUsers(userData || []);
+          const { data: userData, error: userError } = await supabase.from('users').select('*');
+
+          if (!userError && Array.isArray(userData)) {
+            setUsers(userData);
+          }
         }
-      } catch (error) {
-        console.error('Error fetching data:', error);
+      } catch (err) {
+        console.error('Error fetching data:', err);
       } finally {
         setLoading(false);
       }
     }
+
     fetchData();
   }, []);
 
-  return (
-    <div className="dashboard">
-      <h1>AgencyOS Compliance Dashboard</h1>
-      
-      <div className="stats-grid">
-        <div className="stat-card">
-          <h3>Pending Approvals</h3>
-          <p className="stat-number">{loading ? '...' : stats.pending}</p>
-        </div>
-        <div className="stat-card success">
-          <h3>Approved</h3>
-          <p className="stat-number">0</p>
-        </div>
-        <div className="stat-card error">
-          <h3>Rejected</h3>
-          <p className="stat-number">0</p>
-        </div>
-      </div>
-
-      <section>
-        <h2>Compliance Requests Queue</h2>
-        
-        {loading ? (
-          <tr><td colSpan="7">Loading data...</td></tr>
-        ) : requests.length === 0 ? (
-          <tr><td colSpan="7">No pending requests found</td></tr>
-        ) : (
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Action Hash</th>
-                <th>Type</th>
-                <th>State</th>
-                <th>Risk Score</th>
-                <th>Submitted By</th>
-                <th>Date</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {requests.map((req, idx) => (
-                <tr key={idx}>
-                  <td>{req.action_hash || req.id}</td>
-                  <td>{req.request_type}</td>
-                  <td>{req.status}</td>
-                  <td>{req.risk_level}</td>
-                  <td>{req.actor_id || 'system'}</td>
-                  <td>{new Date(req.submitted_at).toLocaleString()}</td>
-                  <td>👁️</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </section>
-
-      <section>
-        <h2>Scoped Agents (from Supabase)</h2>
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Username</th>
-              <th>Email</th>
-              <th>Role</th>
-              <th>Department</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              <tr><td colSpan="5">Loading users...</td></tr>
-            ) : (
-              users.map((user, idx) => (
-                <tr key={idx}>
-                  <td>{user.username || user.id}</td>
-                  <td>{user.email}</td>
-                  <td>{user.role}</td>
-                  <td>{user.department}</td>
-                  <td>{user.status}</td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </section>
-    </div>
-  );
-}
-
-export default function App() {
   const [currentView, setCurrentView] = useState('dashboard');
-  
-  const views = {
-    dashboard: <Dashboard />,
-    request: <Approvals />,
-    evidence: <Evidence />,
-    users: <Users />
-  };
+
+  // Build view content dynamically
+  let content;
+  switch (currentView) {
+    case 'dashboard':
+      content = (
+        <div className="dashboard-view">
+          <h1>Dashboard</h1>
+          <div className="dashboard-stats">
+            <div className="stat-card">
+              <h3>Pending Requests</h3>
+              <p>{stats.pending}</p>
+            </div>
+            <div className="stat-card">
+              <h3>Approved</h3>
+              <p>{stats.approved}</p>
+            </div>
+            <div className="stat-card">
+              <h3>Rejected</h3>
+              <p>{stats.rejected}</p>
+            </div>
+          </div>
+        </div>
+      );
+      break;
+    case 'evidence':
+      content = <Evidence />;
+      break;
+    case 'approvals':
+      content = <Approvals />;
+      break;
+    case 'users':
+      content = <Users />;
+      break;
+    default:
+      content = <div>Unknown view: {currentView}</div>;
+  }
 
   const viewConfig = {
     dashboard: { label: 'Dashboard', icon: '📊' },
-    request: { label: 'Approvals', icon: '✅' },
     evidence: { label: 'Evidence', icon: '📁' },
+    approvals: { label: 'Approvals', icon: '✅' },
     users: { label: 'Users', icon: '👥' }
   };
 
   return (
-    <div className="app">
-      <header className="app-header">
-        <h1>AgencyOS Compliance</h1>
-        <nav className="app-nav">
-          {Object.entries(viewConfig).map(([key, config]) => (
-            <button
-              key={key}
-              onClick={() => setCurrentView(key)}
-              style={{ 
-                background: currentView === key ? 'rgba(255,255,255,0.2)' : 'transparent',
-                border: 'none',
-                color: currentView === key ? 'white' : 'rgba(255,255,255,0.7)',
-                padding: '.75rem 1rem',
-                borderRadius: '8px',
-                cursor: 'pointer',
-                fontWeight: currentView === key ? 600 : 400,
-                opacity: 1,
-                transition: 'all 0.2s'
-              }}
-            >
-              {config.icon} {config.label}
-            </button>
-          ))}
-        </nav>
-      </header>
+    <ErrorBoundary>
+      <div className="app">
+        <header className="app-header">
+          <h1>AgencyOS Compliance</h1>
+          <nav className="app-nav">
+            {Object.entries(viewConfig).map(([key, config]) => (
+              <button
+                key={key}
+                onClick={() => setCurrentView(key)}
+                style={{
+                  background: currentView === key ? 'rgba(255,255,255,0.2)' : 'transparent',
+                  border: 'none',
+                  color: currentView === key ? 'white' : 'rgba(255,255,255,0.7)',
+                  padding: '.75rem 1rem',
+                  borderRadius: '8px',
+                  cursor: 'pointer',
+                  fontWeight: currentView === key ? 600 : 400,
+                  opacity: 1,
+                  transition: 'all 0.2s'
+                }}
+              >
+                {config.icon} {config.label}
+              </button>
+            ))}
+          </nav>
+        </header>
 
-      <main className="app-main">
-        {views[currentView]}
-      </main>
-    </div>
+        <main className="app-main">
+          {content}
+        </main>
+      </div>
+    </ErrorBoundary>
   );
 }
+
+export default App;

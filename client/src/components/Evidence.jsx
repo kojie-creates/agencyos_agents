@@ -7,21 +7,66 @@ function Evidence() {
   const [selectedFile, setSelectedFile] = React.useState(null);
   const [viewingDetails, setViewingDetails] = React.useState(false);
 
-  React.useEffect(() => {
-    async function loadEvidence() {
-      try {
-        const { data, error } = await supabase.from('evidence_items').select('*');
-        if (!error && Array.isArray(data)) {
-          setEvidence(data);
-        }
-      } catch (err) {
-        console.error('Error loading evidence:', err);
-      } finally {
-        setLoading(false);
+  // Sort configuration state
+  const [sortConfig, setSortConfig] = React.useState({ key: 'created_at', direction: 'desc' });
+
+  async function loadEvidence() {
+    try {
+      const { data, error } = await supabase.from('evidence_items').select('*');
+      if (!error && Array.isArray(data)) {
+        setEvidence(data);
       }
+    } catch (err) {
+      console.error('Error loading evidence:', err);
+    } finally {
+      setLoading(false);
     }
+  }
+
+  React.useEffect(() => {
     loadEvidence();
   }, []);
+
+  // Handle sort clicks - toggle between asc and desc
+  const handleSort = (key) => {
+    let direction = sortConfig.direction;
+    
+    if (sortConfig.key === key) {
+      // Same column clicked - toggle direction
+      if (direction === 'asc') {
+        direction = 'desc';
+      } else {
+        direction = 'asc';
+      }
+    } else {
+      // Different column - start with asc
+      direction = 'asc';
+    }
+    
+    // Update state immediately so useMemo can recalculate sorted data
+    setSortConfig({ key, direction });
+  };
+
+  // Sort data function - memoized to avoid re-creating on every render
+  const displayData = React.useMemo(() => {
+    if (!sortConfig.key || evidence.length === 0) return evidence;
+    
+    return [...evidence].sort((a, b) => {
+      let key = sortConfig.key || 'id';
+      let aValue = a[key] || '';
+      let bValue = b[key] || '';
+      
+      if (typeof aValue === 'string') {
+        return sortConfig.direction === 'asc' 
+          ? aValue.localeCompare(bValue) 
+          : bValue.localeCompare(aValue);
+      } else {
+        return sortConfig.direction === 'asc' 
+          ? aValue - bValue 
+          : bValue - aValue;
+      }
+    });
+  }, [evidence, sortConfig]);
 
   const handleSelectFile = async (evidenceId) => {
     try {
@@ -40,27 +85,33 @@ function Evidence() {
     setSelectedFile(null);
   };
 
+// Normalize status for display
+const getUserStatus = (status) => {
+  if (!status) return 'pending';
+  const normalized = status.replace(/_/g, '-');
+  const displayStatus = ['pending', 'approved', 'rejected'].includes(normalized)
+    ? normalized
+    : status;
+  return displayStatus;
+};
+
   if (viewingDetails && selectedFile) {
     return (
       <div className="evidence-viewer">
-        <button onClick={handleBack} style={{ marginBottom: '1rem', padding: '.5rem 1rem' }}>← Back to List</button>
+        <button onClick={handleBack} className="btn-secondary">← Back to List</button>
         
         <h2>Evidence File Details</h2>
         
-        <div style={{ background: '#f8fafc', padding: '1.5rem', borderRadius: '8px', margin: '1rem 0' }}>
+        <div className="detail-card">
           <h3>Evidence Type</h3>
           <p>{selectedFile.evidence_type}</p>
           
           <h3>Action Hash</h3>
-          <p style={{ fontFamily: 'monospace', wordBreak: 'break-all' }}>{selectedFile.action_hash || selectedFile.id}</p>
+          <pre className="hash">{selectedFile.action_hash || selectedFile.id}</pre>
           
           <h3>Status</h3>
-          <span style={{ 
-            background: selectedFile.status === 'pending' ? '#fef3c7' : (selectedFile.status === 'reviewed' ? '#d1fae5' : '#fee2e2'),
-            color: selectedFile.status === 'pending' ? '#92400e' : (selectedFile.status === 'reviewed' ? '#065f46' : '#b91c1c'),
-            padding: '.25rem .75rem', borderRadius: '4px', fontSize: '0.875rem' 
-          }}>
-            {selectedFile.status.toUpperCase()}
+          <span className={`status status-${getUserStatus(selectedFile.status)}`}>
+            {getUserStatus(selectedFile.status)}
           </span>
           
           <h3>Size</h3>
@@ -68,29 +119,29 @@ function Evidence() {
         </div>
 
         {selectedFile.file_path && (
-          <div style={{ background: '#f0fdf4', padding: '1.5rem', borderRadius: '8px', borderLeft: '4px solid #22c55e' }}>
+          <div className="info-box info-success">
             <h3>File Path</h3>
-            <pre style={{ background: '#ecfdf5', padding: '.5rem', borderRadius: '4px', overflow: 'auto' }}>{selectedFile.file_path}</pre>
+            <pre className="hash">{selectedFile.file_path}</pre>
             
             <div style={{ marginTop: '1rem' }}>
-              <a href={selectedFile.file_path} target="_blank" rel="noopener noreferrer" style={{ background: '#22c55e', color: 'white', padding: '.5rem 1rem', borderRadius: '4px', text-decoration: 'none', display: 'inline-block' }}>
-                🔗 View File
+              <a href={selectedFile.file_path} target="_blank" rel="noopener noreferrer">
+                View File →
               </a>
             </div>
           </div>
         )}
 
         {selectedFile.description && (
-          <div style={{ background: '#eff6ff', padding: '1.5rem', borderRadius: '8px', borderLeft: '4px solid #3b82f6' }}>
+          <div className="info-box info-info">
             <h3>Description</h3>
             <p>{selectedFile.description}</p>
           </div>
         )}
 
         {selectedFile.checksum && (
-          <div style={{ background: '#f5f5f5', padding: '1.5rem', borderRadius: '8px', marginTop: '1rem' }}>
+          <div className="info-box info-muted">
             <h3>Checksum</h3>
-            <p style={{ fontFamily: 'monospace', wordBreak: 'break-all' }}>{selectedFile.checksum}</p>
+            <pre className="hash">{selectedFile.checksum}</pre>
           </div>
         )}
 
@@ -101,7 +152,7 @@ function Evidence() {
               alert('✅ Evidence marked as reviewed!');
               handleBack();
             }}
-            style={{ background: '#10b981', color: 'white', border: 'none', padding: '.75rem 1.5rem', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
+            className="btn-success"
           >
             ✅ Review Complete
           </button>
@@ -112,7 +163,7 @@ function Evidence() {
               alert('❌ Evidence rejected!');
               handleBack();
             }}
-            style={{ background: '#ef4444', color: 'white', border: 'none', padding: '.75rem 1.5rem', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
+            className="btn-danger"
           >
             ❌ Reject Evidence
           </button>
@@ -130,37 +181,33 @@ function Evidence() {
       ) : evidence.length === 0 ? (
         <p>No evidence files found.</p>
       ) : (
-        <div style={{ background: '#f8fafc', borderRadius: '8px', overflow: 'hidden' }}>
-          <table className="data-table" style={{ width: '100%' }}>
-            <thead style={{ background: '#f1f5f9' }}>
+        <div className="table-wrapper">
+          <table className="agencyos-table">
+            <thead>
               <tr>
-                <th>ID</th>
-                <th>Type</th>
-                <th>Action Hash</th>
-                <th>Status</th>
-                <th>Size</th>
-                <th>Date</th>
-                <th style={{ width: '100px' }}>Action</th>
+                <th onClick={() => handleSort('id')} style={{ cursor: 'pointer' }}>ID {sortConfig.key === 'id' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+                <th onClick={() => handleSort('evidence_type')} style={{ cursor: 'pointer' }}>Type {sortConfig.key === 'evidence_type' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+                <th onClick={() => handleSort('action_hash')} style={{ cursor: 'pointer' }}>Action Hash {sortConfig.key === 'action_hash' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+                <th onClick={() => handleSort('status')} style={{ cursor: 'pointer' }}>Status {sortConfig.key === 'status' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+                <th onClick={() => handleSort('size_bytes')} style={{ cursor: 'pointer' }}>Size {sortConfig.key === 'size_bytes' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+                <th onClick={() => handleSort('created_at') || handleSort('submitted_at')} style={{ cursor: 'pointer', width: '100px' }}>Date {sortConfig.key === 'created_at' && (sortConfig.direction === 'asc' ? ' ↑' : ' ↓')}</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody>
-              {evidence.map((item, idx) => (
-                <tr key={idx} onClick={() => handleSelectFile(item.id)} style={{ cursor: 'pointer', padding: '.5rem' }}>
-                  <td><code>{item.id}</code></td>
+              {displayData.map((item, idx) => (
+                <tr key={item.id} onClick={() => handleSelectFile(item.id)}>
+                  <td className="id-cell">{item.id}</td>
                   <td>{item.evidence_type}</td>
-                  <td style={{ fontFamily: 'monospace', wordBreak: 'break-all' }}>{item.action_hash || item.id}</td>
+                  <td className="hash">{item.action_hash || item.id}</td>
                   <td>
-                    <span style={{ 
-                      background: item.status === 'pending' ? '#fef3c7' : (item.status === 'reviewed' ? '#d1fae5' : '#fee2e2'),
-                      color: item.status === 'pending' ? '#92400e' : (item.status === 'reviewed' ? '#065f46' : '#b91c1c'),
-                      padding: '.25rem .5rem', borderRadius: '4px', fontSize: '0.875rem' 
-                    }}>
-                      {item.status}
+                    <span className={`status status-${getUserStatus(item.status)}`}>
+                      {getUserStatus(item.status)}
                     </span>
                   </td>
                   <td>{(item.size_bytes / 1024).toFixed(2)} KB</td>
                   <td>{new Date(item.created_at || item.submitted_at).toLocaleString()}</td>
-                  <td>👁️</td>
+                  <td><span className="btn-view">View</span></td>
                 </tr>
               ))}
             </tbody>
