@@ -59,3 +59,29 @@ this repo goes in `.trail/learnings/`: commit it with the change, so your
 teammates' agent starts from it. Run `trail check` before you commit or open
 a PR: it flags a change that goes against a learning.
 <!-- trail:end -->
+### Supabase Skills
+
+**Credentials**: Uses environment variables from `.env` file:
+- `SUPABASE_URL`: https://upqbjkgdiohyfoqzamkh.supabase.co
+- `SUPABASE_SERVICE_ROLE_KEY`: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwcWJqa2dkaW9oeWZvcXphbWtoIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5MzUxMjg1MCwiZXhwIjoyMTA5MDg4ODUwfQ.xLKh2ejcNelUCSFpLzFgclmpw9uM7GBPvfil2SVxc6Q
+- `SUPABASE_DATABASE`: Orin
+
+**Quick Access Commands**:
+```bash
+# Schema exploration (instant, reads local cache)
+supabase-skill context <table-or-topic>
+supabase-skill table <table_name>
+supabase-skill search <query>
+
+# SQL queries against live database
+supabase-skill sql -c "SELECT * FROM users LIMIT 10"
+supabase-skill sql --setup  # Configure connection URL first
+
+# Data operations via REST API
+curl -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+  -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+  "$SUPABASE_URL/rest/v1/your_table?select=*&limit=100"
+```
+
+**Full Documentation**: See `src/supabase_agent_skills.md` for complete CLI reference.
+<!-- trail:end -->

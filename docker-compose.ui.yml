@@ -1,0 +1,15 @@
+services:
+  agencyos-ui:
+    build:
+      context: client/build
+      dockerfile: ../Dockerfile.ui
+      target: default
+    container_name: agent_runner_ui_python
+    image: agent_runner_ui_python:v4.0.0-sortable
+    restart: unless-stopped
+    ports:
+      - "8090:80"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./client/build:/usr/share/nginx/html:ro

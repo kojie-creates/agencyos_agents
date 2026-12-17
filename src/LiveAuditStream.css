@@ -1,0 +1,67 @@
+/* client/src/LiveAuditStream.css */
+
+body {
+    background-color: #050714; /* Extremely dark blue/black void background */
+    font-family: 'Consolas', 'Menlo', monospace; /* Techy, monospaced font */
+}
+
+/* Main widget container styling (General structure provided by App.jsx parent) */
+.audit-stream-container {
+    margin-top: 40px;
+}
+
+.audit-header {
+    color: #a5b4fc;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid rgba(79, 130, 255, 0.2);
+    padding-bottom: 10px;
+}
+
+/* The container for the actual scrolling logs */
+.audit-log-area {
+    height: 280px; /* Fixed height for a classic terminal look */
+    overflow-y: auto; /* Essential scrolling mechanism */
+    padding: 15px;
+    background-color: #0a1423; /* Very dark, deep blue/black background */
+    border: 1px solid #2d3748;
+    box-shadow: inset 0 0 10px rgba(59, 130, 246, 0.1);
+}
+
+/* General log entry styling */
+.log-entry {
+    margin: 5px 0;
+    padding: 5px;
+    line-height: 1.4;
+    font-size: 0.9em;
+    border-left: 3px solid transparent; /* Base border for styling */
+}
+
+/* Severity Specific Styling (The Glow/Color Coding) */
+
+/* INFO: Standard Operational Message */
+.log-info {
+    color: #a5b4fc;
+    border-left: 3px solid #60a5fa; /* Light blue accent for standard ops */
+}
+
+/* WARNING: Potential Conflict or Issue */
+.log-warning {
+    color: #facc15; /* Yellow/Amber for caution */
+    border-left: 3px solid #fbbf24;
+    font-weight: bold;
+}
+
+/* ERROR: Hard failure or Critical Breach */
+.log-error {
+    color: #ef4444; /* Red for critical errors */
+    border-left: 3px solid #f87171;
+    font-weight: bold;
+    animation: pulse-red 1s infinite alternate; /* Animation to draw attention */
+}
+
+/* Keyframes definition for visual effect */
+@keyframes pulse-red {
+    from { opacity: 0.9; }
+    to { opacity: 1; box-shadow: 0 0 5px rgba(248, 113, 113, 0.6); }
+}

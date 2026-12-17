@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Browser Test</title></head>
+<body style="font-family:monospace;padding:2em;background:#1e3a8a;color:#fff">
+<h1>🧪 Browser Test - Supabase Connection</h1>
+<div id="result" style="background:#000;padding:1em;margin-top:2em;white-space:pre-wrap;font-size:14px;border-radius:4px">Connecting...</div>
+<script>
+const URL = 'https://upqbjkgdiohyfoqzamkh.supabase.co/rest/v1/pending_requests?select=id,action_hash&limit=2';
+
+fetch(URL, {headers:{'apikey':'sb_publishable_8s-ZTWcPT-ipIs5PTm37zQ_w65R3vlL'}})
+  .then(r => r.text())
+  .then(text => {
+    let html = '<b>Status: ' + (r.status === 200 ? '✅ Connected!' : '❌ ' + r.status) + '</b><br>';
+    try {
+      const d = JSON.parse(text);
+      if (Array.isArray(d)) {
+        html += 'Found ' + d.length + ' pending requests:<br>';
+        d.forEach(r => html += '- ' + r.action_hash.substring(0, 50) + '<br>');
+      } else {
+        html += 'No data<br>';
+      }
+    } catch(e) { html += 'JSON: ' + text.substring(0, 200); }
+    document.getElementById('result').innerHTML = html;
+  })
+  .catch(e => document.getElementById('result').innerHTML = 'Error: ' + e.message);
+</script></body></html>

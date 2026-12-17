@@ -1,42 +1,35 @@
-# innerlight_agencyos/main.py
-"""
-Entry point for the Compliance Engine Service.
-This module initializes connections and starts the asynchronous consumption loop.
-"""
+#!/usr/bin/env python3
+"""AgencyOS Compliance Dashboard - HTTP Server (Development)"""
 
 import os
-from src.services.compliance_engine.message_consumer import MessageConsumer
+import sys
+from http.server import SimpleHTTPRequestHandler, HTTPServer
+from pathlib import Path
 
-
-def setup_environment():
-    """Loads necessary credentials from environment variables."""
-    print("--- [SYSTEM BOOTSTRAP] ---")
-    # In a real deployment, these would be loaded from a secure vault (e.g., AWS Secrets Manager)
-    if not os.getenv("RABBITMQ_HOST"):
-        print("WARNING: RABBITMQ_HOST environment variable is not set.")
-
-
-def main():
-    """The primary function to run the entire Compliance Engine Service."""
-    setup_environment()
-
-    # Initialize and start the consumer (This blocks execution until interrupted)
-    consumer = MessageConsumer()
+def serve():
+    base_path = Path("client/build").resolve()
+    
+    if not (base_path / "index.html").exists():
+        print(f"Error: index.html not found in {base_path}", file=sys.stderr)
+        sys.exit(1)
+    
+    handler_class = SimpleHTTPRequestHandler
+    
+    server_address = ('', 8090)
+    httpd = HTTPServer(server_address, handler_class)
+    
+    print(f"Starting Compliance Dashboard Server")
+    print(f"  Served from: {base_path}")
+    print(f"  http://localhost:8090/")
+    print()
+    print("Press Ctrl+C to stop the server")
+    
     try:
-        consumer.connect()  # Connects, declares queue, etc.
-        consumer.start_consuming()
-
+        httpd.serve_forever()
     except KeyboardInterrupt:
-        print("\n[System Shutdown] Interruption received. Cleaning up...")
+        pass
     finally:
-        if consumer and hasattr(consumer, "connection") and consumer.connection:
-            consumer.connection.close()
-        print("[SYSTEM SHUTDOWN COMPLETE]")
-
+        httpd.server_close()
 
 if __name__ == "__main__":
-    # To run this: export RABBITMQ_HOST=localhost && python main.py
-    try:
-        main()
-    except Exception as e:
-        print(f"\n[CRITICAL SYSTEM SHUTDOWN] Service terminated unexpectedly: {e}")
+    serve()

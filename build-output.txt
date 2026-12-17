@@ -1,0 +1,7 @@
+
+> agencyos_agents@1.0.0 build
+> react-scripts build
+
+Could not find a required file.
+  Name: index.js
+  Searched in: C:\Users\felix\Desktop\workspace\agencyos_agents_new\src

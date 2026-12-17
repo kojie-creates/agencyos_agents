@@ -1,0 +1,38 @@
+# ============================================================================
+# AGENCYOS PROMETHEUS CONFIGURATION v4.0.0
+# ============================================================================
+# Global configuration for metrics collection
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+# ============================================================================
+# SCRAPE CONFIGURATIONS
+# ============================================================================
+# Targets for AgencyOS services
+
+scrape_configs:
+  # RabbitMQ metrics
+  - job_name: 'rabbitmq'
+    static_configs:
+      - targets: ['agent_runner_rabbitmq:9090']
+
+  # Supabase/Postgres metrics
+  - job_name: 'supabase'
+    static_configs:
+      - targets: ['agencyos_agents_supabase:9090']
+
+  # AgencyOS services
+  - job_name: 'agencyos_services'
+    static_configs:
+      - targets: ['agencyos_agents_v4_0_0-runner_service-1:8082']
+      - targets: ['agencyos_agents_v4_0_0-trace_consumer-1:8083']
+      - targets: ['agencyos_agents_v4_0_0-message_bus_client-1:8080']
+      - targets: ['agencyos_agents_v4_0_0-knowledge_linker-1:8084']
+      - targets: ['agencyos_agents_v4_0_0-intake_gateway-1:8080']
+
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
