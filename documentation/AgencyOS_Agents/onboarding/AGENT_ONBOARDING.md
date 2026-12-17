@@ -65,7 +65,87 @@ Not every task needs every skill. A bug fix might only need:
 
 ---
 
-## 📂 READ ORDER (Tier 1 → Tier 2 → Tier 3)
+## 📚 LESSONS LEARNED FROM RECENT SESSIONS (December 17, 2026)
+
+The following lessons were identified and documented during the recent Evidence/Approvals/Users sorting bug fix session. They should inform future work on this project:
+
+### Lesson 1: Always Verify State Synchronization in React Hooks
+When using `setX()` to update state, always capture dependency values locally before using them in callbacks. Stale closures can cause intermittent bugs that only manifest when the UI behaves unexpectedly.
+
+**Pattern:**
+```javascript
+const handleSort = (key) => {
+  let direction = sortConfig.direction; // Capture current value!
+  
+  if (sortConfig.key === key) {
+    direction = direction === 'asc' ? 'desc' : 'asc';
+  } else {
+    direction = 'asc';
+  }
+  
+  setSortConfig({ key, direction }); // Update with NEW direction
+};
+```
+
+### Lesson 2: Memoization Dependencies Must Match Actual Dependencies
+Never use plain functions for derived state in React. Always use `useMemo`/`useCallback` with explicit dependency arrays. Plain functions capture old values from closure, causing stale results that don't update when dependencies change.
+
+**Pattern:**
+```javascript
+const sortedData = useMemo(() => {
+  return [...data].sort(/* ... */);
+}, [data, sortConfig]); // Must include all dependencies!
+
+const displayData = sortedData; // Use memoized variable in render
+
+<tbody>
+{displayData.map(...) }  // Not raw data.state!
+</tbody>
+```
+
+### Lesson 3: Rendering Must Use Memoized Variables, Not Raw State
+The render function must use memoized/derived state variables. Mismatch between sort logic source and render source causes "UI feels out of sync" symptoms where indicators show but data doesn't move.
+
+**Pattern:**
+```javascript
+const sortedUsers = useMemo(() => { ... }, [users, sortConfig]);
+const displayUsers = sortedUsers; // Explicit alias for clarity
+
+<tbody>
+{displayUsers.map(displayUser => {/* Uses sorted data! */})}
+</tbody>
+```
+
+### Lesson 4: Column Key Logic Must Use Actual User Input
+Never use fallback values that don't match the actual input. Always trust state variables directly - they represent what the UI actually says.
+
+**Bug Example (Fixed):**
+```javascript
+// ❌ WRONG - uses wrong column for most sorts!
+let aKey = sortConfig.key === 'created_at' ? 'created_at' : 'submitted_at';
+// Clicking "Type" would actually sort by "submitted_at"!
+```
+
+**Correct Pattern:**
+```javascript
+let key = sortConfig.key || 'id'; // Direct access to user's choice
+let aValue = a[key] || ''; // Sorts by actual clicked column!
+```
+
+### Lesson 5: Consistent Code Patterns Reduce Cognitive Load
+When fixing multiple similar components, standardize the implementation pattern first. This reduces bugs and makes future maintenance easier. All three tabs should follow identical patterns for sorting, memoization, and rendering.
+
+### Lesson 6: User Feedback Can Reveal Deeper Bugs Than Expected
+Always trust actual behavior (what happens) over symptom description (what user says). Use browser DevTools to inspect state - don't just listen to reports. A simple "only sorts ascending" can reveal stale closure bugs in direction toggle logic.
+
+### Lesson 7: Documentation Must Be Updated with Actual Build Hashes
+Never document stale information. Always verify actual state of build artifacts before writing documentation. Keep FIXES_APPLIED.md, STATUS.md synchronized with current deployment.
+
+---
+
+**See Full Governance Report:** `LESSONS_LEARNED.md` for detailed analysis of the sorting bug fix session including timeline, technical patterns established, code quality standards, and process improvements.
+
+---
 
 ### Tier 1: Current State (Read Before Anything Else)
 
