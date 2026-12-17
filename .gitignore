@@ -1,7 +1,10 @@
 .env
 .env.*
+<<<<<<< HEAD
 .env_all_vars.txt
 node_modules/
+=======
+>>>>>>> 3c4a0bf (first commit)
 !.env.example
 agent-env*/
 agent-passwords.psd1
@@ -14,6 +17,7 @@ __pycache__/
 *.zip
 *.docx
 Audrey.md
+<<<<<<< HEAD
 protocols/agent_roles/
 protocols/files/
 client/node_modules
@@ -28,3 +32,9 @@ client/node_modules
 *.sqlite
 *.log
 .DS_Store
+=======
+src/
+docs/
+protocols/agent_roles/
+protocols/files/
+>>>>>>> 3c4a0bf (first commit)
