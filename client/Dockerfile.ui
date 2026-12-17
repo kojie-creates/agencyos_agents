@@ -1,0 +1,13 @@
+FROM nginx:alpine
+
+WORKDIR /usr/share/nginx/html
+
+# Copy built assets from parent's client/build
+COPY ../client/build/static/* .
+
+# Copy index.html from parent's client/build
+COPY ../client/build/index.html .
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

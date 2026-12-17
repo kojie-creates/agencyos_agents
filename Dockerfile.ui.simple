@@ -1,0 +1,5 @@
+FROM nginx:alpine
+COPY /build/static/js/main.924fec2a.js /usr/share/nginx/html/static/js/
+COPY /build/static/css/main.9e338a0b.css /usr/share/nginx/html/static/css/
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

@@ -1,0 +1,8 @@
+  agencyos-ui:
+    image: nginx:alpine
+    container_name: agencyos-ui-python
+    restart: unless-stopped
+    ports:
+      - "8090:80"  # Map host port 8090 to nginx port 80
+    volumes:
+      - ./client/build:/usr/share/nginx/html:ro
