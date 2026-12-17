@@ -13,6 +13,7 @@
     "@howaboua/pi-better-skills-tool": "^0.0.16",
     "@nicknisi/pi-ask-user-question": "^0.2.0",
     "@plannotator/pi-extension": "^0.29.21",
+    "@supabase/supabase-js": "^2.120.1",
     "billion-context": "^0.1.219",
     "context-mode": "^2.2.7",
     "pi-deltabox": "^0.1.7",
@@ -29,5 +30,17 @@
     "react-scripts": "^0.0.0",
     "soft-skills": "^2.1.50"
   },
-  "proxy": "http://localhost:5000"
+  "proxy": "http://localhost:5000",
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
 }

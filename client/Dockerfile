@@ -15,7 +15,7 @@ COPY . .
 # Build the React app
 RUN npm run build
 
-# Stage 2: Production stage with nginx
+# Stage 2: Production stage with nginx (running as root for dev)
 FROM nginx:alpine
 
 # Copy built app from builder
@@ -24,14 +24,11 @@ COPY --from=builder /app/build /usr/share/nginx/html
 # Copy custom nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
+# Run as root user (not non-root, for development)
+USER root
+
 # Expose port 80
 EXPOSE 80
-
-# Non-root user for security
-RUN addgroup -g 1000 -S nodejs && \
-    adduser -S nodejs -u 1000
-
-USER nodejs
 
 # Start nginx
 CMD ["nginx", "-g", "daemon off;"]

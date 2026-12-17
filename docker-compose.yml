@@ -267,6 +267,25 @@ services:
       - prometheus
     restart: unless-stopped
 
+  # ============================================================================
+  # AGENCYOS COMPLIANCE UI SERVICE (Port 8090)
+  # React-based compliance dashboard with Supabase authentication
+  # Deployed for product-market fit testing
+  # ============================================================================
+  agencyos-ui:
+    image: python:3.11-slim
+    container_name: agencyos-ui-python
+    restart: unless-stopped
+    ports:
+      - "8090:8090"  # UI accessible at http://localhost:8090
+    volumes:
+      - ./client/build:/app/client/build:ro  # Production build
+      - ./client/.env:/app/client/.env:ro     # Supabase credentials
+    working_dir: /app/client/build
+    command: python -m http.server 8090
+    networks:
+      - innerlight_net
+
 volumes:
   rabbitmq_data:
   supabase_data:

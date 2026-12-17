@@ -28,3 +28,5 @@ client/node_modules
 *.sqlite
 *.log
 .DS_Store
+.env
+scripts/deploy-ui-docker.sh

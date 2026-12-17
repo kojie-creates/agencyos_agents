@@ -1,0 +1,24 @@
+# AgencyOS Compliance UI Service
+# Run: docker compose -f docker-compose.ui.yml -f docker-compose.yml up
+services:
+  agencyos-ui:
+    build:
+      context: client/build
+      dockerfile: ../Dockerfile.ui
+      target: production
+    container_name: agencyos-ui
+    image: agencyos-ui:v4.0.0
+    restart: unless-stopped
+    ports:
+      - "8090:80"  # UI on port 8090, intake_gateway on 8080
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./client/build:/usr/share/nginx/html:ro  # Read-only static files
+    networks:
+      - innerlight_net
+    # Windows compatibility: run as root to avoid permission issues
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
