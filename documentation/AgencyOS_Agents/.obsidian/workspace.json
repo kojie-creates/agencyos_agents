@@ -4,25 +4,60 @@
     "type": "split",
     "children": [
       {
+<<<<<<< HEAD
         "id": "bcf9a8d0c5384adb",
         "type": "tabs",
         "children": [
           {
             "id": "32e5c1466a33975e",
+=======
+        "id": "cca6241394ba965b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "30e4a82d050a5312",
+>>>>>>> 3c4a0bf (first commit)
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
+<<<<<<< HEAD
                 "file": "memory/AgentOnboardingScript.md",
+=======
+                "file": "Welcome.md",
+>>>>>>> 3c4a0bf (first commit)
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
+<<<<<<< HEAD
               "title": "AgentOnboardingScript"
             }
           }
         ],
         "stacked": true
+=======
+              "title": "Welcome"
+            }
+          }
+        ]
+      },
+      {
+        "id": "b2d7b278f62d6ef9",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "83a45bba95ce71c5",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+>>>>>>> 3c4a0bf (first commit)
       }
     ],
     "direction": "vertical"
@@ -56,12 +91,20 @@
             "state": {
               "type": "search",
               "state": {
+<<<<<<< HEAD
                 "query": " agencyos",
+=======
+                "query": "",
+>>>>>>> 3c4a0bf (first commit)
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
                 "extraContext": false,
+<<<<<<< HEAD
                 "sortOrder": "byModifiedTime"
+=======
+                "sortOrder": "alphabetical"
+>>>>>>> 3c4a0bf (first commit)
               },
               "icon": "lucide-search",
               "title": "Search"
@@ -80,11 +123,20 @@
               "title": "Bookmarks"
             }
           }
+<<<<<<< HEAD
         ]
       }
     ],
     "direction": "horizontal",
     "width": 412.5
+=======
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+>>>>>>> 3c4a0bf (first commit)
   },
   "right": {
     "id": "fbf927b26a71506e",
@@ -100,11 +152,18 @@
             "state": {
               "type": "backlink",
               "state": {
+<<<<<<< HEAD
                 "file": "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
                 "showSearch": true,
+=======
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+>>>>>>> 3c4a0bf (first commit)
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
@@ -119,7 +178,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+<<<<<<< HEAD
                 "file": "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
+=======
+>>>>>>> 3c4a0bf (first commit)
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -162,7 +224,10 @@
             "state": {
               "type": "outline",
               "state": {
+<<<<<<< HEAD
                 "file": "memory/MISC/gemma_model_assessment_run11302026_620PM.md",
+=======
+>>>>>>> 3c4a0bf (first commit)
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -175,7 +240,11 @@
       }
     ],
     "direction": "horizontal",
+<<<<<<< HEAD
     "width": 398.5,
+=======
+    "width": 300,
+>>>>>>> 3c4a0bf (first commit)
     "collapsed": true
   },
   "left-ribbon": {
@@ -189,6 +258,7 @@
       "bases:Create new base": false
     }
   },
+<<<<<<< HEAD
   "active": "32e5c1466a33975e",
   "lastOpenFiles": [
     "memory/AGENTS_Onboarding_Summary.md",
@@ -236,5 +306,10 @@
     "memory/MISC",
     "memory/COMPACTION",
     "memory/COMMUNICATION"
+=======
+  "active": "8fd5e7948c872b8c",
+  "lastOpenFiles": [
+    "Welcome.md"
+>>>>>>> 3c4a0bf (first commit)
   ]
 }

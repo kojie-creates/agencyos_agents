@@ -1,0 +1,58 @@
+# 🧠 Available Agent Skills Catalog
+
+**1. ss (Screenshot Analysis):**
+*   **Description:** Allows processing visual information from screenshots taken on `~/Desktop/Screenshots`. Used for explaining errors shown in images, debugging UI issues, or generating infographics from multiple captures.
+
+**2. accessibility-engineering:**
+*   **Description:** Audits digital interfaces against WCAG 2.2 AA standards. Use this when checking accessibility compliance, running automated audits (like axe-core), or remediating visual/screen reader violations before deployment.
+
+**3. api-and-interface-design:**
+*   **Description:** Guides the creation of stable, well-documented, and robust public interfaces. Used for designing REST/GraphQL endpoints, defining module boundaries, or establishing type contracts between different services (frontend/backend).
+
+**4. browser-testing-with-devtools:**
+*   **Description:** Provides access to real browser inspection tools via Chrome DevTools MCP. Essential for inspecting the DOM, capturing console errors from runtime code, analyzing network requests, and verifying visual output in a real browser instance.
+
+**5. ci-cd-and-automation:**
+*   **Description:** Automates the setup or modification of build and deployment pipelines. Use this when automating quality gates, configuring CI test runners, or establishing robust deployment strategies.
+
+**6. code-review-and-quality:**
+*   **Description:** Conducts a multi-axis code review before merging any change. This is the primary skill used to assess code quality across multiple dimensions whenever reviewing a diff or pull request.
+
+**7. code-simplification:**
+*   **Description:** Refactors existing, working code purely for clarity and maintainability. Use this when a function works perfectly but its nesting or structure is unnecessarily complex or difficult to read.
+
+**8. constraint-driven-development:**
+*   **Description:** Establishes the project's quality bar as a written, mandatory contract (`CONSTRAINTS.md`). This skill stops development if an agent attempts to lower this bar (e.g., by silencing warnings or skipping tests).
+
+**9. context-engineering:**
+*   **Description:** Optimizes the operational context setup for any given task. Used when starting new sessions or switching tasks, ensuring all necessary background information is loaded before writing code.
+
+**10. debugging-and-error-recovery:**
+*   **Description:** Guides systematic root-cause analysis. When anything breaks (a test fails, a build breaks), this process ensures we systematically find and fix the *root cause*, rather than just patching symptoms.
+
+**11. deprecation-and-migration:**
+*   **Description:** Manages the safe removal of old systems, APIs, or features. Used when retiring components to ensure migration is seamless and reversible.
+
+**12. documentation-and-adrs:**
+*   **Description:** Creates and maintains architectural decision records (ADR) and official process documentation. This archives *why* a design choice was made, ensuring long-term institutional memory.
+
+**13. doubt-driven-development:**
+*   **Description:** A critical stress-testing mechanism. Used when correctness matters more than speed to challenge every assumption before committing to a plan (e.g., for security or irreversible operations).
+
+**14. frontend-ui-engineering:**
+*   **Description:** Specialized skill for building user-facing UIs that are production-quality, accessible (WCAG compliant), and responsive across devices.
+
+**15. git-workflow-and-versioning:**
+*   **Description:** Manages the entire version control lifecycle: committing, branching, resolving conflicts, opening/reviewing PRs, tagging, and writing changelogs.
+
+**16. idea-refine:**
+*   **Description:** Takes vague or high-level concepts and refines them through structured thinking (Divergent $\rightarrow$ Convergent). Used to stress-test a plan until it becomes an actionable specification.
+
+**17. incremental-implementation:**
+*   **Description:** Breaks down any large feature into thin, verifiable slices. This ensures that progress is visible and testable at every small step, mitigating large scope risks.
+
+**18. interview-me:**
+*   **Description:** A diagnostic skill where I act as a relentless interviewer. Used when the user's intent is vague, forcing clarity through repeated questioning until 95% certainty of requirements is achieved.
+
+---
+This list serves as my internal capability map and external guide for all collaboration.
