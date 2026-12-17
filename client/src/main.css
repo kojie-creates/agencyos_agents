@@ -1,225 +1,222 @@
-/* ------------------------------------- */
-/* GLOBAL STYLING (Theming) - AGENCYOS AXIS V1.0 */
+/* AgencyOS Compliance Dashboard Styles */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-    background-color: #050714; /* Deep dark blue/black void background */
-    font-family: 'Consolas', 'Menlo', monospace; 
-    padding: 20px;
-    margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: #f5f7fa;
+  color: #1a202c;
+  line-height: 1.6;
 }
 
-/* Main widget container styling */
-.protocol-gate-widget {
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 35px;
-    border: 3px solid #2d3748; /* Mid-dark border for depth */
-    background-color: #0e1629; /* Very dark blue base for the panel */
-    box-shadow: 0 0 40px rgba(59, 130, 246, 0.2), inset 0 0 10px rgba(59, 130, 246, 0.1); /* Subtle outer glow */
-    border-radius: 12px;
+/* App Layout */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-h2 {
-    color: #a5b4fc; /* Light lavender for main headers */
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    border-bottom: 1px solid rgba(79, 130, 255, 0.2);
-    padding-bottom: 10px;
-}
-
-h3 {
-    color: #cbd5e1;
-    font-size: 1.2em;
-    margin-top: 20px;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-}
-
-p {
-    color: #cbd5e1;
-}
-
-/* --- Gate Visual Styling (The Circuitry) --- */
-.gate-visual {
-    height: 120px; /* Increased height for dramatic effect */
-    width: 100%;
-    margin: 30px 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 4px solid #475569; /* Default inactive state border */
-    transition: all 0.8s cubic-bezier(0.2, 1.3, 0.2, 1); /* Springy transition */
-    box-shadow: inset 0 0 20px rgba(71, 128, 255, 0.1); /* Subtle inner glow */
-}
-
-/* State Success: Glowing Emerald Green */
-.gate-visual.success {
-    background-color: rgba(52, 211, 153, 0.15); 
-    border-color: #34d399; 
-    box-shadow: 0 0 30px rgba(52, 211, 153, 0.8), inset 0 0 15px rgba(52, 211, 153, 0.5);
-}
-
-/* State Failure: Jarring Crimson Red */
-.gate-visual.failure {
-    background-color: rgba(248, 113, 113, 0.15); 
-    border-color: #f87171; 
-    box-shadow: 0 0 30px rgba(248, 113, 113, 0.9), inset 0 0 15px rgba(248, 113, 113, 0.6);
-}
-
-/* Status Text within the Gate */
-.gate-status-text {
-    font-size: 2em;
-    font-weight: 900;
-    letter-spacing: 8px;
-    text-transform: uppercase;
-    color: inherit; /* Inherit color from the parent container glow */
-}
-
-/* --- Protocol Checklist Styling --- */
-.protocol-check-list {
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px dashed #374151; /* Dashed separator for tech feel */
-}
-
-.protocol-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 20px;
-    border-left: 6px solid #475569; /* Default inactive line */
-    margin-bottom: 18px;
-    background-color: #121e30; /* Darker panel background for contrast */
-    transition: all 0.4s ease-in-out;
-}
-
-.protocol-card strong {
-    font-size: 1.3em;
-    margin-bottom: 10px;
-    color: #9ca3af; /* Default text color */
-}
-
-/* State Success Styling */
-.protocol-card.success {
-    border-left-color: #34d399; 
-    background-color: #0f211e; /* Subtle dark green tint on success */
-    box-shadow: 0 0 8px rgba(52, 211, 153, 0.3);
-}
-
-/* State Failure Styling */
-.protocol-card.failure {
-    border-left-color: #f87171; 
-    background-color: #241a1c; /* Subtle dark red tint on failure */
-    box-shadow: 0 0 8px rgba(248, 113, 113, 0.3);
-}
-
-/* Button Styling */
-.scan-button {
-    padding: 15px 40px;
-    margin-top: 30px;
-    border: none;
-    cursor: pointer;
-    font-size: 1.1em;
-    transition: all 0.2s ease;
-    text-transform: uppercase;
-}
-
-/* Styling the button states */
-.scan-button:disabled {
-    background-color: #374151;
-    cursor: not-allowed;
-    opacity: 0.6;
-    box-shadow: none;
-}
-
-.scan-button:not(:disabled) {
-    background-color: #2d3748; /* Darker button base */
-    color: #a5b4fc; 
-    border: 2px solid #60a5fa; /* Light blue accent border */
-    box-shadow: 0 0 15px rgba(96, 165, 250, 0.3);
-}
-
-/* Hover effect for interactivity */
-.scan-button:not(:disabled):hover {
-    background-color: #4c61e7;
-    box-shadow: 0 0 25px rgba(96, 165, 250, 0.8); /* Stronger blue glow on hover */
-    transform: translateY(-2px);
-}
-
-/* --- App Header Styling (For completeness) --- */
+/* Header */
 .app-header {
-    background-color: #1a243c; 
-    padding: 30px 20px;
-    text-align: center;
-    border-bottom: 2px solid #2d3748;
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  color: white;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .app-header h1 {
-    color: #a5b4fc;
-    font-size: 2.5em;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
 }
 
-/* Future components zone styling */
-.future-components {
-    margin-top: 60px;
-    padding: 30px;
-    border: 1px dashed #475569;
-    background-color: #121e30;
-    text-align: center;
+.app-nav {
+  display: flex;
+  gap: 0.5rem;
 }
 
-/* --- Audit Stream Specific Styling (Inline for simplicity) --- */
-.audit-stream-container {
-    margin-top: 40px;
-}
-.audit-header {
-    color: #a5b4fc;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    border-bottom: 1px solid rgba(79, 130, 255, 0.2);
-    padding-bottom: 10px;
-}
-
-.audit-log-area {
-    height: 280px; /* Fixed height for a classic terminal look */
-    overflow-y: auto; 
-    padding: 15px;
-    background-color: #0a1423; /* Very dark, deep blue/black background */
-    border: 1px solid #2d3748;
-    box-shadow: inset 0 0 10px rgba(59, 130, 246, 0.1);
+.nav-item {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
 }
 
-/* General log entry styling */
-.log-entry {
-    margin: 5px 0;
-    padding: 5px;
-    line-height: 1.4;
-    font-size: 0.9em;
-    border-left: 3px solid transparent; /* Base border for styling */
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
 }
 
-/* Severity Specific Styling (The Glow/Color Coding) */
-
-.log-info {
-    color: #a5b4fc;
-    border-left: 3px solid #60a5fa; /* Light blue accent for standard ops */
+.nav-item.active {
+  background: white;
+  color: #1e3a8a;
+  font-weight: 600;
 }
 
-.log-warning {
-    color: #facc15; /* Yellow/Amber for caution */
-    border-left: 3px solid #fbbf24;
-    font-weight: bold;
+/* Main Content */
+.app-main {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
 }
 
-.log-error {
-    color: #ef4444; /* Red for critical errors */
-    border-left: 3px solid #f87171;
-    font-weight: bold;
-    animation: pulse-red 1s infinite alternate;
+.app-footer {
+  background: #1f2937;
+  color: #9ca3af;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
 }
 
-@keyframes pulse-red {
-    from { opacity: 0.9; }
-    to { opacity: 1; box-shadow: 0 0 5px rgba(248, 113, 113, 0.6); }
+/* Dashboard Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.stat-card h3 {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-number {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.stat-card.success .stat-number { color: #10b981; }
+.stat-card.error .stat-number { color: #ef4444; }
+
+/* Data Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.data-table th {
+  background: #f3f4f6;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.data-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.data-table tr:hover {
+  background: #f9fafb;
+}
+
+/* Request Detail */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.badge.pending { background: #fef3c7; color: #92400e; }
+.badge.approved { background: #d1fae5; color: #065f46; }
+.badge.rejected { background: #fee2e2; color: #991b1b; }
+
+.risk-section, .evidence-section, .actions {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-success, .btn-danger, .btn-upload {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-success { background: #10b981; color: white; }
+.btn-success:hover { background: #059669; }
+
+.btn-danger { background: #ef4444; color: white; }
+.btn-danger:hover { background: #dc2626; }
+
+.btn-upload { background: #3b82f6; color: white; }
+.btn-upload:hover { background: #2563eb; }
+
+/* Evidence Viewer */
+.evidence-viewer ul {
+  list-style: none;
+}
+
+.evidence-viewer li {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.evidence-viewer a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* User Management */
+.user-management table th, .user-management table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Buttons in general */
+button {
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
 }
