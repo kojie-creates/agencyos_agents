@@ -30,12 +30,20 @@ services:
   rabbitmq:
     image: rabbitmq:3-management
     container_name: agent_runner_rabbitmq
+    # Pin the hostname: the rabbit image names its mnesia node after the
+    # hostname, and unpinned compose hostnames are the container ID - which
+    # changes on every recreation, starting a fresh empty database each time
+    # (the 08:03 broker-state loss). A stable hostname = state survives.
+    hostname: agent-runner-rabbitmq
     env_file:
       - .env
     environment:
-      RABBITMQ_DEFAULT_USER: kojie
-      RABBITMQ_DEFAULT_PASS: kojie
-      RABBITMQ_VHOST: agencyos
+      # Credentials come from .env, never hardcoded here. Note: the rabbitmq
+      # image reads RABBITMQ_DEFAULT_VHOST (RABBITMQ_VHOST is inert - that is
+      # why a fresh broker came up with no agencyos vhost).
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+      RABBITMQ_DEFAULT_VHOST: agencyos
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
     ports:
@@ -291,7 +299,7 @@ services:
   agencyos-ui:
     build:
       context: ./client
-      dockerfile: ./Dockerfile.ui
+      dockerfile: ../Dockerfile.ui
     container_name: agent_runner_ui_python
     image: agent_runner_ui_python:v4.0.0-sortable
     restart: unless-stopped
@@ -299,6 +307,9 @@ services:
       - "8090:80"
     environment:
       - NODE_ENV=production
+      # Runtime injection for the UI bundle (see Dockerfile.ui entrypoint).
+      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+      - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
     # Vite builds dist inside the image; no host mount of client/build needed.
 volumes:
   rabbitmq_data:

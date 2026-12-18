@@ -7,6 +7,7 @@
 #   RABBITMQ_DEFAULT_USER  RABBITMQ_DEFAULT_PASS
 #   RABBITMQ_USER          RABBITMQ_PASSWORD
 #   RABBITMQ_VHOST
+#   AGENT_N_USERNAME + AGENT_<slug>_PASSWORD (N pairs, matched by file order)
 # Optional overrides (env): VHOST, COMPOSE_FILE, ENV_FILE, RABBITMQ_MGMT_URL,
 #   UI_URL, PERM_CONFIGURE, PERM_WRITE, PERM_READ, EXCHANGE_TYPE, BINDING_KEY
 # ============================================================================
@@ -40,6 +41,10 @@ CLIENT_PASS_VAR="RABBITMQ_PASSWORD"
 
 CORE_SERVICES=(message_bus_client trace_consumer authorization_engine
                runner_service intake_gateway knowledge_linker state_service_rpc)
+# authorization_engine is a one-shot initializer (exits 0 after setup);
+# it must not be in the --wait set or `compose up --wait` reports failure.
+LONG_RUNNING_SERVICES=(message_bus_client trace_consumer
+                       runner_service intake_gateway knowledge_linker state_service_rpc)
 
 # ----------------------------------------------------------------------------
 # Helpers
@@ -151,6 +156,23 @@ step2() {
     ensure_user "$CLIENT_USER" "$CLIENT_PASS_VAR"
     rmqctl set_user_tags "$ADMIN_USER" administrator >/dev/null
     log "[OK] $ADMIN_USER tagged administrator"
+
+    # Agent users: AGENT_N_USERNAME paired by file order with AGENT_<slug>_PASSWORD.
+    # Fail-closed if the two lists are not the same length.
+    local -a agent_user_vars=() agent_pass_vars=()
+    local v
+    while IFS= read -r v; do agent_user_vars+=("$v"); done < \
+        <(grep -E '^AGENT_[0-9]+_USERNAME=' "$ENV_FILE" | cut -d= -f1)
+    while IFS= read -r v; do agent_pass_vars+=("$v"); done < \
+        <(grep -E '^AGENT_[A-Za-z0-9_]+_PASSWORD=' "$ENV_FILE" | cut -d= -f1)
+    if (( ${#agent_user_vars[@]} != ${#agent_pass_vars[@]} )); then
+        die "AGENT_*_USERNAME / AGENT_*_PASSWORD count mismatch in $ENV_FILE"
+    fi
+    local i
+    for (( i=0; i < ${#agent_user_vars[@]}; i++ )); do
+        ensure_user "${!agent_user_vars[$i]}" "${agent_pass_vars[$i]}"
+    done
+    log "[OK] Agent users: ${#agent_user_vars[@]}"
 }
 
 # ----------------------------------------------------------------------------
@@ -211,7 +233,12 @@ step4() {
 step5() {
     log ""; log "[STEP 5/6] Core services"
     dc stop "$UI_SERVICE" "${CORE_SERVICES[@]}"
-    dc up -d --wait --wait-timeout 120 "${CORE_SERVICES[@]}"
+    # --no-deps: compose must never recreate rabbitmq/supabase mid-deploy.
+    # A replaced rabbit container starts on a fresh volume = lost broker
+    # state (the 08:03 incident). Dependencies are health-checked in pre-flight.
+    dc up -d --no-deps --wait --wait-timeout 120 "${LONG_RUNNING_SERVICES[@]}"
+    # One-shot: start it, don't --wait (it exits 0 by design after init).
+    dc up -d --no-deps authorization_engine
     log "[OK] Core services up"
 }
 

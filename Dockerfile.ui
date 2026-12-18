@@ -28,6 +28,21 @@ RUN chown -R 101:101 /usr/share/nginx/html /var/cache/nginx /var/log/nginx
 # drops workers to the nginx user via its own "user" directive. Do NOT set
 # USER nginx here - a non-root master cannot open the pid file.
 
+# Runtime env injection: the official nginx image runs every *.sh in
+# /docker-entrypoint.d before starting. This one writes /env.js from the
+# container's environment, so VITE_SUPABASE_* secrets are never baked into
+# image layers - they arrive via compose `environment:` at runtime.
+RUN mkdir -p /docker-entrypoint.d && \
+    printf '%s\n' \
+      '#!/bin/sh' \
+      'cat > /usr/share/nginx/html/env.js <<EOF' \
+      'window.__ENV__ = {' \
+      '  VITE_SUPABASE_URL: "${VITE_SUPABASE_URL}",' \
+      '  VITE_SUPABASE_ANON_KEY: "${VITE_SUPABASE_ANON_KEY}"' \
+      '};' \
+      'EOF' > /docker-entrypoint.d/40-write-env.sh && \
+    chmod +x /docker-entrypoint.d/40-write-env.sh
+
 # Expose port 80
 EXPOSE 80
 
