@@ -31,9 +31,7 @@ def main():
     rabbitmq_params = {
         "host": os.getenv("RABBITMQ_HOST", "192.168.68.106"),
         "port": int(os.getenv("RABBITMQ_PORT", 5672)),
-        "user": os.getenv(
-            "RABBITMQ_USER", os.getenv("RABBITMQ_DEFAULT_USER", "admin_1796787645")
-        ),
+        "user": os.getenv("RABBITMQ_USER", os.getenv("RABBITMQ_DEFAULT_USER", "kojie")),
         "password": os.getenv(
             "RABBITMQ_PASSWORD", os.getenv("RABBITMQ_DEFAULT_PASS", "")
         ),

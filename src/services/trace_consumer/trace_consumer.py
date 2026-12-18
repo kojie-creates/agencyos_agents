@@ -234,7 +234,7 @@ def main():
     test_params = {
         "host": os.getenv("RABBITMQ_HOST", "localhost"),
         "port": int(os.getenv("RABBITMQ_PORT", 5672)),
-        "vhost": os.getenv("RABBITMQ_VHOST", "/agencyos"),
+        "vhost": os.getenv("RABBITMQ_VHOST", "agencyos"),
         "user": os.getenv("RABBITMQ_USER", "admin_1796787645"),
         "password": os.getenv("RABBITMQ_PASSWORD", ""),
     }

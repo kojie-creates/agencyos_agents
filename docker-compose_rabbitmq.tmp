@@ -1,0 +1,32 @@
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: agencyos_rabbitmq
+    env_file:
+      - .env
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?set in .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASSWORD:?set in .env} # No hardcoded fallback
+      RABBITMQ_VHOST: /agencyos
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    ports:
+      - "5672:5672" # AMQP port for agent communication
+      - "15672:15672" # Management UI (optional)
+    networks:
+      - innerlight_net
+    command: >
+      bash -c "
+        rabbitmq-plugins enable rabbitmq_management &&
+        sleep 5 &&
+        rabbitmqctl add_vhost /agencyos &&
+        rabbitmqctl set_permissions -p /agencyos '.* .* .#' &&
+        rabbitmqctl add_user agencyos 'AgencyOS@123' &&
+        rabbitmqctl set_user_tags agencyos pika &&
+        echo 'RabbitMQ setup complete: vhost=/agencyos, user=agencyos'
+      "
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+

@@ -2,7 +2,7 @@
 Runner Service - Compliance Engine Entry Point (ADR-002)
 Implements ADR-002 decoupling pattern with real RabbitMQ consumer loop
 
-Blocking Pattern for pika 1.5.x compatibility (per ADR-002).
+Thread-safe Connection pattern for pika 1.5.x (per ADR-002).
 Database operations may still be async if using async drivers.
 """
 
@@ -61,16 +61,12 @@ class RunnerService:
         try:
             from pika import ConnectionParameters, PlainCredentials
 
-            username = self.rabbit_params.get("user") or os.getenv(
-                "RABBITMQ_USER", "admin_1796787645"
-            )
-            password = self.rabbit_params.get("password") or os.getenv(
-                "RABBITMQ_PASSWORD", ""
-            )
+            username = os.getenv("RABBITMQ_USER", "kojie")
+            password = os.getenv("RABBITMQ_PASSWORD", "kojie")
 
-            # Use agencyos vhost when configured
-            vhost = (
-                self.rabbit_params.get("vhost") or os.getenv("RABBITMQ_VHOST") or "/"
+            # Use agencyos vhost when configured (per ADR-018)
+            vhost = self.rabbit_params.get("vhost") or os.getenv(
+                "RABBITMQ_VHOST", "agencyos"
             )
 
             credentials = PlainCredentials(username, password)
@@ -84,7 +80,7 @@ class RunnerService:
             )
             self._offline_mode = False
             self.reconnect_attempts = 0
-            self.connection = pika.BlockingConnection(params)
+            self.connection = pika.Connection(params)
             self.channel = self.connection.channel()
 
             # Declare topology
@@ -331,7 +327,7 @@ def main():
     rabbit_params = {
         "host": os.getenv("RABBITMQ_HOST", "localhost"),
         "port": int(os.getenv("RABBITMQ_PORT", 5672)),
-        "user": os.getenv("RABBITMQ_USER", "admin_1796787645"),
+        "user": os.getenv("RABBITMQ_USER", "kojie"),
         "password": os.getenv("RABBITMQ_PASSWORD", ""),
         "vhost": os.getenv("RABBITMQ_VHOST", "/"),
     }

@@ -16,7 +16,7 @@ def get_connection_params(container_host):
     return pika.ConnectionParameters(
         host=container_host,
         port=int(os.getenv("RABBITMQ_PORT", "5672")),
-        virtual_host=os.getenv("RABBITMQ_VHOST", "/agencyos"),
+        virtual_host=os.getenv("RABBITMQ_VHOST", "agencyos"),
         credentials=pika.PlainCredentials(
             os.getenv("RABBITMQ_USER", ""),
             os.getenv("RABBITMQ_PASSWORD", "")

@@ -1,22 +1,19 @@
 -- ============================================
 -- FIX: Configure RLS Policies for Demo Access
--- Allow service role to read all data for testing
 -- ============================================
 
--- Drop existing policies first
 DROP POLICY IF EXISTS "Enable Read Access for Service Role" ON pending_requests;
 DROP POLICY IF EXISTS "Enable Insert Access" ON pending_requests;
 DROP POLICY IF EXISTS "Enable Delete Access" ON pending_requests;
 
 -- Create permissive read policy for service role
-CREATE POLICY "Enable Read Access for Demo" ON pending_requests
-  FOR SELECT USING (true);
+CREATE POLICY "Enable Read Access for Demo" ON pending_requests FOR SELECT USING (true);
 
--- Keep insert/delete as true for demo
-CREATE POLICY "Enable All Access for Demo" ON pending_requests
-  WITH CHECK (true);
-  FOR INSERT;
-DELETE;
+-- Enable insert for demo  
+CREATE POLICY "Enable Insert Access for Demo" ON pending_requests FOR INSERT USING (true);
+
+-- Enable delete for demo
+CREATE POLICY "Enable Delete Access for Demo" ON pending_requests FOR DELETE USING (true);
 
 -- Drop view and recreate with proper access
 DROP VIEW IF EXISTS approval_requests;
@@ -29,7 +26,6 @@ SELECT
     description
 FROM pending_requests;
 
--- Grant permissions
 GRANT ALL ON approval_requests TO authenticated;
 GRANT SELECT ON approval_requests TO service_role;
 

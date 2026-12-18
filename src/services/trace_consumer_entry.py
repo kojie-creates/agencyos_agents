@@ -71,7 +71,7 @@ def main():
         "password": os.getenv(
             "RABBITMQ_PASSWORD", os.getenv("RABBITMQ_DEFAULT_PASS", "")
         ),
-        "vhost": os.getenv("RABBITMQ_VHOST", "/agencyos"),
+        "vhost": os.getenv("RABBITMQ_VHOST", "agencyos"),
     }  # Scoped user support (ADR-017)
 
     # Initialize trace consumer with dependencies

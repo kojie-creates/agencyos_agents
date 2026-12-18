@@ -20,9 +20,9 @@ def setup_topology():
     # Get connection parameters
     host = os.getenv("RABBITMQ_HOST", "localhost")
     port = int(os.getenv("RABBITMQ_PORT", 5672))
-    user = os.getenv("RABBITMQ_USER") or "admin_1796787645"
-    password = os.getenv("RABBITMQ_PASSWORD") or ""
-    vhost = os.getenv("RABBITMQ_VHOST", "/")
+    user = os.getenv("RABBITMQ_USER", "isig_admin")
+    password = os.getenv("RABBITMQ_PASSWORD", "")
+    vhost = os.getenv("RABBITMQ_VHOST", "agencyos")
 
     if not password and vhost != "/":
         # Scoped users need passwords - check .env

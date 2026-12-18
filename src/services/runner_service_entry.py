@@ -74,13 +74,13 @@ def _generate_timestamp() -> str:
 def main():
     """Main entry point for runner service."""
     
-    # Load environment parameters
+    # Load environment parameters - using RABBITMQ_* env vars with kojie as default (ADR-017)
     rabbit_params = {
         "host": os.getenv("RABBITMQ_HOST", "localhost"),
         "port": int(os.getenv("RABBITMQ_PORT", 5672)),
-        "user": os.getenv("RABBITMQ_USER", "admin_1796787645"),
+        "user": os.getenv("RABBITMQ_USER", "kojie"),
         "password": os.getenv("RABBITMQ_PASSWORD", ""),
-        "vhost": os.getenv("RABBITMQ_VHOST", "/agencyos"),
+        "vhost": os.getenv("RABBITMQ_VHOST", "agencyos"),  # Windows-compatible path without leading slash (ADR-018)
     }
     
     logger.info(f"[RUNNER] RabbitMQ params: host={rabbit_params['host']}, port={rabbit_params['port']}, vhost={rabbit_params['vhost']}")

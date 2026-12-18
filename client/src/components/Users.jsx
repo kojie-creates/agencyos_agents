@@ -7,6 +7,7 @@ export default function Users() {
   const [showModal, setShowModal] = useState(false);
   const [modalType, setModalType] = useState(null); // 'add' or 'edit'
   const [editingUser, setEditingUser] = useState(null);
+  const [formData, setFormData] = useState({ username: '', email: '', role: 'user', department: 'General', status: 'active' });
   const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
 
   useEffect(() => {
@@ -15,6 +16,8 @@ export default function Users() {
         const { data, error } = await supabase.from('users').select('*');
         if (!error && Array.isArray(data)) {
           setUsers(data);
+        } else if (error) {
+          console.error('Supabase error:', error);
         }
       } catch (err) {
         console.error('Error loading users:', err);
@@ -52,7 +55,6 @@ const sortedUsers = useMemo(() => {
     let aKey = sortConfig.key === 'created_at' ? 'created_at' : sortConfig.key;
     let aValue = a[aKey] || a[sortConfig.key] || '';
 
-  const displayUsers = sortedUsers;
     let bValue = b[aKey] || b[sortConfig.key] || '';
     
     if (aValue === null) aValue = '';
@@ -79,6 +81,7 @@ const displayUsers = sortedUsers;
     try {
       console.log('Adding new user:', formData);
       const { data, error } = await supabase.from('users').insert([formData]);
+      if (error) console.error('Insert error:', error);
       if (!error && Array.isArray(data) && data.length > 0) {
         console.log('Added new user to Supabase:', data[0]);
         setUsers([...users, data[0]]);
@@ -97,6 +100,7 @@ const displayUsers = sortedUsers;
       const updateData = getFormData();
       console.log('Updating user:', editingUser.id, 'with data:', updateData);
       const { data, error } = await supabase.from('users').update(updateData).eq('id', editingUser.id).select('*');
+      if (error) console.error('Update error:', error);
       if (!error && Array.isArray(data) && data.length > 0) {
         const updatedData = data[0];
         console.log('Supabase response:', updatedData);
@@ -127,6 +131,7 @@ const displayUsers = sortedUsers;
   async function handleDeleteUser(userId) {
     try {
       const { error } = await supabase.from('users').delete().eq('id', userId);
+      if (error) console.error('Delete error:', error);
       if (!error) {
         setUsers(users.filter(u => u.id !== userId));
       }

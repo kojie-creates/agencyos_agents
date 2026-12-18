@@ -53,7 +53,7 @@ class MessageBusClient:
         self.port = int(connection_params.get("port", 5672))
         self.username = connection_params.get("username") or connection_params.get("user")
         self.password = connection_params.get("password", os.getenv("RABBITMQ_PASSWORD", ""))
-        self.vhost = connection_params.get("vhost", os.getenv("RABBITMQ_VHOST", "/agencyos"))
+        self.vhost = connection_params.get("vhost", os.getenv("RABBITMQ_VHOST", "agencyos"))
 
     def connect(self) -> bool:
         """Establishes and verifies the MQ connection (blocking).

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy AgencyOS Compliance Dashboard via Docker
+# Deploy AgencyOS Compliance Dashboard via Docker (Vite build)
 
 set -e
 
@@ -8,42 +8,28 @@ IMAGE_TAG="${UI_TAG:-v4.0.0}"
 PORT=8090
 
 echo "=========================================="
-echo "  AgencyOS UI Deployment (Docker)"
+echo "  AgencyOS UI Deployment (Docker + Vite)"
 echo "=========================================="
 
 cd "$(dirname "$0")/.."
 
-# Check if new build exists, rebuild if needed
-if [ ! -f "./client/build/index.html" ]; then
-    echo "[PRE-REQUISITE] Building CRA production bundle..."
-    cd client
-    npm run build 2>&1 | tail -3
-    cd ..
-fi
-
+# Build with Vite; output lands in client/dist
 echo ""
-echo "[1/3] Using Dockerfile.ui from client/"
-if [ ! -f "client/Dockerfile.ui" ]; then
-    echo "      (creating default nginx Dockerfile)"
-    cat > client/Dockerfile.ui << 'DOCKERFILE_EOF'
-FROM nginx:alpine
-WORKDIR /usr/share/nginx/html
-COPY ../client/build/static/* .
-COPY ../client/build/index.html .
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
-DOCKERFILE_EOF
-else
-    echo "      (using existing Dockerfile.ui)"
-fi
-
-echo ""
-echo "[2/3] Building Docker image..."
+echo "[1/3] Building production bundle with Vite..."
 cd client
-docker build -t "${IMAGE_NAME}:${IMAGE_TAG}" \
-    -f ../Dockerfile.ui \
-    .
+npm run build 2>&1 | tail -3
 cd ..
+
+if [ ! -f "./client/dist/index.html" ]; then
+    echo "ERROR: vite build produced no client/dist/index.html"
+    exit 1
+fi
+
+echo ""
+echo "[2/3] Building Docker image (Dockerfile.ui at repo root, context ./client)"
+docker build -t "${IMAGE_NAME}:${IMAGE_TAG}" \
+    -f ./Dockerfile.ui \
+    ./client
 
 echo ""
 echo "[3/3] Stopping existing container (if any)..."
@@ -78,4 +64,3 @@ echo "  - Stop:          docker stop agencyos-ui"
 echo "  - Remove:        docker rm agencyos-ui"
 echo ""
 echo "=========================================="
-

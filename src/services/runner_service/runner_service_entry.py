@@ -40,15 +40,10 @@ def main():
 
     # Parse environment configuration - Scoped user support (ADR-017)
     rabbitmq_params = {
-        "host": os.getenv("RABBITMQ_HOST", "localhost"),
+        "host": os.getenv("RABBITMQ_HOST", "rabbitmq"),
         "port": int(os.getenv("RABBITMQ_PORT", 5672)),
-        "user": os.getenv(
-            "RABBITMQ_USER", os.getenv("RABBITMQ_DEFAULT_USER", "admin_1796787645")
-        ),
-        "password": os.getenv(
-            "RABBITMQ_PASSWORD",
-            os.getenv("RABBITMQ_DEFAULT_PASS", ""),
-        ),
+        "user": os.getenv("RABBITMQ_USER", "kojie"),
+        "password": os.getenv("RABBITMQ_PASSWORD", "kojie"),
         "vhost": os.getenv("RABBITMQ_VHOST", "agencyos"),
     }
 

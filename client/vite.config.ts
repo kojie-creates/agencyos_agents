@@ -4,9 +4,8 @@ import react from '@vitejs/plugin-react'
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
-  build: {
-    rollupOptions: {
-      input: './index.html'
-    }
-  }
+  // Vite auto-detects the root index.html as the build entry; no explicit
+  // rollupOptions.input needed.
+  envPrefix: 'VITE', // Only allow VITE_* prefixed variables
+  envDir: '..', // env files read from repo root .env
 })

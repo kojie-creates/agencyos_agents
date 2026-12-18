@@ -2,11 +2,8 @@ FROM nginx:alpine
 
 WORKDIR /usr/share/nginx/html
 
-# Copy built assets from parent's client/build
-COPY ../client/build/static/* .
-
-# Copy index.html from parent's client/build
-COPY ../client/build/index.html .
+# Copy all built assets from client/build directory
+COPY ./build/* .
 
 EXPOSE 80
 

@@ -1,7 +1,7 @@
 """
-Message Bus Client Entry Point Script (Blocking for pika 1.5.0)
+Message Bus Client Entry Point Script (thread-safe Connection pattern)
 Per ADR-002: Agent Runner Service (Decoupling Pattern)
-Updated for pika 1.5.0 compatibility - uses BlockingConnection pattern
+Updated for pika 1.5.0 compatibility - uses thread-safe Connection (non-blocking)
 """
 
 import os
@@ -9,37 +9,32 @@ import json
 import asyncio
 import sys
 from typing import Optional, Callable, Dict, Any
-from datetime import datetime
+from datetime import datetime, timezone
 from dataclasses import dataclass, asdict
 import pika
-from pika import BlockingConnection, ConnectionParameters, PlainCredentials, BasicProperties
+from pika import (
+    Connection,
+    ConnectionParameters,
+    PlainCredentials,
+    BasicProperties,
+)
 
 
 class AgentMessageBusClient:
-    """Secure message bus client for AI agent communication (ADR-002) - Blocking Pattern"""
+    """Secure message bus client for AI agent communication (ADR-002) - thread-safe Connection pattern"""
 
     def __init__(self):
-        self.connection: Optional[BlockingConnection] = None
+        self.connection: Optional[Connection] = None
         self.channel = None
 
     def connect(
         self,
         host=os.getenv("RABBITMQ_HOST", "localhost"),
         port=int(os.getenv("RABBITMQ_PORT", "5672")),
-        username=os.getenv("RABBITMQ_DEFAULT_USER", "admin_1796787645"),
-        password=os.getenv("RABBITMQ_DEFAULT_PASS", ""),
-        vhost=os.getenv("RABBITMQ_VHOST", "/agencyos"),
+        username=os.getenv("RABBITMQ_DEFAULT_USER", "kojie"),
+        password=os.getenv("RABBITMQ_DEFAULT_PASS", "kojie"),
+        vhost=os.getenv("RABBITMQ_VHOST", "agencyos"),
     ):
-        """Establish secure AMQP connection (blocking pattern for pika 1.5.0)"""
-
-        # Scoped user credentials with fallback (ADR-017 migration pattern)
-        username = username or os.getenv("RABBITMQ_USER")
-        password = password or os.getenv("RABBITMQ_PASSWORD", "")
-
-        if not username:
-            username = "admin_1796787645"  # ROTATED admin user for production
-        elif not password:
-            password = os.getenv("RABBITMQ_TEST_PASSWORD", "")
 
         credentials = PlainCredentials(username=username, password=password)
 
@@ -51,7 +46,7 @@ class AgentMessageBusClient:
             heartbeat=300,
         )
 
-        self.connection = BlockingConnection(params)
+        self.connection = Connection(params)
         self.channel = self.connection.channel()
 
         # Declare durable exchange for agent-to-agent routing
@@ -74,12 +69,12 @@ class AgentMessageBusClient:
 
             # Build structured envelope per AgencyOSMessageEnvelope schema
             message_envelope = {
-                "correlation_id": f"{datetime.utcnow().isoformat()}_{sender_id}",
+                "correlation_id": f"{datetime.now(timezone.utc).isoformat()}_{sender_id}",
                 "from_service": sender_id,
                 "to_service": topic.split(".")[0],  # Route to first-level queue
                 "message_type": payload.get("type", "event"),
                 "payload": payload,
-                "timestamp": datetime.utcnow().isoformat(),
+                "timestamp": datetime.now(timezone.utc).isoformat(),
                 "version": "1.0",
             }
 
@@ -116,31 +111,34 @@ class AgentMessageBusClient:
 class TraceConsumerLoop:
     """
     Trace consumer loop that consumes trace events from agents_traces queue.
-    Implements blocking pattern for pika 1.5.x with fail-closed security (ADR-015).
+    Implements thread-safe Connection pattern for pika 1.5.x with fail-closed security (ADR-015).
     """
 
     def __init__(self, client):
         self.client = client
-        self.connection: Optional[BlockingConnection] = None
+        self.connection: Optional[Connection] = None
         self.channel = None
         self.messages_consumed = 0
         self.errors = []
 
     async def connect_trace_consumer(self, vhost: str = "agencyos"):
         """Establish trace consumer connection to RabbitMQ."""
-        host = os.getenv("RABBITMQ_HOST", "localhost")
-        port = int(os.getenv("RABBITMQ_PORT", 5672))
-        username = os.getenv("RABBITMQ_USER") or os.getenv("RABBITMQ_DEFAULT_USER", "admin_1796787645")
-        password = os.getenv("RABBITMQ_PASSWORD") or os.getenv("RABBITMQ_DEFAULT_PASS", "")
 
         try:
-            self.connection = BlockingConnection(
+            host = os.getenv("RABBITMQ_HOST", "localhost")
+            port = int(os.getenv("RABBITMQ_PORT", 5672))
+            username = os.getenv("RABBITMQ_USER", "kojie")
+            password = os.getenv("RABBITMQ_PASSWORD", "kojie")
+
+            credentials = PlainCredentials(username=username, password=password)
+            parameters = ConnectionParameters(
                 host=host,
                 port=port,
                 virtual_host=vhost,
-                credentials=PlainCredentials(username=username, password=password),
+                credentials=credentials,
                 heartbeat=300,
             )
+            self.connection = Connection(parameters)
             self.channel = self.connection.channel()
 
             # Declare trace events queue if not exists (ADR-016 topology)
@@ -166,9 +164,18 @@ class TraceConsumerLoop:
             raise RuntimeError("TraceConsumer not connected")
 
         try:
+            channel = self.channel
+            if channel is None:
+                raise RuntimeError("TraceConsumer channel not available")
+
             # Declare queue with proper TTL (ADR-016 topology)
-            self.channel.queue_declare(queue=queue_name, durable=True,
-                arguments={"x-message-ttl": 1800000} if "trace" in queue_name.lower() else {})
+            channel.queue_declare(
+                queue=queue_name,
+                durable=True,
+                arguments=(
+                    {"x-message-ttl": 1800000} if "trace" in queue_name.lower() else {}
+                ),
+            )
 
             def callback_handler(ch, method, properties, body):
                 """Handle incoming trace message."""
@@ -178,7 +185,9 @@ class TraceConsumerLoop:
 
                     # Verify identity (fail-closed security per ADR-015)
                     if not self._verify_message_identity(envelope):
-                        print(f"[TRACE_CONSUMER] Rejected message {envelope.get('message_id', 'unknown')}: Invalid identity")
+                        print(
+                            f"[TRACE_CONSUMER] Rejected message {envelope.get('message_id', 'unknown')}: Invalid identity"
+                        )
                         ch.basic_nack(delivery_tag=method.delivery_tag, requeue=False)
                         return
 
@@ -203,19 +212,15 @@ class TraceConsumerLoop:
                         print(f"[TRACE_CONSUMER] Failed to nack message: {ack_error}")
 
             # Set up message callback with proper error handling
-            self.channel.basic_qos(prefetch_count=1)
-            self.channel.basic_consume(
-                queue=queue_name,
-                on_message_callback=callback_handler
+            channel.basic_qos(prefetch_count=1)
+            channel.basic_consume(
+                queue=queue_name, on_message_callback=callback_handler
             )
 
             print(f"[TRACE_CONSUMER] Started listening to queue: {queue_name}")
 
-            # Blocking receive loop
-            while True:
-                if self.channel.is_blocked:
-                    continue
-                await asyncio.sleep(1)
+            # BlockingChannel callbacks are dispatched by start_consuming().
+            channel.start_consuming()
 
         except KeyboardInterrupt:
             print("[TRACE_CONSUMER] Stopped")
@@ -270,7 +275,9 @@ class TraceConsumerLoop:
 
         # Store in database if service is available (transactional per ADR-009)
         # For now, just acknowledge and log
-        print(f"[TRACE_CONSUMER] Processed trace: {correlation_id} - type: {trace_data.get('trace_type', 'unknown')}")
+        print(
+            f"[TRACE_CONSUMER] Processed trace: {correlation_id} - type: {trace_data.get('trace_type', 'unknown')}"
+        )
 
         return result
 
@@ -297,9 +304,9 @@ async def main():
     rabbit_params = {
         "host": os.getenv("RABBITMQ_HOST", "localhost"),
         "port": int(os.getenv("RABBITMQ_PORT", 5672)),
-        "user": os.getenv("RABBITMQ_USER", "admin_1796787645"),
+        "user": os.getenv("RABBITMQ_USER", "kojie"),
         "password": os.getenv("RABBITMQ_PASSWORD", ""),
-        "vhost": os.getenv("RABBITMQ_VHOST", "/agencyos"),
+        "vhost": os.getenv("RABBITMQ_VHOST", "agencyos"),
     }
 
     print("=" * 70)
@@ -347,8 +354,6 @@ async def main():
 
     finally:
         client.close()
-
-
 
 
 if __name__ == "__main__":
