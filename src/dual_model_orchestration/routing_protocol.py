@@ -1,160 +1,204 @@
-# ==================================================
-# routing_protocol.py
-# Task classification and routing logic for dual-model system
-# Uses AgencyOSMessageEnvelope for all communication
-# ==================================================
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""
+routing_protocol.py - Intelligent task routing for dual-model orchestration
 
-import json
-from datetime import datetime
-from typing import Optional, Dict, Any, Literal
-from dataclasses import dataclass, field
-from src.services.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
+This module implements the core routing logic that determines which model
+should handle each query based on complexity classification.
+
+Routing Strategy:
+- Simple queries → 1.2B worker model (fast, ~150ms)
+- Complex queries → 9B orchestrator model (powerful, ~850ms)
+
+Author: Dual-Model Orchestration System
+"""
+
+import sys
+sys.path.insert(0, 'C:/Users/felix/Desktop/workspace/agencyos_agents_new')
+
+from dataclasses import dataclass
+from typing import Literal, Optional
+from src.dual_model_orchestration.complexity_classifier import ComplexityClassifier, TaskComplexity
 
 
-@dataclass(frozen=True)
+@dataclass
 class RoutingDecision:
-    """Result of task classification - which model to use and why."""
-
-    target_model: Literal["Qwen3.5-9B-Q4_K_M", "LFM2.5-1.2B-Instruct"]
-    reasoning: str
-    confidence_score: float  # 0.0 - 1.0
-    estimated_tokens: int
-    complexity_factors: Dict[str, Any] = field(default_factory=dict)
-
+    """Represents a routing decision for a query."""
+    target_model: str  # "LFM2.5-1.2B-Instruct" or "Qwen3.5-9B-Q4_K_M"
+    complexity: bool  # True = complex, False = simple
+    confidence: float  # 0.0 to 1.0
+    reason: str
+    signals: Optional[list] = None
+    
     def to_dict(self) -> dict:
+        """Convert to dictionary for evidence storage."""
         return {
             "target_model": self.target_model,
-            "reasoning": self.reasoning,
-            "confidence_score": self.confidence_score,
-            "estimated_tokens": self.estimated_tokens,
-            **{k: v for k, v in self.complexity_factors.items() if v is not None},
+            "complexity": self.complexity,
+            "confidence": self.confidence,
+            "reason": self.reason,
+            "signals": [
+                {"name": s.name, "score": s.score, "description": s.description}
+                for s in self.signals
+            ] if self.signals else [],
         }
 
 
 class TaskRouter:
     """
-    Routes tasks between 9B Orchestrator and 1.2B Worker based on complexity.
+    Intelligent task router that classifies queries and routes to appropriate models.
+    
+    Routing Logic:
+    1. Analyze query complexity using multiple signals
+    2. Simple queries → 1.2B worker (fast, efficient)
+    3. Complex queries → 9B orchestrator (powerful reasoning)
     """
-
+    
     def __init__(
         self,
-        orchestrator_model: Literal["Qwen3.5-9B-Q4_K_M"] = "Qwen3.5-9B-Q4_K_M",
-        worker_model: Literal["LFM2.5-1.2B-Instruct"] = "LFM2.5-1.2B-Instruct",
+        orchestrator_model: str = "Qwen3.5-9B-Q4_K_M",
+        worker_model: str = "LFM2.5-1.2B-Instruct",
+        semantic_threshold: float = 0.6
     ):
-        self.orchestrator_model: Literal["Qwen3.5-9B-Q4_K_M"] = orchestrator_model
-        self.worker_model: Literal["LFM2.5-1.2B-Instruct"] = worker_model
-        self.routing_log: list = []
-
-    def classify_task(self, user_query: str) -> RoutingDecision:
         """
-        Classifies task complexity and routes to appropriate model.
+        Initialize the task router.
+        
+        Args:
+            orchestrator_model: Model for complex queries (default: Qwen3.5-9B-Q4_K_M)
+            worker_model: Model for simple queries (default: LFM2.5-1.2B-Instruct)
+            semantic_threshold: Complexity threshold for routing decision (0.0-1.0)
         """
-        complexity_factors = self._analyze_complexity(user_query)
-        complexity_score = self._calculate_complexity_score(complexity_factors)
-
-        target_model: Literal["Qwen3.5-9B-Q4_K_M", "LFM2.5-1.2B-Instruct"]
-        if complexity_score < 0.4:
-            target_model = self.worker_model
-            reasoning = "Simple factual query or straightforward task"
-            confidence = 0.92
-        elif complexity_score < 0.65:
-            target_model = self.worker_model
-            reasoning = "Moderate complexity but within 1.2B capabilities"
-            confidence = 0.78
-        else:
+        self.orchestrator_model = orchestrator_model
+        self.worker_model = worker_model
+        self.classifier = ComplexityClassifier(semantic_threshold=semantic_threshold)
+    
+    def classify_task(self, query: str) -> RoutingDecision:
+        """
+        Classify task complexity and determine routing decision.
+        
+        Args:
+            query: The input query string
+            
+        Returns:
+            RoutingDecision with target model and reasoning
+        """
+        # Use classifier to analyze query
+        complexity_result = self.classifier.classify(query)
+        
+        # Create routing decision
+        if complexity_result.is_complex:
             target_model = self.orchestrator_model
-            reasoning = (
-                "Complex reasoning, multi-step analysis, or domain expertise needed"
-            )
-            confidence = 0.95
-
-        estimated_tokens = int(len(user_query) * 1.3) + 50
-        evidence_path = self._create_evidence_path(complexity_score, target_model)
-
-        decision = RoutingDecision(
+            recommendation = "orchestrator"
+        else:
+            target_model = self.worker_model
+            recommendation = "worker"
+        
+        return RoutingDecision(
             target_model=target_model,
-            reasoning=reasoning,
-            confidence_score=confidence,
-            estimated_tokens=estimated_tokens,
-            complexity_factors=complexity_factors,
+            complexity=complexity_result.is_complex,
+            confidence=complexity_result.confidence,
+            reason=complexity_result.reason,
+            signals=complexity_result.signals
         )
-
-        self.routing_log.append(decision)
-        return decision
-
-    def _analyze_complexity(self, query: str) -> Dict[str, Any]:
-        """Analyzes various complexity factors in the query."""
-        query_lower = query.lower()
-
-        semantic_depth = 0.3
-        reasoning_keywords = [
-            "analyze",
-            "evaluate",
-            "compare",
-            "contrast",
-            "explain",
-            "why",
-            "how",
-        ]
-        for keyword in reasoning_keywords:
-            if keyword in query_lower:
-                semantic_depth += 0.15
-
-        word_count = len(query.split())
-        context_length = min(word_count / 50, 1.0)
-
-        step_indicators = [
-            "then",
-            "after that",
-            "finally",
-            "first",
-            "second",
-            "therefore",
-        ]
-        steps_found = sum(
-            1 for indicator in step_indicators if indicator in query_lower
-        )
-        reasoning_steps = min(steps_found / 3, 1.0)
-
-        domain_keywords = [
-            "medical",
-            "legal",
-            "financial",
-            "programming",
-            "quantum",
-            "thermodynamic",
-        ]
-        domain_expertise = sum(
-            1 for keyword in domain_keywords if keyword in query_lower
-        ) / len(domain_keywords)
-
-        return {
-            "semantic_depth": semantic_depth,
-            "context_length_needed": context_length,
-            "reasoning_steps_required": reasoning_steps,
-            "domain_expertise_needed": domain_expertise,
+    
+    def route_query(self, query: str) -> tuple[str, RoutingDecision]:
+        """
+        Route a query to the appropriate model.
+        
+        Args:
+            query: The input query string
+            
+        Returns:
+            Tuple of (target_model, routing_decision)
+        """
+        decision = self.classify_task(query)
+        return decision.target_model, decision
+    
+    def get_model_for_query(self, query: str) -> str:
+        """
+        Get the model name for a query.
+        
+        Args:
+            query: The input query string
+            
+        Returns:
+            Model name (orchestrator or worker)
+        """
+        _, decision = self.route_query(query)
+        return decision.target_model
+    
+    def get_routing_stats(self, queries: list[str]) -> dict:
+        """
+        Get routing statistics for a batch of queries.
+        
+        Args:
+            queries: List of query strings
+            
+        Returns:
+            Dictionary with routing statistics
+        """
+        stats = {
+            "total": len(queries),
+            "simple": 0,
+            "complex": 0,
+            "to_worker": [],
+            "to_orchestrator": [],
         }
+        
+        for query in queries:
+            decision = self.classify_task(query)
+            if decision.complexity:
+                stats["complex"] += 1
+                stats["to_orchestrator"].append({
+                    "query": query[:50],
+                    "model": decision.target_model,
+                    "confidence": decision.confidence
+                })
+            else:
+                stats["simple"] += 1
+                stats["to_worker"].append({
+                    "query": query[:50],
+                    "model": decision.target_model,
+                    "confidence": decision.confidence
+                })
+        
+        return stats
 
-    def _calculate_complexity_score(self, factors: Dict[str, Any]) -> float:
-        """Calculates overall complexity score from individual factors."""
-        weights = {
-            "semantic_depth": 0.35,
-            "context_length_needed": 0.25,
-            "reasoning_steps_required": 0.25,
-            "domain_expertise_needed": 0.15,
-        }
 
-        score = sum(factors[key] * weight for key, weight in weights.items())
-        return min(max(score, 0.0), 1.0)
-
-    def _create_evidence_path(self, complexity: float, model: str) -> str:
-        """Creates path for storing routing decision evidence."""
-        timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        complexity_bucket = f"{int(complexity * 100)}-complexity"
-        model_short = model.split("-")[0] if "-" in model else model[:5]
-
-        return f"routing/decisions/{model_short}/{timestamp}_{complexity_bucket}.json"
-
-    def get_routing_log(self) -> list:
-        """Returns all routing decisions as dictionaries."""
-        return [decision.to_dict() for decision in self.routing_log]
+# Example usage and tests
+if __name__ == "__main__":
+    router = TaskRouter(
+        orchestrator_model="Qwen3.5-9B-Q4_K_M",
+        worker_model="LFM2.5-1.2B-Instruct"
+    )
+    
+    # Test queries
+    test_queries = [
+        "What is the capital of France?",
+        "Analyze the impact of climate change on polar ecosystems",
+        "Explain how machine learning works",
+        "Write a Python function to sort a list",
+    ]
+    
+    print("=" * 60)
+    print("TASK ROUTER - TEST RESULTS")
+    print("=" * 60)
+    
+    for query in test_queries:
+        model, decision = router.route_query(query)
+        
+        print(f"\nQuery: {query}")
+        print(f"  → Model: {model}")
+        print(f"  → Complexity: {'Complex' if decision.complexity else 'Simple'}")
+        print(f"  → Confidence: {decision.confidence:.2f}")
+        print(f"  → Reason: {decision.reason}")
+    
+    # Batch statistics
+    print("\n" + "=" * 60)
+    print("BATCH STATISTICS")
+    print("=" * 60)
+    
+    stats = router.get_routing_stats(test_queries)
+    print(f"\nTotal queries: {stats['total']}")
+    print(f"Simple queries (→ worker): {stats['simple']}")
+    print(f"Complex queries (→ orchestrator): {stats['complex']}")

@@ -33,7 +33,7 @@ def test_task_routing():
     
     print(f"\nSimple Query: {simple_query}")
     print(f"  → Target Model: {decision.target_model}")
-    print(f"  → Confidence: {decision.confidence_score:.2f}")
+    print(f"  → Confidence: {decision.confidence:.2f}")
     assert decision.target_model == "LFM2.5-1.2B-Instruct", "Simple query should route to worker"
     print("  ✅ PASS: Simple query correctly routed to 1.2B worker")
     
@@ -43,7 +43,7 @@ def test_task_routing():
     
     print(f"\nComplex Query: {complex_query[:80]}...")
     print(f"  → Target Model: {decision.target_model}")
-    print(f"  → Confidence: {decision.confidence_score:.2f}")
+    print(f"  → Confidence: {decision.confidence:.2f}")
     assert decision.target_model == "Qwen3.5-9B-Q4_K_M", "Complex query should route to orchestrator"
     print("  ✅ PASS: Complex query correctly routed to 9B orchestrator")
     

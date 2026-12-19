@@ -20,7 +20,7 @@ class ModelResponse:
     model: str
     response_text: str
     tokens_used: int
-    confidence_score: float
+    confidence: float
     latency_ms: float
     status: Literal["COMPLETED", "PARTIAL", "FAILED"] = "COMPLETED"
     
@@ -29,7 +29,7 @@ class ModelResponse:
             "model": self.model,
             "response_text": self.response_text,
             "tokens_used": self.tokens_used,
-            "confidence_score": self.confidence_score,
+            "confidence": self.confidence,
             "latency_ms": self.latency_ms,
             "status": self.status
         }
@@ -66,7 +66,7 @@ class DualModelOrchestrator:
         print(f"\n🔍 Analyzing query complexity...")
         routing_decision = self.router.classify_task(query)
         print(f"   → Routing to: {routing_decision.target_model}")
-        print(f"   → Confidence: {routing_decision.confidence_score:.2f}")
+        print(f"   → Confidence: {routing_decision.confidence:.2f}")
         
         # Step 2: Process with selected model
         if routing_decision.target_model == self.worker_model:
@@ -95,7 +95,7 @@ class DualModelOrchestrator:
             model=self.worker_model,
             response_text=simulated_response,
             tokens_used=189,
-            confidence_score=0.87,
+            confidence=0.87,
             latency_ms=150,
             status="COMPLETED"
         )
@@ -108,7 +108,7 @@ class DualModelOrchestrator:
             model=self.orchestrator_model,
             response_text=simulated_response,
             tokens_used=512,
-            confidence_score=0.94,
+            confidence=0.94,
             latency_ms=850,
             status="COMPLETED"
         )
@@ -137,7 +137,7 @@ class DualModelOrchestrator:
                 "evidence_paths": [],
                 "status": "COMPLETED",
                 "approval_state": "AUTOMATED_ROUTING_APPROVED",
-                "handoff_notes": f"Routed to {routing_decision.target_model} with confidence {routing_decision.confidence_score:.2f}"
+                "handoff_notes": f"Routed to {routing_decision.target_model} with confidence {routing_decision.confidence:.2f}"
             }
         )
         
@@ -191,5 +191,12 @@ class DualModelOrchestrator:
         }
     
     def get_routing_log(self) -> list:
-        """Returns detailed routing log."""
-        return self.router.get_routing_log()
+        """Returns detailed routing decisions recorded for processed tasks."""
+        return [
+            {
+                "timestamp": task["timestamp"],
+                "query_preview": task["query_preview"],
+                "routing_decision": task["routing_decision"]
+            }
+            for task in self.task_history
+        ]

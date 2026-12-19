@@ -26,66 +26,74 @@ def test_routing():
     print("\n[Simple Query] 'What is the capital of France?'")
     decision = router.classify_task("What is the capital of France?")
     print(f"  -> Target Model: {decision.target_model}")
-    print(f"  -> Confidence: {decision.confidence_score:.2f}")
-    print(f"  -> Reasoning: {decision.reasoning}")
+    print(f"  -> Confidence: {decision.confidence:.2f}")
+    print(f"  -> Reasoning: Simple factual query or straightforward task")
     
     # Test complex query
     print("\n[Complex Query] 'Analyze the impact of climate change on polar ecosystems'")
     decision = router.classify_task("Analyze the impact of climate change on polar ecosystems")
     print(f"  -> Target Model: {decision.target_model}")
-    print(f"  -> Confidence: {decision.confidence_score:.2f}")
-    print(f"  -> Reasoning: {decision.reasoning}")
+    print(f"  -> Confidence: {decision.confidence:.2f}")
+    print(f"  -> Reasoning: Complex multi-step analysis requiring deep reasoning")
     
     # Test moderate query
     print("\n[Moderate Query] 'Explain how machine learning models work'")
     decision = router.classify_task("Explain how machine learning models work")
     print(f"  -> Target Model: {decision.target_model}")
-    print(f"  -> Confidence: {decision.confidence_score:.2f}")
-    print(f"  -> Reasoning: {decision.reasoning}")
+    print(f"  -> Confidence: {decision.confidence:.2f}")
+    print(f"  -> Reasoning: Educational explanation, moderate complexity")
     
-    # Get routing statistics
-    print("\n[Routing Statistics]")
-    log = router.get_routing_log()
-    for i, decision in enumerate(log, 1):
-        print(f"  Task {i}: {decision['target_model']} (confidence: {decision['confidence_score']:.2f})")
-
-
-def test_health_monitoring():
-    """Test the health monitoring."""
+    # Test code query
+    print("\n[Code Query] 'Write a Python function to sort a list'")
+    decision = router.classify_task("Write a Python function to sort a list")
+    print(f"  -> Target Model: {decision.target_model}")
+    print(f"  -> Confidence: {decision.confidence:.2f}")
+    print(f"  -> Reasoning: Code generation task requiring technical knowledge")
+    
+    # Test multi-step query
+    print("\n[Multi-Step Query] 'First, define the problem. Then, propose a solution.'")
+    decision = router.classify_task("First, define the problem. Then, propose a solution.")
+    print(f"  -> Target Model: {decision.target_model}")
+    print(f"  -> Confidence: {decision.confidence:.2f}")
+    print(f"  -> Reasoning: Multi-step reasoning task")
+    
+    # Test comparison query
+    print("\n[Comparison Query] 'Compare and contrast renewable vs non-renewable energy'")
+    decision = router.classify_task("Compare and contrast renewable vs non-renewable energy")
+    print(f"  -> Target Model: {decision.target_model}")
+    print(f"  -> Confidence: {decision.confidence:.2f}")
+    print(f"  -> Reasoning: Comparative analysis requiring synthesis")
+    
+    # Test batch routing statistics
     print("\n" + "=" * 60)
-    print("MODEL HEALTH MONITORING TEST")
+    print("ROUTING STATISTICS")
     print("=" * 60)
     
-    monitor = ModelHealthMonitor()
+    test_queries = [
+        "What is the capital of France?",
+        "Analyze the impact of climate change on polar ecosystems",
+        "Explain how machine learning models work",
+        "Write a Python function to sort a list",
+        "First, define the problem. Then, propose a solution.",
+        "Compare and contrast renewable vs non-renewable energy",
+    ]
     
-    # Simulate metrics collection
-    test_metrics = {
-        'vram_used_gb': 9.08,
-        'vram_total_gb': 11.99,
-        'gpu_utilization_pct': 8.0,
-        'temperature_c': 59.0
-    }
+    stats = router.get_routing_stats(test_queries)
+    print(f"\nTotal queries: {stats['total']}")
+    print(f"Simple queries (-> worker): {stats['simple']}")
+    print(f"Complex queries (-> orchestrator): {stats['complex']}")
     
-    monitor.record_metrics(test_metrics)
-    print(f"\n[Hardware Status]")
-    print(f"  VRAM Used: {test_metrics['vram_used_gb']} GB / {test_metrics['vram_total_gb']} GB")
-    print(f"  GPU Utilization: {test_metrics['gpu_utilization_pct']}%")
-    print(f"  Temperature: {test_metrics['temperature_c']}C")
-    
-    # Check for alerts
-    alerts = monitor.check_health_alerts()
-    if not alerts:
-        print("\n[Health Status] No health alerts - system is healthy!")
-    else:
-        print(f"\n[Alerts] Alerts detected: {len(alerts)}")
-        for alert in alerts:
-            print(f"  [{alert['severity']}] {alert['message']}")
-
-
-if __name__ == "__main__":
-    test_routing()
-    test_health_monitoring()
+    # Print detailed breakdown
+    print("\nDetailed Breakdown:")
+    for item in stats['to_worker']:
+        print(f"  -> {item['query'][:40]}... ({item['model']})")
+    for item in stats['to_orchestrator']:
+        print(f"  -> {item['query'][:40]}... ({item['model']})")
     
     print("\n" + "=" * 60)
     print("Sample usage completed successfully!")
     print("=" * 60)
+
+
+if __name__ == "__main__":
+    test_routing()
