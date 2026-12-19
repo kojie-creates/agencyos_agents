@@ -42,10 +42,10 @@ def _sig(severity=0.85, baseline=None, observed=None, dim="action"):
 
 def test_repeat_signal_suppressed_by_latch():
     eng = _engine()
-    eng.classify_change = MagicMock(  # type: ignore[assignment]
+    eng.classify_change = MagicMock(  [assignment]
         wraps=eng.classify_change
     )
-    eng.record_gate_response = MagicMock(  # type: ignore[assignment]
+    eng.record_gate_response = MagicMock(  [assignment]
         wraps=eng.record_gate_response
     )
     bridge = Art25Bridge(eng, prior_cert_resolver=lambda _s: "c1")
@@ -59,10 +59,10 @@ def test_repeat_signal_suppressed_by_latch():
 
 def test_per_system_isolation():
     eng_a = _engine("sys-A")
-    eng_a.classify_change = MagicMock(wraps=eng_a.classify_change)  # type: ignore[assignment]
+    eng_a.classify_change = MagicMock(wraps=eng_a.classify_change)  [assignment]
     bridge_a = Art25Bridge(eng_a)
     eng_b = _engine("sys-B")
-    eng_b.classify_change = MagicMock(wraps=eng_b.classify_change)  # type: ignore[assignment]
+    eng_b.classify_change = MagicMock(wraps=eng_b.classify_change)  [assignment]
     bridge_b = Art25Bridge(eng_b)
     s = _sig(severity=0.1)
     bridge_a.consume(s, system_id="sys-A", agent_id="a-1")
@@ -73,7 +73,7 @@ def test_per_system_isolation():
 
 def test_per_system_isolation_within_one_bridge():
     eng = _engine("sys-X")
-    eng.classify_change = MagicMock(wraps=eng.classify_change)  # type: ignore[assignment]
+    eng.classify_change = MagicMock(wraps=eng.classify_change)  [assignment]
     bridge = Art25Bridge(eng)
     s = _sig(severity=0.1)
     bridge.consume(s, system_id="sys-A", agent_id="a-1")
@@ -85,7 +85,7 @@ def test_per_system_isolation_within_one_bridge():
 
 def test_lru_eviction():
     eng = _engine()
-    eng.classify_change = MagicMock(wraps=eng.classify_change)  # type: ignore[assignment]
+    eng.classify_change = MagicMock(wraps=eng.classify_change)  [assignment]
     bridge = Art25Bridge(eng, lru_capacity=2)
     s1 = _sig(severity=0.1, baseline={"k": 1})
     s2 = _sig(severity=0.1, baseline={"k": 2})
@@ -99,7 +99,7 @@ def test_lru_eviction():
 
 def test_reset_latch_specific_system():
     eng = _engine()
-    eng.classify_change = MagicMock(wraps=eng.classify_change)  # type: ignore[assignment]
+    eng.classify_change = MagicMock(wraps=eng.classify_change)  [assignment]
     bridge = Art25Bridge(eng)
     s = _sig(severity=0.1)
     bridge.consume(s, system_id="sys-A", agent_id="a")
@@ -112,7 +112,7 @@ def test_reset_latch_specific_system():
 
 def test_reset_latch_all():
     eng = _engine()
-    eng.classify_change = MagicMock(wraps=eng.classify_change)  # type: ignore[assignment]
+    eng.classify_change = MagicMock(wraps=eng.classify_change)  [assignment]
     bridge = Art25Bridge(eng)
     s = _sig(severity=0.1)
     bridge.consume(s, system_id="sys-A", agent_id="a")

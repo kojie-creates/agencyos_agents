@@ -433,7 +433,7 @@ class TestDataclassConstruction:
             transport_reference="ref-1",
         )
         with pytest.raises(FrozenInstanceError):
-            h.transport_id = "other"  # type: ignore[misc]
+            h.transport_id = "other"  [misc]
 
     @pytest.mark.parametrize(
         "field",
@@ -459,7 +459,7 @@ class TestDataclassConstruction:
             confirmation_detail="202 Accepted",
         )
         with pytest.raises(FrozenInstanceError):
-            c.event_id = "other"  # type: ignore[misc]
+            c.event_id = "other"  [misc]
 
     @pytest.mark.parametrize(
         "field",
@@ -492,7 +492,7 @@ class TestDataclassConstruction:
             backoff_policy="exponential 1s-30s",
         )
         with pytest.raises(FrozenInstanceError):
-            d.adapter_kind = "other"  # type: ignore[misc]
+            d.adapter_kind = "other"  [misc]
 
         with pytest.raises(ValueError):
             adt_module.TransportDescriptor(
@@ -538,7 +538,7 @@ class TestDataclassConstruction:
             detail="202 Accepted",
         )
         with pytest.raises(FrozenInstanceError):
-            a.outcome = "send_error"  # type: ignore[misc]
+            a.outcome = "send_error"  [misc]
 
     def test_alert_delivery_attempt_outcome_validated(self, adt_module):
         with pytest.raises(ValueError):
@@ -1406,7 +1406,7 @@ class TestTransportEnableDisableAudit:
         with pytest.raises(ValueError):
             adt_module.record_transport_state_change(
                 transport=adapter,
-                new_state="yes",  # type: ignore[arg-type]
+                new_state="yes",  [arg-type]
                 mutation_actor="Architect",
                 mutation_basis="customer governance charter section 6.4",
                 event_log=event_log,
@@ -1469,9 +1469,9 @@ class TestCredentialShim:
         with pytest.raises(MalformedCredentialReference):
             resolve_credential_reference("")
         with pytest.raises(MalformedCredentialReference):
-            resolve_credential_reference(None)  # type: ignore[arg-type]
+            resolve_credential_reference(None)  [arg-type]
         with pytest.raises(MalformedCredentialReference):
-            resolve_credential_reference(123)  # type: ignore[arg-type]
+            resolve_credential_reference(123)  [arg-type]
 
     def test_registry_loader_surfaces_resolver_failure(
         self, tmp_path, valid_registry_entries, adt_module
@@ -1519,7 +1519,7 @@ class TestBoundaryPreservation:
 
     def test_escalation_trigger_event_frozen(self, escalation_event):
         with pytest.raises(FrozenInstanceError):
-            escalation_event.severity = "low"  # type: ignore[misc]
+            escalation_event.severity = "low"  [misc]
 
     def test_six_new_event_types_categorize_as_action(self):
         for name in (

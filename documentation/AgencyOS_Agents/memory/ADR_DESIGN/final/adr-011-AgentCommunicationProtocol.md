@@ -1,3 +1,13 @@
+---
+name: ADR-11
+title:  Agentcommunicationprotocol
+version: "1.0.0"
+status: Accepted
+created_at: 2026-12-18T10:00:00Z
+authors: @cassian-forge (Architect) / @gemma (Build Team)
+reviewers: Pending DevOps Sign-off
+---
+
 # Architecture Decision Record (ADR-005): Asynchronous Agent Communication Protocol
 
 ## 🎯 Goal & Problem Statement

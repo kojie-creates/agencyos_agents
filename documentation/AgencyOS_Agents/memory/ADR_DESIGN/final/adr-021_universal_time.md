@@ -1,3 +1,13 @@
+---
+name: ADR-21
+title: Universal_Time
+version: "1.0.0"
+status: Accepted
+created_at: 2026-12-18T10:00:00Z
+authors: @cassian-forge (Architect) / @gemma (Build Team)
+reviewers: Pending DevOps Sign-off
+---
+
 -- ============================================= --
 ADR-010: Universal Time Standardization Protocol (UTC/ISO 8601) -----
 DESCRIPTION: Mandates that all system components—including service logic, database schemas, and communication contracts—must use Coordinated Universal Time (UTC) and the ISO 8601 format for all date and time representation. This eliminates reliance on local time zones and ensures global temporal consistency for auditing and state tracking.

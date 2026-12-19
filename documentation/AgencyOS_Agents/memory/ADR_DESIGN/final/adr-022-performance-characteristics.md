@@ -1,3 +1,13 @@
+---
+name: ADR-22
+title:  Performance Characteristics
+version: "1.0.0"
+status: Accepted
+created_at: 2026-12-18T10:00:00Z
+authors: @cassian-forge (Architect) / @gemma (Build Team)
+reviewers: Pending DevOps Sign-off
+---
+
 # ADR-010: StateService Performance Characteristics & Benchmarks
 
 **Date:** 2026-12-03  

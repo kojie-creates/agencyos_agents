@@ -1,3 +1,13 @@
+---
+name: ADR-2
+title:  State Machine Model
+version: "1.0.0"
+status: Accepted
+created_at: 2026-12-18T10:00:00Z
+authors: @cassian-forge (Architect) / @gemma (Build Team)
+reviewers: Pending DevOps Sign-off
+---
+
 # Architectural Decision Record: 002 - Canonical State Machine Model (CSMM)
 
 ## Status

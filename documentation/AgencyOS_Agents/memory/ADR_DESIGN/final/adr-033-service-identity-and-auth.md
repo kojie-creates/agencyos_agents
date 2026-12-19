@@ -1,3 +1,13 @@
+---
+name: ADR-33
+title:  Service Identity And Auth
+version: "1.0.0"
+status: Accepted
+created_at: 2026-12-18T10:00:00Z
+authors: @cassian-forge (Architect) / @gemma (Build Team)
+reviewers: Pending DevOps Sign-off
+---
+
 # ADR-033: ServiceIdentityAndAuth (Identity Federation — Pillar 2)
 
 Status: Accepted

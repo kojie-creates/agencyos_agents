@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "rabbitmq": {
+      "command": "uvx",
+      "args": [
+        "amq-mcp-server-rabbitmq==2.2.4",
+        "--rabbitmq-host",
+        "${RABBITMQ_HOST:-localhost}",
+        "--port",
+        "${RABBITMQ_PORT:-15674}",
+        "--username",
+        "${RABBITMQ_USER}",
+        "--password",
+        "${RABBITMQ_PASSWORD}"
+      ]
+    }
+  }
+}

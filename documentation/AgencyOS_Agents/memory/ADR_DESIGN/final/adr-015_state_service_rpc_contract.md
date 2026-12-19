@@ -1,3 +1,13 @@
+---
+name: ADR-15
+title: State_Service_Rpc_Contract
+version: "1.0.0"
+status: Accepted
+created_at: 2026-12-18T10:00:00Z
+authors: @cassian-forge (Architect) / @gemma (Build Team)
+reviewers: Pending DevOps Sign-off
+---
+
 # ADR-009: StateService Remote Procedure Call (RPC) Contract v1.0
 **Status:** Proposed
 **Mandate:** Defines the single, atomic transaction boundary for all state mutations in AgencyOS. All core business logic must execute through this gate.

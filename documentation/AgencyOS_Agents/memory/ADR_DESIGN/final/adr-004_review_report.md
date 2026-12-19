@@ -1,3 +1,13 @@
+---
+name: ADR-4
+title: Review_Report
+version: "1.0.0"
+status: Accepted
+created_at: 2026-12-18T10:00:00Z
+authors: @cassian-forge (Architect) / @gemma (Build Team)
+reviewers: Pending DevOps Sign-off
+---
+
 # ADR-003 Review Report: ComplianceValidator Interface Contract
 **Status:** Accepted
 **Date:** 2026-12-11T02:17:00Z  

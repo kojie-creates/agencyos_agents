@@ -1,0 +1,250 @@
+# AgencyOS v4.0.0 - Authorization Architecture Development Environment
+# Phase 3 Implementation - Development Setup
+
+version: '3.8'
+
+services:
+  # PostgreSQL for state service and evidence store
+  postgres:
+    image: postgres:15-alpine
+    container_name: agencyos-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-agencyos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      POSTGRES_DB: agencyos_auth
+    volumes:
+      - agencyos-data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-agencyos}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for caching and session management
+  redis:
+    image: redis:7-alpine
+    container_name: agencyos-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - agencyos-cache:/data
+    command: redis-server --appendonly yes
+
+  # Token service (ADR-020, ADR-021)
+  token-service:
+    build:
+      context: ./src/services/token
+      dockerfile: Dockerfile
+    container_name: agencyos-token-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      - SERVICE_NAME=token-service
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-agencyos}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/agencyos_auth
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=${JWT_SECRET:-change-this-in-production}
+      - TOKEN_EXPIRY_SECONDS=${TOKEN_EXPIRY_SECONDS:-3600}
+    ports:
+      - "8081:8081"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # State service (ADR-014, ADR-015, ADR-016, ADR-017)
+  state-service:
+    build:
+      context: ./src/services/state
+      dockerfile: Dockerfile
+    container_name: agencyos-state-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - SERVICE_NAME=state-service
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-agencyos}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/agencyos_auth
+      - REDIS_URL=redis://redis:6379
+    ports:
+      - "8082:8082"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8082/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Evidence store service (ADR-001 to ADR-005)
+  evidence-service:
+    build:
+      context: ./src/services/evidence
+      dockerfile: Dockerfile
+    container_name: agencyos-evidence-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - SERVICE_NAME=evidence-service
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-agencyos}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/agencyos_auth
+    ports:
+      - "8083:8083"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8083/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Policy engine (ADR-034, ADR-035)
+  policy-service:
+    build:
+      context: ./src/services/policy
+      dockerfile: Dockerfile
+    container_name: agencyos-policy-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      - SERVICE_NAME=policy-service
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-agencyos}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/agencyos_auth
+      - REDIS_URL=redis://redis:6379
+    ports:
+      - "8084:8084"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8084/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Identity federation (ADR-033)
+  identity-service:
+    build:
+      context: ./src/services/identity
+      dockerfile: Dockerfile
+    container_name: agencyos-identity-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - SERVICE_NAME=identity-service
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-agencyos}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/agencyos_auth
+    ports:
+      - "8085:8085"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8085/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Governance directives (ADR-023 to ADR-026)
+  governance-service:
+    build:
+      context: ./src/services/governance
+      dockerfile: Dockerfile
+    container_name: agencyos-governance-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - SERVICE_NAME=governance-service
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-agencyos}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/agencyos_auth
+    ports:
+      - "8086:8086"
+
+  # Key management (ADR-037)
+  key-management-service:
+    build:
+      context: ./src/services/key-management
+      dockerfile: Dockerfile
+    container_name: agencyos-key-management-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - SERVICE_NAME=key-management-service
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-agencyos}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/agencyos_auth
+    ports:
+      - "8087:8087"
+
+  # Anomaly detection (ADR-038)
+  anomaly-detection-service:
+    build:
+      context: ./src/services/anomaly-detection
+      dockerfile: Dockerfile
+    container_name: agencyos-anomaly-detection-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - SERVICE_NAME=anomaly-detection-service
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-agencyos}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/agencyos_auth
+    ports:
+      - "8088:8088"
+
+  # Incident response (ADR-039)
+  incident-response-service:
+    build:
+      context: ./src/services/incident-response
+      dockerfile: Dockerfile
+    container_name: agencyos-incident-response-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - SERVICE_NAME=incident-response-service
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-agencyos}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/agencyos_auth
+    ports:
+      - "8089:8089"
+
+  # Disaster recovery coordinator (ADR-040)
+  disaster-recovery-service:
+    build:
+      context: ./src/services/disaster-recovery
+      dockerfile: Dockerfile
+    container_name: agencyos-disaster-recovery-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - SERVICE_NAME=disaster-recovery-service
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-agencyos}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/agencyos_auth
+    ports:
+      - "8090:8090"
+
+  # API Gateway / Load Balancer
+  api-gateway:
+    image: nginx:alpine
+    container_name: agencyos-api-gateway
+    depends_on:
+      - token-service
+      - state-service
+      - evidence-service
+      - policy-service
+      - identity-service
+      - governance-service
+      - key-management-service
+      - anomaly-detection-service
+      - incident-response-service
+      - disaster-recovery-service
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    ports:
+      - "80:80"
+      - "443:443"
+
+volumes:
+  agencyos-data:
+  agencyos-cache:
+
+# Development tools
+xdebug:
+  image: xdebug/php:7.4-fpm
+  container_name: agencyos-xdebug
+  volumes:
+    - ./src:/var/www/html

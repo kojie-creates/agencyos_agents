@@ -247,7 +247,7 @@ class TestSchemaConstruction:
             turn_number=7,
         )
         with pytest.raises(FrozenInstanceError):
-            evt.severity = "low"  # type: ignore[misc]
+            evt.severity = "low"  [misc]
 
     @pytest.mark.parametrize(
         "bad_field",
@@ -320,7 +320,7 @@ class TestSchemaConstruction:
                 resolved_operator_role="DataGovernanceLead",
                 enforcement_decision_id="gdec_7_1",
                 trace_id="trace-t197-01",
-                turn_number="7",  # type: ignore[arg-type]
+                turn_number="7",  [arg-type]
             )
 
     def test_construction_rejects_bool_turn_number(self, loaded_mod, causal_context_fixture):
@@ -339,7 +339,7 @@ class TestSchemaConstruction:
                 resolved_operator_role="DataGovernanceLead",
                 enforcement_decision_id="gdec_7_1",
                 trace_id="trace-t197-01",
-                turn_number=True,  # type: ignore[arg-type]
+                turn_number=True,  [arg-type]
             )
 
     def test_construction_rejects_invalid_severity(self, loaded_mod, causal_context_fixture):
@@ -371,7 +371,7 @@ class TestSchemaConstruction:
                 severity="critical",
                 consequence_owner="Engineering",
                 accountable_role="Architect",
-                causal_context="not-a-dict",  # type: ignore[arg-type]
+                causal_context="not-a-dict",  [arg-type]
                 resolved_operator_role="DataGovernanceLead",
                 enforcement_decision_id="gdec_7_1",
                 trace_id="trace-t197-01",
@@ -755,7 +755,7 @@ class TestEmissionHappyPath:
             event_id_fn=_make_counter(),
         )
         with pytest.raises(FrozenInstanceError):
-            evt.severity = "low"  # type: ignore[misc]
+            evt.severity = "low"  [misc]
 
     def test_emit_with_explicit_event_class_override_uses_override(
         self, loaded_mod, event_log, causal_context_fixture
