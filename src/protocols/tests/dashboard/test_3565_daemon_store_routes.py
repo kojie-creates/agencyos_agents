@@ -66,10 +66,10 @@ class _FakeHandler:
         self._json_payload = payload
 
 
-_FakeHandler._validate_store_tenant = ds.Handler._validate_store_tenant  # type: ignore[attr-defined]
-_FakeHandler._handle_discovery_store_inventory = ds.Handler._handle_discovery_store_inventory  # type: ignore[attr-defined]
-_FakeHandler._handle_discovery_store_latest = ds.Handler._handle_discovery_store_latest  # type: ignore[attr-defined]
-_FakeHandler.do_GET = ds.Handler.do_GET  # type: ignore[attr-defined]
+_FakeHandler._validate_store_tenant = ds.Handler._validate_store_tenant  [attr-defined]
+_FakeHandler._handle_discovery_store_inventory = ds.Handler._handle_discovery_store_inventory  [attr-defined]
+_FakeHandler._handle_discovery_store_latest = ds.Handler._handle_discovery_store_latest  [attr-defined]
+_FakeHandler.do_GET = ds.Handler.do_GET  [attr-defined]
 
 
 def _agent(agent_id: str, name: str = "Agent") -> DiscoveredAgent:

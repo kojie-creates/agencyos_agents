@@ -168,10 +168,10 @@ class _FakeHandler:
 
 
 # Bind real bound methods on _FakeHandler.
-_FakeHandler._pass_through_to_runtime = ds.Handler._pass_through_to_runtime  # type: ignore[attr-defined]
-_FakeHandler._handle_evf_upload = ds.Handler._handle_evf_upload  # type: ignore[attr-defined]
-_FakeHandler._handle_evf_upload_confirm = ds.Handler._handle_evf_upload_confirm  # type: ignore[attr-defined]
-_FakeHandler._handle_evf_upload_discard = ds.Handler._handle_evf_upload_discard  # type: ignore[attr-defined]
+_FakeHandler._pass_through_to_runtime = ds.Handler._pass_through_to_runtime  [attr-defined]
+_FakeHandler._handle_evf_upload = ds.Handler._handle_evf_upload  [attr-defined]
+_FakeHandler._handle_evf_upload_confirm = ds.Handler._handle_evf_upload_confirm  [attr-defined]
+_FakeHandler._handle_evf_upload_discard = ds.Handler._handle_evf_upload_discard  [attr-defined]
 
 
 # ── Helper-level tests ───────────────────────────────────────────────────────

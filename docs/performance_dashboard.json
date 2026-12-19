@@ -1,0 +1,59 @@
+{
+  "dashboard": {
+    "title": "AgencyOS Performance Dashboard",
+    "tags": ["performance", "agencyos"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "State Transition Latency",
+        "type": "graph",
+        "datasource": {"type": "prometheus", "uid": "prometheus"},
+        "targets": [{"expr": "sum(state_transition_duration_ms) by (operation)", "legendFormat": "{{operation}}"}],
+        "yAxis": {"label": "milliseconds", "unit": "ms"},
+        "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8}
+      },
+      {
+        "id": 2,
+        "title": "Authentication Latency",
+        "type": "graph",
+        "datasource": {"type": "prometheus", "uid": "prometheus"},
+        "targets": [{"expr": "sum(auth_duration_ms) by (operation)", "legendFormat": "{{operation}}"}],
+        "yAxis": {"label": "milliseconds", "unit": "ms"},
+        "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8}
+      },
+      {
+        "id": 3,
+        "title": "Error Rate by Operation",
+        "type": "graph",
+        "datasource": {"type": "prometheus", "uid": "prometheus"},
+        "targets": [{"expr": "sum(rate(error_count[1m])) by (operation)", "legendFormat": "{{operation}}"}],
+        "yAxis": {"label": "errors/minute"},
+        "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8}
+      },
+      {
+        "id": 4,
+        "title": "Circuit Breaker Status",
+        "type": "singlestat",
+        "datasource": {"type": "prometheus", "uid": "prometheus"},
+        "targets": [{"expr": "sum(circuit_breaker_open)"}],
+        "format": "gauge",
+        "gridPos": {"x": 12, "y": 8, "w": 6, "h": 8}
+      },
+      {
+        "id": 5,
+        "title": "Performance Budget Violations",
+        "type": "graph",
+        "datasource": {"type": "prometheus", "uid": "prometheus"},
+        "targets": [{"expr": "sum(budget_violation_count) by (operation)", "legendFormat": "{{operation}}"}],
+        "yAxis": {"label": "violations", "unit": "none"},
+        "gridPos": {"x": 0, "y": 16, "w": 24, "h": 8}
+      }
+    ],
+    "refresh": "30s",
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    }
+  }
+}
