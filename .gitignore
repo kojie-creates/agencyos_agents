@@ -58,3 +58,5 @@ client/node_modules
 *.sqlite
 *.log
 .DS_Store
+
+agent-skills/
