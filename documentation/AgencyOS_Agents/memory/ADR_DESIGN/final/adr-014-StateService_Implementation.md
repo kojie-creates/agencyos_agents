@@ -1,3 +1,13 @@
+---
+name: ADR-14
+title:  Stateservice_Implementation
+version: "1.0.0"
+status: Accepted
+created_at: 2026-12-18T10:00:00Z
+authors: @cassian-forge (Architect) / @gemma (Build Team)
+reviewers: Pending DevOps Sign-off
+---
+
 # innerlight_agencyos/DESIGN_DECISIONS/ADR-008-StateService_Implementation.md
 
 ## Status

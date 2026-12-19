@@ -1,3 +1,13 @@
+---
+name: ADR-9
+title:  Completion Summary
+version: "1.0.0"
+status: Accepted
+created_at: 2026-12-18T10:00:00Z
+authors: @cassian-forge (Architect) / @gemma (Build Team)
+reviewers: Pending DevOps Sign-off
+---
+
 # ✅ ADR-009 Completion Summary: StateService Transactional Pattern
 
 **Date:** 2026-12-03T18:45:00Z  

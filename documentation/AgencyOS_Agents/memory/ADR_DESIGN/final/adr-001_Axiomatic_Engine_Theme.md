@@ -1,3 +1,13 @@
+---
+name: ADR-1
+title: Axiomatic_Engine_Theme
+version: "1.0.0"
+status: Accepted
+created_at: 2026-12-18T10:00:00Z
+authors: @cassian-forge (Architect) / @gemma (Build Team)
+reviewers: Pending DevOps Sign-off
+---
+
 # ADR-001: Adopting 'The Axiomatic Engine' Design Theme ⚙️
 
 **Status:** Accepted

@@ -1,3 +1,13 @@
+---
+name: ADR-7
+title: Compliance_Validator_Interface
+version: "1.0.0"
+status: Accepted
+created_at: 2026-12-18T10:00:00Z
+authors: @cassian-forge (Architect) / @gemma (Build Team)
+reviewers: Pending DevOps Sign-off
+---
+
 # ADR-004: ComplianceValidator Service Interface Contract v1.0
 
 **Status:** Accepted

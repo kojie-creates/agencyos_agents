@@ -1,3 +1,13 @@
+---
+name: ADR-6
+title: Evidence_Store_Interface
+version: "1.0.0"
+status: Accepted
+created_at: 2026-12-18T10:00:00Z
+authors: @cassian-forge (Architect) / @gemma (Build Team)
+reviewers: Pending DevOps Sign-off
+---
+
 # ADR-004: EvidenceStore and Proof Chain Contract v1.0
 **Status:** Proposed
 **Related Contracts:** AgencyOSMessageEnvelope, canonical_state_machine, interaction_log
