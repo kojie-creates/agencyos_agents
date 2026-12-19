@@ -39,12 +39,13 @@ class DualModelOrchestratorService:
         self.channel = None
         self.exchange_name = EXCHANGE_DIRECT
         self.routing_queue = "agents.dual_model_orchestrator"
+        self.query_queue = "agents.dual_model_orchestrator.queries"
         
-        # Initialize router and health monitor
+        # Initialize router and health monitor (model names + threshold from env)
         self.router = TaskRouter(
-            orchestrator_model="Qwen3.5-9B-Q4_K_M",
-            worker_model="LFM2.5-1.2B-Instruct",
-            semantic_threshold=0.6
+            orchestrator_model=os.getenv("ORCHESTRATOR_MODEL", "Qwen3.5-9B-Q4_K_M"),
+            worker_model=os.getenv("WORKER_MODEL", "LFM2.5-1.2B-Instruct"),
+            semantic_threshold=float(os.getenv("SEMANTIC_THRESHOLD", "0.6"))
         )
         
         self.health_monitor = ModelHealthMonitor()
@@ -53,8 +54,8 @@ class DualModelOrchestratorService:
         """Establish connection to RabbitMQ."""
         try:
             credentials = PlainCredentials(
-                username=os.getenv("RABBITMQ_DEFAULT_USER", "kojie"),
-                password=os.getenv("RABBITMQ_DEFAULT_PASS", "kojie")
+                username=os.environ["RABBITMQ_DEFAULT_USER"],
+                password=os.environ["RABBITMQ_DEFAULT_PASS"]
             )
             
             params = ConnectionParameters(
@@ -78,6 +79,15 @@ class DualModelOrchestratorService:
             self.channel.queue_declare(
                 queue=self.routing_queue,
                 durable=True
+            )
+            self.channel.queue_declare(
+                queue=self.query_queue,
+                durable=True
+            )
+            self.channel.queue_bind(
+                queue=self.query_queue,
+                exchange=self.exchange_name,
+                routing_key=self.query_queue
             )
             
             print(f"[DUAL-MODEL-ORCHESTRATOR] Connected to RabbitMQ at {os.getenv('RABBITMQ_HOST', 'rabbitmq')}")
@@ -245,50 +255,45 @@ class DualModelOrchestratorService:
             return None
 
 
-async def main():
-    """Main entry point for the dual-model orchestrator service."""
+def main():
+    """Main entry point: listen for incoming queries and publish routing decisions."""
     print("=" * 60)
     print("DUAL-MODEL ORCHESTRATOR SERVICE")
     print("=" * 60)
-    
+
     # Create and connect service
     service = DualModelOrchestratorService()
     if not service.connect():
         print("[DUAL-MODEL-ORCHESTRATOR] Failed to connect to RabbitMQ")
         return
-    
-    # Test routing with sample queries
-    test_queries = [
-        "What is the capital of France?",
-        "Analyze the impact of climate change on polar ecosystems",
-        "Explain how machine learning models work",
-    ]
-    
-    for query in test_queries:
+
+    def on_message(ch, method, properties, body):
+        query = body.decode('utf-8')
         print(f"\n[PROCESSING] Query: {query[:50]}...")
-        result = await service.classify_and_route(query)
-        
-        if result['success']:
-            decision = result['decision']
-            print(f"  Target Model: {decision.target_model}")
-            print(f"  Confidence: {decision.confidence:.2f}")
-            print(f"  Packet ID: {result['packet_id']}")
-            
-            # Publish routing event
-            await service.publish_routing_event(result['routing_event'])
-        else:
-            print(f"  Error: {result.get('error', 'Unknown error')}")
-    
-    # Get routing statistics
-    stats = service.get_routing_stats()
-    if stats:
-        print(f"\n[STATISTICS] Routing Distribution:")
-        print(f"  Total queries: {stats['total']}")
-        print(f"  Worker utilization: {stats['worker_utilization']}")
-        print(f"  Orchestrator utilization: {stats['orchestrator_utilization']}")
-    
-    print("\n[DUAL-MODEL-ORCHESTRATOR] Service ready!")
+        try:
+            result = asyncio.run(service.classify_and_route(query))
+            if result['success']:
+                decision = result['decision']
+                print(f"  Target Model: {decision.target_model}")
+                print(f"  Confidence: {decision.confidence:.2f}")
+                print(f"  Packet ID: {result['packet_id']}")
+                asyncio.run(service.publish_routing_event(result['routing_event']))
+            else:
+                print(f"  Error: {result.get('error', 'Unknown error')}")
+        except Exception as e:
+            print(f"[DUAL-MODEL-ORCHESTRATOR] Processing failed: {e}")
+        finally:
+            ch.basic_ack(delivery_tag=method.delivery_tag)
+
+    service.channel.basic_consume(
+        queue=service.query_queue,
+        on_message_callback=on_message,
+        auto_ack=False,
+    )
+
+    print(f"[DUAL-MODEL-ORCHESTRATOR] Listening for queries on '{service.query_queue}'...")
+    service.channel.start_consuming()
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()

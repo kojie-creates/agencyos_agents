@@ -50,8 +50,8 @@ class DualModelOrchestratorConsumer:
         """Establish connection to RabbitMQ."""
         try:
             credentials = PlainCredentials(
-                username=os.getenv("RABBITMQ_DEFAULT_USER", "kojie"),
-                password=os.getenv("RABBITMQ_DEFAULT_PASS", "kojie")
+                username=os.environ["RABBITMQ_DEFAULT_USER"],
+                password=os.environ["RABBITMQ_DEFAULT_PASS"]
             )
             
             params = ConnectionParameters(
@@ -146,7 +146,8 @@ class DualModelOrchestratorConsumer:
             else:
                 subdir = "LFM/35-complexity"  # Worker (1.2B)
             
-            filepath = f"evidence/dual-model/routing/decisions/{subdir}/routing_event_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+            now = datetime.now()
+            filepath = f"evidence/dual-model/routing/decisions/{subdir}/routing_event_{now.strftime('%Y%m%d_%H%M%S')}_{now.microsecond // 1000:03d}.json"
             os.makedirs(os.path.dirname(filepath), exist_ok=True)
             
             with open(filepath, 'w') as f:

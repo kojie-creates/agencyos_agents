@@ -74,6 +74,10 @@ Q_CUSTOMER_INSIGHT = "agents.customer.insight"
 # ===== ATLAS TTL QUEUE (EXISTING) =====
 Q_ATLAS_TTL = "agents.atlas_ttl_queue"  # This is the TTL queue used by atlas ping
 
+# ===== DUAL-MODEL ORCHESTRATOR =====
+Q_DUAL_MODEL_ORCHESTRATOR = "agents.dual_model_orchestrator"
+Q_DUAL_MODEL_ORCHESTRATOR_QUERIES = "agents.dual_model_orchestrator.queries"
+
 
 def declare_topology(channel) -> None:
     """Idempotent. Safe to call from any service, in any start order (blocking)."""
@@ -114,6 +118,8 @@ def declare_topology(channel) -> None:
         Q_SALES_ENABLEMENT, Q_MARKETING_STRATEGY, Q_EXPERIMENTATION, Q_IDEA_GENERATOR,
         Q_ANALYTICS, Q_CUSTOMER_INSIGHT,
         Q_ATLAS_DLQ, Q_UNROUTABLE, Q_AUDIT,
+        Q_DUAL_MODEL_ORCHESTRATOR,
+        Q_DUAL_MODEL_ORCHESTRATOR_QUERIES,
     ]:
         channel.queue_declare(queue=queue, durable=True)
 
@@ -150,6 +156,8 @@ def declare_topology(channel) -> None:
         (Q_ANALYTICS, EXCHANGE_DIRECT, "agents.analytics"),
         (Q_CUSTOMER_INSIGHT, EXCHANGE_DIRECT, "agents.customer.insight"),
         (Q_ATLAS, EXCHANGE_DIRECT, "agents.atlas"),
+        (Q_DUAL_MODEL_ORCHESTRATOR, EXCHANGE_DIRECT, "agents.dual_model_orchestrator"),
+        (Q_DUAL_MODEL_ORCHESTRATOR_QUERIES, EXCHANGE_DIRECT, "agents.dual_model_orchestrator.queries"),
         (Q_UNROUTABLE, EXCHANGE_UNROUTABLE),
         (Q_AUDIT, EXCHANGE_AUDIT),
     ]
