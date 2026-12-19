@@ -27,7 +27,7 @@ from pika.exceptions import (
 # Configuration (same as permission_check.py)
 HOST = os.environ.get("RABBITMQ_HOST", "localhost")
 PORT = int(os.environ.get("RABBITMQ_PORT", "5672"))
-VHOST = "ISIG_AgentGateway_v4"
+VHOST = os.environ.get("RABBITMQ_VHOST", "agencyos")
 EXCHANGE_DIRECT = "agents.direct"
 
 # Mapping of agent_id to .env key name for PASSWORD
@@ -36,6 +36,14 @@ AGENT_ENV_PASSWORD_KEY = {
     "bio.qwen-bit": "AGENT_bio_qwen_bit_PASSWORD",
     "pi.gemma": "AGENT_pi_gemma_PASSWORD",
     "hobo.omni": "AGENT_hobo_omni_PASSWORD",
+}
+
+# Mapping of agent_id to the actual RabbitMQ username on the broker
+AGENT_BROKER_USERNAME = {
+    "bio.qwen-byte": "Qwen ByteSlayer",
+    "bio.qwen-bit": "Qwen BitSlayer",
+    "pi.gemma": "Gemma ByteSlayer",
+    "hobo.omni": "Omni BitSlayer",
 }
 
 # ============================================================================
@@ -131,7 +139,9 @@ def run_check(name, user, password, action):
 
 
 def verify_user(agent_id):
-    user = agent_id
+    user = AGENT_BROKER_USERNAME.get(agent_id)
+    if user is None:
+        raise SystemExit(f"No broker username mapped for {agent_id}")
     password = load_password(agent_id)
     own_queue = f"agents.reply.@{agent_id}"
 
@@ -332,7 +342,7 @@ def main():
                 agent_id = result["agent_id"]
                 print(f"\n{agent_id} - Failed checks:")
                 for check in result["checks"]:
-                    status = "✓ PASS" if check["pass"] else "✗ FAIL"
+                    status = "PASS" if check["pass"] else "FAIL"
                     expected = (
                         f"(expected: {check['expected']})" if not check["pass"] else ""
                     )
@@ -341,7 +351,7 @@ def main():
                     )
         return 1
 
-    print("\n✓ All scoped users verified successfully!")
+    print("\nAll scoped users verified successfully!")
     return 0
 
 

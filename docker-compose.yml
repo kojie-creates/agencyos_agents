@@ -44,6 +44,19 @@ services:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
       RABBITMQ_DEFAULT_VHOST: agencyos
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    ports:
+      - "5672:5672" # AMQP port for agent communication
+      - "15672:15672" # Management UI (optional)
+    networks:
+      - innerlight_net
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
   # ============================================================================
   # DUAL-MODEL ORCHESTRATOR SERVICES (NEW - ADR-012 Complexity Classification)
   # Intelligent query routing between 1.2B worker and 9B orchestrator models
@@ -76,19 +89,6 @@ services:
         condition: service_healthy
     networks:
       - innerlight_net
-
-    volumes:
-      - rabbitmq_data:/var/lib/rabbitmq
-    ports:
-      - "5672:5672" # AMQP port for agent communication
-      - "15672:15672" # Management UI (optional)
-    networks:
-      - innerlight_net
-    healthcheck:
-      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
-      interval: 30s
-      timeout: 10s
-      retries: 5
 
   # ============================================================================
   # SUPABASE POSTGRESQL DATABASE (REQUIRED - ADR-009 Transactional Contract)

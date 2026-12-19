@@ -10,18 +10,20 @@ import os
 import sys
 import json
 import asyncio
+import uuid
+from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import Optional, Dict, Any
 import pika
 from pika import ConnectionParameters, PlainCredentials
 
 # Add project root to path
-sys.path.insert(0, 'C:/Users/felix/Desktop/workspace/agencyos_agents_new')
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from src.dual_model_orchestration.routing_protocol import TaskRouter
 from src.dual_model_orchestration.model_health import ModelHealthMonitor
 from src.services.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
-from src.agent_messaging.topology import EXCHANGE_DIRECT
+from src.services.agent_messaging.topology import EXCHANGE_DIRECT
 
 
 class DualModelOrchestratorService:
@@ -63,7 +65,7 @@ class DualModelOrchestratorService:
                 heartbeat=300,
             )
             
-            self.connection = Connection(params)
+            self.connection = pika.BlockingConnection(params)
             self.channel = self.connection.channel()
             
             # Declare exchange and queue
@@ -97,11 +99,11 @@ class DualModelOrchestratorService:
         """
         try:
             # Check health before processing
-            health = self.health_monitor.check_health()
+            alerts = self.health_monitor.check_health_alerts()
             
-            if health.has_alerts():
+            if alerts:
                 print(f"[DUAL-MODEL-ORCHESTRATOR] Health alerts detected!")
-                for alert in health.get_alerts():
+                for alert in alerts:
                     print(f"  Warning {alert}")
             
             # Classify the query
@@ -113,40 +115,48 @@ class DualModelOrchestratorService:
             # Get response from target model
             response, latency_ms = await self._call_model(target_model, prompt)
             
-            # Create evidence packet
+            # Create evidence packet (canonical AgencyOSMessageEnvelope v1.0)
+            packet_id = f"DUAL-{uuid.uuid4()}"
             packet = AgencyOSMessageEnvelope(
-                source="dual-model-orchestrator",
-                version="1.0",
-                query=query[:500],  # Truncate for storage
-                response=response[:2000],  # Truncate response
-                routing_decision={
-                    "target_model": target_model,
-                    "complexity": decision.is_complex,
-                    "confidence": decision.confidence,
-                    "reason": decision.reason,
+                envelope_version="1.0.0",
+                message_id=packet_id,
+                correlation_id=packet_id,
+                from_service="dual-model-orchestrator",
+                to_service="dual-model-consumer",
+                created_at=datetime.now(timezone.utc).isoformat(),
+                message_content={
+                    "query": query[:500],
+                    "response": response[:2000],
+                    "routing_decision": {
+                        "target_model": target_model,
+                        "complexity": decision.complexity,
+                        "confidence": decision.confidence,
+                        "reason": decision.reason,
+                    },
+                    "latency_ms": latency_ms,
                 },
-                latency=latency_ms,
-                timestamp=datetime.now(timezone.utc).isoformat(),
             )
             
-            # Store evidence packet
-            packet.to_file(f"evidence/dual-model/packets/{packet.id}.json")
+            # Store evidence packet (canonical envelope has no to_file method)
+            os.makedirs("evidence/dual-model/packets", exist_ok=True)
+            with open(f"evidence/dual-model/packets/{packet.message_id}.json", "w") as f:
+                json.dump(asdict(packet), f, indent=2)
             
             # Prepare routing event for message bus
             routing_event = {
                 "type": "routing_decision",
-                "correlation_id": packet.id,
+                "correlation_id": packet.message_id,
                 "timestamp": datetime.now(timezone.utc).isoformat(),
                 "query_hash": hash(query) % 1000000,  # Simple hash for grouping
                 "routing_decision": {
                     "target_model": target_model,
                     "complexity_score": decision.confidence,
-                    "is_complex": decision.is_complex,
+                    "is_complex": decision.complexity,
                     "reason": decision.reason,
                 },
                 "metrics": {
                     "latency_ms": latency_ms,
-                    "health_status": "healthy" if not health.has_alerts() else "degraded",
+                    "health_status": "healthy" if not alerts else "degraded",
                 }
             }
             
@@ -154,7 +164,7 @@ class DualModelOrchestratorService:
                 "success": True,
                 "decision": decision,
                 "response": response,
-                "packet_id": packet.id,
+                "packet_id": packet.message_id,
                 "routing_event": routing_event,
             }
             
@@ -196,7 +206,6 @@ class DualModelOrchestratorService:
                     properties=pika.BasicProperties(
                         delivery_mode=2,  # Persistent
                         content_type='application/json',
-                        delivery_mode=2,
                     )
                 )
                 

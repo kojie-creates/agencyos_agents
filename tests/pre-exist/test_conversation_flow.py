@@ -6,8 +6,8 @@ from typing import Dict, Any
 
 # Import services and utilities needed for the test
 # Assuming these are correctly placed in the package structure
-from services.deprecated.state_service import StateService
-from services.KnowledgeLinker import KnowledgeLinker
+from src.services.deprecated.state_service import StateService
+from src.services.knowledge_linker import KnowledgeLinker
 
 
 class TestConversationFlow(unittest.TestCase):

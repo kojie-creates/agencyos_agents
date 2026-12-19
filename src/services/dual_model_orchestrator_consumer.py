@@ -16,9 +16,9 @@ import pika
 from pika import ConnectionParameters, PlainCredentials
 
 # Add project root to path
-sys.path.insert(0, 'C:/Users/felix/Desktop/workspace/agencyos_agents_new')
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from src.agent_messaging.topology import EXCHANGE_DIRECT
+from src.services.agent_messaging.topology import EXCHANGE_DIRECT
 
 
 class DualModelOrchestratorConsumer:
@@ -62,7 +62,7 @@ class DualModelOrchestratorConsumer:
                 heartbeat=300,
             )
             
-            self.connection = Connection(params)
+            self.connection = pika.BlockingConnection(params)
             self.channel = self.connection.channel()
             
             # Declare exchange and queue
@@ -77,6 +77,12 @@ class DualModelOrchestratorConsumer:
                 durable=True
             )
             
+            self.channel.queue_bind(
+                queue=self.routing_queue,
+                exchange=self.exchange_name,
+                routing_key=self.routing_queue
+            )
+
             # Set up message consumer
             self.channel.basic_consume(
                 queue=self.routing_queue,
@@ -141,6 +147,7 @@ class DualModelOrchestratorConsumer:
                 subdir = "LFM/35-complexity"  # Worker (1.2B)
             
             filepath = f"evidence/dual-model/routing/decisions/{subdir}/routing_event_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+            os.makedirs(os.path.dirname(filepath), exist_ok=True)
             
             with open(filepath, 'w') as f:
                 json.dump(routing_event, f, indent=2)
@@ -169,8 +176,7 @@ async def main():
     
     # Keep running to consume messages
     try:
-        while True:
-            await asyncio.sleep(1)
+        consumer.channel.start_consuming()
     except KeyboardInterrupt:
         print("\n[DUAL-MODEL-CONSUMER] Shutting down...")
     
