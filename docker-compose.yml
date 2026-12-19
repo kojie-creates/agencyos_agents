@@ -44,6 +44,39 @@ services:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
       RABBITMQ_DEFAULT_VHOST: agencyos
+  # ============================================================================
+  # DUAL-MODEL ORCHESTRATOR SERVICES (NEW - ADR-012 Complexity Classification)
+  # Intelligent query routing between 1.2B worker and 9B orchestrator models
+  # ============================================================================
+
+  dual_model_orchestrator_service:
+    build:
+      context: .
+      dockerfile: src/services/Dockerfile.dual_model_orchestrator_entry
+    env_file:
+      - .env
+    command: [ "python", "-u", "src/services/dual_model_orchestrator_entry.py" ]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
+    networks:
+      - innerlight_net
+
+  dual_model_orchestrator_consumer:
+    build:
+      context: .
+      dockerfile: src/services/Dockerfile.dual_model_orchestrator_consumer
+    env_file:
+      - .env
+    command: [ "python", "-u", "src/services/dual_model_orchestrator_consumer.py" ]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - innerlight_net
+
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
     ports:

@@ -1,0 +1,38 @@
+{
+  "envelope": {
+    "envelope_version": "1.0.0",
+    "message_id": "MSG-000123456",
+    "correlation_id": "AGENTOS_CHECKIN_20240516_A9B3C7D1E",
+    "from_service": "Qwen3.5-9B-Q4_K_M",
+    "to_service": "EvidenceStorageService",
+    "created_at": "2024-05-16T14:30:00Z"
+  },
+  "payload_data": {
+    "routing_decision": {
+      "target_model": "LFM2.5-1.2B-Instruct",
+      "complexity": false,
+      "confidence": 0.0,
+      "reason": "Query shows simple characteristics (score: 0.00)",
+      "signals": [
+        {
+          "name": "simple_factual",
+          "score": -0.3,
+          "description": "Matches simple factual pattern"
+        },
+        {
+          "name": "simple_keywords",
+          "score": -0.2,
+          "description": "Contains simple definition keywords"
+        }
+      ]
+    },
+    "model_response": {
+      "model": "LFM2.5-1.2B-Instruct",
+      "response_text": "[1.2B Worker Response] This is a simulated response to the query about: 'What is Python?...' (truncated). The 1.2B model processed this efficiently with low latency.",
+      "tokens_used": 189,
+      "confidence": 0.87,
+      "latency_ms": 150,
+      "status": "COMPLETED"
+    }
+  }
+}

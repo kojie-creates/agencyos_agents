@@ -6,22 +6,22 @@
 
 ## What it is
 
-AgencyOS wraps every state mutation in a single atomic transaction, gated by mandatory compliance validation and evidence capture. **Fail-closed**: either the state is updated *and* proven, or nothing changes. Built for regulated environments (healthcare, finance, national security).
+AgencyOS wraps every state mutation in a single atomic transaction, gated by mandatory compliance validation and evidence capture. **Fail-closed**: either the state is updated _and_ proven, or nothing changes. Built for regulated environments (healthcare, finance, national security).
 
 ---
 
 ## Architecture — 8 application services + monitoring
 
-| Service | Role |
-|---|---|
-| **RabbitMQ** | AMQP message broker / transport (exchanges, queues, routing keys) |
-| **PostgreSQL / Supabase** | Canonical State Machine Model (CSMM) + evidence ledger (SSOT) |
-| **Message Bus Client** | Publishes / consumes agent envelopes |
-| **Runner Service** | Executes I/O (DB writes, external calls) via the message queue |
-| **Trace Consumer** | Distributed tracing, correlation IDs, audit trail |
-| **Knowledge Linker** | Rule/governance knowledge base + semantic search |
-| **Intake Gateway** | Ingress gate (`message_type` → routing config) |
-| **State Service RPC** | Atomic state mutation gate (`update_state`, `transition_state`, `get_state`) |
+| Service                   | Role                                                                         |
+| ------------------------- | ---------------------------------------------------------------------------- |
+| **RabbitMQ**              | AMQP message broker / transport (exchanges, queues, routing keys)            |
+| **PostgreSQL / Supabase** | Canonical State Machine Model (CSMM) + evidence ledger (SSOT)                |
+| **Message Bus Client**    | Publishes / consumes agent envelopes                                         |
+| **Runner Service**        | Executes I/O (DB writes, external calls) via the message queue               |
+| **Trace Consumer**        | Distributed tracing, correlation IDs, audit trail                            |
+| **Knowledge Linker**      | Rule/governance knowledge base + semantic search                             |
+| **Intake Gateway**        | Ingress gate (`message_type` → routing config)                               |
+| **State Service RPC**     | Atomic state mutation gate (`update_state`, `transition_state`, `get_state`) |
 
 **Monitoring:** Prometheus + Grafana (health checks, dashboards).
 
@@ -46,7 +46,7 @@ State transitions are governed by transition rules; each transition requires a P
 - **Machine #1** — MacBook Pro (primary orchestrator)
 - **Machine #2 & #3** — compute PCs (agent models / inference)
 
-Infrastructure: RabbitMQ + PostgreSQL via `docker-compose.yml`. Deploy script: `scripts/deploy-agencyos-system.sh`.  
+Infrastructure: RabbitMQ + PostgreSQL via `docker-compose.yml`. Deploy script: `scripts/deploy-agencyos-system.sh`.
 **Deployment Procedure:** `docs/reports/deployment_agencyos_procedure_2026-12-13_revised.md` (v2.2 procedure with ADR-020 auth config)
 
 ---
@@ -73,15 +73,32 @@ Infrastructure: RabbitMQ + PostgreSQL via `docker-compose.yml`. Deploy script: `
 
 ## ADRs
 
-**Current Status:** 41 ADRs total (001–041) — all Status: Accepted  
-**Key ADR:** ADR-020 = Authorization Config (fail-closed governance, APPROVERS, APPROVAL_RISK_THRESHOLD=3, retention policy)  
+**Current Status:** 41 ADRs total (001–041) — all Status: Accepted
+**Key ADR:** ADR-020 = Authorization Config (fail-closed governance, APPROVERS, APPROVAL_RISK_THRESHOLD=3, retention policy)
 **ADR Registry:** `documentation/AgencyOS_Agents/memory/ADR_DESIGN/final/` — 41 ADRs (001–041), all Status: Accepted — architecture decisions, governance, key management, observability, incident response, disaster recovery
 
 ---
 
 ## Version
 
-**AgencyOS v4.0.0** — Compliance Engine.  
-**Deployment Status:** ✅ OPERATIONAL — Fresh deployment completed December 15, 2026 @ 04:51 UTC.  
-**Current Status:** All services operational, scoped users deployed, ADR-020 governance active.  
+**AgencyOS v4.0.0** — Compliance Engine.
+**Deployment Status:** ✅ OPERATIONAL — Fresh deployment completed December 15, 2026 @ 04:51 UTC.
+**Current Status:** All services operational, scoped users deployed, ADR-020 governance active.
 **Source of Truth:** `docs/reports/AgencyOS_Clean Deployment_Report_Claude_Code_2026-12-15_04-51-UTC.md`
+
+## NETCAT test
+
+computer 1:
+ip: 192.168.68.108
+command: nc -l 1234
+
+- computer 1 waits
+
+computer 2:
+ip: 192.168.68.106
+command: nc 192.168.68.108 1234
+
+- computer 2 connects
+
+add "> filename" on first
+add "< filename" on second and the file will go through.
