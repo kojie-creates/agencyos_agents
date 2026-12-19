@@ -1,4 +1,5 @@
 <!-- trail:start -->
+
 ## Trail — repo context graph
 
 This repo is indexed in `.trail/cache/`: small linked markdown nodes that explain each
@@ -58,15 +59,18 @@ about how this user likes to work or their own machine. A learning added to
 this repo goes in `.trail/learnings/`: commit it with the change, so your
 teammates' agent starts from it. Run `trail check` before you commit or open
 a PR: it flags a change that goes against a learning.
+
 <!-- trail:end -->
+
 ### Supabase Skills
 
 **Credentials**: Uses environment variables from `.env` file:
+
 - `SUPABASE_URL`: https://upqbjkgdiohyfoqzamkh.supabase.co
-- `SUPABASE_SERVICE_ROLE_KEY`: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwcWJqa2dkaW9oeWZvcXphbWtoIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5MzUxMjg1MCwiZXhwIjoyMTA5MDg4ODUwfQ.xLKh2ejcNelUCSFpLzFgclmpw9uM7GBPvfil2SVxc6Q
 - `SUPABASE_DATABASE`: Orin
 
 **Quick Access Commands**:
+
 ```bash
 # Schema exploration (instant, reads local cache)
 supabase-skill context <table-or-topic>
@@ -84,4 +88,5 @@ curl -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
 ```
 
 **Full Documentation**: See `src/supabase_agent_skills.md` for complete CLI reference.
+
 <!-- trail:end -->

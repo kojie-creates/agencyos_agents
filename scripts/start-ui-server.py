@@ -1,48 +1,32 @@
 #!/usr/bin/env python3
-"""Simple Python HTTP server for AgencyOS Compliance Dashboard with proper SPA routing"""
-
-import http.server
-import socketserver
-import os
-import mimetypes
+import http.server, socketserver, mimetypes, os
 
 PORT = 8090
-BUILD_DIR = os.path.join(os.getcwd(), 'client', 'build')
+BUILD_DIR = os.path.abspath('client/build')
 
-# Initialize mime types for React app
 mimetypes.init()
-mimetypes.add_type('text/html', '.html')
-mimetypes.add_type('text/css', '.css')
-mimetypes.add_type('text/javascript', '.js')
-mimetypes.add_type('application/json', '.json')
+for ext, ctype in [(."html","text/html"),(".css","text/css"),(".js","text/javascript")]:
+    mimetypes.add_type(ctype, ext)
 
-class SPAHandler(http.server.SimpleHTTPRequestHandler):
-    """Handles React SPA routing by serving index.html for all routes"""
-    
-    def end_headers(self):
-        # Add caching headers - no cache for initial load
-        self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
-        self.send_header('Pragma', 'no-cache')
-        self.send_header('X-Content-Type-Options', 'nosniff')
-        self.end_headers()
-    
+class SPAHandler(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *args): pass
+
     def do_GET(self):
-        """Serve index.html for all routes (SPA routing)"""
-        # Normalize the path - replace /dashboard.html with /index.html
-        normalized_path = self.path.replace('/dashboard.html', '/index.html')
-        if not normalized_path.startswith('/'):
-            normalized_path = '/' + normalized_path
-        
-        return http.server.SimpleHTTPRequestHandler.do_GET(self)
-
-if __name__ == '__main__':
-    print(f"🚀 AgencyOS UI Server running on http://localhost:{PORT}")
-    print("   📦 Serving from " + BUILD_DIR)
-    print("   🌐 SPA routing enabled for React app")
-    print("   🔑 Supabase key configured in bundled JS")
-    
-    with socketserver.TCPServer(("", PORT), SPAHandler) as httpd:
+        path = self.path.split("?")[0] if "?" in self.path else self.path
         try:
-            httpd.serve_forever()
-        except KeyboardInterrupt:
-            print("\n👋 Server stopped")
+            with open(BUILD_DIR + "/" + path.lstrip("/"), "rb") as f:
+                ct = mimetypes.guess_type(path)[0] or "text/html"
+                self.send_response(200)
+                self.send_header("Content-Type", ct)
+                self.end_headers()
+                self.wfile.write(f.read())
+        except FileNotFoundError:
+            with open(BUILD_DIR + "/index.html", "rb") as f:
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html")
+                self.end_headers()
+                self.wfile.write(f.read())
+
+with socketserver.TCPServer(("", PORT), SPAHandler) as s:
+    print(f"http://localhost:{PORT}")
+    s.serve_forever()

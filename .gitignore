@@ -1,3 +1,33 @@
+# Archive folders - track but ignore contents
+archive/backups/*
+!archive/backups/.gitkeep
+archive/temp-builds/*
+!archive/temp-builds/.gitkeep
+archive/logs/*
+!archive/logs/.gitkeep
+archive/misc/*
+!archive/misc/.gitkeep
+archive/temp-docker/*
+!archive/temp-docker/.gitkeep
+archive/documentation/handover/*
+!archive/documentation/handover/.gitkeep
+archive/documentation/deployment/*
+!archive/documentation/deployment/.gitkeep
+archive/documentation/status/*
+!archive/documentation/status/.gitkeep
+archive/documentation/inventory/*
+!archive/documentation/inventory/.gitkeep
+archive/documentation/init/*
+!archive/documentation/init/.gitkeep
+
+# Ignore backup/temp patterns in archive
+*.bak
+*.tmp
+*.backup
+build-output.txt
+build-ui.log
+floor_gemma.txt
+
 .env
 .env.*
 .env_all_vars.txt
