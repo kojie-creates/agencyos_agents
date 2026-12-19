@@ -62,8 +62,7 @@ class PrometheusMetricsExporter:
             lines.append(f"# TYPE {metric_name} gauge")
             lines.append(f"{metric_name}{label_set} {data['value']}")
         
-        return "
-".join(lines)
+        return "\n".join(lines)
 
 
 class GrafanaDashboardConfig:
