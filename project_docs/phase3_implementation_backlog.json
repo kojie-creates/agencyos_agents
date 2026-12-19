@@ -1,0 +1,334 @@
+{
+  "project": "AgencyOS v4.0.0 - Authorization Architecture",
+  "phase": 3,
+  "generated_at": "2026-12-18T20:34:58.684774",
+  "sprint_planning": {
+    "sprint_1": {
+      "name": "Core Authorization Foundation",
+      "duration_days": 14,
+      "focus": "Implement core authorization services (ADRs 001-022)",
+      "tickets": [
+        {
+          "ticket_id": "P3-S1-T001",
+          "title": "Set Up Development Environment",
+          "type": "Task",
+          "parent_adr": "Multiple",
+          "description": "Configure local and remote development environments for authorization team",
+          "acceptance_criteria": [
+            "Docker Compose setup files created and validated",
+            ".env templates with all required variables documented",
+            "Makefile/justfile with common commands (dev, test, build, deploy)",
+            "README.md with comprehensive setup instructions",
+            "All team members can run 'make dev' successfully"
+          ],
+          "subtasks": [
+            {
+              "task": "Create Docker Compose for dev environment",
+              "effort_hours": 4
+            },
+            {
+              "task": "Create .env.template file",
+              "effort_hours": 2
+            },
+            {
+              "task": "Create Makefile with dev/test/build/deploy targets",
+              "effort_hours": 3
+            },
+            {
+              "task": "Write comprehensive README.md",
+              "effort_hours": 3
+            }
+          ],
+          "assignee_role": "DevOps Engineer",
+          "dependencies": [],
+          "estimated_hours": 12
+        },
+        {
+          "ticket_id": "P3-S1-T002",
+          "title": "Implement State Service (ADR-014 to ADR-017)",
+          "type": "Story",
+          "parent_adr": "014-017",
+          "description": "Implement state service with two-ledger model, transactional patterns, and RPC contract",
+          "acceptance_criteria": [
+            "State service implements two-ledger model (authority + audit)",
+            "Transactional pattern implemented with proper isolation",
+            "RPC contract exposed via gRPC/REST",
+            "Unit tests covering all state operations",
+            "Integration tests with evidence store",
+            "Performance meets ADR-017 benchmarks"
+          ],
+          "subtasks": [
+            {
+              "task": "Design state service data model",
+              "effort_hours": 4
+            },
+            {
+              "task": "Implement authority ledger",
+              "effort_hours": 8
+            },
+            {
+              "task": "Implement audit ledger",
+              "effort_hours": 8
+            },
+            {
+              "task": "Implement transactional pattern",
+              "effort_hours": 6
+            },
+            {
+              "task": "Expose RPC contract endpoints",
+              "effort_hours": 4
+            },
+            {
+              "task": "Write unit tests",
+              "effort_hours": 6
+            },
+            {
+              "task": "Write integration tests",
+              "effort_hours": 4
+            }
+          ],
+          "assignee_role": "Backend Developer",
+          "dependencies": [
+            "P3-S1-T001"
+          ],
+          "estimated_hours": 40
+        },
+        {
+          "ticket_id": "P3-S1-T003",
+          "title": "Implement Evidence Store (ADR-001 to ADR-005)",
+          "type": "Story",
+          "parent_adr": "001-005",
+          "description": "Build evidence store with state machine and agent runner integration",
+          "acceptance_criteria": [
+            "Evidence store implements state machine pattern",
+            "Agent runner integration functional",
+            "Evidence persistence reliable",
+            "Unit tests covering all states",
+            "Integration tests with state service"
+          ],
+          "subtasks": [
+            {
+              "task": "Design evidence data model",
+              "effort_hours": 4
+            },
+            {
+              "task": "Implement state machine",
+              "effort_hours": 8
+            },
+            {
+              "task": "Build agent runner integration",
+              "effort_hours": 6
+            },
+            {
+              "task": "Implement persistence layer",
+              "effort_hours": 6
+            },
+            {
+              "task": "Write unit tests",
+              "effort_hours": 4
+            },
+            {
+              "task": "Write integration tests",
+              "effort_hours": 4
+            }
+          ],
+          "assignee_role": "Backend Developer",
+          "dependencies": [
+            "P3-S1-T001"
+          ],
+          "estimated_hours": 32
+        },
+        {
+          "ticket_id": "P3-S1-T004",
+          "title": "Implement Token Service (ADR-020, ADR-021)",
+          "type": "Story",
+          "parent_adr": "020-021",
+          "description": "Build single-use token service with SHA256 binding and universal time",
+          "acceptance_criteria": [
+            "Token service generates single-use tokens",
+            "SHA256 binding prevents replay attacks",
+            "Universal time implementation functional",
+            "Token validation endpoints working",
+            "Unit tests covering all scenarios",
+            "Security review passed"
+          ],
+          "subtasks": [
+            {
+              "task": "Design token generation algorithm",
+              "effort_hours": 4
+            },
+            {
+              "task": "Implement SHA256 binding logic",
+              "effort_hours": 6
+            },
+            {
+              "task": "Implement universal time handling",
+              "effort_hours": 4
+            },
+            {
+              "task": "Build token generation endpoint",
+              "effort_hours": 4
+            },
+            {
+              "task": "Build token validation endpoint",
+              "effort_hours": 4
+            },
+            {
+              "task": "Write unit tests",
+              "effort_hours": 4
+            },
+            {
+              "task": "Conduct security review",
+              "effort_hours": 8
+            }
+          ],
+          "assignee_role": "Security-Focused Developer",
+          "dependencies": [
+            "P3-S1-T001"
+          ],
+          "estimated_hours": 34
+        }
+      ]
+    },
+    "sprint_2": {
+      "name": "Governance, Identity & Policy",
+      "duration_days": 14,
+      "focus": "Implement governance, identity federation, and policy management (ADRs 023-035)",
+      "tickets": [
+        {
+          "ticket_id": "P3-S2-T001",
+          "title": "Implement Governance Directives (ADR-023 to ADR-026)",
+          "type": "Story",
+          "parent_adr": "023-026",
+          "description": "Build governance directives engine with migration support",
+          "acceptance_criteria": [
+            "Directives engine functional",
+            "Migration framework implemented",
+            "Credential strategy working",
+            "Unit tests covering all directive types"
+          ],
+          "estimated_hours": 36
+        },
+        {
+          "ticket_id": "P3-S2-T002",
+          "title": "Implement Identity Federation (ADR-033)",
+          "type": "Story",
+          "parent_adr": "033",
+          "description": "Build identity federation with authentication-first policy",
+          "acceptance_criteria": [
+            "Identity federation service running",
+            "Authentication-first policy enforced",
+            "External IDP integration working",
+            "Token exchange functional"
+          ],
+          "estimated_hours": 28
+        },
+        {
+          "ticket_id": "P3-S2-T003",
+          "title": "Implement Policy Engine (ADR-034, ADR-035)",
+          "type": "Story",
+          "parent_adr": "034-035",
+          "description": "Build centralized PDP with human approval gate",
+          "acceptance_criteria": [
+            "Policy decision point (PDP) functional",
+            "Human approval gate implemented",
+            "Policy evaluation efficient",
+            "Audit logging complete"
+          ],
+          "estimated_hours": 32
+        }
+      ]
+    },
+    "sprint_3": {
+      "name": "Security Operations & Hardening",
+      "duration_days": 14,
+      "focus": "Implement security operations and complete hardening (ADRs 036-041)",
+      "tickets": [
+        {
+          "ticket_id": "P3-S3-T001",
+          "title": "Implement Data Governance & Compliance (ADR-036)",
+          "type": "Story",
+          "parent_adr": "036",
+          "description": "Build compliance data retention system",
+          "acceptance_criteria": [
+            "Data retention policies enforced",
+            "Compliance reporting functional",
+            "Audit trails complete"
+          ],
+          "estimated_hours": 24
+        },
+        {
+          "ticket_id": "P3-S3-T002",
+          "title": "Implement Key Management (ADR-037)",
+          "type": "Story",
+          "parent_adr": "037",
+          "description": "Build cryptographic key management with rotation schedules",
+          "acceptance_criteria": [
+            "Key storage secure",
+            "Rotation schedule working",
+            "Access controls enforced"
+          ],
+          "estimated_hours": 20
+        },
+        {
+          "ticket_id": "P3-S3-T003",
+          "title": "Implement Anomaly Detection (ADR-038)",
+          "type": "Story",
+          "parent_adr": "038",
+          "description": "Build anomaly detection for abuse and DoS prevention",
+          "acceptance_criteria": [
+            "Anomaly detection algorithms implemented",
+            "Alerting system functional",
+            "False positive rate acceptable"
+          ],
+          "estimated_hours": 28
+        },
+        {
+          "ticket_id": "P3-S3-T004",
+          "title": "Implement Incident Response (ADR-039)",
+          "type": "Story",
+          "parent_adr": "039",
+          "description": "Build incident response procedures and automation",
+          "acceptance_criteria": [
+            "Incident response workflow defined",
+            "Automation scripts working",
+            "Notification system functional"
+          ],
+          "estimated_hours": 20
+        },
+        {
+          "ticket_id": "P3-S3-T005",
+          "title": "Implement Disaster Recovery (ADR-040)",
+          "type": "Story",
+          "parent_adr": "040",
+          "description": "Build disaster recovery and failover capabilities",
+          "acceptance_criteria": [
+            "Backup system working",
+            "Failover procedures tested",
+            "Recovery time objective met"
+          ],
+          "estimated_hours": 24
+        },
+        {
+          "ticket_id": "P3-S3-T006",
+          "title": "Performance Optimization (ADR-041)",
+          "type": "Story",
+          "parent_adr": "041",
+          "description": "Optimize performance to meet benchmarks",
+          "acceptance_criteria": [
+            "All performance benchmarks met",
+            "Scalability validated",
+            "Bottlenecks resolved"
+          ],
+          "estimated_hours": 28
+        }
+      ]
+    }
+  },
+  "total_effort_estimate": {
+    "sprint_1_hours": 94,
+    "sprint_2_hours": 96,
+    "sprint_3_hours": 144,
+    "total_hours": 334
+  }
+}
