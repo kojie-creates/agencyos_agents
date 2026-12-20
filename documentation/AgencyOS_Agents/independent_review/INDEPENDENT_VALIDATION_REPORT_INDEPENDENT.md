@@ -79,7 +79,7 @@ result = channel.queue_purge(queue=queue_name)
 
 | Location | Exposed Credential | Severity |
 |----------|-------------------|----------|
-| docker-compose.yml:18-19 | `a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f` (isig_admin) | 🔴 Critical |
+| docker-compose.yml:18-19 | `[REDACTED-T0-hex]` (isig_admin) | 🔴 Critical |
 | MessageBusClient.py:67 | Same password literal used | 🟠 High |
 | message_bus_client_entry.py:38-42 | Password hardcoded with `isig_admin` | 🔴 Critical |
 | runner_service.py:main() | Same password literal | 🟠 High |

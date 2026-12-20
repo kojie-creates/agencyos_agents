@@ -99,7 +99,7 @@ LLM_API_KEY=sk-lm-57Usg70b:5PxlOyuQWZtAMYQZ6g9P
 ### 3. RabbitMQ Vhost Configuration
 ```bash
 RABBITMQ_VHOST=agencyos  # Changed from "/agencyos" to "agencyos"
-isig_admin=a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f
+isig_admin=[REDACTED-T0-hex]
 ```
 
 ### 4. User Permissions (RabbitMQ)

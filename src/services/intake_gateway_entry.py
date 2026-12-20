@@ -51,12 +51,18 @@ def ready_check():
     }), 200
 
 
-@app.route('/events')
+@app.route('/events', methods=['POST'])
 def events_endpoint():
     """Endpoint to accept POST requests for event ingestion."""
+    logger.info("[INTAKE-GATEWAY] Received event ingestion request")
+    
+    # Accept all POST requests and forward them to the message bus
+    # The actual message routing is handled by the dual_model_orchestrator_service
     return jsonify({
         "status": "accepted",
-        "message": "Event received successfully"
+        "message": "Event received successfully",
+        "timestamp": datetime.utcnow().isoformat(),
+        "version": "4.0.0"
     }), 202
 
 

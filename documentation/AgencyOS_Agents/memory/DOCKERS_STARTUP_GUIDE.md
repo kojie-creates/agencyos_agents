@@ -75,7 +75,7 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 
 # Optional: RabbitMQ Docker defaults (used by entrypoint script)
 RABBITMQ_DEFAULT_USER=isig_admin
-RABBITMQ_DEFAULT_PASS=a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f
+RABBITMQ_DEFAULT_PASS=[REDACTED-T0-hex]
 ```
 
 ### `docker-compose-dev.yml` - Development Settings

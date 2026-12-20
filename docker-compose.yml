@@ -328,6 +328,24 @@ services:
     restart: unless-stopped
 
   # ============================================================================
+  # MESSAGE BUS UI SERVICE (Testing Interface)
+  # ============================================================================
+  message_bus_ui_service:
+    build: ./examples
+    ports:
+      - "5000:5000"
+    networks:
+      - innerlight_net
+    environment:
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_VHOST=agencyos
+      - RABBITMQ_USER=agent_alpha
+      - RABBITMQ_PASSWORD=${RABBITMQ_PASSWORD:-password}
+    depends_on:
+      - rabbitmq
+
+  # ============================================================================
   # AGENCYOS UI SERVICE (Static React App)
   # ============================================================================
 
@@ -346,6 +364,7 @@ services:
       - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
       - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
     # Vite builds dist inside the image; no host mount of client/build needed.
+
 volumes:
   rabbitmq_data:
   supabase_data:
@@ -355,4 +374,3 @@ volumes:
 networks:
   innerlight_net:
     driver: bridge
-

@@ -35,7 +35,7 @@ docker compose logs -f
 ```
 http://localhost:15672
 User: isig_admin
-Pass: a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f
+Pass: [REDACTED-T0-hex]
 ```
 
 ## Step 5: Stop Services (When Done)

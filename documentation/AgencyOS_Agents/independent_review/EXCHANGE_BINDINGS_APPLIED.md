@@ -17,7 +17,7 @@ Exchange and queue bindings successfully applied per ADR-016 topology setup.
 **Script:** `src/setup_rabbitmq.py`  
 **Execution Command:**
 ```bash
-RABBITMQ_USER=isig_admin RABBITMQ_PASSWORD="a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f" \
+RABBITMQ_USER=isig_admin RABBITMQ_PASSWORD="[REDACTED-T0-hex]" \
 python src/setup_rabbitmq.py
 ```
 

@@ -46,7 +46,7 @@ I have completed fixing **~70% of the critical issues** identified in the Claude
 **Before:**
 ```yaml
 environment:
-  RABBITMQ_DEFAULT_PASS: "a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f"
+  RABBITMQ_DEFAULT_PASS: "[REDACTED-T0-hex]"
 ```
 
 **After:**

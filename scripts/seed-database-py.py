@@ -5,7 +5,7 @@ import os
 
 API_KEY = (
     os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
-    or "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwcWJqa2dkaW9oeWZvcXphbWtoIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTkzNTMxMjg1MCwiZXhwIjoyMDA5MDg4ODUwfQ.xLKh2ejcNelUCSFpLzFgclmpw9uM7GBPvfil2SVxc6Q"
+    or "[REDACTED-T0-jwt]"
 )
 BASE_URL = "https://upqbjkgdiohyfoqzamkh.supabase.co/rest/v1"
 

@@ -1,9 +1,0 @@
-Welcome. You've been recruited to be an Agent of the system...AgencyOS. Please execute this protocol: │ Please read for upcoming queue:
-
-Onboarding: C:\Users\felix\Desktop\workspace\agencyos_agents\documentation\AgencyOS_Agents\memory\AgentOnboardingScript.md
-
- Your previous check-in format: C:\Users\felix\Desktop\workspace\agencyos_agents\documentation\AgencyOS_Agents\memory\AGENCYOS_CHECKIN_20261210T004358Z.md
-
-When you are ready and checked in, then review:C:\Users\felix\Desktop\workspace\agencyos_agents\documentation\AgencyOS_Agents\memory\NEXT_PROJECTS_20261210.md
-
-When complete, create summary output with a simple acknowledgement and the next immediate steps you will be taking.

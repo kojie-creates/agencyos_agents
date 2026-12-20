@@ -141,7 +141,7 @@ docker-compose ps
 
 **Emergency Credentials (DO NOT DELETE):**
 - Old Admin: `isig_admin` / `testing123`
-- Old Scoped Passwords: `a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f`
+- Old Scoped Passwords: `[REDACTED-T0-hex]`
 
 ---
 

@@ -5,7 +5,7 @@ import urllib.request
 import json
 
 SUPABASE_URL = "https://upqbjkgdiohyfoqzamkh.supabase.co"
-ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwcWJqa2dkaW9oeWZvcXphbWtoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM1MTI4NTAsImV4cCI6MjEwOTA4ODg1MH0.Q_MT3H1FPop9DwI3BbhUFGRlAGXeZ7xdPFy285aBwGs".replace("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwcWJqa2dkaW9oeWZvcXphbWtoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM1MTI4NTAsImV4cCI6MjEwOTA4ODg1MH0.Q_MT3H1FPop9DwI3BbhUFGRlAGXeZ7xdPFy285aBwGs", "")
+ANON_KEY = "[REDACTED-T0-jwt]".replace("[REDACTED-T0-jwt]", "")
 
 print("\n" + "="*70)
 print("🔐 AgencyOS - Supabase Authentication & RLS Setup")

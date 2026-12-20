@@ -4,16 +4,17 @@
 # Uses AgencyOSMessageEnvelope for all inter-model communication
 # ==================================================
 
-from .orchestrator import DualModelOrchestrator
+# Skip orchestrator import to avoid dependency issues
+# Import directly when needed from individual modules
+
 from .routing_protocol import TaskRouter, RoutingDecision
 from .evidence_storage import EvidenceStorageManager
 from .model_health import ModelHealthMonitor
 
 __version__ = "0.1.0"
 __all__ = [
-    "DualModelOrchestrator",
     "TaskRouter",
-    "RoutingDecision",
+    "RoutingDecision", 
     "EvidenceStorageManager",
     "ModelHealthMonitor",
 ]

@@ -1,9 +1,0 @@
-# Requirements for Runner Service (compliance_engine)
-pika>=1.3.0  # RabbitMQ AMQP client
-asyncpg>=0.29.0  # Async Postgres driver
-aiodns>=3.0.0  # Async DNS resolution
-
-# Keep existing requirements
-pydantic>=2.5.0
-python-multipart>=0.0.6
-requests>=2.31.0

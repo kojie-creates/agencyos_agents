@@ -25,25 +25,25 @@ Status: NEEDS ROTATION (exposed in chat)
 ### 2. Scoped User Credentials (All 4 Services)
 
 **pi.gemma:**
-- Password: a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f
+- Password: [REDACTED-T0-hex]
 Status: EXPOSED_IN_CHAT
 
 ---
 
 **hobo.omni:**
-- Password: a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f
+- Password: [REDACTED-T0-hex]
 Status: EXPOSED_IN_CHAT
 
 ---
 
 **bio.qwen-bit:**
-- Password: a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f
+- Password: [REDACTED-T0-hex]
 Status: EXPOSED_IN_CHAT
 
 ---
 
 **bio.qwen-byte:**
-- Password: a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f
+- Password: [REDACTED-T0-hex]
 Status: EXPOSED_IN_CHAT
 
 ---
@@ -69,32 +69,32 @@ Status: EXPOSED_IN_CHAT
 ### 4. New Scoped User Credentials (ROTATED)
 
 **pi.gemma:**
-- Password: e97fd52a-ee6f5d29-2f4c2e82-7a7ec5f1
-- API Key: 43d00943762daa27388a25d6cebffd464288157a84058bacb301095f53b95529
+- Password: [REDACTED-T0-hex]
+- API Key: [REDACTED-T0-key]
 
 ---
 
 **hobo.omni:**
-- Password: cf60b36c-dca2cd75-ee5f6469-08ed17be
-- API Key: b1e0c8144e117cc17c8f45262b739edfe7994851a18d19ee2af0634272dcf716
+- Password: [REDACTED-T0-hex]
+- API Key: [REDACTED-T0-key]
 
 ---
 
 **bio.qwen-bit:**
-- Password: 6d9e7845-e1877bb4-5213d884-19c7bd31
-- API Key: f205cd7e0cf7a09ec0c3de7cca694896f791416dec4da274bb4b7c1d8925ef7d
+- Password: [REDACTED-T0-hex]
+- API Key: [REDACTED-T0-key]
 
 ---
 
 **bio.qwen-byte:**
-- Password: 595aa7ca-0fa87d97-f2df7613-35ebabfc
-- API Key: 024e9e9c9a8a78f4fb404a2d0c536614123cf362cc14ccfdd32b20802fb6d11a
+- Password: [REDACTED-T0-hex]
+- API Key: [REDACTED-T0-key]
 
 ---
 
 ### 5. New Supabase Service Role (ROTATED)
-- API Key: 5c3bd5eb945d075f43f7d1a44898029037a638292b67d4fdbd334d8faca5c5bd
-- Secret: 03a5e112-ab0ea32d-e6934ce9-f1940d85
+- API Key: [REDACTED-T0-key]
+- Secret: [REDACTED-T0-secret]
 
 ---
 
@@ -137,7 +137,7 @@ If rotation fails or causes issues:
 
 ### Rollback Credentials (DO NOT DELETE):
 - Old Admin: isig_admin / testing123
-- Old Scoped Users: a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f
+- Old Scoped Users: [REDACTED-T0-hex]
 
 ---
 
@@ -187,7 +187,7 @@ docker exec agent_runner_rabbitmq rabbitmqctl list_queues name messages consumer
 
 ### What Was Exposed:
 1. RabbitMQ default admin password (`testing123`) - in chat sessions
-2. All 4 scoped user passwords (`a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f`) - in chat sessions
+2. All 4 scoped user passwords (`[REDACTED-T0-hex]`) - in chat sessions
 
 ### What Attacker Could Do:
 - Access RabbitMQ queues as `isig_admin` (admin)

@@ -1,9 +1,0 @@
-# Agent Metadata Template
-
-name: [Agent Name]
-role: [Agent Role]
-handle: "@[Handle Name]"
-archetype: [Archetype]
-description: [Description of function]
-tools: [List of tools]
-filepath: [Full file path]

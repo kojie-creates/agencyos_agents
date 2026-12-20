@@ -1,9 +1,0 @@
-- Fresh model onboarding
-- basic tool check - ping / send request
-- identity
-- knowledge transfer
-- self-tests
-- acknowledge: Agent Identity & Operational Signature Report (v2.0)
-
-- deployment
-
