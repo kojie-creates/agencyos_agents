@@ -158,8 +158,8 @@ def declare_topology(channel) -> None:
         (Q_ATLAS, EXCHANGE_DIRECT, "agents.atlas"),
         (Q_DUAL_MODEL_ORCHESTRATOR, EXCHANGE_DIRECT, "agents.dual_model_orchestrator"),
         (Q_DUAL_MODEL_ORCHESTRATOR_QUERIES, EXCHANGE_DIRECT, "agents.dual_model_orchestrator.queries"),
-        (Q_UNROUTABLE, EXCHANGE_UNROUTABLE),
-        (Q_AUDIT, EXCHANGE_AUDIT),
+        (Q_UNROUTABLE, EXCHANGE_UNROUTABLE, ""),
+        (Q_AUDIT, EXCHANGE_AUDIT, ""),
     ]
 
     for queue, exchange, routing_key in queue_bindings:
