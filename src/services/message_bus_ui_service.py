@@ -108,9 +108,9 @@ class AuthManager:
         if supabase_client is None:
             supabase_client = create_client(SUPABASE_URL, SUPABASE_ANON_KEY)
         
-        # Verify user exists in user_account table (per RLS policies)
+        # Verify user exists in users table (per RLS policies)
         try:
-            response = supabase_client.table('user_account').select('id, username, role').eq('username', username).execute()
+            response = supabase_client.table('users').select('id, username, role').eq('username', username).execute()
             if response.data is None or len(response.data) == 0:
                 raise Exception(f"User '{username}' not found")
             
