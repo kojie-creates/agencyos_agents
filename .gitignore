@@ -86,3 +86,8 @@ client/node_modules
 src/protocols/runtime/governance/trust_lists/tests/fixtures/test_ca/
 
 .docker/*
+.cursor/rules/caveman.mdc
+.windsurf/rules/caveman.md
+.clinerules/caveman.md
+.github/copilot-instructions.md
+.opencode/AGENTS.md
