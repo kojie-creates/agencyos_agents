@@ -2,14 +2,10 @@ import React from 'react';
 
 function MessageList({ messages }) {
   const containerRef = React.useRef(null);
-  const scrollRef = React.useRef(null);
 
-  // Auto-scroll to latest message
-  React.useEffect(() => {
-    if (messages.length > 0 && scrollRef.current) {
-      scrollRef.current.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [messages]);
+  // No auto-scroll: messages render newest-first, so the latest message is
+  // already at the top of the list. Scrolling on every poll yanked the page
+  // to the bottom (the sentinel sat at the oldest end of the list).
 
   const formatTimestamp = (timestamp) => {
     if (!timestamp) return 'N/A';
@@ -98,7 +94,6 @@ function MessageList({ messages }) {
             )}
           </div>
         ))}
-        <div ref={scrollRef} />
       </div>
 
       <p style={{ fontSize: '0.875rem', color: '#868e96', marginTop: '1rem', textAlign: 'center' }}>
