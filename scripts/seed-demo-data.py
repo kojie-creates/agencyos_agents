@@ -189,7 +189,7 @@ DEMO_DATA = {
             "actor_id": "alice.security", 
             "timestamp": (datetime.now() - timedelta(hours=1, minutes=30)).isoformat(),
             "action_hash": hashlib.sha256(b"token-issued-for-deploy").hexdigest()[:64],
-            "expires_at": (datetime.now() + timedelta(minutes=14, minutes=30)).isoformat()
+            "expires_at": (datetime.now() + timedelta(minutes=30)).isoformat()
         }
     ]
 }
