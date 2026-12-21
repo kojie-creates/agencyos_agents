@@ -8,16 +8,18 @@ name: agencyos_agents_v4_0_0
 # Services (in dependency order):
 # 1. rabbitmq: Message broker (REQUIRED - ADR-002 Decoupling Pattern)
 # 2. supabase: PostgreSQL database for transactional state storage (ADR-009)
-# 3. message_bus_client: Client service for message handling
-# 4. runner_service: Main agent runner service
-# 5. trace_consumer: Audit trail consumer
-# 6. knowledge_linker: Knowledge base linking service
-# 7. intake_gateway: Intake gateway for incoming events
-# 8. state_service_rpc: State service RPC contract interface (ADR-009)
-# 9. authorization_engine: ADR-020 auth + governance stack (PDP, IdP federation,
+# 3. message_bus_ui: UI backend service with RabbitMQ topology, message consumption,
+#    WebSocket broadcasting, and REST API (replaces message_bus_flask)
+# 4. message_bus_client: Client service for message handling
+# 5. runner_service: Main agent runner service
+# 6. trace_consumer: Audit trail consumer
+# 7. knowledge_linker: Knowledge base linking service
+# 8. intake_gateway: Intake gateway for incoming events
+# 9. state_service_rpc: State service RPC contract interface (ADR-009)
+# 10. authorization_engine: ADR-020 auth + governance stack (PDP, IdP federation,
 #    retention, credential binding, approval gate)
-# 10. prometheus: Metrics collection (Port 9090)
-# 11. grafana: Monitoring UI (Port 3000)
+# 11. prometheus: Metrics collection (Port 9090)
+# 12. grafana: Monitoring UI (Port 3000)
 
 # Secrets live in .env (gitignored). See .env.example.
 
@@ -328,42 +330,56 @@ services:
     restart: unless-stopped
 
   # ============================================================================
-  # MESSAGE BUS UI SERVICE (Testing Interface)
+  # MESSAGE BUS UI SERVICE (Backend for Message Bus UI)
   # ============================================================================
-  message_bus_ui_service:
-    build: ./examples
+  message_bus_ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.message_bus_ui_service
+    container_name: message_bus_ui
+    restart: unless-stopped
     ports:
-      - "5000:5000"
-    networks:
-      - innerlight_net
+      - "5000:5000"  # Backend API
+      - "80:8080"    # Frontend
+    volumes:
+      - ./ui:/usr/share/nginx/html:ro
+      - .env:/app/.env:ro
+    env_file:
+      - .env
     environment:
       - RABBITMQ_HOST=rabbitmq
       - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=${RABBITMQ_USER:-kojie}
+      - RABBITMQ_PASSWORD=${RABBITMQ_PASSWORD:-kojie}
       - RABBITMQ_VHOST=agencyos
-      - RABBITMQ_USER=agent_alpha
-      - RABBITMQ_PASSWORD=${RABBITMQ_PASSWORD:-password}
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
     depends_on:
       - rabbitmq
+    networks:
+      - innerlight_net
 
   # ============================================================================
-  # AGENCYOS UI SERVICE (Static React App)
+  # AGENCYOS UI SERVICE (React App with Message Bus Tab)
   # ============================================================================
 
   agencyos-ui:
     build:
       context: ./client
-      dockerfile: ../Dockerfile.ui
+      dockerfile: Dockerfile
     container_name: agent_runner_ui_python
-    image: agent_runner_ui_python:v4.0.0-sortable
+    image: agent_runner_ui_python:v4.0.0-messagebus
     restart: unless-stopped
     ports:
-      - "8090:80"
+      - "8090:80"  # React UI (nginx)
     environment:
       - NODE_ENV=production
-      # Runtime injection for the UI bundle (see Dockerfile.ui entrypoint).
       - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
       - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
-    # Vite builds dist inside the image; no host mount of client/build needed.
+    depends_on:
+      - message_bus_ui
+    networks:
+      - innerlight_net
 
 volumes:
   rabbitmq_data:

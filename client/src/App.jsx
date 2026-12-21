@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Evidence from './components/Evidence';
 import Users from './components/Users';
 import Approvals from './components/Approvals';
+import MessageBus from './components/MessageBus';
 import { supabase } from './supabaseClient';
 
 // Error boundary for graceful error handling
@@ -107,6 +108,9 @@ function App() {
     case 'users':
       content = <Users />;
       break;
+    case 'messagebus':
+      content = <MessageBus />;
+      break;
     default:
       content = <div>Unknown view: {currentView}</div>;
   }
@@ -115,7 +119,8 @@ function App() {
     dashboard: { label: 'Dashboard', icon: '📊' },
     evidence: { label: 'Evidence', icon: '📁' },
     approvals: { label: 'Approvals', icon: '✅' },
-    users: { label: 'Users', icon: '👥' }
+    users: { label: 'Users', icon: '👥' },
+    messagebus: { label: 'Message Bus', icon: '🐰' }
   };
 
   return (
@@ -145,7 +150,6 @@ function App() {
             ))}
           </nav>
         </header>
-
         <main className="app-main">
           {content}
         </main>

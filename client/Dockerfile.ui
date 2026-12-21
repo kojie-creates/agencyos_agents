@@ -1,10 +1,59 @@
-FROM nginx:alpine
+# ============================================================================
+# AgencyOS UI - Production Docker Image
+# Includes React frontend and Flask backend for Message Bus integration
+# ============================================================================
 
-WORKDIR /usr/share/nginx/html
+# Multi-stage build
 
-# Copy all built assets from client/build directory
-COPY ./build/* .
+# Stage 1: Build React app
+FROM node:20-alpine as builder
 
-EXPOSE 80
+WORKDIR /app
 
-CMD ["nginx", "-g", "daemon off;"]
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci
+
+# Copy source code
+COPY . .
+
+# Build React app
+RUN npm run build
+
+# Stage 2: Production image with Flask backend
+FROM python:3.11-slim
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+RUN pip install --no-cache-dir \
+    flask==3.0.0 \
+    pika>=1.3.2,<2.0 \
+    websockets>=12.0
+
+WORKDIR /app
+
+# Copy built React app from builder stage
+COPY --from=builder /app/build ./build
+
+# Copy Flask backend code
+COPY client/server.py /app/server.py
+
+# Create non-root user for security
+RUN adduser -D -u 1000 appuser && chown -R appuser:appuser /app
+USER appuser
+
+# Expose ports
+EXPOSE 5000 80 8765
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')" || exit 1
+
+# Run Flask server (port 5000) and WebSocket server (port 8765)
+CMD ["python", "server.py"]

@@ -1,0 +1,52 @@
+# ============================================================================
+# MESSAGE BUS UI SERVICE
+# Per ADR-012: Complexity Classification for Intelligent Query Routing
+# Provides web-based interface for testing agent-to-agent communication
+# ============================================================================
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    nginx \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user for security
+RUN useradd --create-home --shell /bin/bash messagebus
+
+# Create ui directory
+RUN mkdir -p /app/ui
+
+# Copy requirements first for proper caching
+COPY requirements.txt /app/
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt \
+    && pip install --no-cache-dir flask==3.0.0
+
+# Copy new service code
+COPY src/services/message_bus_ui_service.py /app/services/
+
+# Copy nginx configuration
+COPY nginx.conf /etc/nginx/nginx.conf
+
+# Copy UI HTML for frontend
+COPY ./ui /app/ui
+
+# Set ownership for non-root user
+RUN mkdir -p /var/cache/nginx /var/log/nginx /var/lib/nginx \
+    && chown -R messagebus:messagebus /app \
+    && chown -R messagebus:messagebus /var/cache/nginx \
+    && chown -R messagebus:messagebus /var/log/nginx \
+    && chown -R messagebus:messagebus /var/lib/nginx
+
+# Switch to non-root user
+USER messagebus
+
+# Expose ports
+EXPOSE 5000 8765
+
+# Start nginx first, then the Python service in background
+CMD ["sh", "-c", "nginx -g 'daemon off;' & exec python /app/services/message_bus_ui_service.py"]

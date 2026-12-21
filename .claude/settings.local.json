@@ -1,8 +1,4 @@
 {
-  "subagentStatusLine": {
-    "type": "command",
-    "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.trail/statusline.cjs\""
-  },
   "permissions": {
     "allow": [
       "Bash(trail:*)",
@@ -11,5 +7,10 @@
       "Bash(graft-dev:*)",
       "Bash(node dist/cli.js:*)"
     ]
-  }
+  },
+  "subagentStatusLine": {
+    "type": "command",
+    "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.trail/statusline.cjs\""
+  },
+  "outputStyle": "Concise"
 }
