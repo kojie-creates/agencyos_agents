@@ -1,6 +1,6 @@
 [project]
 url = "https://upqbjkgdiohyfoqzamkh.supabase.co"
-api_key = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwcWJqa2dkaW9oeWZvcXphbWtoIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5MzUxMjg1MCwiZXhwIjoyMTA5MDg4ODUwfQ.xLKh2ejcNelUCSFpLzFgclmpw9uM7GBPvfil2SVxc6Q"
+api_key = "[REDACTED-T0-jwt]"
 
 [local]
 db_url = "postgresql://admin:LovingParent2026!@supabase:5432/Orin"

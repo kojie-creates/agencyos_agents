@@ -15,7 +15,7 @@ Multiple AgencyOS chat sessions (m00001-m00472+) have contained visible credenti
 | Credential Type | Current Value | Exposure Risk |
 |-----------------|---------------|---------------|
 | **RabbitMQ Admin** | `isig_admin` / `testing123` | 🔴 HIGH - Default admin exposed |
-| **Scoped Users (4)** | `a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f` | 🔴 HIGH - All 4 services share same password |
+| **Scoped Users (4)** | `[REDACTED-T0-hex]` | 🔴 HIGH - All 4 services share same password |
 
 ### Why This Matters
 If an attacker captured these credentials:
@@ -66,7 +66,7 @@ RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-isig_admin}
 RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-testing123}  # ⚠️ EXPOSED
 
 RABBITMQ_USER: ${RABBITMQ_DEFAULT_USER:-isig_admin}
-RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS:-a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f}  # ⚠️ EXPOSED
+RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS:-[REDACTED-T0-hex]}  # ⚠️ EXPOSED
 
 # AFTER (SECURE - copy from .env):
 RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-pi_gemma_admin_20261208}  # ← New unique user

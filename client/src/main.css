@@ -546,7 +546,237 @@ table.agencyos-table :is(a, button):focus-visible {
   background: #2563eb;
 }
 
-/* AgencyOS tables. Load after existing styles. */
+/* ============================================
+   Message Bus Styles
+   ============================================ */
+
+.message-bus {
+  background: #1e293b;
+  padding: 1.5rem;
+}
+
+.message-bus h2 {
+  margin: 0 0 0.5rem 0;
+  color: var(--table-text);
+}
+
+.message-bus p {
+  color: var(--table-muted);
+  margin: 0;
+}
+
+.auth-section {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.auth-form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.auth-form .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.auth-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #495057;
+}
+
+.error-message {
+  background: #fef2f2;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border-left: 4px solid #ef4444;
+}
+
+.info-box {
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+.info-box h3 {
+  margin-top: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+.info-box ul {
+  margin: 0.5rem 0 0 0;
+  padding-left: 1.5rem;
+}
+
+.info-box li {
+  margin-bottom: 0.5rem;
+  color: #495057;
+}
+
+.info-box:last-child {
+  margin-bottom: 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stats-grid .stat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--table-line);
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--table-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.queue-name {
+  font-size: 0.875rem;
+  color: var(--table-text);
+}
+
+/* ============================================
+   Message List Styles
+   ============================================ */
+
+.message-list {
+  margin-bottom: 1.5rem;
+}
+
+.message-list h3 {
+  margin: 0 0 1rem 0;
+  color: var(--table-text);
+}
+
+.message-list .loading {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.message-list .loading p {
+  margin: 0;
+}
+
+.message-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 4px solid;
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+.message-type {
+  font-weight: 600;
+  color: var(--table-accent);
+}
+
+.message-timestamp {
+  font-size: 0.75rem;
+  color: var(--table-muted);
+}
+
+.from-agent,
+.to-agent {
+  font-size: 0.875rem;
+  color: var(--table-muted);
+}
+
+.message-body {
+  margin-top: 0.5rem;
+}
+
+.message-body pre {
+  margin: 0;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ============================================
+   Message Publisher Styles
+   ============================================ */
+
+.message-publisher {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--table-line);
+}
+
+.message-publisher h3 {
+  margin: 0 0 1rem 0;
+  color: var(--table-text);
+}
+
+.message-publisher .form-group {
+  margin-bottom: 1rem;
+}
+
+.message-publisher label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--table-text);
+}
+
+.message-publisher select,
+.message-publisher textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--table-line);
+  background: #0f172a;
+  color: var(--table-text);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.875rem;
+}
+
+.message-publisher select:focus,
+.message-publisher textarea:focus {
+  outline: none;
+  border-color: var(--table-accent);
+}
+
+.message-publisher kbd {
+  background: #374151;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  border: 1px solid #4b5563;
+}
+
+.message-publisher pre {
+  background: #f3f4f6;
+  padding: 0.75rem;
+  border-radius: 4px;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.75rem;
+  margin: 0.5rem 0 0 0;
+}
+
+/* ============================================
+   AgencyOS tables. Load after existing styles.
+   ============================================ */
 :root {
   --row: #243044;
   --row-alt: #28354b;

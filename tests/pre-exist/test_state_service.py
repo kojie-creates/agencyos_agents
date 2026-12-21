@@ -6,7 +6,7 @@ from typing import Dict, Any
 import time  # Added time for simulation
 
 # Assuming state_service.py is on the Python path or we handle relative imports correctly
-from services.deprecated.state_service import StateService, TransitionInput
+from src.services.deprecated.state_service import StateService, TransitionInput
 
 
 class TestStateService(unittest.TestCase):

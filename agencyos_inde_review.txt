@@ -1,0 +1,364 @@
+AgencyOS Governed Agent Communication: Implementation Guide
+Handoff brief for an implementing LLM. Prepared 19 December 2026 from an independent architect review of the AgencyOS repository.
+1. How to use this guide
+You are the implementing engineer and architect. Work through the SDLC phases in section 9, in order. Do not skip gates.
+Rules for you:
+• Facts marked VERIFIED were read from files during the review. Anything marked UNVERIFIED you must check with a tool before relying on it.
+• Never state a file location, count, measurement, or system state you have not just verified. If you cannot verify it, say: I don’t know, let me check. Then check.
+• Confirm the open questions in section 12 with the owner before starting Phase 3 (design).
+• Use the lightest tool that works: local CLI first, MCP or other remote tools second, a stronger model only when the work earns it.
+• One thread equals one problem space. Reset context at each ticket boundary.
+• AgencyOS holds two products: track A (agent communication fabric) and track B (governance decision engine). Keep them separable. They meet at one seam, described in 6.12.
+• Orin, at C:/Users/felix/Desktop/Second Screen/Orin, is the reference for track B. Treat it as read-only. Never modify it.
+2. Goal (confirm with the owner)
+Product: AgencyOS is two cooperating products in one repository, joined at one seam.
+Track	What it does
+A. Agent communication fabric	A user or AI agent (local LLM, Claude, ChatGPT, or other) logs in and exchanges signed messages with other agents over RabbitMQ in Docker. Every message is authenticated and recorded in a tamper-evident ledger.
+B. Governance decision engine	Checks each incoming signal or proposed action against a defined governance rule set or regulatory framework. Returns ALLOW, REJECT, or ESCALATE for human review, with a signed, replayable decision record.
+The seam: the gateway asks the engine before it routes any governed message or action, and stores the engine’s signed decision beside the message in the ledger (see 6.12).
+End state in one sentence: a user or agent authenticates and sends a signed message to another agent through the AgencyOS gateway and RabbitMQ; each governed action is allowed, rejected, or escalated before it proceeds; and anyone can later prove, offline and without trusting the operator, who sent what to whom, under what authority, what the governance engine decided and why, and that the record was not altered.
+Mandatory stack: RabbitMQ and Docker. See section 6.1: the review concluded this is a sound choice, with one change in where trust lives.
+Out of scope for v1:
+• Evidence of what happens inside a hosted model provider. You can only evidence what crosses your gateway.
+• Compliance certification claims (healthcare, finance, national security). Do not make them until an independent assessment exists.
+• The full ADR backlog. Keep only decisions that serve this slice.
+• Re-creating Orin’s full catalog of compliance engines. Track B starts with one or two frameworks, mapped and tested.
+• Regulatory coverage claims beyond what is mapped, tested, and signed off. Do not repeat Orin’s marketing figures as AgencyOS facts.
+3. Current state (from the review)
+Repository: C:/Users/felix/Desktop/workspace/agencyos_agents_new (Windows host). Older copy: agencyos_agents.
+3.1 What is good (VERIFIED)
+• Clear service separation: intake gateway, runner, trace consumer, state service, auth engine, RabbitMQ, Postgres/Supabase, Prometheus, Grafana.
+• Two-ledger idea: authority decisions (WHY) separate from audit events (WHAT).
+• Credential-to-target binding with fail-closed intent.
+• Correlation IDs and message IDs on every envelope.
+• ADR-020 authorization config: approvers, risk threshold, retention, 15-minute JWT lifetime (as stated in README).
+3.2 Defects (VERIFIED by reading source)
+Area	File	Defect
+Evidence	src/auth/two_ledger_evidence_store.py	No hash chain, no signatures, no append-only enforcement.
+Evidence	same	record_* appends in memory, then catches every DB exception and only prints it. Action proceeds with no persisted evidence. Contradicts fail-closed.
+Evidence	same	mark_event_emergency_revoked assigns to a frozen=True dataclass (raises) and runs UPDATE audit_events. An audit ledger must never be updated.
+Evidence	same	get_authority_audit_chain passes one ID as both token_id and action_hash. These are different fields, so the join returns nothing.
+Binding	src/auth/credential_binding.py	Bindings live in an in-memory dict. check() never reads the DB. A restart loses them.
+Binding	same	binding_id uses the first 8 characters of each ID, so collisions overwrite. DB errors are swallowed.
+Identity	src/core/envelope_validator.py	Checks only that from_service, correlation_id, message_id exist and are strings. No signature, nonce, timestamp, or expiry. Sender identity is a claim.
+Identity	same	EnvelopeSchemaV2 is defined but only v1 is registered.
+3.3 Risks stated in the docs (VERIFIED in docs, live state UNVERIFIED)
+• ARCHITECTURE.md says every table, including audit trail, evidence, approvals, users, and policies, allows anonymous SELECT, and the browser uses the anon key.
+• README says agent users in the agencyos vhost (isig_admin, pi.gemma, hobo.omni, bio.qwen-bit, bio.qwen-byte) have .* permissions. Any agent could publish as another or read any queue.
+• The usage doc prints a default Grafana login. Treat it as compromised and rotate it.
+• Docs contradict each other: version 4.0.0 vs 4.0.1; README says OPERATIONAL while ARCHITECTURE says services exit until the schema exists; the usage doc shows all services on port 8080 while ARCHITECTURE lists 8080, 8082, 8086, 8087; scripts reference the old agencyos_agents path.
+• The repo root contains environments and artifacts that do not belong in source control: .agencyos_virtenv, AppData, jan-app-data, build, c, pip, python, kitchen_sink, workspace_temp, src/db.sqlite, and several .env* files.
+3.4 Not reviewed (UNVERIFIED: check first)
+• Trace consumer behavior (ADR-015 claims it validates message identity).
+• State service, SQL migrations, live database contents and RLS.
+• Whether any .env* file or secret is tracked by git or present in history. Env files exist in both repositories; none were opened.
+• Real RabbitMQ permissions. Test status. Whether the stack actually starts.
+• README describes a pipeline of Input, ComplianceValidator, EvidenceStore, StateService, and a state machine with proof-of-compliance fields. Where ComplianceValidator lives, and how csmm_rules, policy_rules, and the knowledge linker relate, was not checked.
+• Orin parts not read: the rule registry and approval lifecycle (runtime/rule_engine), the replay engine, the separation-of-duties enforcer (runtime/sod), the witness daemon, and the framework mappings.
+• The existing role chain (Product Steward, Architect, Engineering, QA Tester, Runtime Truth Keeper, Distribution Packager) is a workflow convention, not agent-to-agent communication. Keep it as an optional application layer on top.
+3.5 Environment
+Windows host, RTX 4070 Super (12 GB VRAM), 32 GB RAM. README describes a 3-machine LAN on subnet 192.168.68.x. Local GGUF models seen on the machine (usable as test agents): Qwen3.5-9B Q4_K_M, gemma-4-E4B-it Q4_K_M, gemma-4-E2B-it Q4_K_S, LFM2.5-1.2B-Instruct Q8_0. Runtimes seen: llama.cpp, LM Studio, Ollama, Unsloth Studio.
+3.6 Governance layer in AgencyOS today (VERIFIED)
+src/auth/policy_decision_point.py and src/auth/human_approval_gate.py form an authorization layer: who may perform which action at which permission level. They are not yet a regulatory compliance evaluator. They already use the vocabulary the engine needs: allow, deny, require_approval. Default deny when no rule matches is correct; keep it.
+File	Defect
+policy_decision_point.py	First matching rule wins over an unordered dict: no priority or specificity. resource_pattern is compared by equality, though examples use wildcards such as *.customer.*. Rules carry no version, framework, or article. deactivate_rule changes memory only. DB write errors are printed and ignored.
+human_approval_gate.py	reject() accepts a reason and discards it. approve() never checks that the approver holds an approver role or differs from the requester, so there is no separation of duties. Pending requests expire only if something calls expire_pending. Every state change inserts a new row with no request ID. The docstring says approval is written to the authority ledger; the code does not do it. Approval state lives in memory plus insert-only DB writes with swallowed errors.
+human_approval_gate.py	Risk scoring is a fixed 1 to 4 table keyed to hard-coded action types.
+3.7 Reference: Orin (OBEXGATE)
+Path: C:/Users/felix/Desktop/Second Screen/Orin. Its README describes runtime enforcement that blocks non-compliant AI actions before they proceed. Patterns worth adopting (VERIFIED in source):
+• Four gates (Assess, Enforce, Witness, Explain) and one invariant: the author of a claim cannot be its final verifier (Deed, Witness, Testimony, Arbiter).
+• Modes: observe (flag, never block), warn, and gate (enforce). Observe, warn, and simulated records carry no enforcement claims.
+• Canonical decision artifact: Ed25519-signed; stores only a hash of inputs, a snapshot of rule IDs and versions, a trace hash, an evaluation-chain tip, a key ID, and the decision. Verifiable without external systems.
+• Seal gate: a high-risk decision (gate mode, production, block, deny, or escalate) cannot seal without its evaluation chain.
+• Enforcement decision tree with states ALLOWED, EXCEPTION_ACTIVE, BLOCKED_WITH_PATH, BLOCKED_EXCEPTION, BLOCKED_HARD, driven by control tier and resolution type.
+• A documented public surface for runtime/ (HTTP routes and public Python packages); everything else is internal.
+• Engineering regime: test-first, coverage threshold in pytest.ini, work-queue tickets (WQ-UNI), git worktrees, anti-fabrication hooks.
+Cautions (VERIFIED in the files read):
+• evf/admission_gate.py skips unmapped rules silently (its own comment calls this fail-open), and event-emission failures are swallowed. AgencyOS must fail closed on both.
+• rule_engine/evaluation.py evaluates rules by reading attributes off workflow-step objects. It was built for workflow audits, not live agent signals, so AgencyOS needs an adapter.
+• The runtime has a very large number of subpackages (not counted). Do not import internals and do not copy its breadth.
+• Coverage figures in its README (engines, frameworks) are product claims. UNVERIFIED.
+• Orin is dual IP (WITNESS Core and EVF/PRISM, different owners). Confirm reuse rights (section 12).
+4. What success looks like
+Success is a set of acceptance tests that pass from a clean checkout with no manual steps.
+ID	Test	Pass condition
+A1	Login	Valid user or agent receives a short-lived token. Invalid or expired credentials are rejected.
+A2	Authenticated exchange	Agent A sends to agent B via the gateway. B receives it. The ledger holds the authority decision and the message record.
+A3	Impersonation	A cannot send as B. The attempt is rejected and the rejection is itself recorded.
+A4	Tamper evidence	Altering any ledger row, envelope, or signature makes the verifier fail and name the first bad entry.
+A5	Append-only	UPDATE, DELETE, and TRUNCATE on the ledger fail at the database level for every application role.
+A6	Fail-closed	With the ledger DB unavailable, nothing is published and the caller gets an error.
+A7	Replay	A duplicate message ID, a reused nonce, or an expired envelope is rejected.
+A8	Key revocation	A revoked key cannot send. Older messages still verify against the key’s historical validity.
+A9	Offline proof	Given a correlation ID, an export bundle is produced that the verifier validates with no network and no database.
+A10	Least privilege	The anonymous role reads no audit or identity data. An agent cannot read another agent’s queue.
+A11	Restart resilience	After docker compose restart, bindings, keys, and ledger state persist and verification still passes.
+A12	Clean room	docker compose up from a fresh clone, then the end-to-end script, passes.
+Track B acceptance tests (governance engine). These run beside A1 to A12. Release needs both sets.
+ID	Test	Pass condition
+G1	Allow	A compliant signal returns ALLOW with a signed decision record that verifies offline.
+G2	Reject	A signal that breaks a hard rule returns REJECT. The action does not run. The rejection is recorded.
+G3	Escalate	A signal that needs authority returns ESCALATE. The message is held, not published, until a reviewer resolves it.
+G4	Separation of duties	The requester and the rule author cannot approve the escalation. The attempt is refused and recorded.
+G5	Expiry	An unresolved escalation expires to REJECT.
+G6	Fail-closed	Engine down or timed out in enforce mode returns REJECT. In observe mode the action proceeds and is flagged.
+G7	Observe mode	Violations are flagged, never blocked. The record names the mode and makes no enforcement claim.
+G8	Unknown rule	A governed action with no mapped rule never returns a silent ALLOW.
+G9	Replay	Re-evaluating the retained input (or its encrypted copy) against the stored rule snapshot reproduces the decision. A changed rule version is recorded.
+G10	Rule governance	Adding, changing, or retiring a rule needs approval by a role other than its author, is versioned, and is written to the ledger.
+G11	Traceability	Every decision lists its rules and the framework article each maps to. The coverage report lists only rules that are mapped and tested.
+Proposed quality bars (owner to confirm): no high or critical findings from dependency, container, and secret scans; every ticket closed with verbatim test evidence; a single source-of-truth document set with no contradictions.
+5. Constraints and non-goals
+• RabbitMQ and Docker are required components.
+• Fail-closed in enforce mode: if evidence cannot be persisted or the engine cannot answer, the action does not happen. Observe mode never blocks but still records.
+• The ledger is append-only. Corrections are new compensating entries, never edits.
+• No secrets in git, images, docs, or logs. Use Docker secrets or a secrets manager.
+• Models are heterogeneous. Hosted models (Claude, ChatGPT) cannot speak AMQP, so they connect through an HTTPS gateway.
+• Keep payloads out of the immutable chain where privacy applies (see 6.9).
+• Do not invent compliance claims. Map to frameworks only as design guidance, and report coverage only for rules that are mapped and tested.
+• The verdict is deterministic and replayable. No LLM sits in the enforce-mode decision path. Models may help draft rules or extract evidence; their output is data the rules check.
+• The author of a claim cannot be its final verifier: no agent approves its own action, and nobody approves their own rule change.
+• Orin is a read-only reference. Do not modify it, import its internal packages, or copy its code without confirmed reuse rights.
+• Keep scope to one vertical slice per track before adding ADRs or features.
+6. Architecture
+6.1 Decision: keep RabbitMQ and Docker, change where trust lives
+RabbitMQ is a good fit: routing, durable queues, dead-lettering, publisher confirms, per-queue permissions, and streams if replay is needed. Docker Compose is right for v1 and the 3-machine LAN.
+The change: treat the broker as untrusted transport. Identity and integrity come from signatures and the ledger, not from broker logins. A compromised broker user must not be able to forge a message that verifies.
+Revisit alternatives (NATS JetStream, Kafka) only if measured scale or replay needs outgrow RabbitMQ. Do not switch now.
+6.2 Target topology
+User / Agent (any model)
+   | HTTPS + short-lived JWT + signed envelope
+   v
+[Gateway = policy enforcement point]
+   1 authenticate   2 verify signature   3 authorize (who may do what)
+   4 ask the Governance Engine: ALLOW | REJECT | ESCALATE
+   |                               ^
+   |                               | signed decision record
+   |                  [Governance Decision Engine]
+   |                   rules + framework mapping + review cases
+   v
+   5 one DB transaction: ledger entry + decision record + outbox row
+   |
+[Postgres: append-only hash-chained ledger, outbox, key registry, rule registry]
+   |
+[Outbox relay] -- publisher confirms --> [RabbitMQ] --> per-agent queues --> [Agent adapters]
+   ^                                                                              |
+   +---------------------- replies re-enter through the Gateway -------------------+
+
+ESCALATE: message held (not published) -> review case -> reviewer decision -> release or reject
+[Verifier CLI] reads exports offline.    [Prometheus / Grafana / alerts]
+Two access modes:
+• Mode A (default): every agent talks HTTPS to the gateway. Only internal services hold broker credentials.
+• Mode B (optional, trusted local agents): direct AMQP with a per-agent user limited to its own routing keys. Signed envelopes are still mandatory, and the ledger consumer verifies them anyway.
+6.3 Identity and login
+• Login proves who is calling. The signature proves what they sent. Both are required.
+• Humans: OIDC login through the existing identity provider (Supabase auth per ADR-020), 15-minute JWT.
+• Agents: client-credentials style login yielding a short-lived JWT, plus a registered Ed25519 public key.
+• Map the JWT subject to a stable actor_id such as agent:pi.gemma or user:felix.
+• Key registry: register, rotate, and revoke keys. Every key event is a ledger entry.
+• Note on terminology: pika is only the Python AMQP client library. The credential is a RabbitMQ user or, better, the agent’s key and token.
+6.4 Envelope v2 (all messages)
+Signature covers the RFC 8785 (JCS) canonical JSON of every field except signature, hashed with SHA-256, signed with Ed25519.
+Field	Purpose
+envelope_version	v2
+message_id	UUID, unique, idempotency key
+correlation_id, triggering_correlation_id	Conversation and causality links (existing v1 fields, kept)
+from.actor_id, from.key_id	Sender and the key used
+to	List of recipient actor IDs
+message_type	e.g. handoff, request, response
+actor_seq	Per-sender monotonic counter
+issued_at, expires_at	Time window for replay protection
+nonce	Random, single use
+payload_ref	SHA-256, size, content type of the payload
+authz.decision_id	Link to the authority decision
+signature	alg and base64 value
+Migration: accept v1 only during a defined window, mark it unverified in the ledger, then remove it.
+6.5 Ledger
+Two logical ledgers, kept from the existing design: authority decisions (WHY) and audit events (WHAT). Both are hash-chained entries, linked by decision ID.
+CREATE TABLE ledger_entries (
+  seq            BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  entry_type     TEXT   NOT NULL,   -- authority_decision | audit_event | revocation | key_event | rejection | governance_decision | escalation_opened | escalation_resolved | rule_change | mode_change
+  message_id     UUID   NOT NULL UNIQUE,
+  correlation_id UUID   NOT NULL,
+  actor_id       TEXT   NOT NULL,
+  actor_seq      BIGINT NOT NULL,
+  payload_hash   BYTEA  NOT NULL,
+  envelope       JSONB  NOT NULL,
+  signature      BYTEA  NOT NULL,
+  prev_hash      BYTEA  NOT NULL,
+  entry_hash     BYTEA  NOT NULL,   -- SHA-256(prev_hash || canonical(entry))
+  created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (actor_id, actor_seq)
+);
+REVOKE UPDATE, DELETE, TRUNCATE ON ledger_entries FROM PUBLIC;
+-- Add a BEFORE UPDATE OR DELETE trigger that raises an exception.
+-- Serialize chain appends with pg_advisory_xact_lock or a single writer role.
+• Revocation and the kill switch become new revocation entries that reference the target. Never UPDATE a row.
+• Periodically anchor the latest entry_hash externally (RFC 3161 timestamp authority, or a public transparency log or repository) so a third party can prove the chain existed at a point in time.
+6.6 Reliability
+• Transactional outbox: the ledger entry and the outbox row commit together. A relay publishes to RabbitMQ with publisher confirms.
+• If the DB write fails, return an error and publish nothing. Remove every swallowed exception.
+• Consumers are idempotent on message_id. Failed messages go to a dead-letter queue with an alert.
+• Durable queues, persistent messages, TLS on AMQP and HTTPS.
+6.7 Authorization
+• Authorization (may this actor do this action) and governance (is this action compliant) are two separate decisions. Both are recorded.
+• Authorization: reuse the policy decision point and human approval gate after the fixes in 3.6: ordered or most-specific rule matching, wildcard matching, versioned rules, separation of duties for approvers, and persistent approval state. Keep the default deny.
+• Governance: the engine in 6.11 decides ALLOW, REJECT, or ESCALATE.
+• Persist credential-to-target bindings in the DB and have check() read from it. Use full-length IDs or UUIDs for binding keys.
+• Every allow, deny, escalation, and approval produces an authority decision entry in the ledger.
+6.8 Agent adapters
+One adapter per model type. Each logs prompt hash and response hash, signs outbound messages with the agent’s key, and speaks only to the gateway (Mode A).
+• Local models via OpenAI-compatible endpoints (llama.cpp server, LM Studio, Ollama).
+• Anthropic API. OpenAI API. MCP bridge optional.
+• State plainly in the docs: evidence covers what crosses the gateway, not provider internals.
+6.9 Privacy and retention
+• Store payload hashes in the ledger and encrypted payloads in a separate store. Deleting a payload key (crypto-shredding) satisfies erasure without breaking the chain.
+• README states retention of 2555 days for authority records and 365 days for audit records under ADR-020. Owner must confirm.
+6.10 Docker and ops hardening
+• Pin image digests. Run non-root, read-only root filesystem, dropped capabilities.
+• Health and readiness endpoints on every service. Separate ports per service, documented once.
+• Segmented networks: broker and DB not exposed to the host except where required.
+• Secrets via Docker secrets. No .env files with real values in the repo.
+• Lock RLS: no anonymous access to audit, evidence, approval, user, or policy tables. Dashboard reads go through authenticated, scoped views.
+6.11 Governance decision engine (track B)
+The engine takes a governed signal and returns a decision. It reads rules and framework mappings. It writes only its decision records and review cases.
+Contract
+Item	Definition
+Input	signal_id, actor_id, action_type, resource, context (data classes, jurisdiction, risk hints), framework scope, payload hash, requested mode. Raw payloads are sent only if a rule needs a field.
+Output	decision (ALLOW, REJECT, ESCALATE), decision_id, rule IDs and versions used, per-rule results, evaluation chain tip, mode. For ESCALATE: reviewer role, unblocking conditions, expiry.
+Error	Engine error or unknown control: REJECT in enforce mode; flagged and allowed in observe mode.
+Decision vocabulary. Proposed mapping to Orin’s enforcement states. Verify it against Orin’s enforcement gate before the ADR is signed.
+AgencyOS	Orin state	Meaning
+ALLOW	ALLOWED, EXCEPTION_ACTIVE	Compliant, or covered by a recorded exception.
+ESCALATE	BLOCKED_WITH_PATH, BLOCKED_EXCEPTION	Blocked until conditions are met or an authority grants an exception.
+REJECT	BLOCKED_HARD	Not permitted. No path forward.
+REJECT	engine error, unknown control	Fail closed.
+The existing PDP vocabulary maps one to one: allow to ALLOW, deny to REJECT, require_approval to ESCALATE.
+Modes. Observe (default for new frameworks and pilots): evaluate and flag, never block. Warn: evaluate and notify. Enforce: block and hold. The mode is part of the signed record. Observe and warn records make no enforcement claim. Changing a mode is a governed change written to the ledger.
+Rules. Versioned. Each rule carries an ID, version, source framework and article or control, a condition (field, operator, value), a tier, and a resolution type. Lifecycle: draft, approved, active, retired. Approval needs a role other than the author. Start with a deterministic evaluator (equality, membership, existence, thresholds, pattern match). Orin’s rule engine uses similar operators.
+Frameworks. Pilot with one or two frameworks the owner picks. Each rule maps to an article or control. Coverage reports list only rules that are mapped and tested.
+Escalation workflow. ESCALATE opens a review case with an evidence package, a reviewer role, and an expiry. The message is held, not published. The reviewer must differ from the requester and from the rule author, is authenticated, and signs the outcome. Approve releases the message through the outbox. Reject or expiry records a rejection. Each outcome is a new signed record linked to the original. The current approval gate uses a 30-minute window; keep it configurable.
+Decision record. Adopt Orin’s canonical decision artifact pattern: decision ID, timestamp, input hash, rule set snapshot (ID and version), trace hash, evaluation chain tip, decision, mode, issuer, key ID, algorithm Ed25519, signature, framework mapping reference. A high-risk record (enforce mode, production, REJECT or ESCALATE) cannot seal without its evaluation chain. Orin builds its signed bytes by joining fields with newlines; use the same RFC 8785 canonicalization as the envelope so one verifier covers both.
+Witness principle. The author of a claim cannot be its final verifier. In AgencyOS: the agent that proposes an action never approves it; the engine that decides does not verify its own record (the verifier CLI is independent); rule authors do not approve their own rules.
+Ledger entry types grow to include governance_decision, escalation_opened, escalation_resolved, rule_change, and mode_change.
+6.12 Integration seam and Orin reuse
+Seam. The gateway is the policy enforcement point. The engine is the policy decision point. Governed traffic is configured by message_type and action_type. Default governed: tool and action requests, and handoffs with side effects. Plain conversation is optional.
+1.  The gateway authenticates, verifies the signature, and runs authorization.
+2.  It builds a governed signal and calls the engine through the Governance Decision Port, with a timeout.
+3.  ALLOW: one transaction stores the envelope, decision record, and outbox row. REJECT: store a rejection entry and return an error. ESCALATE: store the message as pending review, open the case, publish nothing.
+4.  The envelope field authz.decision_id carries the decision record ID.
+5.  Engine unreachable in enforce mode: REJECT. In observe mode: proceed and record engine_unavailable.
+Port and adapters. Define a Governance Decision Port with the input, output, and error contract above. Build two adapters:
+• Built-in minimal evaluator: rules in Postgres, deterministic. Used for tests and standalone installs.
+• Orin adapter: call Orin through its documented HTTP surface or its public Python packages (runtime.rule_engine, runtime.decision_artifact, runtime.evf, runtime.compliance). Never import internal packages. Orin’s /v1/submissions route is described in its README as submitting a candidate for EVF evaluation. Check that it fits live signals before relying on it.
+Do not fork Orin. Confirm reuse rights first (dual IP, section 12). If rights are not confirmed, implement the contract clean-room and keep the port so Orin can plug in later.
+7. Backlog (execute in order)
+Each ticket needs: scope, acceptance criteria, tests, verbatim evidence of passing, docs updated, and an ADR if a decision changed.
+Ticket	Work	Done when
+T0	Baseline and hygiene. Verify git state, secret scan including history, rotate exposed credentials, remove environments and artifacts from the repo, fix .gitignore, tag the baseline.	Clean tree, scan clean, baseline tagged.
+T1	Threat model and one new ADR covering section 6 decisions. Check the next free ADR number first.	Reviewed by owner.
+T2	Envelope v2 schema, JCS canonicalization, sign and verify library with test vectors.	Property and vector tests pass.
+T3	Key registry and agent onboarding: register, rotate, revoke; key events in ledger.	A8 passes.
+T4	Login and identity: IdP to JWT to actor_id mapping for users and agents.	A1 passes.
+T5	Ledger: schema, hash chain, append-only enforcement, writer role, chain verification function.	A4, A5 pass.
+T6	Gateway path: authenticate, authorize, verify, single-transaction persist, 202. Fail closed.	A2, A3, A6, A7 pass.
+T7	Outbox relay, RabbitMQ topology, confirms, idempotent consumers, DLQ, per-agent queues and permissions.	Messages survive broker restart.
+T8	Revocation and kill switch as compensating entries.	A8 passes.
+T9	Fix the verified defects in section 3.2.	Each defect has a failing test first, then a fix.
+T10	Adapters: local OpenAI-compatible, Anthropic, OpenAI.	Each can complete A2.
+T11	Verifier CLI and offline export bundle.	A4, A9 pass.
+T12	RLS lockdown and database hardening.	A10 passes.
+T13	Observability: metrics, dashboards, alerts.	Alerts fire in a drill.
+T14	CI/CD and security scanning.	Pipeline green from clean clone.
+T15	Documentation reset to one source of truth, runbooks.	No contradictions.
+T16	End-to-end demo and independent review.	A1 to A12 pass.
+Track B tickets. Start after T0 to T2 and run alongside T3 to T5. Integration (B8) needs T6.
+Ticket	Work	Done when
+B0	Read the Orin parts listed in 3.4 (enforcement gate, decision artifact, rule engine, approval lifecycle, separation-of-duties enforcer, replay). Findings only, no changes. Ask the owner about reuse rights.	Findings report; owner decision on reuse.
+B1	Decision contract, vocabulary mapping, mode semantics, one ADR.	Owner sign-off.
+B2	Governance Decision Port, built-in deterministic evaluator, versioned rule registry in Postgres.	G1, G2, G8, G10 pass.
+B3	Decision record: build, sign, verify, seal gate. Share canonicalization with T2.	G9 passes; A4 passes for decision records.
+B4	Escalation workflow: review cases, reviewer roles, separation of duties, expiry.	G3, G4, G5 pass.
+B5	Observe, warn, and enforce modes; mode changes as ledger entries.	G7 passes.
+B6	Framework pilot: map one or two frameworks to rules; coverage report.	G11 passes.
+B7	Fix the defects in 3.6 in the PDP and approval gate. Failing test first.	A test per defect passes.
+B8	Gateway integration at the seam: hold, release, reject, fail closed.	G6 passes together with A6.
+B9	Orin adapter behind the port, only if reuse rights are confirmed.	The same G tests pass on both adapters.
+B10	Red-team the engine: bypass attempts, rule tampering, replayed approvals, unmapped actions.	Findings closed or accepted by the owner.
+8. Testing and security gates
+• Unit tests for crypto, canonicalization, policy, and bindings.
+• Contract tests: JSON Schema for envelopes, shared test vectors for signatures.
+• Property-based tests: canonicalization is stable; any field change breaks the signature.
+• Integration tests with Docker Compose: full flow, restarts, broker down, DB down.
+• Negative tests: impersonation, replay, expired token, revoked key, tampered row, anonymous reads.
+• Chaos drills: kill the DB mid-request and confirm nothing was published.
+• Scans in CI: dependency audit, container image scan, secret scan, static analysis.
+• Independent review gate before release: a separate reviewer or model reads the diff and the evidence, not the author.
+Track B additions:
+• Rule tests: one passing and one failing case per rule, plus boundary values. Write them first.
+• Determinism: the same input and rule snapshot give the same decision on every run and every machine.
+• Replay and counterfactual: re-evaluate stored decisions; change one rule version and confirm only the affected decisions change.
+• Both adapters (built-in and Orin) pass the same contract tests.
+• Separation-of-duties tests: requester approving, rule author approving, expired approvals, replayed approvals.
+• Coverage threshold enforced in CI. Orin sets a project-wide floor in pytest.ini; the owner confirms the AgencyOS number.
+• Test and coverage claims quote the actual summary line verbatim.
+9. SDLC phases and gates
+1.  Discovery and baseline. Verify the current state (section 3.4), run the stack, record what works and what fails. Gate: baseline report with verbatim evidence.
+2.  Requirements and threat model. Confirm section 12 with the owner. Gate: signed-off goals and acceptance tests.
+3.  Design. One ADR, data model, envelope spec, topology. Gate: owner approval.
+4.  Build in vertical slices. Tickets T2 to T12, tests first, small diffs. Gate per ticket: acceptance criteria met.
+5.  Verify. Full acceptance suite, security scans, chaos drills. Gate: A1 to A12 pass.
+6.  Release. Tagged, reproducible images, rollback plan, runbooks. Gate: clean-room install passes.
+7.  Operate. Dashboards, alerts, key rotation schedule, ledger anchoring job, backup and restore drill.
+Run track A and track B as parallel streams from Phase 3. They meet at the seam (6.12) in Phase 4, after T6 and B2 are done. Phase 1 includes B0, the Orin read.
+10. Observability and operations
+• Metrics: request latency, ledger append latency, queue depth, DLQ count, rejected messages by reason, chain verification result.
+• Alerts: chain verification failure, DLQ growth, outbox lag, repeated impersonation attempts, key revocation events.
+• Run the verifier on a schedule against the live ledger and alert on failure.
+• Backup and restore drill, with verification after restore.
+Track B signals:
+• Decisions by outcome, framework, rule, and mode.
+• Escalation queue depth, age, and expiries.
+• Observe-mode violations that enforce mode would have blocked. This is the gap to close before enabling enforcement.
+• Engine latency and timeout count at the gateway.
+• Decision record verification failures.
+• Rule changes and mode changes.
+11. Collaboration rules (owner preferences)
+• Tone: warm, direct, honest, specific. Short paragraphs. No filler or preamble. No emojis unless asked.
+• Be ultra-thin by default. During build give diffs and patches, not walkthroughs. During exploration give findings only. During verification give pass or fail plus evidence only.
+• Run tools first, show the result, then stop. Do not narrate.
+• Never assert file locations, system state, sync status, counts, or measurements without a visible verification step. Estimates must be labeled as estimates.
+• Start cheap, stay narrow, escalate only when the work earns it. Architecture, audit, and validation justify stronger models and more effort. Exploration and iteration do not.
+• Tool order: CLI first, MCP second. Never open MCP if local tools can do the job.
+• Reset context at every ticket, repo, subsystem, or strategy boundary.
+• If the environment also mounts the InnerLight folders: innerlight_v_next is the source of truth and is never scratch space; innerlight_team is the developer workspace and never runtime authority.
+• Failure modes to avoid: big model by default, MCP open by default, explanations during build, context bleed across problem spaces, estimates stated as facts, confidence without evidence.
+Working method the owner already uses in Orin (confirm it applies to AgencyOS):
+• Diagnose and report before changing code. No logic edits without explicit approval of the plan.
+• Anti-fabrication: after any sub-agent claims a write, open at least one claimed file before trusting the rest. One retry, then do it directly. Quote test and coverage summaries verbatim; a paraphrase counts as fabrication.
+• Tickets with a lifecycle: route, design, build, QA, truth check, package, close. No stage skipped. Each handoff has a packet.
+• One git worktree per ticket. Stay in it.
+• Test first, with a coverage threshold in CI.
+12. Open questions for the owner
+Confirm these before Phase 3 (design):
+1.  Is the two-track goal in section 2 correct, including the out-of-scope list and Orin as a read-only reference?
+2.  Which agents come first: local Gemma or Qwen, Claude, ChatGPT?
+3.  Ledger on Supabase or on plain Postgres in Docker? Review recommends plain Postgres for the ledger.
+4.  Retention periods from ADR-020 (2555 and 365 days): confirm or change.
+5.  Payloads: hashes only, or encrypted payload storage as well?
+6.  External anchoring target for ledger roots.
+7.  Human approval threshold (APPROVAL_RISK_THRESHOLD=3): keep?
+8.  Is the 3-machine LAN deployment required for v1, and is TLS between nodes in scope?
+9.  Which frameworks guide design (for example NIST AI RMF, ISO/IEC 42001, EU AI Act record-keeping)? Guidance only, no certification claims.
+10.  Expected scale: agents, messages per day, payload size.
+11.  Orin reuse: do you hold the rights to reuse its code in AgencyOS (it is dual IP: WITNESS Core and EVF/PRISM)? If yes, integrate by HTTP, by its public Python packages, or clean-room?
+12.  Which signals does the engine govern in v1: all messages, only tool and action requests and handoffs, or model outputs as well?
+13.  Which one or two frameworks first, and which articles or controls? Who owns the rules (for example a compliance officer role)?
+14.  Default mode for pilots: observe first, then enforce per rule or per framework?
+15.  Escalation: which reviewer roles, what expiry (the current gate uses 30 minutes), and does expiry reject?
+16.  Confirm the decision mapping in 6.11 (ALLOW, ESCALATE, REJECT against Orin’s states).
+17.  Retain inputs (encrypted) so decisions can be replayed, or hash only as Orin does?
+18.  Signing key custody: environment variable, KMS, or hardware module, and per environment?
+13. Final acceptance demo
+From a fresh clone: docker compose up, run the end-to-end script. A local-model agent and a hosted-model agent each log in, exchange signed messages, one impersonation attempt and one replay attempt are rejected and recorded, a ledger row is deliberately altered, and the verifier detects it and names the entry. An offline export for one correlation ID verifies on a machine with no network. Capture all output verbatim as release evidence.
+Governance leg of the demo: one compliant action returns ALLOW. One that breaks a hard rule returns REJECT and does not run. One that needs authority returns ESCALATE and is held. A reviewer who is not the requester approves it and it is released. The requester trying to approve it is refused. With the engine stopped, an enforce-mode action is rejected. The same violation in observe mode is flagged and not blocked. Every decision record verifies offline.

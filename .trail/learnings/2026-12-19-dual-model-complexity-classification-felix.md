@@ -15,16 +15,17 @@ touches:
   - "documentation/AgencyOS_Agents/memory/ADR_DESIGN/final/ADR_012_Complexity_Classification.md"
   - "docs/reports/dual_model_orchestration_integration_guide.md"
   - "sample_usage.py"
+---
 
 ## Decided
 Implemented a hybrid complexity classifier for dual-model routing with multi-signal analysis:
 
 ### Architecture
-- **Length Analysis** (~2ms): Structural complexity based on query length
-- **Pattern Matching** (~5ms): Domain-specific patterns (reasoning, code, multi-step)
-- **Keyword Detection** (~3ms): Semantic hints for complex/simple queries
-- **Net Scoring**: Positive signals (+0.4) minus negative signals (-0.3), normalized to 0.0-1.0
-- **Threshold**: 0.6 (configurable) → above = orchestrator, below = worker
+- Length Analysis (~2ms): Structural complexity based on query length
+- Pattern Matching (~5ms): Domain-specific patterns (reasoning, code, multi-step)
+- Keyword Detection (~3ms): Semantic hints for complex/simple queries
+- Net Scoring: Positive signals (+0.4) minus negative signals (-0.3), normalized to 0.0-1.0
+- Threshold: 0.6 (configurable) → above = orchestrator, below = worker
 
 ### Implementation Details
 1. Created `complexity_classifier.py` with rule-based detection engine
@@ -86,10 +87,10 @@ Routing Statistics:
 ```
 
 ### Performance Characteristics
-- **Routing Overhead**: ~10ms per query (negligible)
-- **Simple Query Response**: ~150ms (1.2B worker model)
-- **Complex Query Response**: ~850ms (9B orchestrator model)
-- **Memory Usage**: ~9 GB VRAM (both models loaded)
+- Routing Overhead: ~10ms per query (negligible)
+- Simple Query Response: ~150ms (1.2B worker model)
+- Complex Query Response: ~850ms (9B orchestrator model)
+- Memory Usage: ~9 GB VRAM (both models loaded)
 
 ### ADR Documentation
 Created Architecture Decision Record (ADR-012) documenting:
@@ -138,5 +139,3 @@ Created comprehensive integration guide covering:
 - Threshold may need adjustment if workload shifts toward more complex queries
 - Pattern coverage should be reviewed periodically as new query types emerge
 - Consider adding domain-specific patterns for specialized use cases
-
----

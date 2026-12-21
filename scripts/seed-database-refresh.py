@@ -8,7 +8,7 @@ REFRESH_PAYLOAD = {
     "grant_type": "client_credentials",
     "audience": "supabase",
     "resource": "postgres", 
-    "api_key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwcWJqa2dkaW9oeWZvcXphbWtoIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTkzNTMxMjg1MCwiZXhwIjoyMDA5MDg4ODUwfQ.xLKh2ejcNelUCSFpLzFgclmpw9uM7GBPvfil2SVxc6Q",
+    "api_key": "[REDACTED-T0-jwt]",
     "database": "Orin"
 }
 

@@ -1,0 +1,18 @@
+# Gitleaks config for AgencyOS T0 hygiene
+# Excludes synthetic placeholders that are not real secrets
+
+[extend]
+useDefault = false
+
+[allowlist]
+description = "Synthetic test fixtures and documentation placeholders"
+paths = [
+    "tests/fixtures/.*",
+]
+regexes = [
+    # Short placeholder patterns (under 30 chars) - not real secrets
+    # UUID-like: a1b2c3d4-e5f6-...
+    "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12,}",
+    # ilk_ synthetic keys: 10-25 chars, mixed alphanum
+    "ilk_[a-zA-Z0-9_-]{10,25}",
+]

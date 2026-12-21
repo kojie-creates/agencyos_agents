@@ -213,7 +213,7 @@ docker exec agent_runner_rabbitmq rabbitmqctl list_exchanges -p /
 curl -u kojie:kojie http://localhost:15672/api/whoami
 
 # Test isig_admin user (app services)
-curl -u isig_admin:a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f http://localhost:15672/api/whoami
+curl -u isig_admin:[REDACTED-T0-hex] http://localhost:15672/api/whoami
 ```
 
 ### View Prometheus Metrics

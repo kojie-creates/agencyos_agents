@@ -115,7 +115,7 @@ AGENT_4_AGENT_ID=hobo.omni
 
 #### Headers
 ```http
-Authorization: Basic <base64(username:password)>
+Authorization: Basic [REDACTED-T0-jwt]
 Content-Type: application/json
 ```
 
@@ -123,11 +123,11 @@ Content-Type: application/json
 ```bash
 # Generate basic auth header
 echo -n "Qwen ByteSlayer:same-same" | base64
-# Output: UXdlbiBieXRlbGF5ZXI6c2FtZS1zYW1l
+# Output: [REDACTED-T0-jwt]
 
 # Use in curl command
 curl -X POST http://localhost:8080/events ^
-  -H "Authorization: Basic UXdlbiBieXRlbGF5ZXI6c2FtZS1zYW1l" ^
+  -H "Authorization: Basic [REDACTED-T0-jwt]" ^
   -H "Content-Type: application/json" ^
   -d '{
     "event_type": "agent_login",

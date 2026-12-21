@@ -3,6 +3,7 @@
 
 import sys
 import json
+import os
 import re
 
 try:
@@ -20,7 +21,7 @@ except ImportError:
 # ============================================
 # WORKING SUPABASE KEY (Production Build)
 # ============================================
-SERVICE_ROLE_KEY = "sb_secret_y4N2R_sESeO_EXHxTP-hlw_gSTrlZBP"
+SERVICE_ROLE_KEY = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
 SUPABASE_URL = "https://upqbjkgdiohyfoqzamkh.supabase.co"
 
 print("\n📦 Seeding DEMO data into Supabase...")

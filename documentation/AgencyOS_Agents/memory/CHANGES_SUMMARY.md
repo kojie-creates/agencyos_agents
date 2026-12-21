@@ -12,8 +12,8 @@
 #### `docker-compose.yml` (lines 18-19)
 **Before:**
 ```yaml
-RABBITMQ_DEFAULT_PASS: "a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f"
-RABBITMQ_PASSWORD: "a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f"
+RABBITMQ_DEFAULT_PASS: "[REDACTED-T0-hex]"
+RABBITMQ_PASSWORD: "[REDACTED-T0-hex]"
 ```
 
 **After:**

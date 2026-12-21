@@ -1,4 +1,0 @@
-# Bare-except allowlist (approved cleanup paths only)
-# Format: <file>:<line>
-src/services/message_bus_client/MessageBusClient.py:215
-src/services/message_bus_client/MessageBusClient.py:222

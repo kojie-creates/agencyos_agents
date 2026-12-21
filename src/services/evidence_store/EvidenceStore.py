@@ -89,6 +89,7 @@ class EvidenceStore:
             await self._persist_evidence_receipt(
                 receipt_uuid,
                 source_message_id,
+                state_diff,
                 proof_chain_hash,
                 evidence_attachments,
                 justification,
@@ -117,6 +118,7 @@ class EvidenceStore:
         self,
         receipt_uuid: str,
         source_message_id: str,
+        state_diff: Dict[str, Any],
         proof_chain_hash: str,
         attachments: List[ProofAttachment],
         justification: str,

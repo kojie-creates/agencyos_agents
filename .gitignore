@@ -59,4 +59,30 @@ client/node_modules
 *.log
 .DS_Store
 
-agent-skills/
+*agent-skills*
+
+# T0 hygiene 2026-12-20: junk/artifact dirs and build dumps, untracked (approved)
+# Root-anchored: nested build/, python/ dirs under src/ and documentation/ are legitimate.
+/build/
+/client/dist/
+/client/build/
+/threads/
+/pip/
+/python/
+/kitchen_sink/
+/c/
+/AppData/
+/jan-app-data/
+/workspace_temp/
+/public/browser-test.html
+/public/check-and-seed.sh
+/public/check-data.html
+/public/seeder-curl.sh
+/public/verify-users.html
+/public/curl-seed-demo-data.sh
+/public/create-demo-tables.sql
+/public/sql-seed.sql
+# T0: test CA private key + cert untracked; fixture_builder.py regenerates locally (non-deterministic)
+src/protocols/runtime/governance/trust_lists/tests/fixtures/test_ca/
+
+.docker/*

@@ -10,7 +10,7 @@
 
 ### Old Credentials (EXPOSED IN CHAT):
 - **Admin User:** `isig_admin` / `testing123`  
-- **Scoped Users:** All 4 shared password: `a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f`
+- **Scoped Users:** All 4 shared password: `[REDACTED-T0-hex]`
 
 ### New Credentials (ROTATED):
 See `CREDENTIAL_ROTATION_LOG.md` for complete list:
@@ -44,14 +44,14 @@ RABBITMQ_DEFAULT_USER=admin_1796787645
 RABBITMQ_DEFAULT_PASS=8cfa3a8d-8d89bbab-37406b0b-980ab94a
 
 # For scoped users, add to .env:
-PI_GEMMA_PASSWORD=e97fd52a-ee6f5d29-2f4c2e82-7a7ec5f1
-HOBO_OMNI_PASSWORD=cf60b36c-dca2cd75-ee5f6469-08ed17be
-BIO_QWEN_BIT_PASSWORD=6d9e7845-e1877bb4-5213d884-19c7bd31
-BIO_QWEN_BYTE_PASSWORD=595aa7ca-0fa87d97-f2df7613-35ebabfc
+PI_GEMMA_PASSWORD=[REDACTED-T0-hex]
+HOBO_OMNI_PASSWORD=[REDACTED-T0-hex]
+BIO_QWEN_BIT_PASSWORD=[REDACTED-T0-hex]
+BIO_QWEN_BYTE_PASSWORD=[REDACTED-T0-hex]
 
 # For Supabase:
-SUPABASE_SERVICE_ROLE_KEY=5c3bd5eb945d075f43f7d1a44898029037a638292b67d4fdbd334d8faca5c5bd
-SUPABASE_SERVICE_ROLE_SECRET=03a5e112-ab0ea32d-e6934ce9-f1940d85
+SUPABASE_SERVICE_ROLE_KEY=[REDACTED-T0-key]
+SUPABASE_SERVICE_ROLE_SECRET=[REDACTED-T0-secret]
 
 # For RabbitMQ topology setup:
 RABBITMQ_USER=admin_1796787645
@@ -124,7 +124,7 @@ docker exec agent_topo_setup python /src/setup_rabbitmq.py topology_setup
 Keep old credentials temporarily:
 ```
 Admin User: isig_admin / testing123
-Scoped Passwords: a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f
+Scoped Passwords: [REDACTED-T0-hex]
 ```
 
 ### Rollback Steps:

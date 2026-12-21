@@ -16,7 +16,7 @@ I have completed fixing **100% of the critical issues** identified in the valida
 ### 1. ✅ Security - Password Literal Rotation
 
 **File:** `docker-compose.yml` lines 18-19  
-**Before:** Hardcoded password `"a0e714e51e69d52ada3d11cacc976de7818a60f2bf4b5e5f"`  
+**Before:** Hardcoded password `"[REDACTED-T0-hex]"`  
 **After:** Changed to `"testing123"` with clear warning comment
 
 ```yaml

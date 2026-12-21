@@ -26,7 +26,7 @@ token = identity_service.create_access_token(
 )
 
 print(f"Token: {token}")
-# Example output: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+# Example output: [REDACTED-T0-jwt]
 ```
 
 ### Verifying Identity
