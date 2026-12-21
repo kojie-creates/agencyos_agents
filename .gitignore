@@ -84,3 +84,5 @@ client/node_modules
 /public/sql-seed.sql
 # T0: test CA private key + cert untracked; fixture_builder.py regenerates locally (non-deterministic)
 src/protocols/runtime/governance/trust_lists/tests/fixtures/test_ca/
+
+.docker/*
