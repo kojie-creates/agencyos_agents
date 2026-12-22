@@ -1,0 +1,27 @@
+# ============================================================================
+# Trace Consumer Service Dockerfile
+# Consumes audit trail events from RabbitMQ, writes to PostgreSQL
+# ============================================================================
+
+FROM python:3.11-slim-bookworm AS base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PYTHONPATH=/agencyos_agents/src/services:/agencyos_agents/src:/agencyos_agents:$PWD
+
+WORKDIR /agencyos_agents
+
+# Install Python dependencies (only pika needed for RabbitMQ, no database)
+COPY requirements.txt .
+RUN pip install --no-cache-dir \
+  pika>=1.3.0 \
+  python-dotenv>=1.0.0
+
+# Copy application code and trace consumer entry point
+COPY src/services/. ./src/services/
+COPY src/services/trace_consumer_entry.py .
+COPY src/services/trace_consumer/ .
+
+EXPOSE 8080
