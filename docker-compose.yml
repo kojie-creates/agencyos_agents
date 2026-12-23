@@ -105,16 +105,20 @@ services:
       # Host resolution via Docker DNS
       SUPABASE_URL: http://localhost:5432
       SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
-    # Healthcheck to verify database readiness
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER}", "-d", "${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 5s
+    volumes:
+      - supabase_data:/var/lib/postgresql/data
+      - ./sql/scripts/:/docker-entrypoint-initdb.d/
     depends_on:
       rabbitmq:
         condition: service_healthy
+    networks:
+      - innerlight_net
 
   # ============================================================================
   # MESSAGE BUS CLIENT SERVICE (AUDIT TRAIL - NEW)
@@ -173,13 +177,6 @@ services:
   # Phase 3 Health Check Hardening
   # ============================================================================
 
-  # ============================================================================
-  # TRACE CONSUMER SERVICE (AUDIT TRAIL)
-  # Consumes trace messages for audit logging
-  # Runs in background, healthy immediately after start
-  # Phase 3 Health Check Hardening
-  # ============================================================================
-
   trace_consumer:
     build:
       context: .
@@ -199,6 +196,8 @@ services:
       - "8083:8080" # Trace Consumer - distinct host port to avoid collision
     networks:
       - innerlight_net
+
+  # ============================================================================
   # KNOWLEDGE LINKER SERVICE (NEW)
   # Links knowledge bases and manages knowledge retrieval
   # Handles semantic search and knowledge graph operations
