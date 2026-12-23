@@ -572,6 +572,16 @@ table.agencyos-table :is(a, button):focus-visible {
   margin-bottom: 1.5rem;
 }
 
+/* auth-section is a light card; the dark-theme .message-bus h2/p colors
+   (--table-text/--table-muted) render white-on-white here. Scope dark text. */
+.auth-section h2 {
+  color: #1f2937;
+}
+
+.auth-section p {
+  color: #495057;
+}
+
 .auth-form {
   max-width: 500px;
   margin: 0 auto;

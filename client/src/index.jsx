@@ -1,5 +1,12 @@
-// index.jsx - Entry point for React app
-import App from './App';
-import './main.css';
+// index.jsx - Entry point for React app (Vite build; JSX requires the .jsx extension)
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import "./main.css";
 
-export default App;
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+);

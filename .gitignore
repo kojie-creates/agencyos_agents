@@ -86,3 +86,32 @@ client/node_modules
 src/protocols/runtime/governance/trust_lists/tests/fixtures/test_ca/
 
 .docker/*
+.cursor/rules/caveman.mdc
+.windsurf/rules/caveman.md
+.clinerules/caveman.md
+.github/copilot-instructions.md
+.opencode/AGENTS.md
+
+# ============================================================================
+# ADDITIONAL GITIGNORE ENTRIES FOR HARDENING CONFIGS
+# ============================================================================
+
+# Docker entrypoint scripts - contain sensitive configuration
+docker/entrypoint.d/*.sh
+docker/entrypoint.d/*.sql
+!docker/entrypoint.d/90-tenant-vhost.sh  # Tenant vhost creation (required)
+!docker/entrypoint.d/50-healthcheck-setup.sql  # Health monitoring (required)
+!docker/entrypoint.d/99-debug.sh  # Allow debug script for dev
+
+# RLS policy exports (backup, not needed in source control)
+db/rls-policies-backup*.sql
+db/schema-exports/*.sql
+
+# Tenant-specific secrets per deployment
+.secrets_by_tenant.json
+
+# Healthcheck logs - rotate daily
+healthchecks/*.log
+
+# RabbitMQ queue state dumps  
+rabbitmq/queues-state-*.json

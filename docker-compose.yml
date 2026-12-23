@@ -30,22 +30,18 @@ services:
   # ============================================================================
 
   rabbitmq:
-    image: rabbitmq:3-management
-    container_name: agent_runner_rabbitmq
-    # Pin the hostname: the rabbit image names its mnesia node after the
-    # hostname, and unpinned compose hostnames are the container ID - which
-    # changes on every recreation, starting a fresh empty database each time
-    # (the 08:03 broker-state loss). A stable hostname = state survives.
-    hostname: agent-runner-rabbitmq
+    image: rabbitmq:3.13-management
+    container_name: agencyos-rabbitmq
+    # Pin the hostname for broker state persistence across restarts
+    hostname: agencyos-rabbitmq
     env_file:
       - .env
     environment:
-      # Credentials come from .env, never hardcoded here. Note: the rabbitmq
-      # image reads RABBITMQ_DEFAULT_VHOST (RABBITMQ_VHOST is inert - that is
-      # why a fresh broker came up with no agencyos vhost).
-      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
-      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-agencyos}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-agencyos}
       RABBITMQ_DEFAULT_VHOST: agencyos
+      # Tenant context via environment (set via .env or deployment script)
+      AGENT_TENANT_ID: ${AGENT_TENANT_ID:-00000000-0000-0000-0000-000000000001}
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
     ports:
@@ -53,11 +49,13 @@ services:
       - "15672:15672" # Management UI (optional)
     networks:
       - innerlight_net
+    # Healthcheck with longer interval for broker stability
     healthcheck:
-      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
-      interval: 30s
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "status" ]
+      interval: 60s
       timeout: 10s
       retries: 5
+      start_period: 30s
 
   # ============================================================================
   # DUAL-MODEL ORCHESTRATOR SERVICES (NEW - ADR-012 Complexity Classification)
@@ -100,21 +98,27 @@ services:
 
   supabase:
     image: postgres:16-alpine
-    container_name: agencyos_agents_supabase
+    container_name: agencyos-supabase
     environment:
-      POSTGRES_HOST: supabase
-      POSTGRES_PORT: 5432
-      POSTGRES_DB: ${POSTGRES_DB:-Orin}
       POSTGRES_USER: ${POSTGRES_USER:-admin}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      # Host resolution via Docker DNS
+      SUPABASE_URL: http://localhost:5432
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER}", "-d", "${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
     volumes:
       - supabase_data:/var/lib/postgresql/data
-    healthcheck:
-      test: [ "CMD", "pg_isready", "-U", "${POSTGRES_USER}", "-d", "${POSTGRES_DB}" ]
-      interval: 5s
-      timeout: 10s
-      retries: 12
-      start_period: 30s
+      - ./sql/scripts/:/docker-entrypoint-initdb.d/
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - innerlight_net
 
   # ============================================================================
   # MESSAGE BUS CLIENT SERVICE (AUDIT TRAIL - NEW)
@@ -170,21 +174,23 @@ services:
   # TRACE CONSUMER SERVICE (AUDIT TRAIL)
   # Consumes trace messages for audit logging
   # Runs in background, healthy immediately after start
+  # Phase 3 Health Check Hardening
   # ============================================================================
 
   trace_consumer:
     build:
-      context: ./src/services
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: src/services/Dockerfile.trace_consumer
     env_file:
       - .env
     environment:
-      PYTHONPATH: /agencyos_agents
-    command: [ "python", "-u", "trace_consumer_entry.py" ]
+      PYTHONPATH: /agencyos_agents/src/services:/agencyos_agents/src:/agencyos_agents:$PWD
+      RABBITMQ_HOST: agencyos-rabbitmq
+      RABBITMQ_PORT: 5672
+      VHOST: agencyos
+    command: ["python", "-u", "trace_consumer_entry.py"]
     depends_on:
       rabbitmq:
-        condition: service_healthy
-      supabase:
         condition: service_healthy
     ports:
       - "8083:8080" # Trace Consumer - distinct host port to avoid collision

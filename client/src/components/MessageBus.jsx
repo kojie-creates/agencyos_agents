@@ -15,13 +15,14 @@ function MessageBus() {
   });
   const [totalMessages, setTotalMessages] = useState(0);
   const [lastActivity, setLastActivity] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [publishing, setPublishing] = useState(false);
   const wsRef = useRef(null);
 
   // Authenticate and connect to message bus
   const handleAuthenticate = async () => {
+    setLoading(true);
     try {
       const response = await fetch('/auth/login', {
         method: 'POST',
@@ -65,7 +66,7 @@ function MessageBus() {
   const fetchMessages = async () => {
     try {
       const response = await fetch('/messages', {
-        headers: { 'Authorization': `Basic ${btoa(`${scopedUser.username}:${scopedUser.password}`)}` }
+        headers: { 'Authorization': `Bearer ${scopedUser.username}` }
       });
       
       if (!response.ok) {
@@ -83,7 +84,7 @@ function MessageBus() {
   const fetchQueueStats = async () => {
     try {
       const response = await fetch('/stats/queues', {
-        headers: { 'Authorization': `Basic ${btoa(`${scopedUser.username}:${scopedUser.password}`)}` }
+        headers: { 'Authorization': `Bearer ${scopedUser.username}` }
       });
       
       if (!response.ok) {
@@ -143,10 +144,8 @@ function MessageBus() {
       setPublishing(true);
       const response = await fetch('/messages', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Basic ${btoa(`${scopedUser.username}:${scopedUser.password}`)}`
-        },
+        headers: { 'Content-Type': 'application/json',
+          'Authorization': `Bearer ${scopedUser.username}` },
         body: JSON.stringify(messageData)
       });
       

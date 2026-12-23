@@ -61,23 +61,31 @@ def main():
     print(f"[DEBUG] Python version: {sys.version}", file=sys.stderr)
     print(f"[DEBUG] Current working directory: {os.getcwd()}", file=sys.stderr)
     print(f"[DEBUG] PYTHONPATH: {os.environ.get('PYTHONPATH', 'not set')}", file=sys.stderr)
-    # Parse environment configuration (RabbitMQ only - no Supabase required)
+    # Parse environment configuration (RabbitMQ + Supabase for database)
     rabbitmq_params = {
-        "host": os.getenv("RABBITMQ_HOST", "192.168.68.106"),
+        "host": os.getenv("RABBITMQ_HOST"),
         "port": int(os.getenv("RABBITMQ_PORT", 5672)),
         "user": os.getenv(
-            "RABBITMQ_USER", os.getenv("RABBITMQ_DEFAULT_USER", "admin_1796787645")
+            "RABBITMQ_USER", os.getenv("RABBITMQ_DEFAULT_USER", "")
         ),
         "password": os.getenv(
             "RABBITMQ_PASSWORD", os.getenv("RABBITMQ_DEFAULT_PASS", "")
         ),
-        "vhost": os.getenv("RABBITMQ_VHOST", "agencyos"),
-    }  # Scoped user support (ADR-017)
+        "vhost": os.getenv("RABBITMQ_VHOST", ""),
+    }
 
     # Initialize trace consumer with dependencies
     from src.services.trace_consumer.trace_consumer import TraceConsumer
 
-    trace_consumer = TraceConsumer(rabbitmq_params=rabbitmq_params, db_service=None)
+    trace_consumer = TraceConsumer(rabbitmq_params=rabbitmq_params)
+
+    # Connect to RabbitMQ
+    try:
+        trace_consumer.connect()
+        logger.info("[TRACE CONSUMER] Connected to RabbitMQ")
+    except Exception as e:
+        logger.error(f"[TRACE CONSUMER] Connection failed: {e}")
+        raise
 
     # Connect to RabbitMQ
     try:
@@ -124,7 +132,14 @@ def main():
         raise
 
     finally:
-        # Graceful shutdown
+        # Graceful shutdown - close database connection if connected
+        if trace_consumer.db_connection:
+            try:
+                trace_consumer.db_connection.close()
+                logger.info("[TRACE CONSUMER] Database connection closed")
+            except Exception as e:
+                logger.warning(f"[TRACE CONSUMER] Error closing connection: {e}")
+        
         if trace_consumer.connection:
             try:
                 trace_consumer.connection.close()
