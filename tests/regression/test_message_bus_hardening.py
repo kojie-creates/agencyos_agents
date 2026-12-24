@@ -129,16 +129,30 @@ class MockTableClient:
     def __init__(self, name: str, supabase):
         self.name = name
         self.supabase = supabase
+        self._table_data = {}  # Track inserted rows
+        self.deleted_ids = []  # Track deleted IDs
         
     async def insert(self, data: Dict[str, Any]):
         """Insert a row into the table."""
-        await asyncio.sleep(0.01)
-        return {"inserted_id": uuid.uuid4()}
-        
+        result = {
+            "inserted_id": uuid.uuid4(),
+            **data
+        }
+        return {"status": "ok", "id": result["inserted_id"]}
+
     async def select(self, column: str = None):
         """Select rows from the table."""
-        await asyncio.sleep(0.01)
-        return {"data": [{"id": 1, "tenant_id": "test-tenant"}]} if column is None else {}
+        if self._table_data:
+            results = list(self._table_data.items())[:10]
+            return {"data": [{"name": k, **v} for k, v in results]}
+        return {"data": []}
+
+    async def delete(self):
+        """Delete all rows from the table."""
+        self._table_data.clear()
+        count = len(self.deleted_ids) if hasattr(self, "deleted_ids") else 0
+        self.deleted_ids.clear()
+        return {"deleted_count": count}
 
 
 RABBITMQ_HOST = os.getenv("RABBITMQ_HOST", "agencyos-rabbitmq")
