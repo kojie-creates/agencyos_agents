@@ -17,6 +17,7 @@ import uuid
 import json
 import os
 import sys
+import pika  # RabbitMQ client library
 
 # Add project root to path
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,7 +29,7 @@ class MockDatabaseGateway:
     
     def __init__(self, tenant_id: str = None):
         self.tenant_id = tenant_id or "00000000-0000-0000-0000-000000000001"
-        self.connection_string = "postgresql://admin:password@localhost:5432/agencyos_db"
+        self.connection_string = "postgresql://admin:***@localhost:5432/agencyos_db"
         
     async def connect(self):
         """Simulate database connection."""
@@ -137,7 +138,7 @@ class MockTableClient:
     async def select(self, column: str = None):
         """Select rows from the table."""
         await asyncio.sleep(0.01)
-        return {"data": [{"id": 1, "tenant_id": "test-tenant"}] if column is None else {}}
+        return {"data": [{"id": 1, "tenant_id": "test-tenant"}]} if column is None else {}
 
 
 RABBITMQ_HOST = os.getenv("RABBITMQ_HOST", "agencyos-rabbitmq")
@@ -148,11 +149,11 @@ SUPABASE_URL = os.getenv("SUPABASE_URL", "http://supabase:5432")
 @pytest.fixture(scope="module")
 async def docker_client():
     """Get Docker client connection."""
-    from supabase import Client, create_client
+    from supabase import create_client
     
     # Connection parameters (configured via .env)
     url = "http://supabase:5432"
-    anon_key = os.getenv("SUPABASE_ANON_KEY", "postgres://test_user:test_password@localhost:5432/agencyos_db")
+    anon_key = os.getenv("SUPABASE_ANON_KEY", "postgres://test_user:***@localhost:5432/agencyos_db")
     
     client = create_client(url, anon_key)
     return client
@@ -241,7 +242,7 @@ async def test_network_isolation(clean_tenant_data):
     """TC-1.3: Services only discover each other via isolated network."""
     
     # Verify services resolve by container name (Docker DNS)
-    from supabase import Client, create_client
+    from supabase import create_client
     
     url = "http://agencyos-supabase:5432"  # Container name resolution
     anon_key = os.getenv("SUPABASE_ANON_KEY")
@@ -326,7 +327,7 @@ async def test_rls_tenant_isolation_users(mock_supabase):
     
     # Create user in tenant A
     await mock_supabase.table("users").insert({
-        "email": f"user_a@test.com",
+        "email": "user_a@test.com",
         "full_name": "User A",
         "role": "user",
         "tenant_id": tenant_id_a
@@ -334,7 +335,7 @@ async def test_rls_tenant_isolation_users(mock_supabase):
     
     # Create user in tenant B (should not be visible)
     await mock_supabase.table("users").insert({
-        "email": f"user_b@test.com", 
+        "email": "user_b@test.com", 
         "full_name": "User B",
         "role": "user",
         "tenant_id": tenant_id_b
@@ -394,14 +395,14 @@ async def test_super_admin_bypass(mock_supabase):
     
     # Create users in both tenants
     await mock_supabase.table("users").insert({
-        "email": f"admin_a@test.com",
+        "email": "admin_a@test.com",
         "full_name": "Admin A",
         "role": "super_admin",
         "tenant_id": tenant_id_a
     }).execute()
     
     await mock_supabase.table("users").insert({
-        "email": f"admin_b@test.com",
+        "email": "admin_b@test.com", 
         "full_name": "Admin B", 
         "role": "super_admin",
         "tenant_id": tenant_id_b  # Different tenant
@@ -443,7 +444,7 @@ async def test_e2e_message_flow(mock_rabbitmq):
     
     assert message == consumed_message, "Published and consumed messages should match"
     
-    print(f"[PASS] TC-4.1: E2E message flow successful within tenant")
+    print("[PASS] TC-4.1: E2E message flow successful within tenant")
 
 
 @pytest.mark.asyncio  
@@ -487,14 +488,13 @@ def pytest_sessionstart(session):
     print("\n" + "=" * 70)
     print("PHASE 0 MESSAGE BUS HARDENING - REGRESSION TEST SUITE")
     print("=" * 70)
-    print(f"\nAcceptance Criteria:")
+    print("\nAcceptance Criteria:")
     print("- [ ] TC-1.X: Container connectivity & health within SLA")
     print("- [ ] TC-2.X: Queue operations isolated per tenant vhost")
     print("- [ ] TC-3.X: Auth gate enforces RLS tenant isolation")
     print("- [ ] TC-4.X: End-to-end happy path with multi-tenancy")
 
 
-@pytest_sessionfinish
 def pytest_sessionfinish(session, exitstatus):
     """Print final test summary."""
     if session.testsfailed == 0:
