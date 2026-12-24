@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
 """
-Intake Gateway Entry Point Service (ADR-016 + ADR-002 + Phase 3 Health Check Hardening)
+Intake Gateway Entry Point Service (ADR-016 + ADR-002)
 Docker-compatible entry point for the centralized message intake gateway.
 
 Per ADR-016: All external messages enter here first.
 Per ADR-002: Blocking pattern for pika 1.5.x compatibility.
-Per Phase 3: HTTP health endpoints on port 8080 for monitoring.
 """
 
 import os
 import logging
-from datetime import datetime, timezone
-from flask import Flask, jsonify
-from prometheus_flask_exporter import PrometheusMetrics
+import sys
+from src.services.intake_gateway.IntakeGatewayService import IntakeGatewayService
 
 # Configure logging
 logging.basicConfig(
@@ -22,65 +20,108 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Create Flask app for health check endpoints (Phase 3 Hardening)
-app = Flask(__name__)
-
-# Initialize Prometheus metrics
-metrics = PrometheusMetrics(app, app_name="agencyos_intake_gateway")
-
-
-@app.route('/health')
-def health_check():
-    """Health check endpoint for liveness probe."""
-    return jsonify({
-        "status": "healthy",
-        "service": "intake_gateway",
-        "timestamp": datetime.utcnow().isoformat(),
-        "version": "4.0.0"
-    }), 200
-
-
-@app.route('/ready')
-def ready_check():
-    """Readiness check endpoint."""
-    return jsonify({
-        "status": "ready",
-        "service": "intake_gateway",
-        "timestamp": datetime.utcnow().isoformat(),
-        "version": "4.0.0"
-    }), 200
-
-
-@app.route('/events', methods=['POST'])
-def events_endpoint():
-    """Endpoint to accept POST requests for event ingestion."""
-    logger.info("[INTAKE-GATEWAY] Received event ingestion request")
-    
-    # Accept all POST requests and forward them to the message bus
-    # The actual message routing is handled by the dual_model_orchestrator_service
-    return jsonify({
-        "status": "accepted",
-        "message": "Event received successfully",
-        "timestamp": datetime.utcnow().isoformat(),
-        "version": "4.0.0"
-    }), 202
-
 
 def main():
     """Main entry point for Intake Gateway Service."""
-    
-    logger.info("[INTAKE-GATEWAY] Initializing Intake Gateway Service...")
-    
-    # Start Flask health check server on port 8080 (Phase 3 Hardening)
-    logger.info("[INTAKE-GATEWAY] Health check endpoints available on port 8080:")
-    logger.info("  - GET /health - Liveness probe")
-    logger.info("  - GET /ready - Readiness probe")
-    logger.info("  - GET /metrics - Prometheus metrics endpoint")
-    
+
+    # Load environment parameters from .env (or defaults)
+    rabbit_params = {
+        "host": os.getenv("RABBITMQ_HOST", "localhost"),
+        "port": int(os.getenv("RABBITMQ_PORT", 5672)),
+        "user": os.getenv("RABBITMQ_USER", "admin_1796787645"),
+        "password": os.getenv("RABBITMQ_PASSWORD", ""),
+        "vhost": os.getenv("RABBITMQ_VHOST", "agencyos"),
+    }
+
+    # Validate connection parameters
+    if not rabbit_params["password"]:
+        logger.warning(
+            "[INTAKE-GATEWAY] RABBITMQ_PASSWORD is empty. "
+            "Please set it in .env or use scoped user credentials."
+        )
+
     try:
-        app.run(host='0.0.0.0', port=8080, debug=False)
-    except KeyboardInterrupt:
-        logger.info("[INTAKE-GATEWAY] Shutdown signal received")
+        # Create and initialize intake gateway service (ADR-016)
+        gateway = IntakeGatewayService(
+            rabbitmq_params=rabbit_params,
+            exchange_name=os.getenv("RABBITMQ_EXCHANGE", "agents.direct"),
+        )
+
+        logger.info("[INTAKE-GATEWAY] Service initialized. Waiting for requests...")
+
+        # Simple signal handler for shutdown
+        import signal
+
+        def shutdown(signum, frame):
+            logger.info("[INTAKE-GATEWAY] Shutdown signal received.")
+            gateway._disconnect()
+            raise SystemExit(0)
+
+        signal.signal(signal.SIGINT, shutdown)
+        signal.signal(signal.SIGTERM, shutdown)
+
+        # Main loop: listen on stdin for JSON messages (ADR-016 intake pattern)
+        import json
+
+        while True:
+            try:
+                # Read incoming message from stdin
+                raw_line = sys.stdin.readline()
+
+                if not raw_line.strip():
+                    # No input available, check for new connections periodically
+                    logger.info("[INTAKE-GATEWAY] Idle - checking connection health...")
+                    try:
+                        gateway._connect()  # Try to reconnect if needed
+                    except Exception as e:
+                        logger.error(f"[INTAKE-GATEWAY] Reconnection failed: {e}")
+
+                    import time
+
+                    time.sleep(1.0)  # Health check interval
+                    continue
+
+                raw_line = raw_line.strip()
+
+                try:
+                    request_data = json.loads(raw_line)
+
+                    logger.info(
+                        f"[INTAKE-GATEWAY] Processing message for {request_data.get('raw_input', 'unknown')[:50]}..."
+                    )
+
+                    # Process the intake request (ADR-016 flow)
+                    response = gateway.process_request(request_data)
+
+                    # Echo response back to stdout
+                    response_json = json.dumps(response, indent=2)
+                    print(response_json)
+
+                except json.JSONDecodeError as e:
+                    logger.error(f"[INTAKE-GATEWAY] Invalid JSON received: {e}")
+                    error_response = {
+                        "status": "REJECTED",
+                        "error_code": "PARSE_ERROR",
+                        "details": f"Invalid JSON format: {str(e)}",
+                    }
+                    print(json.dumps(error_response, indent=2))
+
+                except Exception as e:
+                    logger.error(f"[INTAKE-GATEWAY] Unexpected error: {e}")
+                    error_response = {
+                        "status": "REJECTED",
+                        "error_code": "INTERNAL_ERROR",
+                        "details": str(e),
+                    }
+                    print(json.dumps(error_response, indent=2))
+
+            except KeyboardInterrupt:
+                logger.info("[INTAKE-GATEWAY] Interrupted by user")
+                break
+
+    finally:
+        gateway._disconnect()
+        logger.info("[INTAKE-GATEWAY] Service shutdown complete.")
 
 
 if __name__ == "__main__":

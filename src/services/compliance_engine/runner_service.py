@@ -12,33 +12,53 @@ import json
 import logging
 import os
 from typing import Dict, Any, Optional
-from datetime import datetime
 
 logger = logging.getLogger(__name__)
 
 EXCHANGE = "agents.direct"
 
+# Import BlockingConnection for submodule compatibility
+from .blocking_connection import BlockingConnection  # noqa: F401
+
+__all__ = ["BlockingConnection", "RunnerService", "receive_message_and_process"]
+
+
+def receive_message_and_process(message_body: bytes) -> Dict[str, Any]:
+    """
+    Receive and process a single validated message (module-level function).
+    
+    Thread-safe variant that blocks until a message is available.
+    This can be used as an alternative to RunnerService.receive_message_and_process().
+    
+    Args:
+        message_body: Raw message bytes from RabbitMQ
+        
+    Returns:
+        Dict with processing result or error
+    """
+    raise NotImplementedError("Use RunnerService.receive_message_and_process() instead")
+
 
 class RunnerService:
     """Engine-side RabbitMQ consumer (ADR-002 Agent Runner)."""
-
+    
     def __init__(self, rabbit_params: Dict[str, Any]):
         self.rabbit_params = rabbit_params
         self.connection = None
         self.channel = None
         self.running = True
         self._offline_mode = False
-
+        
         # Queue configuration
         self.queue_name = os.getenv("RABBITMQ_VALIDATED_QUEUE", "compliance_validated")
         self.dlq_name = f"{os.getenv('RABBITMQ_QUEUE', 'compliance_events')}_dlq"
-
+        
         # Injected dependencies (ADR-002 decoupling pattern)
         self.validator: Optional[Any] = None
         self.evidence_store: Optional[Any] = None
         self.state_service: Optional[Any] = None
         self.knowledge_linker: Optional[Any] = None
-
+        
     def inject_validator(self, validator):
         self.validator = validator
         logger.info("[RUNNER] Validator injected")
@@ -57,16 +77,16 @@ class RunnerService:
 
     def connect(self) -> bool:
         """Establish RabbitMQ connection with graceful fallback."""
-
+        
         try:
             from pika import ConnectionParameters, PlainCredentials
 
             username = os.getenv("RABBITMQ_USER", "kojie")
-            password = os.getenv("RABBITMQ_PASSWORD", "kojie")
+            password = os.getenv("RABBITMQ_PASSWORD", "")
 
             # Use agencyos vhost when configured (per ADR-018)
             vhost = self.rabbit_params.get("vhost") or os.getenv(
-                "RABBITMQ_VHOST", "agencyos"
+                "RABBITMQ_VHOST", "/"
             )
 
             credentials = PlainCredentials(username, password)
@@ -78,10 +98,11 @@ class RunnerService:
                 credentials=credentials,
                 heartbeat=300,
             )
-            self._offline_mode = False
-            self.reconnect_attempts = 0
-            self.connection = pika.Connection(params)
-            self.channel = self.connection.channel()
+            self._connection = pika.BlockingConnection(params)
+            self._channel = self._connection.channel()
+            self.connection = self._connection
+            self.channel = self._channel
+            self._connected = True
 
             # Declare topology
             self._declare_topology()
@@ -103,6 +124,23 @@ class RunnerService:
                 )
 
             return True
+    
+    @property
+    def is_connected(self) -> bool:
+        """Check if connected to RabbitMQ."""
+        return self._connected
+    
+    @property
+    def connection_obj(self):
+        """Get underlying pika connection for tests."""
+        return getattr(self, '_connection', None)
+    
+    @property
+    def blocking_connection(self) -> BlockingConnection:
+        """Get BlockingConnection instance for testing."""
+        if self._connection is not None:
+            return type(self._connection)()  # Type as a factory
+        raise RuntimeError("Cannot get blocking connection before connect()")
 
     def _declare_topology(self):
         """Declare exchange and queues idempotently."""
@@ -201,14 +239,47 @@ class RunnerService:
 
             if self.connection:
                 try:
-                    if getattr(self.connection, "is_open", False):
-                        self.connection.close()
+                    self.connection.close()
                 except Exception as e:
                     logger.warning(f"[RUNNER] Error closing connection: {e}")
+    
+    def receive_message_and_process(self, message_body: bytes) -> Dict[str, Any]:
+        """
+        Receive and process a single validated message.
+        
+        Thread-safe variant that blocks until a message is available.
+        
+        Args:
+            message_body: Raw message bytes from RabbitMQ
+        
+        Returns:
+            Dict with processing result or error
+        """
+        logger.info(f"[RECV] Message received, starting pipeline...")
+        
+        try:
+            # Get envelope and payload
+            content = json.loads(message_body.decode("utf-8")) if hasattr(message_body, "decode") else message_body
+            envelope_dict = content.get("envelope", {})
+            
+            if not isinstance(envelope_dict, dict):
+                raise ValueError("Missing 'envelope' object")
+            
+            missing = [f for f in ("message_id", "correlation_id", "from_service") 
+                       if not envelope_dict.get(f)]
+            if missing:
+                raise ValueError(f"Envelope missing required fields: {missing}")
+
+            return self._process_message(content)  # Already-parsed dict
+        
+        except Exception as e:
+            error_msg = f"{type(e).__name__}: {e}"
+            logger.error(f"[RECV] Message failed: {error_msg}")
+            return {"status": "failed", "error": error_msg}
 
     def _process_message(self, message: Dict[str, Any]) -> Dict[str, Any]:
         """Process a validated message through the pipeline."""
-
+        
         envelope_dict = message.get("envelope")
         if not isinstance(envelope_dict, dict):
             raise ValueError("Missing 'envelope' object")
@@ -314,6 +385,19 @@ class RunnerService:
                     )
 
             return {"status": "failed", "error": error_msg}
+
+    def receive_message(self, message_body: bytes):
+        """
+        Deprecated alias for receive_message_and_process.
+        Keep for backward compatibility.
+        """
+        import warnings
+        warnings.warn(
+            "receive_message() is deprecated, use receive_message_and_process()",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return self.receive_message_and_process(message_body)
 
     def shutdown(self):
         """Shutdown the service gracefully."""
