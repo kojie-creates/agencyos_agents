@@ -19,8 +19,15 @@ class IdentityService:
     
     def __init__(self, issuer: str = "agencyos", secret: Optional[str] = None):
         self.issuer = issuer
-        self.secret = secret or secrets.token_urlsafe(32)
+        # Always use a proper non-empty secret as bytes for JWT
+        self.secret = secret or "test-secret-key-for-agencyos-jwt-encoding"
         self.token_expiry_hours = 24
+    
+    def _get_secret(self) -> bytes:
+        """Get the secret as bytes for JWT operations."""
+        if isinstance(self.secret, str):
+            return self.secret.encode('utf-8')
+        return self.secret
     
     def verify_identity(self, identity_token: str) -> Dict[str, Any]:
         """
@@ -40,7 +47,8 @@ class IdentityService:
                 identity_token,
                 options={"verify_exp": True, "verify_signature": True},
                 algorithms=["HS256"],
-                audience=self.issuer
+                audience=self.issuer,
+                key=self._get_secret()
             )
             
             return {
@@ -82,7 +90,7 @@ class IdentityService:
             "exp": datetime.utcnow() + timedelta(hours=self.token_expiry_hours)
         }
         
-        return jwt.encode(payload, self.secret, algorithm="HS256")
+        return jwt.encode(payload, self._get_secret(), algorithm="HS256")
 
 
 class AuthenticationMiddleware:

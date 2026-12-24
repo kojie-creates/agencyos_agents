@@ -46,7 +46,8 @@ class TestAuthenticationMiddleware:
         self.service = IdentityService(issuer="test-issuer")
         self.middleware = AuthenticationMiddleware(self.service)
     
-    def test_authenticate_valid_token(self, monkeypatch):
+    @pytest.mark.asyncio
+    async def test_authenticate_valid_token(self, monkeypatch):
         """Test authentication with valid token."""
         # Mock jwt.decode to return valid payload
         import jwt
@@ -59,29 +60,17 @@ class TestAuthenticationMiddleware:
                 "exp": 9999999999  # Far future
             }
         
-        import jwt as jwt_module
-        original_decode = jwt_module.decode
-        
-        def mock_decode(*args, **kwargs):
-            return {
-                "sub": "test-subject",
-                "tenant_id": "test-tenant",
-                "roles": ["admin"],
-                "exp": 9999999999  # Far future
-            }
-        
-        jwt_module.decode = mock_decode
-        
         auth_header = f"Bearer {self.service.create_access_token('test', 'tenant1')}"
-        result = self.middleware.authenticate_request(auth_header)
+        result = await self.middleware.authenticate_request(auth_header)
         
         assert result is not None
         assert result["valid"] is True
     
-    def test_authenticate_invalid_token(self):
+    @pytest.mark.asyncio
+    async def test_authenticate_invalid_token(self):
         """Test authentication with invalid token."""
         auth_header = "Bearer invalid-token"
-        result = self.middleware.authenticate_request(auth_header)
+        result = await self.middleware.authenticate_request(auth_header)
         
         assert result is None
 
