@@ -55,8 +55,8 @@ async def test_evidence_store_successful_storage(
         "Required proof for transition authorized by policy and management review."
     )
 
-    # Mocking the database interaction (logging violation as a proxy for ledger write)
-    mock_db_gateway.log_violation = AsyncMock()
+    # Mocking the database interaction
+    mock_db_gateway.execute = AsyncMock()
 
     # Act
     receipt = await evidence_store.store_evidence(
@@ -66,7 +66,7 @@ async def test_evidence_store_successful_storage(
     # Assert
     assert isinstance(receipt, ProofReceipt)
     assert receipt.proof_chain_hash != "0" * 64  # Should be a non-empty hash
-    mock_db_gateway.log_violation.assert_awaited()
+    mock_db_gateway.execute.assert_awaited()
     print(
         "\n--- PASS: EvidenceStore stored successfully and called mock persistence layer ---"
     )
@@ -89,7 +89,7 @@ async def test_evidence_store_single_attachment(
     ]
     justification = "Minimal proof required."
 
-    mock_db_gateway.log_violation = AsyncMock()
+    mock_db_gateway.execute = AsyncMock()
 
     # Act
     await evidence_store.store_evidence(
@@ -97,7 +97,7 @@ async def test_evidence_store_single_attachment(
     )
 
     # Assert: We verify that the mock was called successfully once with correct parameters
-    mock_db_gateway.log_violation.assert_awaited()
+    mock_db_gateway.execute.assert_awaited()
 
 
 @pytest.mark.asyncio
@@ -111,7 +111,7 @@ async def test_evidence_store_empty_attachments(
     attachments: List[ProofAttachment] = []  # Empty list
     justification = "Transition authorized solely by internal policy checks."
 
-    mock_db_gateway.log_violation = AsyncMock()
+    mock_db_gateway.execute = AsyncMock()
 
     # Act
     await evidence_store.store_evidence(
@@ -119,7 +119,7 @@ async def test_evidence_store_empty_attachments(
     )
 
     # Assert
-    mock_db_gateway.log_violation.assert_awaited()
+    mock_db_gateway.execute.assert_awaited()
     print("\n--- PASS: EvidenceStore handled zero attachment list correctly ---")
 
 

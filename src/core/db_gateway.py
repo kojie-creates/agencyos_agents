@@ -59,6 +59,14 @@ class MockDBGateway(DatabaseGateway):
         """Mock implementation - logs violations but doesn't persist."""
         pass
 
+    async def execute(self, sql, *args):
+        """Mock implementation - does nothing."""
+        pass
+
+    async def insert(self, table: str, data: Dict):
+        """Mock implementation - does nothing."""
+        pass
+
 
 # ==================================================
 # Production Implementation (Supabase)

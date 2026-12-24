@@ -16,23 +16,7 @@ from src.core.db_gateway import DatabaseGateway
 from dataclasses import dataclass
 from typing import List
 
-
-@dataclass(frozen=True)
-class ProofAttachment:
-    """Represents an external piece of evidence attached to the proof chain."""
-    source_name: str  # e.g., 'ExternalAuditReport', 'ManualAttestation'
-    raw_content: str
-    hash_sha256: str  # Hash calculated upon ingest
-
-
-@dataclass(frozen=True)
-class ProofReceipt:
-    """The immutable output confirming the successful justification of a state change."""
-    receipt_uuid: str  # Unique ID for this set of proofs.
-    source_message_id: str  # Links back to the original initiating message (interaction_log).
-    proof_chain_hash: str  # The cryptographic hash over all inputs, making it immutable.
-    justification: str  # Human-readable rationale linking evidence to law/ADR.
-    evidence_attachments: List[ProofAttachment]  # All attached proofs and their hashes.
+from src.contracts.agencyos_contracts import ProofAttachment, ProofReceipt
 
 
 class EvidenceStore:

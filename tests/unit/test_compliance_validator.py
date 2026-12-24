@@ -25,6 +25,12 @@ from src.core.db_gateway import DatabaseGateway
 def mock_db_gateway():
     """Fixture to provide a fully mocked, injectable DatabaseGateway."""
     mock_gateway = AsyncMock(spec=DatabaseGateway)
+    # Add required attributes that spec doesn't automatically set
+    mock_gateway.fetch_rules = AsyncMock(return_value=[])
+    mock_gateway.fetch_recent_violations = AsyncMock(return_value=[])
+    mock_gateway.log_violation = AsyncMock()
+    mock_gateway.execute = AsyncMock()
+    mock_gateway.insert = AsyncMock()
     return mock_gateway
 
 
