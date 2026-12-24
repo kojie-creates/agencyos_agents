@@ -1,0 +1,49 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+        stages: [push]
+      - id: end-of-file-fixer
+        stages: [push]
+      - id: check-yaml
+        args: [--unsafe, --allow-multiple-documents]
+        name: Check YAML files (docker-compose.yml)
+      - id: check-json
+        stages: [push]
+      - id: check-toml
+        stages: [push]
+
+  - repo: https://github.com/charliermarsh/ruff-pre-commit
+    rev: v0.5.1
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+        name: Ruff linting (fast Python checker)
+
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.1.0
+    hooks:
+      - id: flake8
+        args: [--max-line-length=120, --extend-ignore=W503,W504]
+
+  - repo: local
+    hooks:
+      - id: mypy
+        name: Mypy type checking
+        entry: mypy
+        language: python
+        args: [
+          --config-file=pyproject.toml,
+          --no-error-summary,
+        ]
+        types_or: [python]
+        pass_filenames: true
+        stages: [push]
+
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        exclude: ^tests?/.*|\.env$
+        entry: detect-secrets scan --baseline .secrets.baseline

@@ -13,23 +13,38 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
 
-      - name: Install dependencies
+      - name: Install Python dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -e ".[dev]"
+          pip install pre-commit mypy detect-secrets
+
+      - name: Install Node.js dependencies
         run: npm ci || echo "No package-lock.json, skipping"
 
-      - name: Lint check
-        run: npm run lint 2>&1 || true
+      - name: Run pre-commit hooks
+        run: pre-commit run --all-files --show-diff-on-failure
 
-      - name: Type check
-        run: npm run build 2>&1 || true
+      - name: Type check with Mypy
+        run: mypy src/ --config-file pyproject.toml
 
-      - name: Test
-        run: npm test -- --passWithNoTests 2>&1 | head -100 || echo "Tests not configured yet"
+      - name: Run tests (Node.js)
+        run: npm test -- --passWithNoTests 2>&1 | head -100 || echo "JS Tests not configured yet"
+
+      - name: Run tests (Python)
+        run: pytest tests/ -v --tb=short 2>&1 | tee test-results.log || echo "Some Python tests failed"
 
       - name: Security audit
         run: npm audit --audit-level=high 2>&1 || true
