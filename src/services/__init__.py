@@ -8,9 +8,21 @@ from .compliance_validator import ComplianceValidator  # noqa: F401
 from .evidence_store import EvidenceStore  # noqa: F401
 from .message_bus_client import MessageBusClient  # noqa: F401
 
-# Optional - only available if prometheus_flask_exporter is installed
+# Optional - available if prometheus_flask_exporter is installed (Phase 3)
 try:
     from .intake_gateway_entry import IntakeGatewayService, AuthenticationMiddleware  # noqa: F401
-    __all__ = ["IntakeGatewayService", "AuthenticationMiddleware", "AuthorizationEngineService", "ComplianceValidator", "EvidenceStore", "MessageBusClient"]
+    __all__ = [
+        "IntakeGatewayService", 
+        "AuthenticationMiddleware", 
+        "AuthorizationEngineService", 
+        "ComplianceValidator", 
+        "EvidenceStore", 
+        "MessageBusClient"
+    ]
 except ImportError:
-    __all__ = ["AuthorizationEngineService", "ComplianceValidator", "EvidenceStore", "MessageBusClient"]
+    __all__ = [
+        "AuthorizationEngineService", 
+        "ComplianceValidator", 
+        "EvidenceStore", 
+        "MessageBusClient"
+    ]
