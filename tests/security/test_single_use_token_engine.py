@@ -3,6 +3,8 @@ Tests for Single-Use Token Engine - ADR-020
 """
 
 import pytest
+from datetime import datetime
+
 from src.security.tokens.tokenization_engine import (
     TokenizationEngine,
     SingleUseToken,
@@ -27,8 +29,8 @@ class TestTokenizationEngine:
         )
         
         assert isinstance(token, SingleUseToken)
-        assert token.subject == "user-123"
-        assert len(token.permissions) == 2
+        assert token.payload.get("sub") == "user-123"
+        assert len(token.payload.get("permissions", [])) == 2
         assert token.used is False
     
     def test_validate_active_token(self):
