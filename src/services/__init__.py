@@ -10,7 +10,10 @@ from .message_bus_client import MessageBusClient  # noqa: F401
 
 # Optional - available if prometheus_flask_exporter is installed (Phase 3)
 try:
-    from .intake_gateway_entry import IntakeGatewayService, AuthenticationMiddleware  # noqa: F401
+    # Re-export from intake_gateway directory submodules using relative imports
+    from .intake_gateway.intake_gateway_entry import IntakeGatewayService as IntakeGSvc  # noqa: F401
+    from .intake_gateway.intake_gateway_auth import AuthenticationMiddleware  # noqa: F401
+    
     __all__ = [
         "IntakeGatewayService", 
         "AuthenticationMiddleware", 
@@ -19,7 +22,11 @@ try:
         "EvidenceStore", 
         "MessageBusClient"
     ]
-except ImportError:
+except ImportError as e:
+    import logging
+    logger = logging.getLogger(__name__)
+    logger.error(f"Failed to import intake gateway services: {e}")
+    
     __all__ = [
         "AuthorizationEngineService", 
         "ComplianceValidator", 

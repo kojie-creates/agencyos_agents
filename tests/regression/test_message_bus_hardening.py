@@ -91,6 +91,7 @@ class MockSupabaseClient:
     def __init__(self, url: str = "http://supabase:5432", anon_key: str = None):
         self.url = url
         self.anon_key = anon_key or "test-anon-key"
+        self.channel = None  # Mock channel for async operations
         
     async def rpc(self) -> 'MockRPC':
         """Get RPC client."""
@@ -106,6 +107,7 @@ class MockRPC:
     
     def __init__(self, supabase_client):
         self.supabase = supabase_client
+        self.channel = None  # Mock channel for async operations
         
     async def call(self, procedure: str, params: Dict[str, Any] = None):
         """Call an RPC procedure."""
