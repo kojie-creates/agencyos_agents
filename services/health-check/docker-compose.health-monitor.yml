@@ -1,0 +1,39 @@
+# Health Monitor Service
+# Polls each service's /health endpoint and records metrics in Supabase
+
+version: '3.8'
+
+services:
+  health-monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agencyos-health-monitor
+    restart: unless-stopped
+    environment:
+      - DB_HOST=${DB_HOST:-supabase}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_NAME=${DB_NAME:-agencyos_auth}
+      - DB_USER=${DB_USER:-agencyos}
+      - DB_PASSWORD=${DB_PASSWORD:-changeme}
+      - SUPERVISOR_ENABLED=false
+      - HEALTH_CHECK_INTERVAL=30
+    volumes:
+      - ./config:/app/config:ro
+    networks:
+      - innerlight_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; r = requests.get('http://localhost:8099/health'); print('ok' if r.status_code == 200 else 'fail')"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    # Labels for orchestration
+    labels:
+      - "com.docker.compose.network=innerlight_net"
+      - "com.docker.compose.container-name=agencyos-health-monitor"
+      - "com.docker.compose.hostname=health-monitor"
+
+networks:
+  innerlight_net:
+    external: true

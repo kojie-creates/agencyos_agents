@@ -25,7 +25,7 @@ repos:
     rev: 7.1.0
     hooks:
       - id: flake8
-        args: [--max-line-length=120, --extend-ignore=W503,W504]
+        args: [--max-line-length=120, "--extend-ignore=W503, W504"]
 
   - repo: local
     hooks:
@@ -33,10 +33,7 @@ repos:
         name: Mypy type checking
         entry: mypy
         language: python
-        args: [
-          --config-file=pyproject.toml,
-          --no-error-summary,
-        ]
+        args: [--config-file=pyproject.toml, --no-error-summary]
         types_or: [python]
         pass_filenames: true
         stages: [push]

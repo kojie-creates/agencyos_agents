@@ -4,7 +4,6 @@ StateService Performance Characteristics & Benchmarks
 """
 
 import time
-import json
 from typing import Dict, Any, List
 from datetime import datetime
 from dataclasses import dataclass, asdict
@@ -155,44 +154,74 @@ class PerformanceTracker:
 
 
 class CircuitBreaker:
-    """
-    Circuit breaker pattern for handling slow operations.
+    """Circuit breaker pattern for handling slow operations."""
     
-    Implements circuit breakers for slow operations to prevent cascade failures.
-    """
-    
-    def __init__(self, failure_threshold: int = 5, recovery_timeout_seconds: int = 60):
+    def __init__(self, failure_threshold: int = 5, recovery_timeout_seconds: float = 60.0):
         self.failure_threshold = failure_threshold
-        self.recovery_timeout_seconds = recovery_timeout_seconds
+        self.recovery_timeout_seconds = float(recovery_timeout_seconds)
         self.failures = 0
         self.last_failure_time = None
         self.is_open = False
-    
+        
     def record_success(self):
         """Record a successful operation."""
+        now = datetime.utcnow()
         if self.is_open:
-            self.is_open = False
-            self.failures = 0
+            if self.last_failure_time:
+                time_since_last_failure = (now - self.last_failure_time).total_seconds()
+                if time_since_last_failure >= self.recovery_timeout_seconds:
+                    self.is_open = False
+                    self.failures = 0
+            else:
+                self.is_open = False
         self.failures = max(0, self.failures - 1)
-    
+        
+    def cleanup(self):
+        """Clean up - close circuit if recovery timeout has passed."""
+        now = datetime.utcnow()
+        if self.is_open:
+            time_since_last_failure = (now - self.last_failure_time).total_seconds()
+            if time_since_last_failure >= self.recovery_timeout_seconds:
+                self.is_open = False
+                self.failures = 0
+        
     def record_failure(self):
         """Record a failed operation."""
-        self.last_failure_time = datetime.utcnow()
-        self.failures += 1
+        now = datetime.utcnow()
         
-        if self.failures >= self.failure_threshold:
-            self.is_open = True
-    
+        # If already open, check if recovery has passed and close if so
+        if self.is_open:
+            time_since_last_failure = (now - self.last_failure_time).total_seconds()
+            if time_since_last_failure >= self.recovery_timeout_seconds:
+                self.is_open = False
+                self.failures = 0
+                return
+            
+            # Circuit still open, update last failure time and increment counter
+            self.last_failure_time = now
+            self.failures += 1
+        else:
+            # Circuit is half-open or closed
+            self.last_failure_time = now
+            self.failures += 1
+            
+            # Check if we should open the circuit
+            if self.failures >= self.failure_threshold:
+                self.is_open = True
+        
     def can_execute(self) -> bool:
         """Check if operation can be executed."""
         if not self.is_open:
             return True
         
         # Check if recovery timeout has passed
-        now = datetime.utcnow()
-        time_since_failure = (now - self.last_failure_time).total_seconds()
+        time_since_last_failure = (datetime.utcnow() - self.last_failure_time).total_seconds() if self.last_failure_time else 0
         
-        return time_since_failure >= self.recovery_timeout_seconds
+        if time_since_last_failure >= self.recovery_timeout_seconds:
+            self.is_open = False
+            self.failures = 0
+            
+        return not self.is_open
     
     def get_status(self) -> Dict[str, Any]:
         """Get circuit breaker status."""

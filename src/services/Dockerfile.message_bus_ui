@@ -1,0 +1,48 @@
+# ============================================================================
+# Message Bus UI Service - Dockerfile
+# ============================================================================
+# Purpose: Web-based interface for testing agent-to-agent communication via
+# RabbitMQ queues and WebSocket broadcasting.
+#
+# Exposes:
+#   - Flask API on port 5000 (internal)
+#   - WebSocket server on port 8765 (internal)
+#   - Health endpoint at /health
+
+FROM python:3.11-slim-bookworm AS base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+  PYTHONUNBUFFERED=1 \
+  PIP_NO_CACHE_DIR=1 \
+  PIP_DISABLE_PIP_VERSION_CHECK=1 \
+  PYTHONPATH=/agencyos_agents
+
+WORKDIR /agencyos_agents
+
+# ============================================================================
+# INSTALL SYSTEM DEPENDENCIES
+# ============================================================================
+RUN apt-get update && apt-get install -y --no-install-recommends \
+  libpq-dev build-essential gcc git curl \
+  && rm -rf /var/lib/apt/lists/*
+
+# ============================================================================
+# INSTALL PYTHON DEPENDENCIES
+# ============================================================================
+COPY ./src/services/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir \
+  "pika>=1.3.0" \
+  "asyncpg>=0.29.0" \
+  "python-dotenv>=1.0.0" \
+  "requests>=2.31.0" \
+  "aiofiles>=0.8.0" \
+  "supabase>=2.0.0" \
+  "flask==3.0.0" \
+  "prometheus-flask-exporter>=0.17.1"
+
+# ============================================================================
+# COPY APPLICATION CODE (full repo layout: src/auth, src/migrations, src/services)
+# ============================================================================
+COPY src/services/message_bus_ui_service ./src/services/message_bus_ui_service
+
+EXPOSE 5000

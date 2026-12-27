@@ -1,0 +1,30 @@
+# Prometheus Flask Exporter Image for Agent Runner Service
+# Builds from src/services and runs prometheus-flask-exporter alongside runner_service
+
+FROM python:3.11-slim-bookworm AS base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PYTHONPATH=/agencyos_agents/src/services:/agencyos_agents/src:/agencyos_agents:$PWD
+
+WORKDIR /agencyos_agents
+
+# Install system dependencies (minimal for exporter)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+  git curl python3-pip python3-venv \
+  && rm -rf /var/lib/apt/lists/*
+
+# Create virtual environment and install prometheus-flask-exporter
+RUN python3 -m venv /opt/prometheus_flask_exporter_env \
+  && . /opt/prometheus_flask_exporter_env/bin/activate \
+  && pip install --no-cache-dir prometheus_flask_exporter[prometheus]
+
+# Copy the exporter entry point script
+COPY exporter_entry.py /opt/prometheus_flask_exporter/
+
+# Expose port for metrics
+EXPOSE 80
+
+CMD ["/bin/bash", "-c", ". /opt/prometheus_flask_exporter_env/bin/activate && python /opt/prometheus_flask_exporter/exporter_entry.py"]

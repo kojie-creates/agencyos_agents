@@ -1,0 +1,102 @@
+[
+    {
+        "name": "intake_gateway",
+        "endpoint": "/health",
+        "port": 8080,
+        "method": "GET",
+        "timeout": 10,
+        "healthy_threshold": 2,
+        "unhealthy_threshold": 2,
+        "expected_status_code": 200
+    },
+    {
+        "name": "runner_service",
+        "endpoint": "/health",
+        "port": 8082,
+        "method": "GET",
+        "timeout": 10,
+        "healthy_threshold": 2,
+        "unhealthy_threshold": 2,
+        "expected_status_code": 200
+    },
+    {
+        "name": "state_service_rpc",
+        "endpoint": "/health",
+        "port": 8086,
+        "method": "GET",
+        "timeout": 10,
+        "healthy_threshold": 2,
+        "unhealthy_threshold": 2,
+        "expected_status_code": 200
+    },
+    {
+        "name": "knowledge_linker",
+        "endpoint": "/health",
+        "port": 8084,
+        "method": "GET",
+        "timeout": 10,
+        "healthy_threshold": 2,
+        "unhealthy_threshold": 2,
+        "expected_status_code": 200
+    },
+    {
+        "name": "trace_consumer",
+        "endpoint": "/health",
+        "port": 8083,
+        "method": "GET",
+        "timeout": 10,
+        "healthy_threshold": 2,
+        "unhealthy_threshold": 2,
+        "expected_status_code": 200
+    },
+    {
+        "name": "dual_model_orchestrator_service",
+        "endpoint": "/health",
+        "port": null,
+        "method": "GET",
+        "timeout": 10,
+        "healthy_threshold": 2,
+        "unhealthy_threshold": 2,
+        "expected_status_code": 200
+    },
+    {
+        "name": "dual_model_orchestrator_consumer",
+        "endpoint": "/health",
+        "port": null,
+        "method": "GET",
+        "timeout": 10,
+        "healthy_threshold": 2,
+        "unhealthy_threshold": 2,
+        "expected_status_code": 200
+    },
+    {
+        "name": "authorization_engine",
+        "endpoint": "/health",
+        "port": 8087,
+        "method": "GET",
+        "timeout": 10,
+        "healthy_threshold": 2,
+        "unhealthy_threshold": 2,
+        "expected_status_code": 200
+    },
+    {
+        "name": "message_bus_client",
+        "endpoint": "/health",
+        "port": null,
+        "method": "GET",
+        "timeout": 10,
+        "healthy_threshold": 2,
+        "unhealthy_threshold": 2,
+        "expected_status_code": 200
+    },
+    {
+        "name": "health_aggregator",
+        "endpoint": "/health",
+        "port": 8089,
+        "method": "GET",
+        "timeout": 10,
+        "healthy_threshold": 2,
+        "unhealthy_threshold": 2,
+        "expected_status_code": 200
+    }
+]

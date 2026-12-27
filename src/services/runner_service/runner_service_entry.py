@@ -17,12 +17,9 @@ Blocking Pattern for pika 1.5.x compatibility (per ADR-002).
 
 import os
 import sys
-import logging
-from datetime import datetime
-from typing import Dict, Any
 
 # Import structured logging configuration
-from src.core.logging_config import get_logger, extract_correlation_id_from_headers
+from src.core.logging_config import get_logger
 
 # Configure logging
 logger = get_logger("runner_service")
@@ -82,7 +79,7 @@ def main():
                 "vhost": rabbitmq_params["vhost"],
             }
         )
-        logger.info("[RUNNER] MessageBusClient initialized")
+        logger.info(f"[RUNNER] MessageBusClient initialized: {message_bus}")
     except Exception as e:
         logger.warning(
             f"[RUNNER] MessageBusClient init failed (may be OK for offline mode): {e}"

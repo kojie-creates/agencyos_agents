@@ -13,11 +13,10 @@ NEW (P1 Authorization Layer):
 """
 
 import os
-import sys
 import json
 import uuid
 import logging
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 from datetime import datetime, timezone
 from src.services.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
 import pika
@@ -27,9 +26,6 @@ from src.auth.token_engine import (
     SingleUseTokenEngine, 
     TokenRequest, 
     Scope, 
-    ConsumeResult,
-    RevokeResult,
-    SingleUseAuthToken,
     ActionMismatchError,
     TokenExpiredError,
     TokenRevokedError
@@ -38,16 +34,12 @@ from src.auth.token_engine import (
 from src.auth.two_ledger_evidence_store import (
     TwoLedgerEvidenceStore,
     AuthorityDecision,
-    AuditEvent,
-    EventStatus
+    AuditEvent
 )
 
 # Import Step 2: Human Approval Gate Service
 from src.auth.human_approval_gate import (
-    HumanApprovalGateService,
-    ApprovalStatus,
-    AuthorityConfig,
-    ApprovalRequest
+    HumanApprovalGateService
 )
 
 
@@ -84,7 +76,7 @@ class IntakeGatewayService:
         
         # P1 Authorization Layer components
         self.token_engine = SingleUseTokenEngine()  # In-memory by default
-        self.evidence_store = TwoLedgerEvidenceStore(token_engine)
+        self.evidence_store = TwoLedgerEvidenceStore()  # db_gateway defaults to None; not token_engine
         # Step 2: Human Approval Gate (privileged operations route here)
         self.approval_gate = HumanApprovalGateService()
     
@@ -288,7 +280,7 @@ class IntakeGatewayService:
         Returns:
             Consume result with status and reason
         """
-        logger.info(f"[INTAKE-GATEWAY] Consuming authorization token for action")
+        logger.info("[INTAKE-GATEWAY] Consuming authorization token for action")
         
         try:
             # Extract request data
@@ -392,7 +384,7 @@ class IntakeGatewayService:
         Returns:
             Revocation result
         """
-        logger.info(f"[INTAKE-GATEWAY] Revoking authorization token")
+        logger.info("[INTAKE-GATEWAY] Revoking authorization token")
         
         try:
             token_string = request.get("token_string")
@@ -615,7 +607,6 @@ class IntakeGatewayService:
 if __name__ == "__main__":
     """Test script for Intake Gateway Service with P1 Authorization Layer."""
     
-    from pika import ConnectionParameters
     
     # Initialize service with connection params
     gateway = IntakeGatewayService({

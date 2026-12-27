@@ -1,20 +1,20 @@
 # Phase 1: Syntax & Import Verification — Status Report
 
-**Date:** December 23, 2026  
+**Date:** December 23, 2026
 **Status:** ⚠️ PARTIAL (needs CI configuration updates)
 
 ---
 
 ## Findings Summary
 
-| Category | Status | Notes |
-|----------|--------|-------|
-| Python syntax | ✅ PASSED | All checked files compile; lint warnings only |
-| Import resolution | ✅ OK | No hard import errors in critical paths |
-| Test framework | ⚠️ CONFIGURED | pytest exists but CI uses npm test (workaround) |
-| Static analysis | ⚠️ MISSING | No mypy/flake8/pylint hooks |
-| CI pipeline | ⚠️ INCOMPLETE | Node-focused; lacks Python-specific validation |
-| Pre-commit hooks | ⚠️ NOT CONFIGURED | No local linting gate |
+| Category          | Status            | Notes                                           |
+| ----------------- | ----------------- | ----------------------------------------------- |
+| Python syntax     | ✅ PASSED         | All checked files compile; lint warnings only   |
+| Import resolution | ✅ OK             | No hard import errors in critical paths         |
+| Test framework    | ⚠️ CONFIGURED     | pytest exists but CI uses npm test (workaround) |
+| Static analysis   | ⚠️ MISSING        | No mypy/flake8/pylint hooks                     |
+| CI pipeline       | ⚠️ INCOMPLETE     | Node-focused; lacks Python-specific validation  |
+| Pre-commit hooks  | ⚠️ NOT CONFIGURED | No local linting gate                           |
 
 ---
 
@@ -22,7 +22,7 @@
 
 ### 1. Syntax & Linting Warnings
 
-**File:** `src/client/message_bus_client_entry.py`  
+**File:** `src/client/message_bus_client_entry.py`
 **Issue:** Invalid escape sequences in regex patterns
 
 ```python
@@ -45,7 +45,8 @@ Current `ci.yml` runs Node.js tests only (`npm test`). Missing:
 ### 3. Missing Tooling Configuration
 
 **Required files NOT present:**
-- `.pre-commit-config.yaml` — local linting hook definitions
+
+- `pre-commit-config.yaml` — local linting hook definitions
 - `pyproject.toml` — project metadata + linting dependencies
 
 ---
@@ -60,6 +61,7 @@ Current `ci.yml` runs Node.js tests only (`npm test`). Missing:
    - Add type checking: `mypy src/` or `pyright`
 
 2. **Install pre-commit hooks:**
+
    ```bash
    pip install pre-commit mypy pyright flake8
    pre-commit install
@@ -74,7 +76,8 @@ Current `ci.yml` runs Node.js tests only (`npm test`). Missing:
    - Exclude test files
    - Configure for multi-tenant imports
 
-5. **Create `.pre-commit-config.yaml`:**
+5. **Create `pre-commit-config.yaml`:**
+
    ```yaml
    repos:
      - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -83,11 +86,11 @@ Current `ci.yml` runs Node.js tests only (`npm test`). Missing:
          - id: trailing-whitespace
          - id: end-of-file-fixer
          - id: check-yaml
-         
+
      - repo: https://github.com/PyCQA/flake8
        rev: 7.1.0
        args: [--max-line-length=120]
-       
+
      - repo: https://github.com/pre-commit/mirrors-mypy
        rev: v1.10.0
        args: [--ignore-missing-imports, --warn-unused-ignores]

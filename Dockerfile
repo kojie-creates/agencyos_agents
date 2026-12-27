@@ -13,7 +13,7 @@ WORKDIR /agencyos_agents
 
 # 2. Install dependencies
 # Copy only requirements first to leverage Docker layer caching
-COPY requirements.txt .
+COPY ./src/services/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 # 3. Copy the rest of the application code

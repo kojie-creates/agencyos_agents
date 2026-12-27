@@ -7,16 +7,13 @@ import sys
 import json
 import hashlib
 import uuid
-from datetime import datetime
-from typing import List, Dict, Optional, Any
+from typing import List, Dict, Any
 
 sys.path.insert(0, ".")
 
 from src.core.db_gateway import DatabaseGateway
-from dataclasses import dataclass
-from typing import List
 
-from src.contracts.agencyos_contracts import ProofAttachment, ProofReceipt
+from contracts.agencyos_contracts import ProofAttachment, ProofReceipt
 
 
 class EvidenceStore:

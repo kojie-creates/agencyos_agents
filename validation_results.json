@@ -1,0 +1,16 @@
+[
+  {
+    "test_case": "Docker Service Health",
+    "priority": "P0",
+    "success": true,
+    "note": "agencyos-rabbitmq                                           rabbitmq:3.13-management                                  \"docker-entrypoint.s\u2026\"   rabbitmq                           55 minutes ago   Up 55 minutes (healthy)   0.0.0.0:5672->5672/tcp, [::]:5672->5672/tcp, 0.0.0.0:15672->15672/tcp, [::]:15672->15672/tcp\nagencyos-supabase                                           postgres:16-alpine                                        \"docker-entrypoint.s\u2026\"   supabase                           55 minutes ago   Up 55 minutes (healthy)   5432/tcp\nagencyos_agents_v4_0_0-dual_model_orchestrator_consumer-1   agencyos_agents_v4_0_0-dual_model_orchestrator_consumer   \"python -u src/servi\u2026\"   dual_model_orchestrator_consumer   55 minutes ago   Up 55 minutes (healthy)   \nagencyos_agents_v4_0_0-dual_model_orchestrator_service-1    agencyos_agents_v4_0_0-dual_model_orchestrator_service    \"python -u src/servi\u2026\"   dual_model_orchestrator_service    55 minutes ago   Up 55 minutes (healthy)",
+    "timestamp": "2026-12-25T22:54:46.859031"
+  },
+  {
+    "test_case": "API Health Check",
+    "priority": "P0",
+    "success": false,
+    "note": "",
+    "timestamp": "2026-12-25T22:54:46.929198"
+  }
+]

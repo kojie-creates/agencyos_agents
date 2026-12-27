@@ -32,9 +32,11 @@ class ComplianceValidationError(Exception):
     This signals a policy violation, which is NOT a technical bug but a governance failure.
     Must be caught specifically to prevent transaction abortion.
     """
-    def __init__(self, violations: List[Dict]):
+    def __init__(self, violations: List[Dict], source: str = "validator", rule_id: str = None):
         super().__init__("One or more mandatory compliance rules were violated.")
         self.violations = violations
+        self.source = source
+        self.rule_id = rule_id
 
 # Note: We rely on the existing StateMachineError and other service exceptions 
 # (defined elsewhere) to maintain the full hierarchy.

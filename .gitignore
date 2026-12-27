@@ -1,3 +1,21 @@
+nul*
+.git
+.claude
+.clinerules
+.cursor
+.docker
+.github
+.opencode
+.probe
+.ruff_cache
+
+.supabase
+.trail
+.unsloth_attachments
+.vscode
+.wiki
+.windsurf
+
 # Archive folders - track but ignore contents
 archive/backups/*
 !archive/backups/.gitkeep
@@ -113,5 +131,5 @@ db/schema-exports/*.sql
 # Healthcheck logs - rotate daily
 healthchecks/*.log
 
-# RabbitMQ queue state dumps  
+# RabbitMQ queue state dumps
 rabbitmq/queues-state-*.json

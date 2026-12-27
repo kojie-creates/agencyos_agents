@@ -60,6 +60,8 @@ class TestPerformanceTracker:
         # Wait for recovery
         time.sleep(11)
         
+        cb.cleanup()  # Auto-check and close circuit if timeout passed
+        
         assert not cb.is_open
 
 

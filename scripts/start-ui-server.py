@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-import http.server, socketserver, mimetypes, os
+import http.server
+import socketserver
+import mimetypes
+import os
 
 PORT = 8090
 BUILD_DIR = os.path.abspath('client/build')
 
 mimetypes.init()
-for ext, ctype in [(."html","text/html"),(".css","text/css"),(".js","text/javascript")]:
+for ext, ctype in [('.html', 'text/html'), ('.css', 'text/css'), ('.js', 'text/javascript')]:
     mimetypes.add_type(ctype, ext)
 
 class SPAHandler(http.server.BaseHTTPRequestHandler):

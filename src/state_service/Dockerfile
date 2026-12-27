@@ -24,7 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # ============================================================================
 # INSTALL PYTHON DEPENDENCIES
 # ============================================================================
-COPY requirements.txt .
+COPY ./src/services/requirements.txt ./requirements.txt
 
 RUN pip install --no-cache-dir \
   "pika>=1.3.0" \

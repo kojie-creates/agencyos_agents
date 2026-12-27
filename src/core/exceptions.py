@@ -12,9 +12,11 @@ class AgencyOSCoreError(Exception):
 
 class ComplianceValidationError(AgencyOSCoreError):
     """Raised when an incoming message fails to pass the mandatory governance checks (ADR-003)."""
-    def __init__(self, violations: List[Dict], message: str = "Compliance violation detected."):
+    def __init__(self, violations: List[Dict], source: str = "validator", rule_id: str = None, message: str = "Compliance violation detected."):
         # Store violations directly on the exception object for easy access by calling code.
-        self.violations = violations 
+        self.violations = violations
+        self.source = source
+        self.rule_id = rule_id
         super().__init__(f"{message} Violations found for {len(violations)} rules.")
 
 

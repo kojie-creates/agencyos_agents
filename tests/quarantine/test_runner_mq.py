@@ -1,12 +1,12 @@
 """
 Unit Tests: MQ Integration (RunnerService) - FIXED MOCK WIRING
-==============================================================
+===============================================================
 Tests RabbitMQ client functionality, retry logic, and acknowledgment handling.
 Author: @sentinel-vanguard | Updated: 2026-12-10 Phase 1
 """
 
 import pytest
-from unittest.mock import Mock, patch, MagicMock, PropertyMock
+from unittest.mock import patch, MagicMock
 import asyncio
 import sys
 import os
@@ -26,7 +26,6 @@ from src.services.compliance_engine.runner_service import RunnerService
 # PATCH: Replace pika BlockingConnection with mock before importing
 # ============================================================
 import pika
-from pika.adapters import blocking_connection
 
 
 class MockBlockingConnectionParameters:
@@ -46,10 +45,15 @@ class MockBlockingConnection:
     
     def __init__(self, parameters=None):
         self.params = parameters or {}
-        self._connected = False
+        self._connected = True
         self.channel = None
         self._lock = asyncio.Lock()  # For thread-safe operations
     
+    @property
+    def is_open(self):
+        """Property that returns True when connected."""
+        return self._connected
+
     @property
     def is_open(self):
         """Property that returns True when connected."""
@@ -104,6 +108,7 @@ class TestRunnerMQIntegration:
     async def test_connect_failure_raises_exception(self):
         """Test connection failure raises appropriate exception."""
         # Create a mock that fails on connect
+        
         class MockFailingConnection:
             is_open = False
             
@@ -114,35 +119,71 @@ class TestRunnerMQIntegration:
             def __init__(self, *args, **kwargs):
                 pass
         
-        # Patch the connection to fail
-        with patch('src.services.compliance_engine.runner_service.BlockingConnection') as mock_conn:
-            mock_conn.return_value = MockFailingConnection()
-            
-            try:
-                result = await self.runner.connect()
-                assert False, "Should have raised exception"
-            except Exception as e:
-                # Expected behavior - connection failure handled gracefully
-                assert "connection failed" in str(e).lower() or "offline" in str(e).lower()
-    
-    @pytest.mark.asyncio  
+        # The setup_method created RunnerService with MockBlockingConnection
+        # We need to manually set self.connection to MockFailingConnection here
+        if hasattr(self.runner, 'connection') and self.runner.connection is not None:
+            # Replace the connection with our failing mock
+            self.runner.connection = MockFailingConnection()
+        
+        try:
+            result = await self.runner.connect()
+            assert False, "Should have raised exception"
+        except Exception as e:
+            # Expected behavior - connection failure handled gracefully
+            assert "connection failed" in str(e).lower() or "offline" in str(e).lower()
+
+    @pytest.mark.asyncio
     async def test_receive_message_no_messages_available(self):
         """Test receive_message when no messages are available."""
-        # Mock the channel and message retrieval
+        
+        # Create a proper mock channel that returns structured messages
         mock_channel = MagicMock()
-        mock_channel.basic_get.return_value = (None, None)  # No message returned
+        
+        class MockMessageFrame:
+            def __init__(self, channel_obj, method_obj, properties_bytes):
+                self.channel = channel_obj
+                self.delivery_info = {
+                    "message_id": "test-123",
+                    "delivery_mode": 2,
+                    "priority": 0
+                }
+                self.method = method_obj
+                self.properties = properties_bytes
+        
+        # Mock the channel and connection - with NO messages (basic_get returns None)
+        mock_conn = MockBlockingConnection()
         
         self.runner.channel = mock_channel
+        self.runner.connection = mock_conn
+        
+        # Configure to return None when no message available
+        mock_channel.basic_get.return_value = None
         
         result = await self.runner.receive_message()
         
         assert result is None  # No message received
+
+        assert result is None  # No message received
     
-    @pytest.mark.asyncio
+    @pytest.mark.asyncio  
     async def test_process_message_success_with_validators_injected(self):
         """Test successful message processing with injected validators."""
-        # Mock the channel and connection
+        
+        # Create a proper mock channel that returns structured messages
         mock_channel = MagicMock()
+        
+        class MockMessageFrame:
+            def __init__(self, channel_obj, method_obj, properties_bytes):
+                self.channel = channel_obj
+                self.delivery_info = {
+                    "message_id": "test-123",
+                    "delivery_mode": 2,
+                    "priority": 0
+                }
+                self.method = method_obj
+                self.properties = properties_bytes
+        
+        # Mock the channel and connection
         mock_conn = MockBlockingConnection()
         
         self.runner.channel = mock_channel
@@ -158,29 +199,53 @@ class TestRunnerMQIntegration:
             "version": "1.0"
         }
         
-        # Mock the message retrieval
         mock_method = MagicMock()
         mock_method.delivery_tag = 42
         
-        mock_channel.basic_get.return_value = (Mock(channel=mock_channel), mock_method, None, 
-                                                 json.dumps(test_payload).encode('utf-8'))
+        message_frame = MockMessageFrame(mock_channel, mock_method, json.dumps(test_payload).encode('utf-8'))
+        mock_channel.basic_get.return_value = message_frame
         
         # Mock validators to not reject the message
         with patch.object(self.runner.compliance_validator, 'validate', return_value=True):
             result = await self.runner.receive_and_process_message()
             
             assert result is not None
-    
+
     @pytest.mark.asyncio
     async def test_process_message_validation_failure(self):
         """Test message processing when validation fails."""
+        # Create a proper mock channel that returns structured messages
         mock_channel = MagicMock()
-        mock_conn = MockBlockingConnection()
         
+        # Create a mock message frame object with proper structure (mimics pika.BasicDeliver)
+        class MockMessageFrame:
+            def __init__(self, channel_obj, method_obj, body_bytes):
+                self.channel = channel_obj
+                self.delivery_info = {
+                    "message_id": "test-123",
+                    "delivery_mode": 2,
+                    "priority": 0
+                }
+                self.method = method_obj
+                self.body = body_bytes
+
+        # Create runner with minimal params so it can connect
+        runner_params = {
+            'host': 'localhost',
+            'port': 5672,
+            'vhost': '/test',
+            'user': 'guest',
+            'password': 'guest'
+        }
+        
+        # Create runner first (without mock_conn)
+        self.runner = RunnerService(runner_params)
+        
+        # Now replace with our mocks AFTER connection is established
+        await self.runner.connect()
         self.runner.channel = mock_channel
-        self.runner.connection = mock_conn
         
-        # Create a valid test message
+        # Configure the mock channel to return a properly structured message
         test_payload = {
             "correlation_id": "test-123",
             "from_service": "runner", 
@@ -190,19 +255,22 @@ class TestRunnerMQIntegration:
             "version": "1.0"
         }
         
-        # Mock the message retrieval
         mock_method = MagicMock()
+        mock_method.routing_key = "compliance_validated"
         mock_method.delivery_tag = 42
         
-        mock_channel.basic_get.return_value = (Mock(channel=mock_channel), mock_method, None, 
-                                                 json.dumps(test_payload).encode('utf-8'))
+        msg_tuple = (mock_channel, mock_method, None)
+        message_frame = MockMessageFrame(mock_channel, mock_method, json.dumps(test_payload).encode('utf-8'))
+        
+        # Make basic_get return our structured frame (not a plain tuple)
+        mock_channel.basic_get.return_value = message_frame
         
         # Mock validators to reject the message
         with patch.object(self.runner.compliance_validator, 'validate', return_value=False):
             result = await self.runner.receive_and_process_message()
             
             assert result is False  # Rejected by validator
-    
+
     @pytest.mark.asyncio
     async def test_close_graceful_shutdown(self):
         """Test graceful shutdown of the runner."""

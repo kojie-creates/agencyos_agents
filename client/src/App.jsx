@@ -3,6 +3,7 @@ import Evidence from './components/Evidence';
 import Users from './components/Users';
 import Approvals from './components/Approvals';
 import MessageBus from './components/MessageBus';
+import ServicesDashboard from './components/ServicesDashboard';
 import { supabase } from './supabaseClient';
 
 // Error boundary for graceful error handling
@@ -49,12 +50,12 @@ function App() {
           console.error('Error fetching requests:', reqError);
         } else {
           setRequests(requestsData || []);
-          
+
           // Calculate stats from the fetched data using status field
           const pending = requestsData.filter(r => r.status === 'pending').length;
           const approved = requestsData.filter(r => r.status === 'approved').length;
           const rejected = requestsData.filter(r => r.status === 'rejected').length;
-          
+
           setStats({ pending, approved, rejected });
 
           const { data: userData, error: userError } = await supabase.from('users').select('*');
@@ -111,6 +112,9 @@ function App() {
     case 'messagebus':
       content = <MessageBus />;
       break;
+    case 'services':
+      content = <ServicesDashboard />;
+      break;
     default:
       content = <div>Unknown view: {currentView}</div>;
   }
@@ -120,14 +124,17 @@ function App() {
     evidence: { label: 'Evidence', icon: '📁' },
     approvals: { label: 'Approvals', icon: '✅' },
     users: { label: 'Users', icon: '👥' },
-    messagebus: { label: 'Message Bus', icon: '🐰' }
+    messagebus: { label: 'Message Bus', icon: '🐰' },
+    services: { label: 'Services', icon: '🛠️' }
   };
+
+
 
   return (
     <ErrorBoundary>
       <div className="app">
         <header className="app-header">
-          <h1>AgencyOS Compliance</h1>
+          <h1>AgencyOS Compliance v2</h1>
           <nav className="app-nav">
             {Object.entries(viewConfig).map(([key, config]) => (
               <button

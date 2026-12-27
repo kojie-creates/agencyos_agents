@@ -63,4 +63,4 @@ class BlockingConnection:
 
 
 # Re-export for submodule compatibility
-from .runner_service import RunnerService  # noqa: F401
+# Fixed: removed circular import - pika.BlockingConnection is used directly

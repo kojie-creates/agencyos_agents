@@ -7,7 +7,7 @@ Database operations may still be async if using async drivers.
 """
 
 import pika
-from pika.exceptions import AMQPConnectionError, ChannelClosedByBroker
+from pika.exceptions import AMQPConnectionError
 import json
 import logging
 import os
@@ -17,22 +17,19 @@ logger = logging.getLogger(__name__)
 
 EXCHANGE = "agents.direct"
 
-# Import BlockingConnection for submodule compatibility
-from .blocking_connection import BlockingConnection  # noqa: F401
-
-__all__ = ["BlockingConnection", "RunnerService", "receive_message_and_process"]
+__all__ = ["RunnerService", "BlockingConnection"]
 
 
 def receive_message_and_process(message_body: bytes) -> Dict[str, Any]:
     """
     Receive and process a single validated message (module-level function).
-    
+
     Thread-safe variant that blocks until a message is available.
     This can be used as an alternative to RunnerService.receive_message_and_process().
-    
+
     Args:
         message_body: Raw message bytes from RabbitMQ
-        
+
     Returns:
         Dict with processing result or error
     """
@@ -41,24 +38,24 @@ def receive_message_and_process(message_body: bytes) -> Dict[str, Any]:
 
 class RunnerService:
     """Engine-side RabbitMQ consumer (ADR-002 Agent Runner)."""
-    
+
     def __init__(self, rabbit_params: Dict[str, Any]):
         self.rabbit_params = rabbit_params
         self.connection = None
         self.channel = None
         self.running = True
         self._offline_mode = False
-        
+
         # Queue configuration
         self.queue_name = os.getenv("RABBITMQ_VALIDATED_QUEUE", "compliance_validated")
         self.dlq_name = f"{os.getenv('RABBITMQ_QUEUE', 'compliance_events')}_dlq"
-        
+
         # Injected dependencies (ADR-002 decoupling pattern)
         self.validator: Optional[Any] = None
         self.evidence_store: Optional[Any] = None
         self.state_service: Optional[Any] = None
         self.knowledge_linker: Optional[Any] = None
-        
+
     def inject_validator(self, validator):
         self.validator = validator
         logger.info("[RUNNER] Validator injected")
@@ -77,7 +74,7 @@ class RunnerService:
 
     def connect(self) -> bool:
         """Establish RabbitMQ connection with graceful fallback."""
-        
+
         try:
             from pika import ConnectionParameters, PlainCredentials
 
@@ -124,19 +121,19 @@ class RunnerService:
                 )
 
             return True
-    
+
     @property
     def is_connected(self) -> bool:
         """Check if connected to RabbitMQ."""
         return self._connected
-    
+
     @property
     def connection_obj(self):
         """Get underlying pika connection for tests."""
         return getattr(self, '_connection', None)
-    
+
     @property
-    def blocking_connection(self) -> BlockingConnection:
+    def blocking_connection(self):
         """Get BlockingConnection instance for testing."""
         if self._connection is not None:
             return type(self._connection)()  # Type as a factory
@@ -242,36 +239,36 @@ class RunnerService:
                     self.connection.close()
                 except Exception as e:
                     logger.warning(f"[RUNNER] Error closing connection: {e}")
-    
+
     def receive_message_and_process(self, message_body: bytes) -> Dict[str, Any]:
         """
         Receive and process a single validated message.
-        
+
         Thread-safe variant that blocks until a message is available.
-        
+
         Args:
             message_body: Raw message bytes from RabbitMQ
-        
+
         Returns:
             Dict with processing result or error
         """
-        logger.info(f"[RECV] Message received, starting pipeline...")
-        
+        logger.info("[RECV] Message received, starting pipeline...")
+
         try:
             # Get envelope and payload
             content = json.loads(message_body.decode("utf-8")) if hasattr(message_body, "decode") else message_body
             envelope_dict = content.get("envelope", {})
-            
+
             if not isinstance(envelope_dict, dict):
                 raise ValueError("Missing 'envelope' object")
-            
-            missing = [f for f in ("message_id", "correlation_id", "from_service") 
+
+            missing = [f for f in ("message_id", "correlation_id", "from_service")
                        if not envelope_dict.get(f)]
             if missing:
                 raise ValueError(f"Envelope missing required fields: {missing}")
 
             return self._process_message(content)  # Already-parsed dict
-        
+
         except Exception as e:
             error_msg = f"{type(e).__name__}: {e}"
             logger.error(f"[RECV] Message failed: {error_msg}")
@@ -279,7 +276,7 @@ class RunnerService:
 
     def _process_message(self, message: Dict[str, Any]) -> Dict[str, Any]:
         """Process a validated message through the pipeline."""
-        
+
         envelope_dict = message.get("envelope")
         if not isinstance(envelope_dict, dict):
             raise ValueError("Missing 'envelope' object")
@@ -334,10 +331,10 @@ class RunnerService:
 
         # PIPELINE: StateService performs evidence capture + state commit (ADR-009)
         try:
-            logger.info(f"[PROCESS] Calling StateService.process_message()...")
+            logger.info("[PROCESS] Calling StateService.process_message()...")
             result = state_service.process_message(wrapped, payload_data)
 
-            logger.info(f"[PROCESS] Message processed successfully")
+            logger.info("[PROCESS] Message processed successfully")
 
             # PIPELINE: KnowledgeLinker generates output artifacts (ADR-002 decoupling)
             if (
@@ -346,7 +343,7 @@ class RunnerService:
                 and result.get("success")
             ):
                 try:
-                    logger.info(f"[KNOWLEDGE] Generating knowledge artifact...")
+                    logger.info("[KNOWLEDGE] Generating knowledge artifact...")
                     artifact = knowledge_linker.create_artifact(
                         correlation_id=envelope.correlation_id,
                         message_id=envelope.message_id,
@@ -362,7 +359,7 @@ class RunnerService:
             if hasattr(state_service, "db_gateway"):
                 try:
                     state_service.db_gateway.commit_transaction()
-                    logger.info(f"[PROCESS] Transaction committed")
+                    logger.info("[PROCESS] Transaction committed")
                 except Exception as commit_err:
                     logger.error(
                         f"[PROCESS] Failed to commit transaction: {commit_err}"
@@ -378,7 +375,7 @@ class RunnerService:
             if state_service and hasattr(state_service, "db_gateway"):
                 try:
                     state_service.db_gateway.rollback_transaction()
-                    logger.info(f"[PROCESS] Transaction rolled back")
+                    logger.info("[PROCESS] Transaction rolled back")
                 except Exception as rollback_err:
                     logger.error(
                         f"[PROCESS] Failed to rollback transaction: {rollback_err}"

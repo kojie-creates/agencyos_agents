@@ -1,0 +1,20 @@
+# ============================================================================
+# HEALTH AGGREGATOR SERVICE
+# Lightweight container health monitor
+# ============================================================================
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install Docker SDK for Python
+RUN pip install --no-cache-dir docker==7.0.0 flask==3.0.0 requests
+
+# Copy service code
+COPY ./src/services/health_aggregator_entry.py /app/
+
+# Expose port
+EXPOSE 8089
+
+# Start the health aggregator
+CMD ["python", "-u", "health_aggregator_entry.py"]

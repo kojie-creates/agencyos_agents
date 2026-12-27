@@ -6,10 +6,10 @@
 FROM python:3.11-slim-bookworm AS base
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    PYTHONPATH=/agencyos_agents:/agencyos_agents/src
+  PYTHONUNBUFFERED=1 \
+  PIP_NO_CACHE_DIR=1 \
+  PIP_DISABLE_PIP_VERSION_CHECK=1 \
+  PYTHONPATH=/agencyos_agents:/agencyos_agents/src
 
 WORKDIR /agencyos_agents
 
@@ -23,7 +23,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # ============================================================================
 # INSTALL PYTHON DEPENDENCIES
 # ============================================================================
-COPY requirements.txt .
+COPY ./src/services/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir \
   "pika>=1.3.0" \
   asyncpg>=0.29.0 \

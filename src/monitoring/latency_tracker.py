@@ -105,7 +105,7 @@ class LatencyTracker:
                     success = exc_type is None
                     error = str(exc_val) if exc_type else ""
                     
-                    self.records.append(LatencyRecord(
+                    self.tracker.records.append(LatencyRecord(
                         operation=self.operation,
                         start_time=self.start_time,
                         end_time=end_time,

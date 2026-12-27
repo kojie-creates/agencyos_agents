@@ -1,5 +1,4 @@
-name: agencyos_agents_v4_0_0
-
+name: agencyos_agents_v4_1_0
 # ============================================================
 # AGENCYOS COMPLIANCE ENGINE - Full Service Stack v4.0.0
 # ============================================================
@@ -31,14 +30,14 @@ services:
 
   rabbitmq:
     image: rabbitmq:3.13-management
-    container_name: agencyos-rabbitmq
+    container_name: agencyos_rabbitmq
     # Pin the hostname for broker state persistence across restarts
     hostname: agencyos-rabbitmq
     env_file:
       - .env
     environment:
-      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-agencyos}
-      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-agencyos}
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-kojie}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-kojie}
       RABBITMQ_DEFAULT_VHOST: agencyos
       # Tenant context via environment (set via .env or deployment script)
       AGENT_TENANT_ID: ${AGENT_TENANT_ID:-00000000-0000-0000-0000-000000000001}
@@ -58,11 +57,40 @@ services:
       start_period: 30s
 
   # ============================================================================
+  # SUPABASE POSTGRESQL DATABASE (REQUIRED - ADR-009 Transactional Contract)
+  # ============================================================================
+
+  supabase:
+    image: postgres:16-alpine
+    container_name: agencyos_supabase_local
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      # Host resolution via Docker DNS
+      SUPABASE_URL: http://localhost:5432
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "${POSTGRES_USER}", "-d", "${POSTGRES_DB}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    volumes:
+      - supabase_data:/var/lib/postgresql/data
+      - ./sql/scripts/:/docker-entrypoint-initdb.d/
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - innerlight_net
+
+  # ============================================================================
   # DUAL-MODEL ORCHESTRATOR SERVICES (NEW - ADR-012 Complexity Classification)
   # Intelligent query routing between 1.2B worker and 9B orchestrator models
   # ============================================================================
 
   dual_model_orchestrator_service:
+    container_name: agencyos_dual_model_OS
     build:
       context: .
       dockerfile: src/services/Dockerfile.dual_model_orchestrator_entry
@@ -79,6 +107,7 @@ services:
       - innerlight_net
 
   dual_model_orchestrator_consumer:
+    container_name: agencyos_dual_model_OC
     build:
       context: .
       dockerfile: src/services/Dockerfile.dual_model_orchestrator_consumer
@@ -93,67 +122,16 @@ services:
       - innerlight_net
 
   # ============================================================================
-  # SUPABASE POSTGRESQL DATABASE (REQUIRED - ADR-009 Transactional Contract)
-  # ============================================================================
-
-  supabase:
-    image: postgres:16-alpine
-    container_name: agencyos-supabase
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-admin}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
-      # Host resolution via Docker DNS
-      SUPABASE_URL: http://localhost:5432
-      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
-    healthcheck:
-      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER}", "-d", "${POSTGRES_DB}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 5s
-    volumes:
-      - supabase_data:/var/lib/postgresql/data
-      - ./sql/scripts/:/docker-entrypoint-initdb.d/
-    depends_on:
-      rabbitmq:
-        condition: service_healthy
-    networks:
-      - innerlight_net
-
-  # ============================================================================
-  # MESSAGE BUS CLIENT SERVICE (AUDIT TRAIL - NEW)
-  # Runs in background, healthy immediately after start
-  # Handles message routing and client communications
-  # ============================================================================
-
-  message_bus_client:
-    build:
-      context: ./src/services
-      dockerfile: Dockerfile
-    env_file:
-      - .env
-    command: [ "python", "-u", "message_bus_client_entry.py" ]
-    environment:
-      RABBITMQ_HOST: rabbitmq
-      RABBITMQ_PORT: 5672
-    depends_on:
-      rabbitmq:
-        condition: service_healthy
-      supabase:
-        condition: service_healthy
-    networks:
-      - innerlight_net
-
-  # ============================================================================
   # AGENT RUNNER SERVICE (MAIN)
   # Processes messages and executes agent tasks
   # Central orchestration point for all agents
   # ============================================================================
 
   runner_service:
+    container_name: agencyos_runner_service
     build:
-      context: ./src/services
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: src/services/Dockerfile
     env_file:
       - .env
     command: [ "python", "-u", "runner_service_entry.py" ]
@@ -178,6 +156,7 @@ services:
   # ============================================================================
 
   trace_consumer:
+    container_name: agencyos_trace_consumer
     build:
       context: .
       dockerfile: src/services/Dockerfile.trace_consumer
@@ -188,7 +167,7 @@ services:
       RABBITMQ_HOST: agencyos-rabbitmq
       RABBITMQ_PORT: 5672
       VHOST: agencyos
-    command: ["python", "-u", "trace_consumer_entry.py"]
+    command: [ "python", "-u", "trace_consumer_entry.py" ]
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -204,9 +183,10 @@ services:
   # ============================================================================
 
   knowledge_linker:
+    container_name: agencyos_knowledge_linker
     build:
-      context: ./src/services
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: src/services/Dockerfile
     env_file:
       - .env
     command: [ "python", "-u", "knowledge_linker_entry.py" ]
@@ -227,12 +207,16 @@ services:
   # ============================================================================
 
   intake_gateway:
+    container_name: agencyos_intake_gateway
     build:
-      context: ./src/services
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: src/services/Dockerfile
     env_file:
       - .env
     command: [ "python", "-u", "intake_gateway_entry.py" ]
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -250,6 +234,7 @@ services:
   # ============================================================================
 
   authorization_engine:
+    container_name: agencyos_authorization_engine
     build:
       context: .
       dockerfile: src/services/Dockerfile.authorization_engine
@@ -262,7 +247,7 @@ services:
       supabase:
         condition: service_healthy
     ports:
-      - "8087:8080" # Authorization Engine - distinct host port
+      - "8087:8080" # Authorization Engine - FIX: Expose port for external access
     networks:
       - innerlight_net
     healthcheck:
@@ -278,10 +263,11 @@ services:
   # Transactional state management with validation gate
   # ============================================================================
 
-  state_service_rpc:
+  state_service:
+    container_name: agencyos_state_service
     build:
-      context: ./src/services
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: src/services/Dockerfile
     env_file:
       - .env
     command: [ "python", "-u", "state_service_rpc_entry.py" ]
@@ -296,14 +282,146 @@ services:
       - innerlight_net
 
   # ============================================================================
-  # PROMETHEUS MONITORING SERVICE (Port 9090) - Phase 4 Implementation
+  # HEALTH AGGREGATOR SERVICE (Container Health Monitor)
+  # Queries Docker Engine API for service health status
+  # Public endpoint at port 8089 for dashboard consumption
+  # ============================================================================
+
+  health_aggregator:
+    build:
+      context: .
+      dockerfile: Dockerfile.health_aggregator
+    container_name: agencyos_health_aggregator
+    restart: unless-stopped
+    ports:
+      - "8089:8089" # Health Aggregator API
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
+
+  # ============================================================================
+  # HEALTH MONITOR SERVICE (Supabase Logging Monitor)
+  # Polls each service's /health endpoint and records metrics in Supabase
+  # Not exposed via host port - runs as background task
+  # ============================================================================
+
+  health_monitor:
+    build:
+      context: ./services/health-check
+      dockerfile: Dockerfile
+    container_name: agencyos_health_monitor
+    restart: unless-stopped
+    environment:
+      - DB_HOST=supabase
+      - DB_PORT=5432
+      - DB_NAME=agencyos_auth
+      - DB_USER=agencyos
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_URL=postgresql://${DB_USER}:${DB_PASSWORD}@supabase:5432/agencyos_auth
+      - HEALTH_CHECK_INTERVAL=30
+    volumes:
+      - ./services/health-check/config:/app/config:ro
+    networks:
+      - innerlight_net
+    depends_on:
+      supabase:
+        condition: service_healthy
+
+  # ============================================================================
+  # agencyos_ui (part of  for Message Bus UI)
+  # ============================================================================
+
+  agencyos_ui:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: agencyos_ui
+    restart: unless-stopped
+    ports:
+      - "8090:80" # React UI (nginx)
+    environment:
+      - NODE_ENV=production
+      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+      - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
+    networks:
+      - innerlight_net
+
+  # ============================================================================
+  # MESSAGE BUS UI SERVICE (Flask WebSocket Backend)
+  # ============================================================================
+  message_bus_ui:
+    build:
+      context: ./src/services/message_bus_client
+      dockerfile: Dockerfile
+    container_name: agencyos_message_bus_ui
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+      - "5000:5000"
+    environment:
+      - FLASK_HOST=0.0.0.0
+      - FLASK_PORT=5000
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - RABBITMQ_USER=kojie
+      - RABBITMQ_PASSWORD=${RABBITMQ_PASSWORD}
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_VHOST=agencyos
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -f http://localhost:5000/health || exit 1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - innerlight_net
+
+  # ============================================================================
+  # MESSAGE BUS CLIENT SERVICE (AUDIT TRAIL - NEW)
+  # Runs in background, healthy immediately after start
+  # Handles message routing and client communications
+  # ============================================================================
+
+  message_bus_client:
+    container_name: agencyos_message_bus_client
+    build:
+      context: .
+      dockerfile: src/services/Dockerfile
+    env_file:
+      - .env
+    command: [ "python", "-u", "message_bus_client_entry.py" ]
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      supabase:
+        condition: service_healthy
+    networks:
+      - innerlight_net
+
+  # ============================================================================
+  # PROMETHEUS MONITORING SERVICE (Port 9091) - Phase 4 Implementation
   # ============================================================================
 
   prometheus:
     image: prom/prometheus:v2.48.0
     container_name: agencyos_prometheus
     ports:
-      - "9090:9090"
+      - "9091:9091"
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
@@ -326,7 +444,7 @@ services:
       - "3000:3000"
     environment:
       - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=agenciesec
+      - GF_SECURITY_ADMIN_PASSWORD=admin
     volumes:
       - grafana_data:/var/lib/grafana
       - ./grafana/datasources:/etc/grafana/provisioning/datasources
@@ -334,62 +452,15 @@ services:
     depends_on:
       - prometheus
     restart: unless-stopped
-
-  # ============================================================================
-  # MESSAGE BUS UI SERVICE (Backend for Message Bus UI)
-  # ============================================================================
-  message_bus_ui:
-    build:
-      context: .
-      dockerfile: Dockerfile.message_bus_ui_service
-    container_name: message_bus_ui
-    restart: unless-stopped
-    ports:
-      - "5000:5000"  # Backend API
-      - "80:8080"    # Frontend
-    volumes:
-      - ./ui:/usr/share/nginx/html:ro
-      - .env:/app/.env:ro
-    env_file:
-      - .env
-    environment:
-      - RABBITMQ_HOST=rabbitmq
-      - RABBITMQ_PORT=5672
-      - RABBITMQ_USER=${RABBITMQ_USER:-kojie}
-      - RABBITMQ_PASSWORD=${RABBITMQ_PASSWORD:-kojie}
-      - RABBITMQ_VHOST=agencyos
-      - SUPABASE_URL=${SUPABASE_URL}
-      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
-    depends_on:
-      - rabbitmq
     networks:
       - innerlight_net
-
   # ============================================================================
-  # AGENCYOS UI SERVICE (React App with Message Bus Tab)
+  # VOLUMES
   # ============================================================================
-
-  agencyos-ui:
-    build:
-      context: ./client
-      dockerfile: Dockerfile
-    container_name: agent_runner_ui_python
-    image: agent_runner_ui_python:v4.0.0-messagebus
-    restart: unless-stopped
-    ports:
-      - "8090:80"  # React UI (nginx)
-    environment:
-      - NODE_ENV=production
-      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
-      - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
-    depends_on:
-      - message_bus_ui
-    networks:
-      - innerlight_net
 
 volumes:
-  rabbitmq_data:
   supabase_data:
+  rabbitmq_data:
   prometheus_data:
   grafana_data:
 

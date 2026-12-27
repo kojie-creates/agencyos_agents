@@ -36,12 +36,13 @@ CREATE POLICY "Super admin unrestricted evidence_items access" ON agencyos.evide
 -- ============================================================================
 
 -- Users table: System actors can view all users IN THEIR TENANT or their OWN tenant context
+-- FIX: tenant_id is an INTEGER column, not a type. Compare column to setting.
 DROP POLICY IF EXISTS "System actor cross-tenant read users" ON agencyos.users;
 CREATE POLICY "System actor cross-tenant read users" ON agencyos.users FOR SELECT
     USING (CURRENT_SETTING('agencyos.actor_id') IS NOT NULL 
             AND (CURRENT_SETTING('agencyos.tenant_id') IS NULL OR 
-                 id::tenant_id = CAST(CURRENT_SETTING('agencyos.tenant_id') AS tenant_id) OR
-                 CURRENT_SETTING('agencyos.actor_tenant_id')::text = id::tenant_id));
+                 tenant_id = CURRENT_SETTING('agencyos.tenant_id')::INTEGER OR
+                 tenant_id = CURRENT_SETTING('agencyos.actor_tenant_id')::INTEGER));
 
 -- System actors table: Service role can manage system actors across all tenants
 DROP POLICY IF EXISTS "System service role cross-tenant access" ON agencyos.system_actors;
@@ -61,12 +62,13 @@ CREATE POLICY "System actor cross-tenant read evidence_items" ON agencyos.eviden
 
 -- Users table: Authenticated users can view their own user profile only
 -- Note: This policy fires when user_role is NOT 'super_admin' and user_context exists
+-- FIX: tenant_id is an INTEGER column, not a type. Compare column to setting.
 DROP POLICY IF EXISTS "anon_read_own_user_profile" ON agencyos.users;
 CREATE POLICY "anon_read_own_user_profile" ON agencyos.users FOR SELECT
     USING (CURRENT_SETTING('agencyos.user_role') IS NOT NULL 
             AND CURRENT_SETTING('agencyos.user_role') != 'super_admin'::text
             AND (CURRENT_SETTING('agencyos.tenant_id') IS NULL OR 
-                 id::tenant_id = CAST(CURRENT_SETTING('agencyos.tenant_id') AS tenant_id) OR
+                 tenant_id = CURRENT_SETTING('agencyos.tenant_id')::INTEGER OR
                  id = CAST(CURRENT_SETTING('agencyos.user_id') AS integer)));
 
 -- Pending requests: Anon can read pending public requests (no owner/requester)

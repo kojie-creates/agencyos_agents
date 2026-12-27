@@ -41,7 +41,7 @@ class ComplianceValidator:
         # These checks are always run first to enforce the basic contract regardless of DB rules.
         await self._check_schema_integrity(envelope, raw_payload, report)
         if report.violations: # Early exit if schema fails entirely
-             raise ComplianceValidationError(report.violations)
+             raise ComplianceValidationError(report.violations, source="compliance_validator")
 
         # 1. Check Source Authority (Are we allowed to send this?)
         await self._check_source_authority(envelope, raw_payload, report)
@@ -81,7 +81,7 @@ class ComplianceValidator:
 
         # Final determination of compliance status
         if report.violations:
-            raise ComplianceValidationError(report.violations)
+            raise ComplianceValidationError(report.violations, source="compliance_validator")
         elif report.warnings and not report.violations:
             print("Warning detected, but system is compliant.")  # Log internal warning
         else:
@@ -134,6 +134,37 @@ class ComplianceValidator:
                 "expected_condition": f"Service registry lookup failed: {str(e)}",
             })
 
+        # Verify user_id is present and valid (from payload["payload"])
+        user_id = payload.get("payload", {}).get("user_id")
+        if not user_id or str(user_id).strip() == "anonymous":
+            await self.db.log_violation(
+                "GOV-R001",  # Placeholder rule ID for user ID validation
+                envelope.message_id,
+                FieldNameEnum.SOURCE_ACTOR_ID,
+                user_id,
+                "A verifiable user ID (UUID) must be present.",
+            )
+            return {
+                "failed_field": FieldNameEnum.SOURCE_ACTOR_ID,
+                "actual_value": payload.get("payload", {}).get("user_id"),
+                "expected_condition": "A verifiable user ID (UUID) must be present.",
+            }
+        # Check for valid message type (from payload["payload"])
+        message_type = payload.get("payload", {}).get("message_type")
+        if not message_type:
+            await self.db.log_violation(
+                "GOV-R002",  # Placeholder rule ID for message type validation
+                envelope.message_id,
+                FieldNameEnum.SOURCE_MESSAGE_TYPE,
+                None,
+                "Message type must be specified.",
+            )
+            return {
+                "failed_field": FieldNameEnum.SOURCE_MESSAGE_TYPE,
+                "actual_value": payload.get("payload", {}).get("message_type"),
+                "expected_condition": "A valid message type must be present.",
+            }
+
 
     async def _check_temporal_consistency(self, envelope: AgencyOSMessageEnvelope, payload: Dict[str, Any], report: ValidationReport):
         """
@@ -141,7 +172,7 @@ class ComplianceValidator:
         Prevents replay attacks and handles clock skew.
         """
         try:
-            message_dt = datetime.datetime.fromisoformat(payload["timestamp"])
+            message_dt = datetime.datetime.fromisoformat(payload["payload"]["timestamp"])
         except KeyError:
             report.violations.append({"field": "Timestamp", "detail": "Missing 'timestamp' field."})
             return
@@ -159,7 +190,7 @@ class ComplianceValidator:
             report.violations.append({
                 "field": "Timestamp", 
                 "actual_value": message_dt, 
-                "expected_condition": f"Message timestamp must be within +/- 10 minutes of current time.",
+                "expected_condition": "Message timestamp must be within +/- 10 minutes of current time.",
             })
 
 
@@ -168,7 +199,7 @@ class ComplianceValidator:
         Rule 4: Ensures that the target resource ID being modified already exists in the system's known state.
         This prevents 'write-on-nothing' failures and maintains data integrity.
         """
-        resource_id = payload.get("resource_id")
+        resource_id = payload.get("payload", {}).get("resource_id")
         if not resource_id:
              report.violations.append({"field": "ResourceID", "detail": "Cannot validate without a target Resource ID."})
              return
@@ -189,7 +220,7 @@ class ComplianceValidator:
         """Executes the specific compliance check defined by a dynamic governance rule."""
         try:
             # Existing logic for Source Actor ID (Rule 2 placeholder remains here as an example of DB-driven rule)
-            user_id = payload.get("user_id") # Using generic key access for now
+            user_id = payload.get("payload", {}).get("user_id") # Using generic key access for now
             if not user_id or str(user_id).strip() == "anonymous":
                 await self.db.log_violation(
                     rule["rule_id"],
@@ -200,7 +231,7 @@ class ComplianceValidator:
                 )
                 return {
                     "failed_field": FieldNameEnum.SOURCE_ACTOR_ID,
-                    "actual_value": payload.get("user_id"),
+                    "actual_value": payload.get("payload", {}).get("user_id"),
                     "expected_condition": "A verifiable user ID (UUID) must be present.",
                 }
         except Exception as e:
@@ -210,6 +241,7 @@ class ComplianceValidator:
             ) from e
 
         return None
+
 
 
 # ==================================================

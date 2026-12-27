@@ -23,6 +23,7 @@ logger = logging.getLogger(__name__)
 
 def main():
     """Main entry point for Intake Gateway Service."""
+    gateway = None
 
     # Load environment parameters from .env (or defaults)
     rabbit_params = {
@@ -72,7 +73,8 @@ def main():
                     # No input available, check for new connections periodically
                     logger.info("[INTAKE-GATEWAY] Idle - checking connection health...")
                     try:
-                        gateway._connect()  # Try to reconnect if needed
+                        if not (gateway._connection and gateway._connection.is_open):
+                            gateway._connect()  # reconnect only when the connection is down
                     except Exception as e:
                         logger.error(f"[INTAKE-GATEWAY] Reconnection failed: {e}")
 
@@ -120,7 +122,8 @@ def main():
                 break
 
     finally:
-        gateway._disconnect()
+        if gateway is not None:
+            gateway._disconnect()
         logger.info("[INTAKE-GATEWAY] Service shutdown complete.")
 
 

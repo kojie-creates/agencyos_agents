@@ -5,21 +5,17 @@ Handles atomic state transitions with compliance validation and evidence capture
 Phase 3C: Canonical Envelope Versioning Added
 """
 
-import asyncio
 import json
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 # Import the necessary interface
 from src.core.db_gateway import DatabaseGateway
 from src.services.tools.AgencyOSMessageEnvelope import (
-    AgencyOSMessageEnvelope,
-    AgencyOSPayload,
     MessageEnvelope,
 )
 from src.core.exceptions import (
     StateMachineError,
-    GatewayConnectionError,
     ComplianceValidationError,
 )
 
@@ -238,7 +234,7 @@ class StateService:
             )
 
             if not validation_report.is_compliant:
-                raise ComplianceValidationError(validation_report.violations)
+                raise ComplianceValidationError(validation_report.violations, source="state_service")
 
             # STEP 2: Capture Evidence (ADR-004)
             print("[STEP 2] Capturing proof receipt for state transition...")
