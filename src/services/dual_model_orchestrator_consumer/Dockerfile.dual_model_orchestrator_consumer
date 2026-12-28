@@ -21,4 +21,4 @@ ENV PYTHONDONTWRITEBYTECODE=1
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3     CMD python -c "import src.services.dual_model_orchestrator_consumer; print('dual-model orchestrator consumer ready')" || exit 1
 
 # Run the service
-CMD ["python", "-u", "src/services/dual_model_orchestrator_consumer.py"]
+CMD ["python", "-u", "src/services/dual_model_orchestrator_consumer/dual_model_orchestrator_consumer.py"]

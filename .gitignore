@@ -83,7 +83,7 @@ client/node_modules
 # Root-anchored: nested build/, python/ dirs under src/ and documentation/ are legitimate.
 /build/
 /client/dist/
-/client/build/
+
 /threads/
 /pip/
 /python/

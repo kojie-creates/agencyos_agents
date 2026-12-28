@@ -3,16 +3,16 @@ repos:
     rev: v4.6.0
     hooks:
       - id: trailing-whitespace
-        stages: [push]
+        stages: [pre-push]
       - id: end-of-file-fixer
-        stages: [push]
+        stages: [pre-push]
       - id: check-yaml
         args: [--unsafe, --allow-multiple-documents]
         name: Check YAML files (docker-compose.yml)
       - id: check-json
-        stages: [push]
+        stages: [pre-push]
       - id: check-toml
-        stages: [push]
+        stages: [pre-push]
 
   - repo: https://github.com/charliermarsh/ruff-pre-commit
     rev: v0.5.1
@@ -36,7 +36,7 @@ repos:
         args: [--config-file=pyproject.toml, --no-error-summary]
         types_or: [python]
         pass_filenames: true
-        stages: [push]
+        stages: [pre-push]
 
   - repo: https://github.com/Yelp/detect-secrets
     rev: v1.5.0
@@ -44,3 +44,4 @@ repos:
       - id: detect-secrets
         exclude: ^tests?/.*|\.env$
         entry: detect-secrets scan --baseline .secrets.baseline
+        stages: [pre-push]

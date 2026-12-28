@@ -23,7 +23,7 @@ RUN pip install --no-cache-dir \
 COPY src/services/. ./src/services/
 COPY src/auth/ ./src/auth/
 COPY src/core/ ./src/core/
-COPY src/services/trace_consumer_entry.py .
+COPY src/services/entry_point/ .
 COPY src/services/trace_consumer/ .
 
 EXPOSE 8080

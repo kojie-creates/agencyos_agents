@@ -18,9 +18,11 @@ import pika
 from pika import ConnectionParameters, PlainCredentials
 
 # Add project root to path
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(
+    0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+)
 
-from src.dual_model_orchestration.routing_protocol import TaskRouter
+from src.services.dual_model_orchestrator_consumer.routing_protocol import TaskRouter
 from src.dual_model_orchestration.model_health import ModelHealthMonitor
 from src.services.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
 from src.services.agent_messaging.topology import EXCHANGE_DIRECT
@@ -29,7 +31,7 @@ from src.services.agent_messaging.topology import EXCHANGE_DIRECT
 class DualModelOrchestratorService:
     """
     Service that publishes routing decisions to the message bus.
-    
+
     This service listens for incoming queries and publishes routing decisions
     to the message bus for consumption by downstream services.
     """
@@ -40,24 +42,26 @@ class DualModelOrchestratorService:
         self.exchange_name = EXCHANGE_DIRECT
         self.routing_queue = "agents.dual_model_orchestrator"
         self.query_queue = "agents.dual_model_orchestrator.queries"
-        
+
         # Initialize router and health monitor (model names + threshold from env)
         self.router = TaskRouter(
             orchestrator_model=os.getenv("ORCHESTRATOR_MODEL", "Qwen3.5-9B-Q4_K_M"),
             worker_model=os.getenv("WORKER_MODEL", "LFM2.5-1.2B-Instruct"),
-            semantic_threshold=float(os.getenv("SEMANTIC_THRESHOLD", "0.6"))
+            semantic_threshold=float(os.getenv("SEMANTIC_THRESHOLD", "0.6")),
         )
-        
+
         self.health_monitor = ModelHealthMonitor()
 
+    """Establish connection to RabbitMQ."""
+
     def connect(self):
-        """Establish connection to RabbitMQ."""
+
         try:
             credentials = PlainCredentials(
                 username=os.environ["RABBITMQ_DEFAULT_USER"],
-                password=os.environ["RABBITMQ_DEFAULT_PASS"]
+                password=os.environ["RABBITMQ_DEFAULT_PASS"],
             )
-            
+
             params = ConnectionParameters(
                 host=os.getenv("RABBITMQ_HOST", "rabbitmq"),
                 port=int(os.getenv("RABBITMQ_PORT", "5672")),
@@ -65,34 +69,28 @@ class DualModelOrchestratorService:
                 credentials=credentials,
                 heartbeat=300,
             )
-            
+
             self.connection = pika.BlockingConnection(params)
             self.channel = self.connection.channel()
-            
+
             # Declare exchange and queue
             self.channel.exchange_declare(
-                exchange=self.exchange_name,
-                exchange_type='direct',
-                durable=True
+                exchange=self.exchange_name, exchange_type="direct", durable=True
             )
-            
-            self.channel.queue_declare(
-                queue=self.routing_queue,
-                durable=True
-            )
-            self.channel.queue_declare(
-                queue=self.query_queue,
-                durable=True
-            )
+
+            self.channel.queue_declare(queue=self.routing_queue, durable=True)
+            self.channel.queue_declare(queue=self.query_queue, durable=True)
             self.channel.queue_bind(
                 queue=self.query_queue,
                 exchange=self.exchange_name,
-                routing_key=self.query_queue
+                routing_key=self.query_queue,
             )
-            
-            print(f"[DUAL-MODEL-ORCHESTRATOR] Connected to RabbitMQ at {os.getenv('RABBITMQ_HOST', 'rabbitmq')}")
+
+            print(
+                f"[DUAL-MODEL-ORCHESTRATOR] Connected to RabbitMQ at {os.getenv('RABBITMQ_HOST', 'rabbitmq')}"
+            )
             return True
-            
+
         except Exception as e:
             print(f"[DUAL-MODEL-ORCHESTRATOR] Connection failed: {e}")
             return False
@@ -100,31 +98,32 @@ class DualModelOrchestratorService:
     async def classify_and_route(self, query: str) -> Dict[str, Any]:
         """
         Classify query complexity and route to appropriate model.
-        
+
         Args:
             query: The input query string
-            
+
         Returns:
             Dictionary with routing decision and evidence packet
         """
+
         try:
             # Check health before processing
             alerts = self.health_monitor.check_health_alerts()
-            
+
             if alerts:
                 print("[DUAL-MODEL-ORCHESTRATOR] Health alerts detected!")
                 for alert in alerts:
                     print(f"  Warning {alert}")
-            
+
             # Classify the query
             decision = self.router.classify_task(query)
-            
+
             # Route to appropriate model
-            target_model, prompt = self.router.route_query(query)
-            
+            target_model, _ = self.router.route_query(query)
+
             # Get response from target model
-            response, latency_ms = await self._call_model(target_model, prompt)
-            
+            response, latency_ms = await self._call_model(target_model, query)
+
             # Create evidence packet (canonical AgencyOSMessageEnvelope v1.0)
             packet_id = f"DUAL-{uuid.uuid4()}"
             packet = AgencyOSMessageEnvelope(
@@ -146,12 +145,14 @@ class DualModelOrchestratorService:
                     "latency_ms": latency_ms,
                 },
             )
-            
+
             # Store evidence packet (canonical envelope has no to_file method)
             os.makedirs("evidence/dual-model/packets", exist_ok=True)
-            with open(f"evidence/dual-model/packets/{packet.message_id}.json", "w") as f:
+            with open(
+                f"evidence/dual-model/packets/{packet.message_id}.json", "w"
+            ) as f:
                 json.dump(asdict(packet), f, indent=2)
-            
+
             # Prepare routing event for message bus
             routing_event = {
                 "type": "routing_decision",
@@ -167,9 +168,9 @@ class DualModelOrchestratorService:
                 "metrics": {
                     "latency_ms": latency_ms,
                     "health_status": "healthy" if not alerts else "degraded",
-                }
+                },
             }
-            
+
             return {
                 "success": True,
                 "decision": decision,
@@ -177,7 +178,7 @@ class DualModelOrchestratorService:
                 "packet_id": packet.message_id,
                 "routing_event": routing_event,
             }
-            
+
         except Exception as e:
             print(f"[DUAL-MODEL-ORCHESTRATOR] Classification failed: {e}")
             return {
@@ -189,46 +190,52 @@ class DualModelOrchestratorService:
         """Call the appropriate model (placeholder for actual inference)."""
         # This would integrate with your Unsloth Studio API
         # For now, return a placeholder response
-        
+
         print(f"[DUAL-MODEL-ORCHESTRATOR] Calling {model_name}...")
-        
+
         # Simulate inference time
         await asyncio.sleep(0.1)  # Placeholder for actual inference
-        
+
         if "LFM" in model_name:
             latency = 0.150  # ~150ms for worker model
         else:
             latency = 0.850  # ~850ms for orchestrator model
-        
-        return f"Response from {model_name}: This is a placeholder response for the query.", latency
+
+        return (
+            f"Response from {model_name}: This is a placeholder response for the query.",
+            latency,
+        )
 
     async def publish_routing_event(self, routing_event: Dict[str, Any]):
         """Publish routing decision to message bus."""
         try:
-            if self.connection and self.connection.is_open:
-                body = json.dumps(routing_event).encode('utf-8')
-                
-                self.channel.basic_publish(
+            channel = self.channel
+            if self.connection and self.connection.is_open and channel is not None:
+                body = json.dumps(routing_event).encode("utf-8")
+
+                channel.basic_publish(
                     exchange=self.exchange_name,
                     routing_key=self.routing_queue,
                     body=body,
                     properties=pika.BasicProperties(
                         delivery_mode=2,  # Persistent
-                        content_type='application/json',
-                    )
+                        content_type="application/json",
+                    ),
                 )
-                
-                print(f"[DUAL-MODEL-ORCHESTRATOR] Published routing event: {routing_event['correlation_id']}")
+
+                print(
+                    f"[DUAL-MODEL-ORCHESTRATOR] Published routing event: {routing_event['correlation_id']}"
+                )
                 return True
             else:
-                print("[DUAL-MODEL-ORCHESTRATOR] Connection not available")
+                print("[DUAL-MODEL-ORCHESTRATOR] Connection or channel not available")
                 return False
-                
+
         except Exception as e:
             print(f"[DUAL-MODEL-ORCHESTRATOR] Publish failed: {e}")
             return False
 
-    def get_routing_stats(self, recent_queries: list = None):
+    def get_routing_stats(self, recent_queries: list[str] | None = None):
         """Get routing statistics."""
         try:
             if recent_queries is None:
@@ -239,15 +246,15 @@ class DualModelOrchestratorService:
                     "Write a Python function to sort a list",
                     "First, define the problem. Then, propose a solution.",
                 ]
-            
+
             stats = self.router.get_routing_stats(recent_queries)
-            
+
             return {
-                "total": stats['total'],
-                "simple": stats['simple'],
-                "complex": stats['complex'],
-                "worker_utilization": f"{stats['simple']/stats['total']*100:.1f}%",
-                "orchestrator_utilization": f"{stats['complex']/stats['total']*100:.1f}%",
+                "total": stats["total"],
+                "simple": stats["simple"],
+                "complex": stats["complex"],
+                "worker_utilization": f"{stats['simple'] / stats['total'] * 100:.1f}%",
+                "orchestrator_utilization": f"{stats['complex'] / stats['total'] * 100:.1f}%",
             }
         except Exception as e:
             print(f"[DUAL-MODEL-ORCHESTRATOR] Stats calculation failed: {e}")
@@ -256,27 +263,32 @@ class DualModelOrchestratorService:
 
 def main():
     """Main entry point: listen for incoming queries and publish routing decisions."""
+
     print("=" * 60)
     print("DUAL-MODEL ORCHESTRATOR SERVICE")
     print("=" * 60)
 
-    # Create and connect service
     service = DualModelOrchestratorService()
     if not service.connect():
         print("[DUAL-MODEL-ORCHESTRATOR] Failed to connect to RabbitMQ")
         return
 
+    channel = service.channel
+    if channel is None:
+        print("[DUAL-MODEL-ORCHESTRATOR] RabbitMQ channel is unavailable")
+        return
+
     def on_message(ch, method, properties, body):
-        query = body.decode('utf-8')
+        query = body.decode("utf-8")
         print(f"\n[PROCESSING] Query: {query[:50]}...")
         try:
             result = asyncio.run(service.classify_and_route(query))
-            if result['success']:
-                decision = result['decision']
+            if result["success"]:
+                decision = result["decision"]
                 print(f"  Target Model: {decision.target_model}")
                 print(f"  Confidence: {decision.confidence:.2f}")
                 print(f"  Packet ID: {result['packet_id']}")
-                asyncio.run(service.publish_routing_event(result['routing_event']))
+                asyncio.run(service.publish_routing_event(result["routing_event"]))
             else:
                 print(f"  Error: {result.get('error', 'Unknown error')}")
         except Exception as e:
@@ -284,14 +296,16 @@ def main():
         finally:
             ch.basic_ack(delivery_tag=method.delivery_tag)
 
-    service.channel.basic_consume(
+    channel.basic_consume(
         queue=service.query_queue,
         on_message_callback=on_message,
         auto_ack=False,
     )
 
-    print(f"[DUAL-MODEL-ORCHESTRATOR] Listening for queries on '{service.query_queue}'...")
-    service.channel.start_consuming()
+    print(
+        f"[DUAL-MODEL-ORCHESTRATOR] Listening for queries on '{service.query_queue}'..."
+    )
+    channel.start_consuming()
 
 
 if __name__ == "__main__":

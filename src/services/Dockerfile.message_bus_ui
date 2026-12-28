@@ -43,6 +43,6 @@ RUN pip install --no-cache-dir \
 # ============================================================================
 # COPY APPLICATION CODE (full repo layout: src/auth, src/migrations, src/services)
 # ============================================================================
-COPY src/services/message_bus_ui_service ./src/services/message_bus_ui_service
+COPY src/ ./src/
 
 EXPOSE 5000

@@ -86,6 +86,8 @@ class AgentMessageBusClient:
                 properties=pika.BasicProperties(delivery_mode=2),  # Persistent message
             )
 
+            print(f"channel_method : {channel_method}")
+
             print(
                 f"[MESSAGE_BUS] Published to {topic}: correlation_id={message_envelope['correlation_id']}"
             )
@@ -190,7 +192,7 @@ class TraceConsumerLoop:
 
                     # Process the trace event (synchronous for callback)
                     result = self._process_trace_event_sync(envelope, properties)
-
+                    print(f" Process the trace event (sync callback): {result} ")
                     # Acknowledge successful processing
                     ch.basic_ack(delivery_tag=method.delivery_tag)
                     self.messages_consumed += 1

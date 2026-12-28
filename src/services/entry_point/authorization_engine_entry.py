@@ -22,6 +22,7 @@ from src.auth.identity_federation import IdentityFederationService
 from src.auth.retention_service import DataExpirationService, RetentionPolicy
 from src.auth.credential_binding import CredentialBindingLayer
 
+
 def run_stack():
     # 1) Token engine core (Mandates 1-4: single-use, 5-min absolute expiry)
     engine = SingleUseTokenEngine()
@@ -47,38 +48,49 @@ def run_stack():
     authority_config = AuthorityConfig(
         approver_roles=[r.strip() for r in approver_roles_str.split(",")],
         approval_threshold=int(os.getenv("APPROVAL_RISK_THRESHOLD", "3")),
-        auto_approver_for_low_risk=os.getenv("AUTO_APPROVE_LOW_RISK", "True").lower() == "true",
+        auto_approver_for_low_risk=os.getenv("AUTO_APPROVE_LOW_RISK", "True").lower()
+        == "true",
         min_permission_level_for_approval=os.getenv(
-            "MIN_PERMISSION_LEVEL_FOR_APPROVAL", "write"),
+            "MIN_PERMISSION_LEVEL_FOR_APPROVAL", "write"
+        ),
         privileged_action_types=[a.strip() for a in privileged_actions_str.split(",")],
     )
     gate = HumanApprovalGateService(authority_config=authority_config)
 
+    print(
+        f"\n[AUTHORIZATION ENGINE] HumanApprovalGateService initialized at {datetime.now(timezone.utc).isoformat()}"
+    )
+    print(f"\n[AUTHORIZATION ENGINE] Stack initialized as {gate}")
+
     # 3) PDP: seed externalized policy rules (can be configured via .env later)
     engine = PolicyEngine(db_gateway=None)  # src.auth wrapper: provides add_rule (PAP)
     pdp = engine._pdp  # same rule store as engine
-    
-    # *** FIX APPLIED HERE ***
-    engine.add_rule(PolicyRule(
-        rule_id="PR-001",
-        rule_code="AUTH-POLICY-0001",
-        action_type="tool.invoke",
-        permission_level="read",
-        resource_pattern=None,  # All resources
-        decision="allow",
-        version="1.0"
-    ))
 
-    engine.add_rule(PolicyRule(
-        rule_id="PR-002",
-        rule_code="AUTH-CUSTOMER-0002",
-        action_type="tool.invoke",
-        permission_level="write",
-        resource_pattern="*.customer.*",  # Customer data wildcard
-        decision="require_approval",
-        version="1.0"
-    ))
-    
+    # *** FIX APPLIED HERE ***
+    engine.add_rule(
+        PolicyRule(
+            rule_id="PR-001",
+            rule_code="AUTH-POLICY-0001",
+            action_type="tool.invoke",
+            permission_level="read",
+            resource_pattern=None,  # All resources
+            decision="allow",
+            version="1.0",
+        )
+    )
+
+    engine.add_rule(
+        PolicyRule(
+            rule_id="PR-002",
+            rule_code="AUTH-CUSTOMER-0002",
+            action_type="tool.invoke",
+            permission_level="write",
+            resource_pattern="*.customer.*",  # Customer data wildcard
+            decision="require_approval",
+            version="1.0",
+        )
+    )
+
     # 4) Identity federation: issue credential, authenticate caller (CONFIGURABLE via .env)
 
     idp = IdentityFederationService()
@@ -101,8 +113,10 @@ def run_stack():
     # Load retention policies from environment
     auth_retention_days = int(os.getenv("RETENTION_AUTHORITY_DECISIONS_DAYS", "2555"))
     audit_retention_days = int(os.getenv("RETENTION_AUDIT_EVENTS_DAYS", "365"))
-    authority_anonymize = ("true" == os.getenv("RETENTION_AUTHORITY_DECISIONS_ANONYMIZE", "true"))
-    audit_anonymize = ("true" == os.getenv("RETENTION_AUDIT_EVENTS_ANONYMIZE", "false"))
+    authority_anonymize = "true" == os.getenv(
+        "RETENTION_AUTHORITY_DECISIONS_ANONYMIZE", "true"
+    )
+    audit_anonymize = "true" == os.getenv("RETENTION_AUDIT_EVENTS_ANONYMIZE", "false")
 
     retention.register_policy(
         RetentionPolicy(
@@ -143,11 +157,15 @@ def run_stack():
     print(
         f"\n[AUTHORIZATION ENGINE] Stack initialized at {datetime.now(timezone.utc).isoformat()}"
     )
-    print(f"Token issued: {token.token_id} (hash {token.action_hash[:12]}..., expires {token.expires_at.isoformat()})")
+    print(
+        f"Token issued: {token.token_id} (hash {token.action_hash[:12]}..., expires {token.expires_at.isoformat()})"
+    )
     print(f"Read query -> {d_read.decision}")
     print(f"Write query -> {d_write.decision}")
     print(f"Caller authenticated: {auth.authenticated}")
-    print(f"Credential binding allowed: {binding_layer.check(cred.credential_id, 'TARGET-cust-001').allowed}")
+    print(
+        f"Credential binding allowed: {binding_layer.check(cred.credential_id, 'TARGET-cust-001').allowed}"
+    )
     print(f"Retention policies registered: {len(retention._policies)}")
     print(
         f"Credential span reconciled (>= 15 min = 5-min token + 10-min buffer): {idp.reconcile_with_token_lifespan(cred)}"
@@ -157,8 +175,12 @@ def run_stack():
     print("\n[AUTHORIZATION ENGINE] Human-involvement configuration:")
     print(f"  - Approvers: {os.getenv('APPROVERS', 'NOT CONFIGURED')}")
     print(f"  - Risk threshold: {os.getenv('APPROVAL_RISK_THRESHOLD', '3')}")
-    print(f"  - Authority retention: {os.getenv('RETENTION_AUTHORITY_DECISIONS_DAYS', '2555')} days")
-    print(f"  - Audit retention: {os.getenv('RETENTION_AUDIT_EVENTS_DAYS', '365')} days")
+    print(
+        f"  - Authority retention: {os.getenv('RETENTION_AUTHORITY_DECISIONS_DAYS', '2555')} days"
+    )
+    print(
+        f"  - Audit retention: {os.getenv('RETENTION_AUDIT_EVENTS_DAYS', '365')} days"
+    )
     print(f"  - IdP Provider: {os.getenv('IDP_PROVIDER', 'NOT CONFIGURED')}")
     print(f"  - JWT lifetime: {os.getenv('JWT_LIFETIME_MINUTES', '15')} minutes")
 
@@ -169,7 +191,9 @@ def run_stack():
 
     if approvers and int(retention_days) > 0 and idp_provider:
         print("\n[AUTHORIZATION ENGINE] Configuration loaded successfully!")
-        print("[AUTHORIZATION ENGINE] Engine can now operate autonomously within these boundaries.")
+        print(
+            "[AUTHORIZATION ENGINE] Engine can now operate autonomously within these boundaries."
+        )
     else:
         print("\n[AUTHORIZATION ENGINE] Some configurations are pending human review.")
 

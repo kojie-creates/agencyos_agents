@@ -14,25 +14,25 @@ global:
 
 scrape_configs:
   # RabbitMQ metrics
-  - job_name: 'rabbitmq'
+  - job_name: "rabbitmq_broker"
     static_configs:
-      - targets: ['agent_runner_rabbitmq:9090']
+      - targets: ["agencyos_rabbitmq_broker:9090"]
 
   # Supabase/Postgres metrics
-  - job_name: 'supabase'
+  - job_name: "docker_database"
     static_configs:
-      - targets: ['agencyos_agents_supabase:9090']
+      - targets: ["agencyos_docker_database:9090"]
 
   # AgencyOS services
-  - job_name: 'agencyos_services'
+  - job_name: "agencyos_services"
     static_configs:
-      - targets: ['agencyos_agents_v4_0_0-runner_service-1:8082']
-      - targets: ['agencyos_agents_v4_0_0-trace_consumer-1:8083']
-      - targets: ['agencyos_agents_v4_0_0-message_bus_client-1:8080']
-      - targets: ['agencyos_agents_v4_0_0-knowledge_linker-1:8084']
-      - targets: ['agencyos_agents_v4_0_0-intake_gateway-1:8080']
+      - targets: ["agencyos_agents_v4_0_0-runner_service-1:8082"]
+      - targets: ["agencyos_agents_v4_0_0-trace_consumer-1:8083"]
+      - targets: ["agencyos_agents_v4_0_0-message_bus_client-1:8080"]
+      - targets: ["agencyos_agents_v4_0_0-knowledge_linker-1:8084"]
+      - targets: ["agencyos_agents_v4_0_0-intake_gateway-1:8080"]
 
   # Prometheus self-monitoring
-  - job_name: 'prometheus'
+  - job_name: "prometheus"
     static_configs:
-      - targets: ['localhost:9090']
+      - targets: ["localhost:9090"]

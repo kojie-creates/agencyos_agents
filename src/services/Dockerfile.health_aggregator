@@ -11,10 +11,14 @@ WORKDIR /app
 RUN pip install --no-cache-dir docker==7.0.0 flask==3.0.0 requests
 
 # Copy service code
-COPY ./src/services/health_aggregator_entry.py /app/
+COPY src/services/. ./src/services/
+COPY src/auth/ ./src/auth/
+COPY src/core/ ./src/core/
+COPY src/services/entry_point/ .
+COPY src/services/trace_consumer/ .
 
 # Expose port
 EXPOSE 8089
 
 # Start the health aggregator
-CMD ["python", "-u", "health_aggregator_entry.py"]
+CMD ["python", "-u", "src/services/entry_point/health_aggregator_entry.py"]

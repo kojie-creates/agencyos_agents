@@ -1,12 +1,12 @@
-name: agencyos_agents_v4_1_0
+name: agencyos_agents_v4_2_2
 # ============================================================
-# AGENCYOS COMPLIANCE ENGINE - Full Service Stack v4.0.0
+# AGENCYOS COMPLIANCE ENGINE - Full Service Stack v4.2.2
 # ============================================================
 # This docker-compose configuration integrates ALL core services with monitoring:
 #
-# Services (in dependency order):
+# Services (in dependency order): (stale)
 # 1. rabbitmq: Message broker (REQUIRED - ADR-002 Decoupling Pattern)
-# 2. supabase: PostgreSQL database for transactional state storage (ADR-009)
+# 2. docker_database: PostgreSQL database for transactional state storage (ADR-009)
 # 3. message_bus_ui: UI backend service with RabbitMQ topology, message consumption,
 #    WebSocket broadcasting, and REST API (replaces message_bus_flask)
 # 4. message_bus_client: Client service for message handling
@@ -23,16 +23,17 @@ name: agencyos_agents_v4_1_0
 # Secrets live in .env (gitignored). See .env.example.
 
 services:
+
   # ============================================================================
   # RABBITMQ MESSAGE BROKER (REQUIRED - ADR-002 Decoupling Pattern)
-  # Hardcoded vhost to /agencyos for all services
+  # Hardcoded vhost to agencyos for all services
   # ============================================================================
 
-  rabbitmq:
+  rabbitmq_broker:
     image: rabbitmq:3.13-management
-    container_name: agencyos_rabbitmq
+    container_name: agencyos_rabbitmq_broker
     # Pin the hostname for broker state persistence across restarts
-    hostname: agencyos-rabbitmq
+    hostname: agencyos_rabbitmq_broker
     env_file:
       - .env
     environment:
@@ -57,12 +58,12 @@ services:
       start_period: 30s
 
   # ============================================================================
-  # SUPABASE POSTGRESQL DATABASE (REQUIRED - ADR-009 Transactional Contract)
+  # DOCKER POSTGRESQL DATABASE (REQUIRED - ADR-009 Transactional Contract)
   # ============================================================================
 
-  supabase:
+  docker_database:
     image: postgres:16-alpine
-    container_name: agencyos_supabase_local
+    container_name: docker_database
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-admin}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
@@ -76,47 +77,32 @@ services:
       retries: 5
       start_period: 5s
     volumes:
-      - supabase_data:/var/lib/postgresql/data
+      - docker_database_data:/var/lib/postgresql/data
       - ./sql/scripts/:/docker-entrypoint-initdb.d/
     depends_on:
-      rabbitmq:
+      rabbitmq_broker:
         condition: service_healthy
     networks:
       - innerlight_net
 
   # ============================================================================
-  # DUAL-MODEL ORCHESTRATOR SERVICES (NEW - ADR-012 Complexity Classification)
+  # DUAL-MODEL (Binary Natural POWER Shape) ORCHESTRATOR SERVICES (NEW - ADR-012 Complexity Classification)
   # Intelligent query routing between 1.2B worker and 9B orchestrator models
   # ============================================================================
 
-  dual_model_orchestrator_service:
-    container_name: agencyos_dual_model_OS
+  binary_orchestrators_service:
     build:
       context: .
       dockerfile: src/services/Dockerfile.dual_model_orchestrator_entry
+    container_name: binary_orchestrators_service
     env_file:
       - .env
-    command: [ "python", "-u", "src/services/dual_model_orchestrator_entry.py" ]
+    command: [ "python", "-u", "src/services/entry_point/dual_model_orchestrator_entry.py" ]
     restart: unless-stopped
     depends_on:
-      rabbitmq:
+      rabbitmq_broker:
         condition: service_healthy
-      supabase:
-        condition: service_healthy
-    networks:
-      - innerlight_net
-
-  dual_model_orchestrator_consumer:
-    container_name: agencyos_dual_model_OC
-    build:
-      context: .
-      dockerfile: src/services/Dockerfile.dual_model_orchestrator_consumer
-    env_file:
-      - .env
-    command: [ "python", "-u", "src/services/dual_model_orchestrator_consumer.py" ]
-    restart: unless-stopped
-    depends_on:
-      rabbitmq:
+      docker_database:
         condition: service_healthy
     networks:
       - innerlight_net
@@ -127,21 +113,22 @@ services:
   # Central orchestration point for all agents
   # ============================================================================
 
+
   runner_service:
-    container_name: agencyos_runner_service
+    container_name: runner_service
     build:
       context: .
       dockerfile: src/services/Dockerfile
     env_file:
       - .env
-    command: [ "python", "-u", "runner_service_entry.py" ]
+    command: [ "python", "-u", "src/services/entry_point/runner_service_entry.py" ]
     environment:
       RABBITMQ_HOST: rabbitmq
       RABBITMQ_PORT: 5672
     depends_on:
-      rabbitmq:
+      rabbitmq_broker:
         condition: service_healthy
-      supabase:
+      docker_database:
         condition: service_healthy
     ports:
       - "8082:8080" # Runner Service - distinct host port to avoid collision
@@ -155,21 +142,23 @@ services:
   # Phase 3 Health Check Hardening
   # ============================================================================
 
+
+
   trace_consumer:
-    container_name: agencyos_trace_consumer
     build:
       context: .
       dockerfile: src/services/Dockerfile.trace_consumer
+    container_name: trace_consumer
     env_file:
       - .env
     environment:
-      PYTHONPATH: /agencyos_agents/src/services:/agencyos_agents/src:/agencyos_agents:$PWD
+      PYTHONPATH: /agents/src/services:/agents/src:/agents:$PWD
       RABBITMQ_HOST: agencyos-rabbitmq
       RABBITMQ_PORT: 5672
       VHOST: agencyos
-    command: [ "python", "-u", "trace_consumer_entry.py" ]
+    command: [ "python", "-u", "src/services/entry_point/trace_consumer_entry.py" ]
     depends_on:
-      rabbitmq:
+      rabbitmq_broker:
         condition: service_healthy
     ports:
       - "8083:8080" # Trace Consumer - distinct host port to avoid collision
@@ -183,17 +172,17 @@ services:
   # ============================================================================
 
   knowledge_linker:
-    container_name: agencyos_knowledge_linker
+    container_name: knowledge_linker
     build:
       context: .
       dockerfile: src/services/Dockerfile
     env_file:
       - .env
-    command: [ "python", "-u", "knowledge_linker_entry.py" ]
+    command: [ "python", "-u", "src/services/entry_point/knowledge_linker_entry.py" ]
     depends_on:
-      rabbitmq:
+      rabbitmq_broker:
         condition: service_healthy
-      supabase:
+      docker_database:
         condition: service_healthy
     ports:
       - "8084:8080" # Knowledge Linker - distinct host port to avoid collision
@@ -207,20 +196,20 @@ services:
   # ============================================================================
 
   intake_gateway:
-    container_name: agencyos_intake_gateway
+    container_name: intake_gateway
     build:
       context: .
       dockerfile: src/services/Dockerfile
     env_file:
       - .env
-    command: [ "python", "-u", "intake_gateway_entry.py" ]
+    command: [ "python", "-u", "src/services/entry_point/intake_gateway_entry.py" ]
     environment:
       RABBITMQ_HOST: rabbitmq
       RABBITMQ_PORT: 5672
     depends_on:
-      rabbitmq:
+      rabbitmq_broker:
         condition: service_healthy
-      supabase:
+      docker_database:
         condition: service_healthy
     ports:
       - "8080:8080" # Intake Gateway - single entry point (ADR-016)
@@ -233,18 +222,19 @@ services:
   # credential binding, retention service. Depends on supabase + rabbitmq.
   # ============================================================================
 
+
   authorization_engine:
-    container_name: agencyos_authorization_engine
+    container_name: auth_engine
     build:
       context: .
       dockerfile: src/services/Dockerfile.authorization_engine
     env_file:
       - .env
-    command: [ "python", "-u", "src/services/authorization_engine_entry.py" ]
+    command: [ "python", "-u", "src/services/entry_point/authorization_engine_entry.py" ]
     depends_on:
-      rabbitmq:
+      rabbitmq_broker:
         condition: service_healthy
-      supabase:
+      docker_database:
         condition: service_healthy
     ports:
       - "8087:8080" # Authorization Engine - FIX: Expose port for external access
@@ -264,17 +254,17 @@ services:
   # ============================================================================
 
   state_service:
-    container_name: agencyos_state_service
+    container_name: state_service
     build:
       context: .
       dockerfile: src/services/Dockerfile
     env_file:
       - .env
-    command: [ "python", "-u", "state_service_rpc_entry.py" ]
+    command: [ "python", "-u", "src/services/entry_point/state_service_rpc_entry.py" ]
     depends_on:
-      rabbitmq:
+      rabbitmq_broker:
         condition: service_healthy
-      supabase:
+      docker_database:
         condition: service_healthy
     ports:
       - "8086:8080" # State Service RPC - distinct host port to avoid collision
@@ -290,15 +280,16 @@ services:
   health_aggregator:
     build:
       context: .
-      dockerfile: Dockerfile.health_aggregator
-    container_name: agencyos_health_aggregator
+      dockerfile: src/services/Dockerfile.health_aggregator
+    command: [ "python", "-u", "src/services/entry_point/health_aggregator_entry.py" ]
+    container_name: health_aggregator
     restart: unless-stopped
     ports:
       - "8089:8089" # Health Aggregator API
     depends_on:
-      rabbitmq:
+      rabbitmq_broker:
         condition: service_healthy
-      supabase:
+      docker_database:
         condition: service_healthy
 
   # ============================================================================
@@ -309,12 +300,13 @@ services:
 
   health_monitor:
     build:
-      context: ./services/health-check
+      context: .
       dockerfile: Dockerfile
-    container_name: agencyos_health_monitor
+    command: [ "python", "-u", "src/services/health/health_check_service.py" ]
+    container_name: health_monitor
     restart: unless-stopped
     environment:
-      - DB_HOST=supabase
+      - DB_HOST=docker_database
       - DB_PORT=5432
       - DB_NAME=agencyos_auth
       - DB_USER=agencyos
@@ -326,100 +318,15 @@ services:
     networks:
       - innerlight_net
     depends_on:
-      supabase:
+      docker_database:
         condition: service_healthy
-
-  # ============================================================================
-  # agencyos_ui (part of  for Message Bus UI)
-  # ============================================================================
-
-  agencyos_ui:
-    build:
-      context: ./client
-      dockerfile: Dockerfile
-    container_name: agencyos_ui
-    restart: unless-stopped
-    ports:
-      - "8090:80" # React UI (nginx)
-    environment:
-      - NODE_ENV=production
-      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
-      - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
-    depends_on:
-      rabbitmq:
-        condition: service_healthy
-      supabase:
-        condition: service_healthy
-    networks:
-      - innerlight_net
-
-  # ============================================================================
-  # MESSAGE BUS UI SERVICE (Flask WebSocket Backend)
-  # ============================================================================
-  message_bus_ui:
-    build:
-      context: ./src/services/message_bus_client
-      dockerfile: Dockerfile
-    container_name: agencyos_message_bus_ui
-    restart: unless-stopped
-    ports:
-      - "8765:8765"
-      - "5000:5000"
-    environment:
-      - FLASK_HOST=0.0.0.0
-      - FLASK_PORT=5000
-      - SUPABASE_URL=${SUPABASE_URL}
-      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
-      - RABBITMQ_USER=kojie
-      - RABBITMQ_PASSWORD=${RABBITMQ_PASSWORD}
-      - RABBITMQ_PORT=5672
-      - RABBITMQ_VHOST=agencyos
-    depends_on:
-      rabbitmq:
-        condition: service_healthy
-      supabase:
-        condition: service_healthy
-    healthcheck:
-      test: [ "CMD-SHELL", "curl -f http://localhost:5000/health || exit 1" ]
-      interval: 10s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
-    networks:
-      - innerlight_net
-
-  # ============================================================================
-  # MESSAGE BUS CLIENT SERVICE (AUDIT TRAIL - NEW)
-  # Runs in background, healthy immediately after start
-  # Handles message routing and client communications
-  # ============================================================================
-
-  message_bus_client:
-    container_name: agencyos_message_bus_client
-    build:
-      context: .
-      dockerfile: src/services/Dockerfile
-    env_file:
-      - .env
-    command: [ "python", "-u", "message_bus_client_entry.py" ]
-    environment:
-      RABBITMQ_HOST: rabbitmq
-      RABBITMQ_PORT: 5672
-    depends_on:
-      rabbitmq:
-        condition: service_healthy
-      supabase:
-        condition: service_healthy
-    networks:
-      - innerlight_net
 
   # ============================================================================
   # PROMETHEUS MONITORING SERVICE (Port 9091) - Phase 4 Implementation
   # ============================================================================
-
   prometheus:
     image: prom/prometheus:v2.48.0
-    container_name: agencyos_prometheus
+    container_name: prometheus_monitoring_service
     ports:
       - "9091:9091"
     volumes:
@@ -436,10 +343,9 @@ services:
   # ============================================================================
   # GRAFANA MONITORING UI (Port 3000) - Phase 4 Implementation
   # ============================================================================
-
   grafana:
     image: grafana/grafana:latest
-    container_name: agencyos_grafana
+    container_name: grafana_monitoring_UI
     ports:
       - "3000:3000"
     environment:
@@ -454,16 +360,19 @@ services:
     restart: unless-stopped
     networks:
       - innerlight_net
-  # ============================================================================
-  # VOLUMES
-  # ============================================================================
 
+# ============================================================================
+# VOLUMES
+# ============================================================================
 volumes:
-  supabase_data:
+  docker_database_data:
   rabbitmq_data:
   prometheus_data:
   grafana_data:
 
+    # ============================================================================
+    # NETWORKS
+    # ============================================================================
 networks:
   innerlight_net:
     driver: bridge

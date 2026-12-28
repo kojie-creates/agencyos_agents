@@ -7,16 +7,13 @@ Updated for pika 1.5.0 compatibility - uses BlockingConnection pattern
 import os
 import json
 import asyncio
-import sys
-from typing import Optional, Callable, Dict, Any
+from typing import Optional, Dict, Any
 from datetime import datetime
-from dataclasses import dataclass, asdict
 import pika
 from pika import (
     BlockingConnection,
     ConnectionParameters,
     PlainCredentials,
-    BasicProperties,
 )
 
 
@@ -93,11 +90,10 @@ class AgentMessageBusClient:
                 body=json.dumps(message_envelope).encode("utf-8"),
                 properties=pika.BasicProperties(delivery_mode=2),  # Persistent message
             )
-
             print(
                 f"[MESSAGE_BUS] Published to {topic}: correlation_id={message_envelope['correlation_id']}"
             )
-            return True
+            return channel_method
 
         except Exception as e:
             print(f"❌ Publish failed: {e}")
@@ -195,6 +191,7 @@ class TraceConsumerLoop:
 
                     # Process the trace event (synchronous for callback)
                     result = self._process_trace_event_sync(envelope, properties)
+                    print(f"Process the trace event result : {result}")
 
                     # Acknowledge successful processing
                     ch.basic_ack(delivery_tag=method.delivery_tag)
