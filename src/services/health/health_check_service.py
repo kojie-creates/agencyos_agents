@@ -177,7 +177,7 @@ class HealthCheckService:
 
         # Run async health checks
         rabbitmq_health = await self.check_rabbitmq_connection()
-        supabase_health = await self.check_supabase_connection()
+        supabase_health = await self.check_database_connection()
 
         results["checks"]["rabbitmq"] = rabbitmq_health
         results["checks"]["supabase"] = supabase_health
@@ -235,7 +235,7 @@ if __name__ == "__main__":
         print(json.dumps(rabbitmq_health, indent=2))
 
         print("\n=== Supabase Connection Check ===")
-        supabase_health = await service.check_supabase_connection()
+        supabase_health = await service.check_database_connection()
         print(json.dumps(supabase_health, indent=2))
 
         print("\n=== Full Health Check ===")

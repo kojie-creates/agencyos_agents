@@ -186,7 +186,7 @@ services:
     env_file:
       - .env
     environment:
-      PYTHONPATH: /agents/src/services:/agents/src:/agents:$PWD
+      PYTHONPATH: /agents/src/services:/agents/src:/agents
       RABBITMQ_HOST: rabbitmq_broker
       RABBITMQ_PORT: 5672
       VHOST: agencyos

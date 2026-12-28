@@ -5,30 +5,7 @@ does not load pika, Prometheus, or the other service dependencies.
 """
 
 from importlib import import_module
-from typing import TYPE_CHECKING, Any
-
-if TYPE_CHECKING:
-    from src.auth.authorization_engine_auth import (
-        AuthorizationEngineAuth as Auth_Port8087,
-    )
-    from src.services.entry_point.dual_model_orchestrator_entry import (
-        DualModelOrchestratorService as Orchestrator_Internal,
-    )
-
-    from src.services.entry_point.intake_gateway_entry import (
-        IntakeGatewayService as Ingress_Port8080,
-    )
-    from src.services.entry_point.runner_service_entry import (
-        RunnerService as Runner_Port8082,
-    )
-    from src.services.health.health_check_service import (
-        HealthCheckService as HealthMonitor_Internal,
-    )
-    from src.services.knowledge_linker import KnowledgeLinker as Knowledge_Port8084
-    from src.services.state_service import StateService as State_Port8086
-    from src.services.trace_consumer.trace_consumer import (
-        TraceConsumer as Trace_Port8083,
-    )
+from typing import Any
 
 _EXPORTS: dict[str, tuple[str, str]] = {
     "Ingress_Port8080": (
@@ -69,16 +46,7 @@ _EXPORTS: dict[str, tuple[str, str]] = {
     ),
 }
 
-__all__ = [
-    "Ingress_Port8080",
-    "Runner_Port8082",
-    "Trace_Port8083",
-    "Knowledge_Port8084",
-    "State_Port8086",
-    "Auth_Port8087",
-    "Orchestrator_Internal",
-    "HealthMonitor_Internal",
-]
+__all__ = list(_EXPORTS)
 
 
 def __getattr__(name: str) -> Any:

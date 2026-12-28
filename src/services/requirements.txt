@@ -10,6 +10,8 @@ pika>=1.3.2
 requests>=2.31.0
 websockets>=12.0
 
+# Async HTTP client for health checks
+aiohttp>=3.9.0
 
 # Web framework (required for health check endpoints)
 flask==3.0.0
