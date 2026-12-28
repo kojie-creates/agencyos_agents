@@ -67,6 +67,7 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-admin}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: agencyos_auth
       # Host resolution via Docker DNS
       SUPABASE_URL: http://localhost:5432
       SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
@@ -126,6 +127,8 @@ services:
       context: .
       dockerfile: src/services/Dockerfile.dual_model_orchestrator_entry
     container_name: binary_orchestrators_service
+    environment:
+      - RABBITMQ_HOST=rabbitmq_broker
     env_file:
       - .env
     command: [ "python", "-u", "src/services/entry_point/dual_model_orchestrator_entry.py" ]
@@ -154,7 +157,7 @@ services:
       - .env
     command: [ "python", "-u", "src/services/entry_point/runner_service_entry.py" ]
     environment:
-      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_HOST: rabbitmq_broker
       RABBITMQ_PORT: 5672
     depends_on:
       rabbitmq_broker:
@@ -184,7 +187,7 @@ services:
       - .env
     environment:
       PYTHONPATH: /agents/src/services:/agents/src:/agents:$PWD
-      RABBITMQ_HOST: agencyos-rabbitmq
+      RABBITMQ_HOST: rabbitmq_broker
       RABBITMQ_PORT: 5672
       VHOST: agencyos
     command: [ "python", "-u", "src/services/entry_point/trace_consumer_entry.py" ]
@@ -235,7 +238,7 @@ services:
       - .env
     command: [ "python", "-u", "src/services/entry_point/intake_gateway_entry.py" ]
     environment:
-      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_HOST: rabbitmq_broker
       RABBITMQ_PORT: 5672
     depends_on:
       rabbitmq_broker:
@@ -311,7 +314,7 @@ services:
       - DB_NAME=agencyos_auth
       - DB_USER=agencyos
       - DB_PASSWORD=${DB_PASSWORD}
-      - DB_URL=postgresql://${DB_USER}:${DB_PASSWORD}@supabase:5432/agencyos_auth
+      - DB_URL=postgresql://${DB_USER}:${DB_PASSWORD}@docker_database:5432/agencyos_auth
       - HEALTH_CHECK_INTERVAL=30
     volumes:
       - ./services/health-check/config:/app/config:ro
@@ -322,13 +325,13 @@ services:
         condition: service_healthy
 
   # ============================================================================
-  # PROMETHEUS MONITORING SERVICE (Port 9091) - Phase 4 Implementation
+  # PROMETHEUS MONITORING SERVICE (Port 9090) - Phase 4 Implementation
   # ============================================================================
   prometheus:
     image: prom/prometheus:v2.48.0
     container_name: prometheus_monitoring_service
     ports:
-      - "9091:9091"
+      - "9090:9090"
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus_data:/prometheus
@@ -350,7 +353,7 @@ services:
       - "3000:3000"
     environment:
       - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:?set in .env}
     volumes:
       - grafana_data:/var/lib/grafana
       - ./grafana/datasources:/etc/grafana/provisioning/datasources
