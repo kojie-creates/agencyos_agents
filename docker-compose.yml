@@ -1,6 +1,6 @@
-name: agencyos_agents_v4_2_2
+name: agencyos_agents_v4_2_3
 # ============================================================
-# AGENCYOS COMPLIANCE ENGINE - Full Service Stack v4.2.2
+# AGENCYOS COMPLIANCE ENGINE - Full Service Stack v4.2.3
 # ============================================================
 # This docker-compose configuration integrates ALL core services with monitoring:
 #
@@ -56,6 +56,18 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
+
+
+  rabbitmq_gateway_service:
+
+    container_name: rabbitmq_gateway_service
+    hostname: rabbitmq_gateway_service
+    depends_on: *wait-rabbit
+    environment:
+      <<: *rabbit-client
+      NODE_A_IP: ${NODE_A_IP:-192.168.1.16}
+      NODE_B_IP: ${NODE_B_IP:-192.168.1.48}
+      # NODE_C_IP: ${NODE_C_IP:-192.168.68.108}
 
   # ============================================================================
   # DOCKER POSTGRESQL DATABASE (REQUIRED - ADR-009 Transactional Contract)
@@ -294,6 +306,8 @@ services:
         condition: service_healthy
       docker_database:
         condition: service_healthy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
 
   # ============================================================================
   # HEALTH MONITOR SERVICE (Supabase Logging Monitor)
