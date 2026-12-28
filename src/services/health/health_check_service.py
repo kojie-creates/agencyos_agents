@@ -86,7 +86,7 @@ class HealthCheckService:
                 "details": {"connection": "exception", "error": str(e)[:100]},
             }
 
-    async def check_supabase_connection(self) -> Dict[str, Any]:
+    async def check_database_connection(self) -> Dict[str, Any]:
         """Check Supabase connection and return status with details."""
         try:
             import aiohttp

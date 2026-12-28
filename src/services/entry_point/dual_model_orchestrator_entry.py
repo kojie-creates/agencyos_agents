@@ -22,10 +22,12 @@ sys.path.insert(
     0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 )
 
-from src.services.dual_model_orchestrator_consumer.routing_protocol import TaskRouter
-from src.dual_model_orchestration.model_health import ModelHealthMonitor
+
 from src.services.tools.AgencyOSMessageEnvelope import AgencyOSMessageEnvelope
 from src.services.agent_messaging.topology import EXCHANGE_DIRECT
+from src.services.health.health_check_service import HealthCheckService
+
+# from src.services.dual_model.task_router import TaskRouter
 
 
 class DualModelOrchestratorService:
@@ -42,15 +44,23 @@ class DualModelOrchestratorService:
         self.exchange_name = EXCHANGE_DIRECT
         self.routing_queue = "agents.dual_model_orchestrator"
         self.query_queue = "agents.dual_model_orchestrator.queries"
+        self.get_health_service = HealthCheckService.readiness_check
+
+        # print(f"get health service : {_health_service_instance} ")
+
+        self.health_monitor = "`${_health_service_instance}`"
+
+        print(f" self.health_monitor : {self.health_monitor}")
 
         # Initialize router and health monitor (model names + threshold from env)
-        self.router = TaskRouter(
-            orchestrator_model=os.getenv("ORCHESTRATOR_MODEL", "Qwen3.5-9B-Q4_K_M"),
-            worker_model=os.getenv("WORKER_MODEL", "LFM2.5-1.2B-Instruct"),
-            semantic_threshold=float(os.getenv("SEMANTIC_THRESHOLD", "0.6")),
-        )
+        # self.router = TaskRouter(
+        #     orchestrator_model=os.getenv("ORCHESTRATOR_MODEL", "Qwen3.5-9B-Q4_K_M"),
+        #     worker_model=os.getenv("WORKER_MODEL", "LFM2.5-1.2B-Instruct"),
+        #     semantic_threshold=float(os.getenv("SEMANTIC_THRESHOLD", "0.6")),
+        # )
 
-        self.health_monitor = ModelHealthMonitor()
+        self.health_monitor = HealthCheckService.mro()
+        print(f"self.mro : {self.health_monitor} ")
 
     """Establish connection to RabbitMQ."""
 
